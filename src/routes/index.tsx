@@ -71,7 +71,7 @@ function Home() {
               Compare the chaos
             </Link>
             <Link to="/blog" search={{ region: "All", topic: "All" }} className="rounded-pill border border-line bg-card px-5 py-3 text-sm font-semibold">
-              Read 30 disasters
+              Read the disasters
             </Link>
           </div>
         </div>
@@ -126,7 +126,7 @@ function Home() {
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl">Guides people actually search, written by someone who has suffered</h2>
           <Link to="/blog" search={{ region: "All", topic: "All" }} className="hidden items-center gap-1 text-sm font-semibold md:inline-flex">
-            All 30 <ArrowRight className="size-4" />
+            All the guides <ArrowRight className="size-4" />
           </Link>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -147,7 +147,7 @@ function Home() {
           ))}
         </div>
         <Link to="/blog" search={{ region: "All", topic: "All" }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold md:hidden">
-          All 30 guides <ArrowRight className="size-4" />
+          All the guides <ArrowRight className="size-4" />
         </Link>
       </section>
 

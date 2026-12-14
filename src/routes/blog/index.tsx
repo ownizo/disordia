@@ -21,7 +21,7 @@ function BlogIndex() {
     <Shell>
       <section className="mx-auto max-w-6xl px-4 pb-28 pt-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Field notes</p>
-        <h1 className="mt-2 max-w-3xl font-display text-5xl">Thirty ways a holiday files paperwork.</h1>
+        <h1 className="mt-2 max-w-3xl font-display text-5xl">How a holiday files paperwork.</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
           Asia, the Americas, Europe, and the classics: bags, hospitals, cancellations. Satire on top, the
           comparison one click away. None of this is medical, legal, or airline advice.

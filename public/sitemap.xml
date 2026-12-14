@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://disordia.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://disordia.com/compare</loc><priority>0.7</priority></url>
-  <url><loc>https://disordia.com/blog</loc><priority>0.7</priority></url>
-  <url><loc>https://disordia.com/about</loc><priority>0.7</priority></url>
-  <url><loc>https://disordia.com/privacy</loc><priority>0.7</priority></url>
-  <url><loc>https://disordia.com/terms</loc><priority>0.7</priority></url>
+  <url><loc>https://disordia.com/compare</loc><priority>0.9</priority></url>
+  <url><loc>https://disordia.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://disordia.com/about</loc><priority>0.5</priority></url>
+  <url><loc>https://disordia.com/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://disordia.com/terms</loc><priority>0.3</priority></url>
+  <url><loc>https://disordia.com/blog/new-york-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/london-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/paris-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/rome-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/dubai-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/tokyo-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/sydney-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/bangkok-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/las-vegas-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/barcelona-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/bali-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/cancun-new-year-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/carnival-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/easter-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/summer-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/cruises-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/sporting-events-2027</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/christmas-to-new-year-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/suitcase-has-a-better-social-life</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/hospitals-with-nicer-tiles</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/airline-sent-a-pretzel</loc><priority>0.6</priority></url>

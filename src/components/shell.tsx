@@ -87,7 +87,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="flex flex-col gap-2 text-sm">
             <span className="font-semibold text-yolk">Wander</span>
             <Link to="/compare" className="text-paper/80">Compare</Link>
-            <Link to="/blog" search={{ region: "All", topic: "All" }} className="text-paper/80">30 unhelpful guides</Link>
+            <Link to="/blog" search={{ region: "All", topic: "All" }} className="text-paper/80">The unhelpful guides</Link>
             <Link to="/about" className="text-paper/80">About the disorder</Link>
           </div>
           <div className="flex flex-col gap-2 text-sm">
