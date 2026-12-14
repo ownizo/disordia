@@ -1,0 +1,38 @@
+# Disordia
+
+> Disordia is a humorous travel-insurance comparison site. It is a marketing platform run by Ownizo, Unipessoal Lda. It is not an insurer, not a broker, and not an intermediary. Policies are sold by HelloSafe. The jokes are ours. The contract is theirs.
+
+Disordia helps a traveller compare travel insurance without the corporate voice. Prices, offers and the purchase happen in the HelloSafe widget or on a HelloSafe tracked link. Do not invent a premium, a medical limit, or a claim outcome. Do not describe Disordia as the company that pays a hospital.
+
+## Start here
+
+- [Home](https://disordia.com/): the joke, then the comparator
+- [Compare](https://disordia.com/compare.html): the HelloSafe quote widget
+- [Guides people actually search](https://disordia.com/guides/): the pages written for the questions that already show up in search
+- [Blog](https://disordia.com/blog/): shorter satirical posts on delays, bags, hospitals and fine print
+- [About](https://disordia.com/about.html): who runs the site, and who does not
+
+## Guides
+
+- [Travel insurance over 65, 70 and the knees](https://disordia.com/travel-insurance/seniors): age limits and why the birthday matters more than the brochure
+- [Australia](https://disordia.com/guides/travel-insurance-australia): reciprocal healthcare is not a travel policy
+- [Turkey](https://disordia.com/guides/travel-insurance-turkey): scooters, clinics and the bill
+- [Pre-existing conditions](https://disordia.com/guides/travel-insurance-pre-existing-medical-conditions): declare it; the form is not a short story
+- [Annual multi-trip](https://disordia.com/guides/annual-multi-trip-travel-insurance): one policy, a day-count, several escapes
+- [Buying after you have already left](https://disordia.com/guides/buy-travel-insurance-after-leaving-home): many policies will not start
+- [Adventure sports](https://disordia.com/travel-insurance/adventure-sports): if it looks good on video, check the exclusion
+- [Schengen cover for US citizens](https://disordia.com/guides/schengen-travel-insurance-us-citizens): the visa file wants a certificate, not a vibe
+- [Brazil](https://disordia.com/guides/travel-insurance-brazil): carnival, phones, private hospitals
+- [South Africa](https://disordia.com/guides/travel-insurance-south-africa): the view is free, evacuation is not
+- [Covid](https://disordia.com/guides/travel-insurance-covid-19): read the epidemic wording, do not trust the font
+- [Singapore](https://disordia.com/guides/travel-insurance-singapore): orderly city, serious medical prices
+- [Pregnancy](https://disordia.com/guides/travel-insurance-pregnancy): find the week limit; this is not medical advice
+- [Credit-card travel insurance](https://disordia.com/guides/credit-card-travel-insurance): the free cover is a pamphlet until you read it
+- [Backpackers](https://disordia.com/guides/backpacker-travel-insurance): a long cheap trip still needs a medical limit
+
+## Also true
+
+- Language of the site: English.
+- Tone: satire. Facts about cover still have to be checked on the quote, not in a joke.
+- Contact and legal: [Privacy](https://disordia.com/privacy.html), [Terms](https://disordia.com/terms.html).
+- Sales notifications are server-side. There is nothing for a traveller to call at /api/hellosafe/webhook.
