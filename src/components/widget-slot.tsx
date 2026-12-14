@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { currentSessionId, currentVisitId, sendTrack } from "@/components/visit-tracker";
 
 const WIDGET_SRC = "https://atlas.hellosafe.com/widget.js";
 const REF = "smypxngd-jkgk4bdc";
@@ -16,7 +17,23 @@ function onHelloSafeMessage(event: MessageEvent) {
   const target = window as Window & { dataLayer?: Record<string, unknown>[] };
   target.dataLayer = target.dataLayer || [];
   target.dataLayer.push({ event: `hellosafe_${msg.name}`, ...(msg.data ?? {}) });
+
+  // Comparator metrics for the Site visits module of the Adler & Rochefort backoffice.
+  if (TRACKED_EVENTS.has(msg.name)) {
+    sendTrack({
+      action: "widget-event",
+      event: msg.name,
+      visitId: currentVisitId(),
+      sessionId: currentSessionId(),
+      path: window.location.pathname,
+      url: window.location.href,
+      tripType: "forTourism",
+      data: msg.data ?? {},
+    });
+  }
 }
+
+const TRACKED_EVENTS = new Set(["quote_viewed", "offer_clicked", "sale_confirmed"]);
 
 let analyticsBound = false;
 
