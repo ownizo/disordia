@@ -13,7 +13,7 @@ export const Route = createFileRoute("/blog/")({
     ...(typeof search.topic === "string" && search.topic !== "All" ? { topic: search.topic } : {}),
   }),
   head: ({ match }) => ({
-    meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides by destination and topic: bags, hospitals, cancellations and paperwork, with a comparison one click away." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
+    meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides for backpackers, solo travellers and digital nomads: gap years, working holidays, festivals, theft, hospitals and paperwork." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
     links: [canonical("/blog")],
   }),
   component: BlogIndex,
@@ -32,8 +32,9 @@ function BlogIndex() {
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Field notes</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">How a holiday files paperwork.</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Asia, the Americas, Europe, and the classics: bags, hospitals, cancellations. Satire on top, the
-          comparison one click away. None of this is medical, legal, or airline advice.
+          For backpackers, solo travellers, nomads and gap-year optimists: bags, hospitals, hostels, visas and
+          cancellations. Satire on top, the comparison one click away. None of this is medical, legal, or airline
+          advice.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
           <FromPrice />

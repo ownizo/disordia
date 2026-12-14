@@ -6,6 +6,14 @@
   <url><loc>https://disordia.com/about</loc><priority>0.5</priority></url>
   <url><loc>https://disordia.com/privacy</loc><priority>0.3</priority></url>
   <url><loc>https://disordia.com/terms</loc><priority>0.3</priority></url>
+  <url><loc>https://disordia.com/blog/solo-travel-insurance</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/gap-year-travel-insurance</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/working-holiday-visa-insurance</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/digital-nomad-insurance-vs-travel-insurance</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/phone-laptop-hostel-theft</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/festival-travel-insurance</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/interrail-backpacking-europe</loc><priority>0.6</priority></url>
+  <url><loc>https://disordia.com/blog/travelling-with-mates</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/new-york-new-year-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/london-new-year-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/paris-new-year-2027</loc><priority>0.6</priority></url>
@@ -21,7 +29,6 @@
   <url><loc>https://disordia.com/blog/carnival-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/easter-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/summer-2027</loc><priority>0.6</priority></url>
-  <url><loc>https://disordia.com/blog/cruises-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/sporting-events-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/christmas-to-new-year-2027</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/suitcase-has-a-better-social-life</loc><priority>0.6</priority></url>
@@ -33,9 +40,7 @@
   <url><loc>https://disordia.com/blog/lost-luggage-found-personality</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/medical-limits-and-street-sushi</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/schengen-visa-and-the-bored-officer</loc><priority>0.6</priority></url>
-  <url><loc>https://disordia.com/blog/cruise-ships-missing-buffet</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/digital-nomad-wifi-was-a-lie</loc><priority>0.6</priority></url>
-  <url><loc>https://disordia.com/blog/children-as-pre-existing-chaos</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/what-excess-means</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/thailand-scooters-careful</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/japan-polite-trains-impolite-norovirus</loc><priority>0.6</priority></url>
@@ -49,7 +54,6 @@
   <url><loc>https://disordia.com/blog/morocco-souk-bag</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/read-a-policy-without-crying</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/bought-insurance-at-1147pm</loc><priority>0.6</priority></url>
-  <url><loc>https://disordia.com/blog/seniors</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/travel-insurance-australia</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/travel-insurance-turkey</loc><priority>0.6</priority></url>
   <url><loc>https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions</loc><priority>0.6</priority></url>

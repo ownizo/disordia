@@ -1,5 +1,5 @@
 export type Region = "Asia" | "Americas" | "Europe" | "Africa" | "Oceania" | "Global";
-export type Topic = "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork";
+export type Topic = "Backpacking" | "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork";
 
 export type Post = {
   slug: string;
@@ -13,6 +13,126 @@ export type Post = {
 };
 
 const raw: Array<Omit<Post, "minutes">> = [
+  {
+    slug: "solo-travel-insurance",
+    title: "Solo travel insurance: nobody is coming to hold your hand, or your bag",
+    dek: "Travelling alone is freedom, a dorm full of new best friends, and nobody to call the ambulance. What the policy has to do when you are the whole team.",
+    region: "Global",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "Solo travel is the purest form of freedom: no group vote on dinner, no friend who needs a nap at 4 p.m., and nobody to blame when the overnight bus was a mistake. It is also the trip where, if something goes wrong, the only emergency contact on site is you.",
+      "That is why the boring part of the policy matters more when you go alone. Look for 24/7 assistance that actually organises things: a hospital that will see you, a doctor who speaks something you speak, and, if it gets serious, someone to get you home. Some policies also pay for a relative to fly out if you are admitted for a while. That line looks sentimental until you are in a ward abroad, eating jelly alone.",
+      "Theft is the other solo classic. Nobody is watching your bag while you go to the bathroom at the station. Read the single-item limit, the total baggage cap and the small print about leaving things unattended. 'I asked a stranger to watch it' is a lovely story and, for many insurers, a reason not to pay.",
+      "Cancellation is calmer when it is just you: one ticket, one hostel, one decision. Match the cancellation sum to what you have actually paid upfront, not to the full fantasy budget.",
+      "Put your real age, real dates and real destinations into the comparison. Disordia lines the offers up. HelloSafe sells the policy. You still have to be your own adult, but at least the invoice will not be yours alone.",
+    ],
+  },
+  {
+    slug: "gap-year-travel-insurance",
+    title: "Gap year travel insurance: twelve months, one backpack, zero adult supervision",
+    dek: "A year off is a long time for nothing to go wrong. The policy for people who booked a one-way ticket and called it a plan.",
+    region: "Global",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "A gap year is a beautiful idea with a terrible risk profile: twelve months, six countries, four bunk beds that collapsed, and one parent who keeps sending articles about scooters. A two-week holiday policy stretched over all of that will not stretch. It will snap, usually in a hospital.",
+      "Start with the trip length. Long-stay and backpacker policies are built for months, not weekends, and each has a maximum duration. Check whether you can extend it from abroad if the year turns into fifteen months, because it often does.",
+      "Then the medical limit. A year is a lot of days in which to fall off something. Repatriation and evacuation matter more the further you go from home and the less reliable the road. If the plan includes a trek, a dive course or a 'quick' motorbike loop, check the activity list before you pack, not after the cast.",
+      "Going home mid-year for a wedding or a broken heart? Some policies cover short trips home without cancelling the whole thing; others end the moment you land. Ask the policy, not your mum.",
+      "Work or volunteering on the way changes things too. Bar shifts, farm work and orphanage-adjacent schemes can sit outside a standard policy. Disordia compares the options; HelloSafe sells the cover. The year is still yours to waste gloriously.",
+    ],
+  },
+  {
+    slug: "working-holiday-visa-insurance",
+    title: "Working holiday visa insurance: the visa wants proof, the bar job wants you on Monday",
+    dek: "Australia, New Zealand, Canada and the art of being insured while pouring pints, picking fruit and pretending you have a plan.",
+    region: "Oceania",
+    topic: "Paperwork",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "A working holiday is two trips in one: a holiday that pays you, and a job that keeps interrupting the holiday. Insurance has to cover both halves, and the paperwork side is not a joke. Canada wants health insurance for your whole stay and may only give you a work permit that ends when your policy does. New Zealand asks for it too, depending on the agreement with your country. Check your own programme's rules before you book, because the border officer will not grade on effort.",
+      "Then there is the job. Hospitality, farm work, construction and anything involving a ladder can sit outside a standard travel policy. Working holiday policies exist precisely because 'I was only helping' is not a recognised profession. Read what manual work is covered and whether the policy cares how high the ladder was.",
+      "Length matters. One year, sometimes two, with side trips to Bali or Fiji in the middle. Make sure the policy is long enough, renewable from abroad, and still covers you when you leave the visa country for a week of beach therapy.",
+      "Health systems help less than people think. Being allowed to work in a country does not automatically mean being covered by its public health system, and a visiting worker with a broken wrist is still a visitor at the front desk.",
+      "The widget has a working holiday option for a reason. Put in the real length and the real job ideas. Disordia does the sarcasm; HelloSafe does the policy. The fruit picking remains entirely your fault.",
+    ],
+  },
+  {
+    slug: "digital-nomad-insurance-vs-travel-insurance",
+    title: "Nomad insurance vs travel insurance: one is for a holiday, the other is for a lifestyle",
+    dek: "Your office is a café in Lisbon, a co-working in Medellín and a hammock with suspicious Wi-Fi. Which policy follows you, and which one quits after 90 days.",
+    region: "Global",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "Travel insurance was designed for people who go somewhere and come back. Digital nomads go somewhere, then somewhere else, then renew a lease in a third place and call it 'home base' with a straight face. A holiday policy built for a fortnight is not designed for that, and it will say so in the exclusions.",
+      "The first trap is trip length. Many single-trip and annual policies cap each trip at 30, 60 or 90 days. Nomad policies are built for long, open-ended stays and usually renew month by month. Check what happens when you stay longer than planned, because you will.",
+      "The second trap is your laptop. It is your job, so of course the gadget limit is smaller than its price. Read the single-item limit, whether business equipment is excluded, and whether 'left on the café table while getting oat milk' counts as theft or as a lifestyle choice.",
+      "The third trap is home. Some policies stop covering you once you have been out of your country of residence for too long, or do not cover you in it at all. If 'residence' is a philosophical question for you, answer it honestly in the form.",
+      "Some nomad visas also ask for proof of health insurance for the stay. Read the consulate's wording, then compare. Disordia lines up the offers, HelloSafe sells the policy, and your Wi-Fi remains uninsurable.",
+    ],
+  },
+  {
+    slug: "phone-laptop-hostel-theft",
+    title: "Your phone, your laptop and the hostel locker that was more of a suggestion",
+    dek: "Gadget limits, unattended-bag exclusions and the police report you have to get in a language you do not speak. Read this before the bunk above you checks out early.",
+    region: "Global",
+    topic: "Bags",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "Every backpacker eventually meets the guy in the dorm who checks out at 5 a.m. with more phones than he arrived with. Travel insurance can help with that morning, but it has opinions about how you got there.",
+      "First, the numbers. Baggage cover has a total limit and a single-item limit, and the single-item one is usually the bad news. Your laptop or camera may be worth far more than it. Some policies let you add valuables cover; some exclude business equipment; most expect proof of purchase, so screenshot the receipts now.",
+      "Second, the behaviour. 'Left unattended' is the most expensive phrase in travel insurance. A phone on a beach towel while you swim, a bag under a bus seat while you sleep, a laptop on a café table while you queue: insurers tend to see these as choices, not crimes.",
+      "Third, the paperwork. Many policies want a police report within a short time of the theft, often 24 to 48 hours. That means finding a police station, explaining 'it was in my locker but the locker was a decorative object' and getting a stamped piece of paper. Do it the same day, even if the hostel bar is more tempting.",
+      "Lock what can be locked, back up what cannot, and compare policies with gadget limits you can live with. Disordia shows the numbers; HelloSafe sells the cover; the guy in bunk 6 sells nothing, but takes everything.",
+    ],
+  },
+  {
+    slug: "festival-travel-insurance",
+    title: "Festival season abroad: the tent is not a covered peril",
+    dek: "Tomorrowland, Sziget, Songkran, Full Moon Parties: what travel insurance does when the festival does what festivals do.",
+    region: "Global",
+    topic: "Medical",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "Festival trips combine everything insurers fear: crowds, heat, mud, cheap beer, expensive tickets and the bravest decisions you will ever make in a field. The good news is that most of it can be covered. The bad news is the word 'alcohol'.",
+      "Most policies exclude claims linked to being drunk or high. Not a beer at sunset; the kind of night where the story starts with 'so then I climbed'. A twisted ankle in the mosh pit is one claim. A twisted ankle from jumping off a speaker after a bucket at a Full Moon Party is often a different conversation.",
+      "Tickets are money. If the festival is the trip, check whether cancellation cover includes event tickets, and for which reasons. 'I got sick' can be covered. 'My mate bailed' usually is not. 'The headliner cancelled' is the festival's problem, not your insurer's.",
+      "Tents, phones and bum bags disappear at festivals at an impressive rate. Read the baggage limits, the single-item limit and the unattended rule. A tent is technically unattended for most of the weekend.",
+      "Hydrate, wear the boring shoes and compare the policy before the wristband. Disordia keeps the jokes; HelloSafe sells the cover. The glitter is not insured by anyone.",
+    ],
+  },
+  {
+    slug: "interrail-backpacking-europe",
+    title: "Interrail on a budget: one pass, a dozen countries, zero spare socks",
+    dek: "Night trains, hostel lockers and the realisation that your health card does not cover everything. Europe by rail, insured like an adult.",
+    region: "Europe",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "Interrail is the most romantic way to be lost in Europe: night trains that smell of sandwiches, a seat reservation you forgot, and the realisation at 1 a.m. that Ljubljana was not on the route. It is also a month of station platforms, shared dorms and bags left on luggage racks while you sleep.",
+      "If you live in the EU, the EHIC or GHIC card is excellent and still not travel insurance. It gets you state healthcare on local terms. It does not fly you home, pay for a private clinic, replace a stolen phone or refund the Croatian island trip you had to cancel.",
+      "Trains bring their own fun. Strikes, missed connections and the last ferry that left without you can cost you a non-refundable night or two. Look at travel delay and missed-departure cover, and check what counts as a reason. 'I was in the wrong carriage' rarely does.",
+      "Then the theft. Night trains and big stations are where bags change owners. Lock the bag to the rack, keep the phone on you, and read the policy's single-item limit before you need it.",
+      "Plan the route, not every day of it, and put the real countries into the comparison. Disordia lines up the offers. HelloSafe sells the policy. Europe will provide the chaos for free.",
+    ],
+  },
+  {
+    slug: "travelling-with-mates",
+    title: "Group trips with mates: one booking, five opinions, zero adults",
+    dek: "The group chat booked a villa in Croatia and nobody read the cancellation terms. How to insure a trip where one person always drops out.",
+    region: "Global",
+    topic: "Cancellation",
+    date: "14 Dec 2026",
+    paragraphs: [
+      "Every group trip begins with ten people in a group chat and ends with six people at the airport. The other four had reasons. Some of those reasons are covered by travel insurance. Most of them are not.",
+      "Cancellation cover is personal. Your policy covers your reasons, usually illness, injury or a serious family emergency, for your share of the costs. It does not cover your mate getting cold feet, a new relationship or 'work stuff'. If one person paid the whole villa deposit, that person is holding most of the risk. Talk about it before the transfer.",
+      "Insure each traveller properly. One policy for the group can be cheaper, but check that everyone's age, country of residence and activities are actually on it. The friend who wants to rent jet skis needs to read the activity list, not just the group's itinerary.",
+      "Then the classics: someone loses a passport, someone loses a phone, someone ends up in a clinic after a confident cliff jump. Read the medical limit, the excess per person and the alcohol exclusion out loud in the group chat. It will be the first time anyone reads anything there.",
+      "Book the trip, collect the money, compare the policies. Disordia keeps it funny. HelloSafe sells the cover. The friendship is uninsured, sadly.",
+    ],
+  },
   {
     slug: "new-york-new-year-2027",
     title: "New York for New Year 2027: Times Square is a queue with fireworks",
@@ -224,20 +344,6 @@ const raw: Array<Omit<Post, "minutes">> = [
     ],
   },
   {
-    slug: "cruises-2027",
-    title: "Cruises in 2027: the ship is a hotel that can leave without your bag",
-    dek: "Caribbean, Mediterranean, Alaska, a world cruise somebody will mention at dinner. The policy needs to know it is a ship.",
-    region: "Global",
-    topic: "Destinations",
-    date: "14 Dec 2026",
-    paragraphs: [
-      "A cruise is a holiday that moves, which is the entire trick and the entire claims problem. You fly to a port. The ship has a clock. Your bag has a different clock. Some policies cover cruises because you ticked a box. Some assume you are in a building. A ship is not a building, even when the carpet is trying.",
-      "Miss the sailing and you are not 'a bit late'. You are in a city, and the hotel is heading for international waters. Cancellation and missed-departure are different sentences. Read both. The fare, the flights to the port, and the hotel the night before are the sum. A policy that refunds the cocktail package and forgets the cabin is a napkin.",
-      "On-board medical is a clinic with a view and a tariff. Evacuation off a ship is the clause people skip because the brochure showed a waterslide. It is the clause. Excursions sold on the gangway — the quad bike, the dive, the zip line — often need the adventure box your 'relaxing cruise' form never saw.",
-      "Tell the comparison it is a cruise. Disordia does not sail. HelloSafe sells the policy that might. The ship will leave on time. That is the one part that is not a joke.",
-    ],
-  },
-  {
     slug: "sporting-events-2027",
     title: "The 2027 sports calendar: three World Cups and a ticket you cannot eat",
     dek: "Women's World Cup in Brazil, Rugby World Cup in Australia, cricket across southern Africa. The seat is paid. The knee is not.",
@@ -312,7 +418,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     title: "Asia on a shoestring that immediately snaps",
     dek: "Night markets, 6 a.m. trains, and the moment a 'quick scooter ride' becomes a spreadsheet.",
     region: "Asia",
-    topic: "Destinations",
+    topic: "Backpacking",
     date: "8 Mar 2026",
     paragraphs: [
       "Asia, as sold to you, is a montage: neon, noodles, a train window doing the work of a personality. Asia, as travelled, is also a 4 a.m. platform, a SIM card that only works if you stand on one leg, and a scooter helmet that has known many heads.",
@@ -392,45 +498,17 @@ const raw: Array<Omit<Post, "minutes">> = [
     ],
   },
   {
-    slug: "cruise-ships-missing-buffet",
-    title: "Cruise ships and the mystery of the missing buffet",
-    dek: "You are in a floating mall. The medical centre is not a mall. Missed-port and confinement cover, without the sailor talk.",
-    region: "Global",
-    topic: "Destinations",
-    date: "21 Mar 2026",
-    paragraphs: [
-      "A cruise sells you the idea that geography is optional. The ship moves. You remain near a dessert. Then a port is skipped, a cabin becomes a waiting room, or the onboard medic suggests you meet a hospital on land, which is awkward because land has left.",
-      "Standard travel policies sometimes wave at cruises from a distance. Specific cruise cover looks at missed ports, confinement, unused excursions, and the tender boat you will describe later as 'character-building'. If your holiday is mostly ocean, filter for it instead of hoping the word 'worldwide' includes deck nine.",
-      "Medical facilities on board are real and also not a city hospital. Evacuation from a ship is a plot line with a price. This is the clause people discover while wearing a wristband and a sun hat, which is not the ideal costume for admin.",
-      "Compare before you pack formal wear for a themed night. Themed nights are mandatory. Reading the territorial and cruise wording is not, which is why it matters more.",
-    ],
-  },
-  {
     slug: "digital-nomad-wifi-was-a-lie",
     title: "Digital nomads and the Wi-Fi that was a lie",
     dek: "Working abroad is not a holiday with a laptop. Policies can tell the difference, unfortunately.",
     region: "Asia",
-    topic: "Paperwork",
+    topic: "Backpacking",
     date: "23 Mar 2026",
     paragraphs: [
       "The café promised 200 megabits and a sense of belonging. It delivered a password on a chalkboard and a connection that dies when someone microwaves hope. You are not on holiday. You are employed, in sandals, which is a category insurance forms greet with suspicion.",
       "Many travel policies assume leisure. Work, volunteering, and 'I live nowhere for eleven months' can shrink or void the cover you thought was worldly. Nomad and long-stay plans exist because the weekend-trip plan was not written for a person whose home address is a forwarding service.",
       "Check maximum duration, whether trips must start and end at home, and the manual-work exclusion if your 'content creation' ever involves a ladder. Gadgets you need for work are often capped like souvenirs. Your laptop is not a souvenir. It is your office and your personality.",
       "Compare long-stay against stacking short policies. Stacking short policies is how people end up uninsured for six hours in an airport, which is exactly when the universe does bits. Disordia is the joke shop in front. The contract is still a contract.",
-    ],
-  },
-  {
-    slug: "children-as-pre-existing-chaos",
-    title: "Family trips: children as pre-existing chaos",
-    dek: "They will lose one shoe. The policy should not lose the plot. Group prices, ages, and the myth of a quiet museum.",
-    region: "Europe",
-    topic: "Destinations",
-    date: "25 Mar 2026",
-    paragraphs: [
-      "A family itinerary is a ceasefire. Someone will be hungry at the monument. Someone will befriend a pigeon. Someone will require a doctor at the only hour doctors in films are off duty. You knew this. You booked it anyway because grandparents sent an article.",
-      "Quote the trip with every age, including the child who 'does not count' because they sit on a lap. Laps are not a risk category. Insurers price people, not vibes. A missing traveller on the policy is a traveller with a hobby called paying retail at the clinic.",
-      "Cancellation gets spicier with families: one sick child can sink four non-refundable tickets. Look for cover that treats the group as a group, and for the definition of relative, which sometimes includes people you like and sometimes only people a statute recognises.",
-      "Compare the family total, not a romantic per-person teaser. Then add an hour of slack to every museum. The policy cannot insure you against a child discovering echoes. That one is on you, and it is honestly the best part.",
     ],
   },
   {
@@ -616,22 +694,6 @@ const raw: Array<Omit<Post, "minutes">> = [
     ],
   },
   {
-    slug: 'seniors',
-    title: 'Travel insurance over 65: the knees have entered the chat',
-    dek: 'Age limits, medical questions and why a 70-year-old is not a rounding error. A satirical guide to senior travel cover, then the comparator.',
-    region: 'Global',
-    topic: 'Medical',
-    date: "14 Dec 2026",
-    paragraphs: [
-      'Somewhere between 65 and 70, a travel policy stops treating you as a person and starts treating you as a spreadsheet with opinions. Some products wave goodbye at 69. Others stay for the party until 79, 84, or, if you live in the right country and pick the right name, the high nineties. The mountain does not check your birthday. The dropdown menu does.',
-      "Voyelis gets found for this because people type their age like it is a confession. Disordia's version: your knees are not a moral failing. They are a line on a form. Compare policies that still exist at your exact age on the day you leave, not the age you tell people at dinner.",
-      'Hospital stays get longer. Repatriation gets less theoretical. A medical limit that looked enormous at 35 can look like a polite suggestion once a specialist has seen the X-ray. Annual policies are often stricter than a single trip. Pre-existing conditions stop being a footnote and become the whole plot.',
-      'Ask three rude questions. Up to what age is this product even offered? Is repatriation at cost, or capped at a number a helicopter will laugh at? Did you declare the thing you take a pill for, or did you write a short story?',
-      'Put the real age in. Put the real pills in. Then look at medical limit, excess and cancellation, and only then at the price. The cheap one that vanishes at 69 is not a bargain. It is a magic trick.',
-      'Disordia does not insure you and does not tuck you in. We are the loud friend. HelloSafe sells the policy. Compare before the airline asks you to lift your bag into the overhead bin like it is a personality test.',
-    ],
-  },
-  {
     slug: 'travel-insurance-australia',
     title: 'Australia travel insurance: everything has teeth, including the invoice',
     dek: 'Spiders, reefs, reciprocal healthcare myths and the bill that does not do mateship. Satirical Australia cover guide.',
@@ -655,7 +717,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       'Turkey is brilliant at hospitality and equally brilliant at presenting a bill you did not see coming: a scooter, a balloon, a stomach that treated the meze as a dare. Public care and private clinics are not the same novel. Tourist areas often introduce you to the private one, which has nicer tiles and a stronger opinion about payment.',
-      'This page shows up on Voyelis because people want the price of not ruining the trip. The useful version is dull: medical limit, whether they pay the hospital directly, and whether the scooter was an excluded hobby the moment you grinned.',
+      'Turkey is where backpackers discover that a hot-air balloon at dawn and a kebab at 3 a.m. are both extreme sports. The useful questions are dull: the medical limit, whether the insurer pays the private hospital directly, and whether the scooter became an excluded hobby the moment you grinned.',
       "Medical expenses, high enough for a private hospital, not a pamphlet. Repatriation, because 'I'll just fly home Tuesday' is not a medical plan. Cancellation, because the flight to the coast was the expensive object, not the ice cream.",
       'Declare anything you already take medicine for. A policy that discovers your blood pressure on day three develops a sudden interest in small print.',
       'Compare for Turkey with your real dates. Disordia is marketing, not a clinic and not a broker. The purchase, if you make one, is with HelloSafe.',
@@ -670,7 +732,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       "A pre-existing condition is anything your body was already doing before the policy started: the back, the pressure, the thing you 'don't really have' because the pills handle it. Insurers are not interested in your personal growth narrative. They are interested in whether you told them.",
-      "This is one of the pages Google shows most on Voyelis, because the honest question is scary and the dishonest answer is expensive. Some products cover declared conditions. Some cover them with an extra. Some cover emergencies that are not related, and then define 'related' with the creativity of a novelist.",
+      "Asthma, an old knee, a prescription you forget you take: young does not mean blank. The honest question is scary and the dishonest answer is expensive. Some products cover declared conditions. Some cover them with an extra. Some cover emergencies that are not related, and then define 'related' with the creativity of a novelist.",
       "Name it. Name the medicine. If the question is yes/no and the true answer is yes, the literary answer 'it's mild' is how claims go to die. Ask whether the condition is covered, excluded, or covered only if it was stable. Stable is a word with a lawyer attached.",
       'Age and destination still change the menu. A declared condition on a two-week city break is a different argument from the same condition on a three-month trip somewhere the hospital invoices in poetry.',
       'Disordia does not decide if you are fit to fly. A clinician does. We line up policies so the question is visible before you pay. HelloSafe sells. You tell the truth. Everyone sleeps slightly better, except the condition, which was going to come anyway.',
@@ -685,7 +747,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       'If you travel more than once a year, buying a new policy every time is how you end up with three PDFs and no idea which one is awake. An annual multi-trip policy is the adult version: you leave, you come back, you leave again, and the cover is already in the drawer being smug.',
-      "Google shows Voyelis this page constantly because the price looks high until you divide it by the number of times you refuse to stay in your own city. The trap is the maximum days per trip. Ninety days is not 'however long the vibes last'.",
+      "Annual cover looks expensive until you divide it by the number of weekends you refuse to stay in your own city. It suits the person with three city breaks, a wedding abroad and a festival already in the calendar. The trap is the maximum days per trip. Ninety days is not 'however long the vibes last', and a six-month backpacking loop is a different policy.",
       'Check the cap on each trip, the countries that are in, the sports that are out, and whether your age still qualifies for the annual product. Annual policies are often pickier than a single holiday. Home country usually does not count as travel, which is rude but consistent.',
       'Cancellation on an annual plan may be per trip and smaller than you think. If one of the trips is a wedding on another continent, the annual policy might be the medical blanket and a separate cancellation sum might still be the point.',
       'Count the trips. Count the longest one. Then compare annual against buying singles, instead of feeling loyal to a logo. Disordia does not hold the policy. HelloSafe does the selling. We hold the joke and the link.',
@@ -700,7 +762,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       "A lot of policies want you to buy them while you are still in the country that claims you. Once you are abroad, 'I just realised' is a genre, not a covered reason. Some products will still start. Many will not. The ones that will often will not cover the thing that already started hurting on the flight.",
-      'This is a huge Voyelis page because the realisation arrives at the wrong altitude. If you are reading this from a hotel, stop collecting blog posts and check whether any offer will actually incept today. If none will, that is an answer, not a vibe.',
+      'The realisation usually arrives in a hostel bunk, three weeks in, after a friend mentions their own policy. If you are reading this abroad, stop collecting blog posts and check whether any offer will actually start today from where you are. If none will, that is an answer, not a vibe.',
       "They hope the policy covers the illness they can already feel, the bag that is already missing, and the storm that is already on the news. That is not insurance. That is a refund for a decision you have already lost. New, unexpected problems after the start date are the usual deal. Yesterday's disaster is yesterday's.",
       'Cancellation bought after you know you will cancel is a magic trick the insurer has seen. Do not attempt it. They have a department.',
       "Buy before you go. If you have gone, use the comparator with the real country you are in and read the 'already travelling' line like it owes you money. Disordia markets. HelloSafe sells. Neither of us can rewind the departure board.",
@@ -715,7 +777,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       "Standard travel insurance covers you walking to a museum. It gets shy around anything a friend would film: off-piste, scuba below a depth they bothered to write down, bungee, trekking where the word 'altitude' appears without irony. The exclusion is not a surprise to the policy. It is a surprise to you, which is the business model of not reading.",
-      "Voyelis ranks for adventure sports because the hospital is a terrible place to learn the word 'optional extra'. If the holiday is the activity, the activity has to be on the policy, not in the group chat.",
+      "Canyoning in Vietnam, diving in Koh Tao, a volcano hike someone sold you at a hostel bar: the hospital is a terrible place to learn the words 'optional extra'. If the trip is the activity, the activity has to be on the policy, not just in the group chat.",
       "Is the sport named, or does it hide under 'hazardous'? Is there a height, depth or guide requirement? Does search and rescue count, or only the plaster afterwards? Personal liability matters when your new hobby intersects with someone else's teeth.",
       'A helmet is not a policy. A policy is not a helmet. You wanted both, you just only packed one.',
       'Tell the comparator the trip is not a city break if it is not a city break. Disordia will not belay you. HelloSafe lists the offers. You decline the ones that think skiing is a personality.',
@@ -730,7 +792,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       "US citizens do not get to improvise a Schengen visa. The file wants travel medical insurance that looks like it was written by an adult: cover for the whole stay, medical expenses people usually cite at a minimum of €30,000, and repatriation that is not 'my cousin has a car'. Your excellent doctor in Ohio does not attend the appointment in Madrid.",
-      'This page is enormous on Voyelis because the consulate does not accept vibes. Some travellers compare €30,000 with higher limits because a visa minimum and a sensible medical limit are not the same hobby. The officer wants the certificate. The hospital wants the limit. Collect both.',
+      'The consulate does not accept vibes, and neither does a hospital in Prague at 2 a.m. after an Interrail night that got out of hand. A visa minimum and a sensible medical limit are not the same hobby. The officer wants the certificate. The hospital wants the limit. Collect both.',
       'Cover that starts the day after you land. Cover that ends while you are still eating the last pastry. A policy that excludes the country you are flying to. A screenshot of a credit-card benefit you cannot explain. Family applications that insure one person and hope the children are theoretical.',
       'Dates on the policy should hug the dates on the trip. If the trip changes, the PDF has to change. Officers can read a calendar. It is the one skill they advertise.',
       'Compare a Schengen-friendly policy as a US resident, download the proof the insurer actually issues, and put it in the file. Disordia does not stamp visas. HelloSafe sells the cover. We just refuse to let you turn up with a blog post instead of a certificate.',
@@ -760,7 +822,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       'The photograph is the lion. The invoice is the clinic in a city you cannot pronounce yet, or a private hospital that would like a card before it likes your story. Evacuation from somewhere scenic is not included in the sunset. If the policy caps rescue at a cheerful number, the helicopter has already done the maths.',
-      "Voyelis shows this page because people mix up 'I have a card' with 'I have cover that works here'. Malaria tablets are not a policy. A policy is not a mosquito net. You were supposed to own both.",
+      "Overlanders and safari backpackers mix up 'I have a card' with 'I have cover that works here'. Malaria tablets are not a policy. A policy is not a mosquito net. You were supposed to own both.",
       "Rental cars come with their own insurance argument. Travel policies sometimes help with the excess and sometimes pretend the car was your idea alone. Adventure add-ons matter if the itinerary includes heights, animals, or a guide who says 'usually it's fine'.",
       'Theft in cities is a known plot. Cover for a bag you watched is different from cover for a bag you used as a table. Read that sentence twice. It is the whole claim.',
       'Put South Africa in the comparator with the real dates and the real ages. Disordia will not spot the leopard. HelloSafe sells the policy. You keep the photo.',
@@ -775,7 +837,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       'Covid is no longer the only sentence in travel insurance, which is a relief, and it is not gone, which is annoying. Policies differ wildly. Some still pay if you catch it and need treatment. Some pay if you cannot travel because you have it. Some mention it only to exclude it, like a host who brings up an ex.',
-      "The search demand on Voyelis is people who remember 2020 and would like a yes or no. There is no universal yes. There is the word 'epidemic' in a PDF, and you have to find out whose side it is on.",
+      "Everyone who was stuck in a hostel in 2020 would like a yes or no. There is no universal yes. There is the word 'epidemic' in a PDF, and you have to find out whose side it is on.",
       'If you test positive before departure, is cancellation paid, or only if you are admitted? If you get ill abroad, is treatment inside the medical limit or in a separate, smaller box? Are official lockdowns covered, or only your personal germs? Quarantine hotel nights are a favourite place for small print to do a little dance.',
       "Do not buy a policy because the advert says 'Covid' in a friendly font. Buy it because the medical section and the cancellation section both survive you reading them.",
       'Follow actual public health advice. Then compare policies that say, in sentences, what they do if the virus shows up. Disordia markets. HelloSafe sells. The virus, rudely, does not read either of us.',
@@ -805,7 +867,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       'Travel policies do not experience pregnancy as a miracle. They experience it as a date. Many cover unexpected complications up to a week they print in the document, and then they stop, politely, like a bouncer with a calendar. Routine scans, a birth you scheduled, and the baby once born are often a different product entirely.',
-      'This is a heavily searched Voyelis page because the stakes are not funny, so the paperwork should be. Read the week limit before you book the babymoon, not from the departure lounge while doing maths on your fingers.',
+      'The stakes here are not funny, so the paperwork should be boring and early. Read the week limit before you book the trip, not from the departure lounge while doing maths on your fingers.',
       'Some policies pay for emergency complications and exclude the pregnancy itself. That sentence is the whole product. If you have a history the insurer would call pre-existing, declare it. A claim is a bad time to debut new facts.',
       'Airlines have their own week rules. The policy does not overrule the airline, and the airline does not pay the hospital. You needed two permissions. Annoying. Still true.',
       'Disordia is not medical advice and not a midwife. If a doctor says fly, the next question is which policy still agrees that week. Compare with the real dates. HelloSafe sells. You travel only if both the human and the PDF are calm.',
@@ -820,7 +882,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     date: "14 Dec 2026",
     paragraphs: [
       'Some cards include travel insurance if you paid for the trip with the card, are the primary cardholder, and satisfied a list of conditions written by someone who does not go on holiday. The medical limit might be fine. The cancellation might be a joke. The sports might be missing. The age cap might have left without you.',
-      'Voyelis gets found for this because everyone wants the card to be enough. Sometimes it is, for a short trip, if you have read the guide and not just the metal. Often it is a start, and a start is not a hospital.',
+      'Every backpacker with a shiny card wants it to be enough. Sometimes it is, for a short trip, if you have read the guide and not just the metal. For a six-month loop it is usually a start, and a start is not a hospital.',
       'Two policies do not automatically mean two payouts. They mean a conversation about who goes first. If the card is thin on repatriation or excludes the condition you actually have, a second policy is not greed. It is literacy.',
       'Check: must the entire fare be on the card? Are companions covered? Is there an excess that costs more than the claim? Does it die when you turn an age they consider tactless?',
       'Compare a standalone policy against what the card admits in writing. Disordia does not issue cards. HelloSafe sells travel policies. The card company sells the feeling of being sorted. Feelings are not claims.',
@@ -831,7 +893,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     title: 'Backpacker insurance for people whose backpack is their personality',
     dek: "Long trips, thin budgets, and the medical bill that does not care that you are 'doing it properly'.",
     region: 'Global',
-    topic: 'Destinations',
+    topic: "Backpacking",
     date: "14 Dec 2026",
     paragraphs: [
       'A year of hostels is a financial plan until a scooter, a stomach or a dive disagrees. Backpacker policies exist for long, cheap, slightly feral trips. They are not an invitation to skip the medical limit because the traveller is young and the bananas were inexpensive.',
@@ -865,6 +927,7 @@ export const regions: Array<Region | "All"> = [
 
 export const topics: Array<Topic | "All"> = [
   "All",
+  "Backpacking",
   "Destinations",
   "Bags",
   "Medical",

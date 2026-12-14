@@ -16,8 +16,9 @@ function AboutPage() {
         <div className="mt-6 space-y-4 text-base text-ink/90">
           <p>
             Disordia is a digital marketing and information platform for travel insurance, run by Ownizo,
-            Unipessoal Lda. We publish guides that refuse to sound like a condolence card, and we give you one
-            place to compare cover.
+            Unipessoal Lda. We write for backpackers, solo travellers, digital nomads and anyone whose packing list
+            starts with a charger: guides that refuse to sound like a condolence card, and one place to compare
+            cover.
           </p>
           <p>
             We are not an insurance company. We are not an insurance intermediary. We do not bind policies, hold

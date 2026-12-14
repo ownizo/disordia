@@ -1,6 +1,6 @@
 # Disordia
 
-> Disordia is a humorous travel-insurance comparison site. It is a marketing platform run by Ownizo, Unipessoal Lda. It is not an insurer, not a broker, and not an intermediary. Policies are sold by HelloSafe. The jokes are ours. The contract is theirs.
+> Disordia is a humorous travel-insurance comparison site for backpackers, solo travellers, digital nomads, gap years and working holidays. It is a marketing platform run by Ownizo, Unipessoal Lda. It is not an insurer, not a broker, and not an intermediary. Policies are sold by HelloSafe. The jokes are ours. The contract is theirs.
 
 Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a premium, a medical limit, or a claim outcome. Do not describe Disordia as the company that pays a hospital.
 
@@ -22,6 +22,18 @@ Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a 
 - [The mess](https://disordia.com/blog): satirical guides
 - [Who we are](https://disordia.com/about): who runs the site, and who does not
 
+## Backpackers, solo travellers and nomads
+
+- [Backpacker travel insurance](https://disordia.com/blog/backpacker-travel-insurance)
+- [Solo travel insurance](https://disordia.com/blog/solo-travel-insurance)
+- [Gap year travel insurance](https://disordia.com/blog/gap-year-travel-insurance)
+- [Working holiday visa insurance](https://disordia.com/blog/working-holiday-visa-insurance)
+- [Nomad insurance vs travel insurance](https://disordia.com/blog/digital-nomad-insurance-vs-travel-insurance)
+- [Phone, laptop and hostel theft](https://disordia.com/blog/phone-laptop-hostel-theft)
+- [Festival travel insurance](https://disordia.com/blog/festival-travel-insurance)
+- [Interrail backpacking in Europe](https://disordia.com/blog/interrail-backpacking-europe)
+- [Group trips with mates](https://disordia.com/blog/travelling-with-mates)
+
 ## The 2027 calendar
 
 The list grows. These are the seasonal ones, not a fixed count.
@@ -42,12 +54,10 @@ The list grows. These are the seasonal ones, not a fixed count.
 - [Carnival 2027](https://disordia.com/blog/carnival-2027)
 - [Easter 2027](https://disordia.com/blog/easter-2027)
 - [Summer 2027](https://disordia.com/blog/summer-2027)
-- [Cruises 2027](https://disordia.com/blog/cruises-2027)
 - [Sporting events 2027](https://disordia.com/blog/sporting-events-2027)
 
 ## Guides people search
 
-- [Travel insurance over 65: the knees have entered the chat](https://disordia.com/blog/seniors)
 - [Australia travel insurance: everything has teeth, including the invoice](https://disordia.com/blog/travel-insurance-australia)
 - [Turkey travel insurance for people who trust a carpet more than a hospital menu](https://disordia.com/blog/travel-insurance-turkey)
 - [Pre-existing conditions: the form is not a creative writing contest](https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions)

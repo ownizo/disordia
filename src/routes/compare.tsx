@@ -4,7 +4,7 @@ import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 
 export const Route = createFileRoute("/compare")({
-  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Price your trip against 40+ travel insurers. Medical ceiling, excess, cancellation, bags: what to check before you buy from HelloSafe." }], links: [canonical("/compare")] }),
+  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers. Medical limit, excess, gadgets, cancellation: what to check before you buy." }], links: [canonical("/compare")] }),
   component: ComparePage,
 });
 

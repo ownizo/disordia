@@ -25,6 +25,14 @@ const faqs = [
     a: "Yes. The comparison starts with the country we think you are in, and you can change it. HelloSafe quotes travellers from many countries; if yours is not on the list, the form says so before you get emotionally attached.",
   },
   {
+    q: "Does travel insurance cover my phone and laptop?",
+    a: "Sometimes, up to a limit that is usually smaller than your laptop's ego. Read the single-item limit, the unattended-bag rule and whether work equipment is excluded. Keep the receipts: insurers love receipts more than you love your laptop.",
+  },
+  {
+    q: "I'm a digital nomad. Is normal travel insurance enough?",
+    a: "Often not. Many trip policies cap each trip at 30 to 90 days and assume you are going home. Nomad and long-stay policies exist for open-ended travel. Compare them on trip length, renewals from abroad and cover in your home country.",
+  },
+  {
     q: "Why all the jokes?",
     a: "Because reading a policy wording sober is a cry for help. The jokes are ours. The limits, excesses and exclusions are whatever the policy says, and the policy always wins.",
   },
@@ -33,11 +41,11 @@ const faqs = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Disordia · Travel insurance compared, minus the funeral voice" },
+      { title: "Travel insurance for backpackers, solo travellers & nomads · Disordia" },
       {
         name: "description",
         content:
-          "Compare travel insurance from 40+ insurers with the jokes left in. Same price as buying direct, the boring columns read out loud, and nobody calls you at dinner.",
+          "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across 40+ insurers with the jokes left in. Same price as buying direct. Nobody calls you at dinner.",
       },
     ],
     links: [canonical("/")],
@@ -57,6 +65,15 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
+const tribes = [
+  { slug: "backpacker-travel-insurance", who: "Backpackers", line: "Your backpack is your personality. Your medical limit should not be a vibe." },
+  { slug: "solo-travel-insurance", who: "Solo travellers", line: "Nobody is coming to hold your hand. Or watch your bag." },
+  { slug: "digital-nomad-insurance-vs-travel-insurance", who: "Digital nomads", line: "Your office is a café. Your policy quits after 90 days." },
+  { slug: "gap-year-travel-insurance", who: "Gap years", line: "Twelve months, one backpack, zero adult supervision." },
+  { slug: "working-holiday-visa-insurance", who: "Working holidays", line: "The visa wants proof. The bar job wants you on Monday." },
+  { slug: "festival-travel-insurance", who: "Festival people", line: "The tent is not a covered peril. Neither is the bucket." },
+];
 
 const promises = [
   {
@@ -136,11 +153,12 @@ function Home() {
             Not an insurer. Worse: honest.
           </p>
           <h1 className="mt-4 font-display text-5xl text-ink md:text-6xl">
-            Travel insurance, minus the funeral voice.
+            Travel insurance for backpackers, nomads and other optimists.
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Disordia lines up travel policies the way a friend would: loudly, slightly unfairly, and before
-            you are barefoot at security. We are a marketing platform. A regulated broker sells the cover.
+            For people with one backpack, too many tabs open and an itinerary that says “we'll see”. Disordia
+            lines up travel policies the way a mate would: loudly, slightly unfairly, and before you are barefoot
+            at security. We are a marketing platform. A regulated broker sells the cover.
           </p>
           <div className="mt-3 max-w-xl">
             <FromPrice />
@@ -174,8 +192,9 @@ function Home() {
             We read 40 insurers' small print so you can read the menu instead.
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            Disordia puts travel insurance from 40+ insurers side by side, says the awkward parts out loud, and sends
-            you to a regulated broker to buy. Same price. Fewer surprises. Considerably funnier.
+            Backpacking, solo, remote-working or just running away for a while: Disordia puts travel insurance from
+            40+ insurers side by side, says the awkward parts out loud, and sends you to a regulated broker to buy.
+            Same price. Fewer surprises. Considerably funnier.
           </p>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {promises.map((item, i) => (
@@ -216,6 +235,27 @@ function Home() {
               <p className="bg-card px-4 py-3 text-muted line-through decoration-coral/60">{row.them}</p>
               <p className="bg-paper px-4 py-3 font-medium">{row.us}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="tribes">
+        <h2 id="tribes" className="font-display text-3xl">Pick your flavour of chaos</h2>
+        <p className="mt-2 max-w-2xl text-muted">Different trips, different ways to end up in a foreign clinic. Start with yours.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {tribes.map((t) => (
+            <Link
+              key={t.slug}
+              to="/blog/$slug"
+              params={{ slug: t.slug }}
+              className="group rounded-card border border-line bg-card p-5 transition hover:-rotate-1 hover:border-ink"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-coral">{t.who}</p>
+              <h3 className="mt-2 font-display text-2xl">{t.line}</h3>
+              <p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
+                Read the survival notes <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+              </p>
+            </Link>
           ))}
         </div>
       </section>
