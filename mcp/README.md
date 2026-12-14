@@ -1,0 +1,47 @@
+# Disordia Atlas
+
+Stdio MCP for the HelloSafe Atlas API. Disordia does not sell the policy. HelloSafe does.
+
+This process is not hosted on disordia.com. Run it yourself. It reads keys from the environment and never prints them.
+
+Registry name: `com.disordia/atlas`.
+
+## Setup
+
+```bash
+git clone https://github.com/ownizo/disordia.git
+cd disordia
+export ATLAS_KEY_ID="your key id"
+export ATLAS_SIGNING_SECRET="your signing secret"
+node mcp/server.mjs
+```
+
+Optional: `ATLAS_LINK_CODE` (default `disordia`) on purchase links.
+
+## Tools
+
+- `atlas_status` — key mode, scopes and today's quota. No prices.
+- `quote_trip` — read-only catalogue prices and a `sessionId`.
+- `create_purchase_link` — a real tracked checkout. Call it only when someone will open the link.
+- `list_sales` — sales credited to the link code.
+- `coach_cards` — bank cards the coach can compare.
+- `coach_bilan` — card-cover gaps for a trip. Not a policy and not medical advice.
+
+## Client config
+
+Working directory is the repository root.
+
+```json
+{
+  "mcpServers": {
+    "disordia-atlas": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "env": {
+        "ATLAS_KEY_ID": "",
+        "ATLAS_SIGNING_SECRET": ""
+      }
+    }
+  }
+}
+```

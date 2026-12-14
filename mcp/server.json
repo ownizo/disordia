@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.disordia/atlas",
+  "title": "Disordia Atlas",
+  "description": "HelloSafe travel quotes, purchase links, sales and card-cover gaps.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/ownizo/disordia/blob/main/mcp/README.md",
+  "repository": {
+    "url": "https://github.com/ownizo/disordia",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "icons": [
+    {
+      "src": "https://disordia.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ]
+}

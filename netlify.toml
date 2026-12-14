@@ -5,3 +5,10 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_AUTH_ENABLED = "false"
+
+# Domain proof for the official MCP registry. Must be 200, text/plain, no redirect.
+[[headers]]
+  for = "/.well-known/mcp-registry-auth"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "no-cache"
