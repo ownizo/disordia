@@ -18,7 +18,7 @@ export const Route = createFileRoute("/api/atlas-health")({
     handlers: {
       GET: async () => {
         const q = (label: string, trip: Record<string, unknown>) =>
-          timed(label, () => atlas("POST", "/api/v1/travel/quotes", { trip, language: "en" }).then((r) => ({ status: r.status, error: (r.data as { error?: unknown; code?: unknown }).error ?? (r.data as { code?: unknown }).code } as { status: number }))));
+          timed(label, () => atlas("POST", "/api/v1/travel/quotes", { trip, language: "en" }).then((r) => ({ status: r.status, error: (r.data as { error?: unknown; code?: unknown }).error ?? (r.data as { code?: unknown }).code } as { status: number })));
         const base = { intent: "forTourism", startDate: "2027-04-10", endDate: "2027-04-24", countryResidence: "US", arrivalCountries: ["JP"], travellers: [{ age: 34 }, { age: 36 }] };
         const results = await Promise.all([
           q("state TX", { ...base, stateResidence: "TX" }),
