@@ -40,7 +40,7 @@ export async function atlas(method, pathname, { body, query } = {}) {
   return { status: response.status, data };
 }
 
-export const linkCode = () => process.env.ATLAS_LINK_CODE?.trim() || "disordia";
+export const linkCode = () => process.env.ATLAS_LINK_CODE?.trim() || null;
 
 export function compactOffer(offer) {
   const guarantees = offer.guarantees ?? {};

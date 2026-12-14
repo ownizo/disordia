@@ -200,7 +200,7 @@ async function callTool(name, args) {
         trip: args.trip,
         ...(args.offerId ? { offerId: args.offerId } : {}),
         language: args.language ?? "en",
-        linkCode: linkCode(),
+        ...(linkCode() ? { linkCode: linkCode() } : {}),
       },
     });
     return text(
@@ -243,7 +243,7 @@ async function callTool(name, args) {
         ...(args.card ? { card: args.card } : {}),
         ...(args.trip ? { trip: args.trip } : {}),
         ...(args.market ? { market: args.market } : {}),
-        ref: linkCode(),
+        ...(linkCode() ? { ref: linkCode() } : {}),
       },
     });
     return text({ http: status, ...data }, status >= 400);

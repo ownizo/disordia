@@ -24,7 +24,7 @@ export ATLAS_SIGNING_SECRET="your signing secret"
 node mcp/server.mjs
 ```
 
-Optional: `ATLAS_LINK_CODE` (default `disordia`) on purchase links.
+Optional: `ATLAS_LINK_CODE`, a HelloSafe link code that exists in the account, on purchase links.
 
 ## Tools
 

@@ -73,7 +73,7 @@ export function mintLink(input: { sessionId: string; trip: AtlasTrip; offerId?: 
     trip: input.trip,
     offerId: input.offerId,
     language: input.language ?? "en",
-    linkCode: "disordia",
+    ...(process.env.ATLAS_LINK_CODE?.trim() ? { linkCode: process.env.ATLAS_LINK_CODE.trim() } : {}),
   });
 }
 

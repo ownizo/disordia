@@ -6,7 +6,9 @@ import { atlas } from "@/lib/atlas/client.server";
 
 export const SERVER_INFO = { name: "disordia-atlas", title: "Disordia Atlas", version: "1.1.0" };
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const LINK_CODE = "disordia";
+// HelloSafe tracking link code. Only sent when ATLAS_LINK_CODE is set: an unknown code makes
+// HelloSafe answer LINK_NOT_FOUND, so a rejected code is retried without it.
+const LINK_CODE = process.env.ATLAS_LINK_CODE?.trim() || null;
 
 const INSTRUCTIONS =
   "Disordia compares travel insurance from the HelloSafe catalogue. Disordia is a marketing site, not an insurer or broker: HelloSafe SAS (ORIAS 21008038) sells the policy. Use quote_trip to price a trip, then create_purchase_link only when the traveller wants to buy. Prices are HelloSafe's. Never promise cover; point to the policy wording at checkout.";
@@ -82,7 +84,7 @@ export const TOOLS = [
       properties: {
         sessionId: { type: "string" },
         trip: tripSchema,
-        offerId: { type: "number", description: "Land on this offer. Omit to show the list." },
+        offerId: { type: "number", description: "offerId from quote_trip. Omit to show the whole list." },
         language: { type: "string" },
       },
       required: ["sessionId", "trip"],
@@ -123,13 +125,18 @@ export const TOOLS = [
 ] as const;
 
 type Args = Record<string, unknown>;
+type Guarantee = { state?: string; value?: unknown; franchise?: unknown; franchiseDetails?: unknown };
 type Offer = {
   id: number;
+  position?: number;
   name?: string | null;
   plan?: string | null;
   insurer?: { name?: string } | null;
   price?: { amount: number; currency: string; isStartingPrice?: boolean; period?: string | null } | null;
-  guarantees?: Record<string, unknown>;
+  guaranteeCurrency?: string;
+  guarantees?: Record<string, Guarantee>;
+  highlights?: { included?: string[]; excluded?: string[] };
+  documents?: { ipidUrl?: string; cgvUrl?: string };
 };
 
 function result(data: unknown, isError = false) {
@@ -140,13 +147,55 @@ function result(data: unknown, isError = false) {
   };
 }
 
-function compactOffer(offer: Offer) {
-  const slugs = Object.keys(offer.guarantees ?? {});
+// Main guarantees with readable labels (same list as the Voyelis MCP).
+const KEY_COVER: [string, string][] = [
+  ["hospitalFeesAbroad", "Medical expenses abroad"],
+  ["rapatriationAssistance", "Repatriation / medical evacuation"],
+  ["directBilling", "Direct billing with hospitals"],
+  ["assistance247", "24/7 assistance"],
+  ["emergencyDental", "Emergency dental"],
+  ["cancelTrip", "Trip cancellation"],
+  ["cancelAnyReason", "Cancel for any reason"],
+  ["stayInterruption", "Trip interruption"],
+  ["suitcaseInsurance", "Baggage"],
+  ["transportDelay", "Travel delay"],
+  ["privateRc", "Personal liability"],
+  ["legalAssistance", "Legal assistance"],
+  ["preExistingConditions", "Pre-existing conditions"],
+  ["pregnancyCover", "Pregnancy"],
+  ["extremeSports", "Extreme / adventure sports"],
+  ["schengenCertificate", "Schengen visa certificate"],
+  ["teleconsultation", "Teleconsultation"],
+];
+const fmt = (n: unknown) => (typeof n === "number" ? n.toLocaleString("en-US") : String(n));
+
+/** "300,000 EUR (excess 50 EUR)", "included", "actual costs"… or undefined when not covered. */
+function coverValue(g: Guarantee | undefined, currency?: string): string | undefined {
+  if (!g || typeof g !== "object") return undefined;
+  const state = String(g.state ?? "");
+  if (!state || state === "not_available" || state === "not_covered" || state === "excluded") return undefined;
+  let v = state === "value" && g.value != null
+    ? typeof g.value === "number" ? `${fmt(g.value)}${currency ? ` ${currency}` : ""}` : String(g.value)
+    : state.replace(/_/g, " ");
+  if (g.franchise != null && g.franchise !== "" && g.franchise !== 0) {
+    v += ` (excess ${fmt(g.franchise)}${typeof g.franchise === "number" && currency ? ` ${currency}` : ""})`;
+  }
+  return v;
+}
+
+function compactOffer(offer: Offer, fallbackCurrency?: string) {
+  const currency = offer.guaranteeCurrency ?? fallbackCurrency;
+  const cover: Record<string, string> = {};
+  for (const [slug, label] of KEY_COVER) {
+    const v = coverValue(offer.guarantees?.[slug], currency);
+    if (v) cover[label] = v;
+  }
   return {
-    id: offer.id,
+    offerId: offer.id,
+    rank: offer.position ?? null,
+    insurer: offer.insurer?.name ?? null,
     name: offer.name ?? null,
     plan: offer.plan ?? null,
-    insurer: offer.insurer?.name ?? null,
     price: offer.price
       ? {
           amount: offer.price.amount,
@@ -155,12 +204,19 @@ function compactOffer(offer: Offer) {
           period: offer.price.period ?? null,
         }
       : null,
-    guaranteeCount: slugs.length,
-    guarantees: slugs.slice(0, 12),
+    coverCurrency: currency ?? null,
+    cover,
+    included: (offer.highlights?.included ?? []).slice(0, 8),
+    excluded: (offer.highlights?.excluded ?? []).slice(0, 8),
+    documents: { ipid: offer.documents?.ipidUrl ?? null, terms: offer.documents?.cgvUrl ?? null },
   };
 }
 
-const errorOf = (d: Record<string, unknown>) => (d.error ?? d.code ?? null) as string | null;
+const errorOf = (d: Record<string, unknown>): string | null => {
+  const e = d.error as { code?: unknown } | string | undefined;
+  const code = e && typeof e === "object" ? e.code : (e ?? d.code);
+  return code == null ? null : String(code);
+};
 const isObj = (v: unknown): v is Args => !!v && typeof v === "object" && !Array.isArray(v);
 
 const US_STATES: Record<string, string> = {
@@ -204,7 +260,9 @@ async function callTool(name: string, args: Args) {
       language: typeof args.language === "string" ? args.language : "en",
       ...(typeof args.sessionId === "string" ? { sessionId: args.sessionId } : {}),
     });
-    const offers = Array.isArray(data.offers) ? (data.offers as Offer[]).slice(0, 15).map(compactOffer) : [];
+    const offers = Array.isArray(data.offers)
+      ? (data.offers as Offer[]).slice(0, 10).map((o) => compactOffer(o, data.guaranteeCurrency as string | undefined))
+      : [];
     if (status >= 400) {
       logFailure(name, {
         http: status,
@@ -217,7 +275,15 @@ async function callTool(name: string, args: Args) {
       });
     }
     return result(
-      { ok: (data.ok as boolean) ?? status < 400, sessionId: data.sessionId ?? null, offers, error: errorOf(data), seller: "HelloSafe SAS" },
+      {
+        ok: (data.ok as boolean) ?? status < 400,
+        sessionId: data.sessionId ?? null,
+        offersFound: Array.isArray(data.offers) ? data.offers.length : 0,
+        offers,
+        error: errorOf(data),
+        note:
+          "Show each offer's insurer, plan, price and main cover with its excess, exactly as returned. Cover amounts are in coverCurrency. To buy, call create_purchase_link with this sessionId, the same trip and the offerId. Policies are sold by HelloSafe SAS (ORIAS 21008038), not by Disordia; check the IPID before paying.",
+      },
       status >= 400,
     );
   }
@@ -226,15 +292,30 @@ async function callTool(name: string, args: Args) {
     if (typeof args.sessionId !== "string" || !isObj(args.trip)) {
       return result({ error: "sessionId and trip from quote_trip are required" }, true);
     }
-    const { status, data } = await atlas<Record<string, unknown>>("POST", "/api/v1/travel/links", {
+    const offerId = Number(args.offerId);
+    const body = {
       sessionId: args.sessionId,
       trip: normaliseTrip(args.trip),
-      ...(typeof args.offerId === "number" ? { offerId: args.offerId } : {}),
+      ...(Number.isFinite(offerId) && offerId > 0 ? { offerId } : {}),
       language: typeof args.language === "string" ? args.language : "en",
-      linkCode: LINK_CODE,
-    });
+    };
+    let { status, data } = await atlas<Record<string, unknown>>("POST", "/api/v1/travel/links", LINK_CODE ? { ...body, linkCode: LINK_CODE } : body);
+    if (LINK_CODE && (errorOf(data) === "LINK_NOT_FOUND" || errorOf(data) === "BAD_LINK_CODE")) {
+      console.log(JSON.stringify({ event: "mcp_link_code_rejected" }));
+      ({ status, data } = await atlas<Record<string, unknown>>("POST", "/api/v1/travel/links", body));
+    }
+    if (status >= 400) logFailure(name, { http: status, code: errorOf(data) });
     return result(
-      { ok: (data.ok as boolean) ?? status < 400, url: data.url ?? null, offerId: data.offerId ?? null, error: errorOf(data) },
+      {
+        ok: (data.ok as boolean) ?? status < 400,
+        url: data.url ?? null,
+        offerId: data.offerId ?? null,
+        expiresAt: data.expiresAt ?? null,
+        error: errorOf(data),
+        note: status < 400
+          ? "Give the traveller this link as a clickable link. It opens the HelloSafe checkout for this offer; nothing is charged until they pay there."
+          : "If the quote session expired, run quote_trip again with the same trip and retry with the new sessionId.",
+      },
       status >= 400,
     );
   }
@@ -255,7 +336,7 @@ async function callTool(name: string, args: Args) {
       ...(isObj(args.card) ? { card: args.card } : {}),
       ...(isObj(args.trip) ? { trip: args.trip } : {}),
       ...(typeof args.market === "string" ? { market: args.market } : {}),
-      ref: LINK_CODE,
+      ...(LINK_CODE ? { ref: LINK_CODE } : {}),
     });
     return result(data, status >= 400);
   }
