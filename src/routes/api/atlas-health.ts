@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { atlas } from "@/lib/atlas/client.server";
-import { handleRpc } from "@/lib/mcp/server.server";
 
 // TEMPORARY diagnostic: timings only, no keys or payloads. Remove after the fix.
 async function timed(label: string, run: () => Promise<{ status: number }>) {
@@ -18,25 +17,16 @@ export const Route = createFileRoute("/api/atlas-health")({
   server: {
     handlers: {
       GET: async () => {
-        const results = [
-          await timed("example.com", () => fetch("https://example.com", { signal: AbortSignal.timeout(8000) })),
-          await timed("atlas root (unsigned)", () =>
-            fetch("https://atlas.hellosafe.com/api/v1/travel/meta", { signal: AbortSignal.timeout(8000) }),
-          ),
-          await timed("atlas meta (signed)", () => atlas("GET", "/api/v1/travel/meta")),
-          await timed("coach cards FR (direct)", () => atlas("GET", "/api/v1/coach/cards", undefined, { country: "FR" })),
-          await timed("quote PT-BR (direct)", () =>
-            atlas("POST", "/api/v1/travel/quotes", {
-              trip: { intent: "forTourism", startDate: "2027-02-01", endDate: "2027-02-15", countryResidence: "PT", arrivalCountries: ["BR"], travellers: [{ age: 45 }] },
-              language: "en",
-            }),
-          ),
-          await timed("mcp quote_trip US-TX", async () => {
-            const r = await handleRpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "quote_trip", arguments: { trip: { intent: "forTourism", startDate: "2027-04-10", endDate: "2027-04-24", countryResidence: "US", stateResidence: "TX", arrivalCountries: ["JP"], travellers: [{ age: 34 }, { age: 36 }] } } } });
-            const sc = (r?.result as { structuredContent?: { offers?: unknown[]; error?: string } })?.structuredContent;
-            return { status: sc?.offers?.length ?? -1, error: sc?.error } as { status: number };
-          }),
-        ];
+        const q = (label: string, trip: Record<string, unknown>) =>
+          timed(label, () => atlas("POST", "/api/v1/travel/quotes", { trip, language: "en" }).then((r) => ({ status: r.status, error: (r.data as { error?: unknown; code?: unknown }).error ?? (r.data as { code?: unknown }).code } as { status: number }))));
+        const base = { intent: "forTourism", startDate: "2027-04-10", endDate: "2027-04-24", countryResidence: "US", arrivalCountries: ["JP"], travellers: [{ age: 34 }, { age: 36 }] };
+        const results = await Promise.all([
+          q("state TX", { ...base, stateResidence: "TX" }),
+          q("state Texas", { ...base, stateResidence: "Texas" }),
+          q("no state", base),
+          q("lowercase us/jp", { ...base, countryResidence: "us", arrivalCountries: ["jp"], stateResidence: "TX" }),
+          q("currency USD", { ...base, stateResidence: "TX", currency: "USD" }),
+        ]);
         return Response.json(
           { node: process.version, keyIdSet: Boolean(process.env.ATLAS_KEY_ID), results },
           { headers: { "Cache-Control": "no-store" } },
