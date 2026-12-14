@@ -43,7 +43,7 @@ export async function atlas<T>(
       "x-atlas-signature": sign(method, pathname, rawBody, ts),
     },
     body: method === "GET" ? undefined : rawBody,
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(Number(process.env.ATLAS_TIMEOUT_MS) || 20_000),
   });
   const data = (await response.json().catch(() => ({}))) as T;
   return { status: response.status, data };
