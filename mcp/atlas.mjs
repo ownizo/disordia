@@ -27,16 +27,20 @@ export async function atlas(method, pathname, { body, query } = {}) {
     headers: {
       accept: "application/json",
       "content-type": "application/json",
-      "user-agent": "DisordiaAtlas/1.0 (mcp)",
+      "user-agent": "DisordiaAtlas/1.0.1 (mcp)",
       "x-atlas-key-id": required("ATLAS_KEY_ID"),
       "x-atlas-timestamp": ts,
       "x-atlas-signature": sign(method, pathname, rawBody, ts),
     },
     body: method === "GET" ? undefined : rawBody,
+    // A hung Atlas call must not hang the agent.
+    signal: AbortSignal.timeout(20_000),
   });
   const data = await response.json().catch(() => ({}));
   return { status: response.status, data };
 }
+
+export const linkCode = () => process.env.ATLAS_LINK_CODE?.trim() || "disordia";
 
 export function compactOffer(offer) {
   const guarantees = offer.guarantees ?? {};

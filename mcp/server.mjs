@@ -4,10 +4,11 @@
  * Needs ATLAS_KEY_ID and ATLAS_SIGNING_SECRET. Never prints them.
  */
 import readline from "node:readline";
-import { atlas, compactOffer } from "./atlas.mjs";
+import { atlas, compactOffer, linkCode } from "./atlas.mjs";
 
-const SERVER = { name: "disordia-atlas", version: "1.0.0" };
-const PROTOCOLS = new Set(["2024-11-05", "2025-03-26", "2025-06-18"]);
+const SERVER = { name: "disordia-atlas", version: "1.0.1" };
+const PROTOCOLS = new Set(["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"]);
+const LATEST = "2025-06-18";
 
 const tripSchema = {
   type: "object",
@@ -52,12 +53,16 @@ const tripSchema = {
 const tools = [
   {
     name: "atlas_status",
+    title: "Atlas key status",
+    annotations: { readOnlyHint: true, openWorldHint: true },
     description:
       "Live HelloSafe Atlas key state: mode (live or sandbox), scopes, today's quota, and the trip intents the catalogue accepts. Does not price a trip.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
     name: "quote_trip",
+    title: "Quote a trip",
+    annotations: { readOnlyHint: true, openWorldHint: true },
     description:
       "Price one trip against the HelloSafe catalogue. Read-only: no policy is sold. Returns the cheapest offers and a sessionId. Pass that sessionId to create_purchase_link if the traveller should buy. Disordia is not the insurer.",
     inputSchema: {
@@ -72,6 +77,8 @@ const tools = [
   },
   {
     name: "create_purchase_link",
+    title: "Create a purchase link",
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description:
       "Mint a tracked HelloSafe purchase link for a quote session. This attributes the sale to Disordia. Call it only when someone should actually open the checkout. Requires the sessionId from quote_trip and the same trip.",
     inputSchema: {
@@ -87,6 +94,8 @@ const tools = [
   },
   {
     name: "list_sales",
+    title: "List credited sales",
+    annotations: { readOnlyHint: true, openWorldHint: true },
     description: "Sales credited to Disordia (widget, link, or API). Use after a missed webhook.",
     inputSchema: {
       type: "object",
@@ -95,12 +104,14 @@ const tools = [
         status: { type: "string", enum: ["pending", "validated", "cancelled"] },
         linkCode: { type: "string" },
         cursor: { type: "string" },
-        limit: { type: "number" },
+        limit: { type: "number", minimum: 1, maximum: 100 },
       },
     },
   },
   {
     name: "coach_cards",
+    title: "Bank cards for the coach",
+    annotations: { readOnlyHint: true, openWorldHint: true },
     description: "Bank cards the HelloSafe coach can compare, for a residence country. Use the catalogueId in coach_bilan.",
     inputSchema: {
       type: "object",
@@ -109,6 +120,8 @@ const tools = [
   },
   {
     name: "coach_bilan",
+    title: "Card cover gaps",
+    annotations: { readOnlyHint: true, openWorldHint: true },
     description:
       "Compare a traveller's bank-card travel cover with the trip. Returns coverage gaps and a tracked quote URL. Sell-side data, not a policy and not medical advice.",
     inputSchema: {
@@ -187,7 +200,7 @@ async function callTool(name, args) {
         trip: args.trip,
         ...(args.offerId ? { offerId: args.offerId } : {}),
         language: args.language ?? "en",
-        linkCode: process.env.ATLAS_LINK_CODE?.trim() || "disordia",
+        linkCode: linkCode(),
       },
     });
     return text(
@@ -230,7 +243,7 @@ async function callTool(name, args) {
         ...(args.card ? { card: args.card } : {}),
         ...(args.trip ? { trip: args.trip } : {}),
         ...(args.market ? { market: args.market } : {}),
-        ref: "disordia",
+        ref: linkCode(),
       },
     });
     return text({ http: status, ...data }, status >= 400);
@@ -243,7 +256,7 @@ async function handle(method, params) {
   if (method === "initialize") {
     const requested = params.protocolVersion;
     return {
-      protocolVersion: PROTOCOLS.has(requested) ? requested : "2024-11-05",
+      protocolVersion: PROTOCOLS.has(requested) ? requested : LATEST,
       capabilities: { tools: {} },
       serverInfo: SERVER,
     };
@@ -269,6 +282,7 @@ rl.on("line", (line) => {
   try {
     message = JSON.parse(trimmed);
   } catch {
+    process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } })}\n`);
     return;
   }
   if (message.id === undefined) return;
