@@ -72,7 +72,7 @@ export const TOOLS = [
       },
       required: ["trip"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
   {
     name: "create_purchase_link",
@@ -96,7 +96,7 @@ export const TOOLS = [
     title: "Bank cards with travel cover",
     description: "Bank cards whose built-in travel cover HelloSafe can compare, for a residence country. Use the catalogueId in coach_bilan.",
     inputSchema: { type: "object", properties: { country: { ...iso2, description: "ISO alpha-2, optional" } } },
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
   {
     name: "coach_bilan",
@@ -120,7 +120,7 @@ export const TOOLS = [
       },
       required: ["residence", "destinations"],
     },
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
 ] as const;
 

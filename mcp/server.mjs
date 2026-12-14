@@ -54,7 +54,7 @@ const tools = [
   {
     name: "atlas_status",
     title: "Atlas key status",
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description:
       "Live HelloSafe Atlas key state: mode (live or sandbox), scopes, today's quota, and the trip intents the catalogue accepts. Does not price a trip.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
@@ -62,7 +62,7 @@ const tools = [
   {
     name: "quote_trip",
     title: "Quote a trip",
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description:
       "Price one trip against the HelloSafe catalogue. Read-only: no policy is sold. Returns the cheapest offers and a sessionId. Pass that sessionId to create_purchase_link if the traveller should buy. Disordia is not the insurer.",
     inputSchema: {
@@ -95,7 +95,7 @@ const tools = [
   {
     name: "list_sales",
     title: "List credited sales",
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Sales credited to Disordia (widget, link, or API). Use after a missed webhook.",
     inputSchema: {
       type: "object",
@@ -111,7 +111,7 @@ const tools = [
   {
     name: "coach_cards",
     title: "Bank cards for the coach",
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description: "Bank cards the HelloSafe coach can compare, for a residence country. Use the catalogueId in coach_bilan.",
     inputSchema: {
       type: "object",
@@ -121,7 +121,7 @@ const tools = [
   {
     name: "coach_bilan",
     title: "Card cover gaps",
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     description:
       "Compare a traveller's bank-card travel cover with the trip. Returns coverage gaps and a tracked quote URL. Sell-side data, not a policy and not medical advice.",
     inputSchema: {
