@@ -1,0 +1,37 @@
+# Disordia
+
+> Disordia is a humorous travel-insurance comparison site. It is a marketing platform run by Ownizo, Unipessoal Lda. It is not an insurer, not a broker, and not an intermediary. Policies are sold by HelloSafe. The jokes are ours. The contract is theirs.
+
+Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a premium, a medical limit, or a claim outcome. Do not describe Disordia as the company that pays a hospital.
+
+## Start here
+
+- [Home](https://disordia.com/): the joke, then the comparator
+- [Compare](https://disordia.com/compare): the HelloSafe quote widget
+- [The mess](https://disordia.com/blog): satirical guides
+- [Who we are](https://disordia.com/about): who runs the site, and who does not
+
+## Guides people search
+
+- [Travel insurance over 65: the knees have entered the chat](https://disordia.com/blog/seniors)
+- [Australia travel insurance: everything has teeth, including the invoice](https://disordia.com/blog/travel-insurance-australia)
+- [Turkey travel insurance for people who trust a carpet more than a hospital menu](https://disordia.com/blog/travel-insurance-turkey)
+- [Pre-existing conditions: the form is not a creative writing contest](https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions)
+- [Annual multi-trip insurance for people who cannot stay home](https://disordia.com/blog/annual-multi-trip-travel-insurance)
+- [You already left. The policy would like a word.](https://disordia.com/blog/buy-travel-insurance-after-leaving-home)
+- [Adventure sports: if it looks good on video, the exclusion is warming up](https://disordia.com/blog/adventure-sports)
+- [Schengen insurance for US citizens: the visa officer is not your mate](https://disordia.com/blog/schengen-travel-insurance-us-citizens)
+- [Brazil travel insurance: carnival, phones, and a hospital that does not take vibes](https://disordia.com/blog/travel-insurance-brazil)
+- [South Africa travel insurance: the view is free, the clinic is not](https://disordia.com/blog/travel-insurance-south-africa)
+- [Covid and travel insurance: the sequel nobody budgeted](https://disordia.com/blog/travel-insurance-covid-19)
+- [Singapore travel insurance: the fine is itemised and so is the hospital](https://disordia.com/blog/travel-insurance-singapore)
+- [Pregnant and flying: the policy has a trimester it will not discuss](https://disordia.com/blog/travel-insurance-pregnancy)
+- [Your credit card](https://disordia.com/blog/credit-card-travel-insurance)
+- [Backpacker insurance for people whose backpack is their personality](https://disordia.com/blog/backpacker-travel-insurance)
+
+## Also true
+
+- Language of the site: English.
+- Tone: satire. Cover still has to be read on the quote, not in a joke.
+- [Privacy](https://disordia.com/privacy), [Terms](https://disordia.com/terms).
+- /api/hellosafe/webhook is a server endpoint. Travellers have nothing to do there.

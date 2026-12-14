@@ -1,0 +1,49 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Shell } from "@/components/shell";
+
+export const Route = createFileRoute("/about")({ component: AboutPage });
+
+function AboutPage() {
+  return (
+    <Shell>
+      <article className="mx-auto max-w-3xl px-4 py-12">
+        <p className="text-xs font-semibold uppercase tracking-wide text-coral">The small print, said out loud</p>
+        <h1 className="mt-2 font-display text-5xl">We sell the joke. They sell the policy.</h1>
+        <div className="mt-6 space-y-4 text-base text-ink/90">
+          <p>
+            Disordia is a digital marketing and information platform for travel insurance, run by Ownizo,
+            Unipessoal Lda. We publish guides that refuse to sound like a condolence card, and we give you one
+            place to compare cover.
+          </p>
+          <p>
+            We are not an insurance company. We are not an insurance intermediary. We do not bind policies, hold
+            your premium, or handle claims. If something goes wrong on the trip, you call the assistance number
+            on the documents the insurer sent you — not a website named after disorder.
+          </p>
+          <p>
+            The policies shown are sold by HelloSafe SAS, an insurance broker registered in France with ORIAS
+            no. 21008038. Purchase, payment, and their customer service happen on the HelloSafe journey. Your
+            contract is with the insurer named in the offer.
+          </p>
+          <p>
+            Ownizo may be paid a commission by HelloSafe when a policy is bought via Disordia. That payment does
+            not change the price you pay versus buying through HelloSafe, and it does not buy a sponsored slot
+            at the top of the list. Sort by price or by cover. The panel is theirs.
+          </p>
+          <p>
+            The humour is a tone, not a disclaimer you can wave in a claims department. Benefits, exclusions,
+            excesses, and territorial limits are whatever the policy schedule says on the day you buy. If a joke
+            and a clause disagree, the clause wins, which is frankly rude and also the law.
+          </p>
+          <p>
+            Questions about a policy you already bought go to HelloSafe or the insurer. Questions about this
+            website go to the contact on our <Link to="/terms" className="font-semibold">terms</Link>.
+          </p>
+        </div>
+        <Link to="/compare" className="mt-8 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
+          Fine. Show me the policies.
+        </Link>
+      </article>
+    </Shell>
+  );
+}

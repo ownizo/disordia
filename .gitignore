@@ -1,0 +1,15 @@
+node_modules
+dist
+.output
+.env
+.env.*
+.nitro
+.tanstack
+.vercel
+*.log
+artifacts
+attachments
+screenshots
+.grok/*
+!.grok/app-env.json
+
