@@ -15,7 +15,6 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ApiAtlasHealthRouteImport } from './routes/api/atlas-health'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
@@ -51,11 +50,6 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAtlasHealthRoute = ApiAtlasHealthRouteImport.update({
-  id: '/api/atlas-health',
-  path: '/api/atlas-health',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiGeoRoute = ApiGeoRouteImport.update({
   id: '/api/geo',
   path: '/api/geo',
@@ -84,7 +78,6 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
-  '/api/atlas-health': typeof ApiAtlasHealthRoute
   '/api/geo': typeof ApiGeoRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -97,7 +90,6 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
-  '/api/atlas-health': typeof ApiAtlasHealthRoute
   '/api/geo': typeof ApiGeoRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -111,7 +103,6 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
-  '/api/atlas-health': typeof ApiAtlasHealthRoute
   '/api/geo': typeof ApiGeoRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -126,7 +117,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/privacy'
     | '/terms'
-    | '/api/atlas-health'
     | '/api/geo'
     | '/blog/$slug'
     | '/blog/'
@@ -139,7 +129,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/privacy'
     | '/terms'
-    | '/api/atlas-health'
     | '/api/geo'
     | '/blog/$slug'
     | '/blog'
@@ -152,7 +141,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/privacy'
     | '/terms'
-    | '/api/atlas-health'
     | '/api/geo'
     | '/blog/$slug'
     | '/blog/'
@@ -166,7 +154,6 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
-  ApiAtlasHealthRoute: typeof ApiAtlasHealthRoute
   ApiGeoRoute: typeof ApiGeoRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -217,13 +204,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/atlas-health': {
-      id: '/api/atlas-health'
-      path: '/api/atlas-health'
-      fullPath: '/api/atlas-health'
-      preLoaderRoute: typeof ApiAtlasHealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/geo': {
       id: '/api/geo'
       path: '/api/geo'
@@ -262,7 +242,6 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
-  ApiAtlasHealthRoute: ApiAtlasHealthRoute,
   ApiGeoRoute: ApiGeoRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,

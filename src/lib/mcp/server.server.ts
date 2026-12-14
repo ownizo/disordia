@@ -37,7 +37,7 @@ const tripSchema = {
     startDate: date,
     endDate: date,
     countryResidence: { ...iso2, description: "Traveller's country of residence, e.g. PT or US" },
-    stateResidence: { type: "string", description: "Required for US residents, e.g. NY" },
+    stateResidence: { type: "string", description: "Required for US residents: two-letter state code, e.g. TX or NY" },
     arrivalCountries: { type: "array", items: iso2, minItems: 1, maxItems: 10 },
     travellers: {
       type: "array",
@@ -163,15 +163,59 @@ function compactOffer(offer: Offer) {
 const errorOf = (d: Record<string, unknown>) => (d.error ?? d.code ?? null) as string | null;
 const isObj = (v: unknown): v is Args => !!v && typeof v === "object" && !Array.isArray(v);
 
+const US_STATES: Record<string, string> = {
+  alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT",
+  delaware: "DE", "district of columbia": "DC", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL",
+  indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD",
+  massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT",
+  nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY",
+  "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA",
+  "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT",
+  vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY",
+};
+
+/** Accepts the small variations agents send (lower-case codes, "Texas" for TX). */
+function normaliseTrip(raw: Args): Args {
+  const trip: Args = { ...raw };
+  if (typeof trip.countryResidence === "string") trip.countryResidence = trip.countryResidence.trim().toUpperCase();
+  if (Array.isArray(trip.arrivalCountries)) {
+    trip.arrivalCountries = trip.arrivalCountries.map((c) => (typeof c === "string" ? c.trim().toUpperCase() : c));
+  }
+  if (typeof trip.stateResidence === "string") {
+    const st = trip.stateResidence.trim();
+    trip.stateResidence = US_STATES[st.toLowerCase()] ?? st.toUpperCase();
+  }
+  if (typeof trip.currency === "string") trip.currency = trip.currency.trim().toUpperCase();
+  return trip;
+}
+
+/** What went wrong, without personal data: shape of the trip and Atlas's error code. */
+function logFailure(tool: string, detail: Record<string, unknown>) {
+  console.log(JSON.stringify({ event: "mcp_tool_failed", tool, ...detail }));
+}
+
 async function callTool(name: string, args: Args) {
   if (name === "quote_trip") {
     if (!isObj(args.trip)) return result({ error: "trip is required" }, true);
+    const trip = normaliseTrip(args.trip);
+    const started = Date.now();
     const { status, data } = await atlas<Record<string, unknown>>("POST", "/api/v1/travel/quotes", {
-      trip: args.trip,
+      trip,
       language: typeof args.language === "string" ? args.language : "en",
       ...(typeof args.sessionId === "string" ? { sessionId: args.sessionId } : {}),
     });
     const offers = Array.isArray(data.offers) ? (data.offers as Offer[]).slice(0, 15).map(compactOffer) : [];
+    if (status >= 400) {
+      logFailure(name, {
+        http: status,
+        code: errorOf(data),
+        residence: trip.countryResidence,
+        state: trip.stateResidence ?? null,
+        destinations: trip.arrivalCountries,
+        travellers: Array.isArray(trip.travellers) ? trip.travellers.length : null,
+        ms: Date.now() - started,
+      });
+    }
     return result(
       { ok: (data.ok as boolean) ?? status < 400, sessionId: data.sessionId ?? null, offers, error: errorOf(data), seller: "HelloSafe SAS" },
       status >= 400,
@@ -184,7 +228,7 @@ async function callTool(name: string, args: Args) {
     }
     const { status, data } = await atlas<Record<string, unknown>>("POST", "/api/v1/travel/links", {
       sessionId: args.sessionId,
-      trip: args.trip,
+      trip: normaliseTrip(args.trip),
       ...(typeof args.offerId === "number" ? { offerId: args.offerId } : {}),
       language: typeof args.language === "string" ? args.language : "en",
       linkCode: LINK_CODE,
@@ -257,8 +301,24 @@ export async function handleRpc(msg: RpcRequest): Promise<RpcResponse | null> {
         return ok(msg.id, await callTool(name, args));
       } catch (error) {
         const timeout = error instanceof Error && error.name === "TimeoutError";
-        console.log(JSON.stringify({ event: "mcp_tool_failed", tool: name, error: error instanceof Error ? error.name : "unknown" }));
-        return ok(msg.id, result({ error: timeout ? "HelloSafe did not answer in time. Try again." : "HelloSafe call failed" }, true));
+        const trip = isObj(args.trip) ? normaliseTrip(args.trip) : null;
+        logFailure(name, {
+          error: error instanceof Error ? error.name : "unknown",
+          residence: trip?.countryResidence ?? args.residence ?? null,
+          state: trip?.stateResidence ?? null,
+          destinations: trip?.arrivalCountries ?? args.destinations ?? null,
+        });
+        return ok(
+          msg.id,
+          result(
+            {
+              error: timeout
+                ? "HelloSafe is slow to answer right now. Wait a few seconds and call the tool again with the same trip."
+                : "The HelloSafe call failed. Call the tool again; if it keeps failing, send the traveller to https://disordia.com/compare.",
+            },
+            true,
+          ),
+        );
       }
     }
     case "resources/list":
