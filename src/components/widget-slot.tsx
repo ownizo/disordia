@@ -1,6 +1,10 @@
 import { useEffect, useRef } from "react";
 import { visitorCountry } from "@/lib/geo-client";
 import { currentSessionId, currentVisitId, sendTrack } from "@/components/visit-tracker";
+import type { Intent } from "@/lib/intents";
+
+// Trip type of the widget on this page, for the backoffice metrics.
+let activeIntent: Intent = "forTourism";
 
 const WIDGET_SRC = "https://atlas.hellosafe.com/widget.js";
 const REF = "smypxngd-jkgk4bdc";
@@ -28,7 +32,7 @@ function onHelloSafeMessage(event: MessageEvent) {
       sessionId: currentSessionId(),
       path: window.location.pathname,
       url: window.location.href,
-      tripType: "forTourism",
+      tripType: activeIntent,
       data: msg.data ?? {},
     });
   }
@@ -38,7 +42,19 @@ const TRACKED_EVENTS = new Set(["quote_viewed", "offer_clicked", "sale_confirmed
 
 let analyticsBound = false;
 
-export function WidgetSlot({ compact = false }: { compact?: boolean }) {
+/**
+ * intent: trip type the comparison opens on (working holiday, digital nomad...).
+ * campaign: where the visitor came from (page or guide), sent to HelloSafe as utm_campaign.
+ */
+export function WidgetSlot({
+  compact = false,
+  intent = "forTourism",
+  campaign = "site",
+}: {
+  compact?: boolean;
+  intent?: Intent;
+  campaign?: string;
+}) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -56,7 +72,9 @@ export function WidgetSlot({ compact = false }: { compact?: boolean }) {
       // Country of residence from the visitor's location; HelloSafe then shows its currency.
       // Unknown location: no prefill, the traveller picks the country in the wizard.
       if (residence) script.dataset.residence = residence;
-      script.dataset.intent = "forTourism";
+      script.dataset.intent = intent;
+      script.dataset.campaign = `disordia-${campaign}`.slice(0, 80);
+      activeIntent = intent;
       script.dataset.bg = "transparent";
       script.dataset.contact = "off";
       script.dataset.height = "780";
@@ -77,7 +95,7 @@ export function WidgetSlot({ compact = false }: { compact?: boolean }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [intent, campaign]);
 
   return (
     <div className={compact ? "" : "rounded-card border border-line bg-card p-3 shadow-sm md:p-4"}>

@@ -219,7 +219,7 @@ function Home() {
         <div className="mb-4 flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl">Start here, before the panic purchase</h2>
         </div>
-        <WidgetSlot />
+        <WidgetSlot campaign="home" />
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="them-us">

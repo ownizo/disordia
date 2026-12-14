@@ -1,5 +1,7 @@
+import type { Intent } from "@/lib/intents";
+
 export type Region = "Asia" | "Americas" | "Europe" | "Africa" | "Oceania" | "Global";
-export type Topic = "Backpacking" | "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork";
+export type Topic = "Backpacking" | "Nomads" | "Adventure" | "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork";
 
 export type Post = {
   slug: string;
@@ -10,9 +12,354 @@ export type Post = {
   minutes: number;
   date: string;
   paragraphs: string[];
+  /** Trip type the comparison at the end of the guide opens on. Default: forTourism. */
+  intent?: Intent;
+  /** Heading above that comparison, in the guide's own joke. */
+  cta?: string;
 };
 
 const raw: Array<Omit<Post, "minutes">> = [
+  {
+    slug: "vietnam-ha-giang-loop-travel-insurance",
+    title: "Vietnam and the Ha Giang Loop: the views are free, the motorbike licence is not",
+    dek: "Vietnam is one of the biggest backpacker countries on earth and the Ha Giang Loop is its rite of passage. Here is what your travel insurance thinks about you on a bike.",
+    region: "Asia",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price Vietnam before the loop prices you.",
+    paragraphs: [
+      "Vietnam is where backpackers discover that a $5 dorm, a $2 bowl of pho and a $0 sense of road safety can coexist. Hanoi, Ha Long Bay, Hoi An, then the Ha Giang Loop: four days of mountain passes in the far north on a semi-automatic you met that morning. The photos are unreal. The paperwork is very real.",
+      "Here is the part nobody says at the hostel bar. Vietnam only recognises an International Driving Permit issued under the 1968 Vienna Convention, carried with your home licence. The 1949 version that the US, Canada and Australia issue does not count there. No valid licence usually means no valid claim, because most policies exclude accidents while you are riding illegally. A bandage is cheap. A helicopter from a mountain pass is not.",
+      "The legal way round it, for many travellers, is to sit on the back. Easy Riders are local drivers who take you round the loop while you take the photos. Check that your policy covers you as a pillion passenger and that motorbikes are covered at all, with a helmet on, because that clause is in a lot of wordings.",
+      "Beyond the bike: food poisoning is a Vietnamese rite of passage too, public hospitals outside the big cities are basic, and serious cases may be moved to Hanoi, Ho Chi Minh City or out of the country. That is the medical evacuation line in your policy earning its keep. Typhoon season also has opinions about your Ha Long Bay cruise, so look at travel delay and cancellation if you have prepaid boats.",
+      "Put Vietnam, your dates and your real age into the comparison, then read the motorbike and evacuation lines before the price. Disordia does the jokes. HelloSafe sells the policy. The loop is still yours to survive.",
+    ],
+  },
+  {
+    slug: "laos-cambodia-backpacking-insurance",
+    title: "Laos and Cambodia: tubing in Vang Vieng, temples at sunrise and a hospital three hours away",
+    dek: "The quieter half of the banana pancake trail is booming again. Why the medical evacuation line matters more here than anywhere else on the route.",
+    region: "Asia",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price the Mekong before the Mekong prices you.",
+    paragraphs: [
+      "Laos is having a moment: more backpackers every year, the slow boat down the Mekong, waterfalls in Luang Prabang, and Vang Vieng, where the river is a lazy river and the decisions are not. Cambodia adds Angkor Wat at sunrise, island time on Koh Rong and a Phnom Penh night that starts with 'one drink'.",
+      "The thing to understand about both countries is the hospital map. Good private care is limited, especially outside the capitals, and serious cases are often transferred to Thailand. That transfer can be a long ambulance ride or a medical flight, and it is exactly what the evacuation and repatriation line in your policy is for. A cheap policy with a small evacuation cap is a souvenir, not a plan.",
+      "Tubing, kayaking, caves, ziplines and motorbikes on dirt roads: check which of these your policy calls an 'activity', which it calls an 'extra' and which it calls 'your problem'. And the alcohol clause applies to rivers too. A claim that begins with a bucket at a riverside bar is a hard claim.",
+      "Theft is more low-key than in Bangkok, but bags still disappear on night buses and from beach huts with a padlock that is mostly decorative. Read the single-item limit before you put a laptop on a slow boat.",
+      "Compare with both countries in the destination list and the real number of weeks. Disordia does the sarcasm; HelloSafe sells the policy; the Mekong does whatever it wants.",
+    ],
+  },
+  {
+    slug: "philippines-siargao-island-hopping-insurance",
+    title: "The Philippines: Siargao surf, El Nido boats and 7,000 islands of things that can go wrong",
+    dek: "Island hopping, Cloud 9, Coron wrecks and boats that leave when the weather says so. Travel insurance for the Philippines, with the salt water left in.",
+    region: "Asia",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price the islands before the next ferry.",
+    paragraphs: [
+      "The Philippines is backpacking on hard mode in the best way: Siargao for surf, El Nido and Coron for limestone lagoons and wreck dives, Siquijor for the mystical, and Manila for the airport transfer you will remember forever. With thousands of islands, you spend half the trip on boats and the other half waiting for them.",
+      "Boats are where your cancellation and travel delay cover start working. Ferries and island-hopping tours get cancelled for weather, and typhoon season moves plans around. If you have prepaid flights and rooms on the other side of the water, check whether 'the boat didn't go' is a covered reason, and how the policy treats named storms already in the news when you buy.",
+      "Surfing and diving are the other two. Many policies cover surfing as standard; some treat it as an extra. Diving is usually covered only to a certain depth and with the right certification. Wreck diving in Coron is gorgeous and deep, so read the depth limit before you descend.",
+      "Medical care is decent in big cities and thin on small islands, so evacuation by boat or plane is a real line, not a theoretical one. Reef cuts, scooter crashes and dengue are the classic claims. Pack the mosquito spray and the policy number.",
+      "Compare with the Philippines in the destination list and the real number of island hops. Disordia does the jokes. HelloSafe sells the policy. The boat will leave whenever it feels emotionally ready.",
+    ],
+  },
+  {
+    slug: "koh-tao-koh-phangan-diving-full-moon",
+    title: "Koh Tao and Koh Phangan: dive certificates, Full Moon buckets and the claim you will not make",
+    dek: "The Gulf of Thailand islands where backpackers learn to dive and then forget everything. What travel insurance covers between the reef and the beach party.",
+    region: "Asia",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price the islands before the dive brief.",
+    paragraphs: [
+      "Surat Thani, the gateway to the islands, is one of the fastest-rising backpacker destinations right now. Most people are heading to the same two places: Koh Tao to get a dive certificate cheaper than anywhere else, and Koh Phangan to attend the Full Moon Party and undo the personal growth.",
+      "Diving first. Many travel policies cover recreational diving only up to a certain depth, often linked to your certification level, and only with a qualified instructor or buddy. Doing your Open Water course? Check that training dives are covered. Going for Advanced or a deep dive? Check the depth limit. Decompression treatment in a chamber is expensive and not the moment to discover a footnote.",
+      "Now the party. Most policies exclude claims caused by being drunk or high, and the Full Moon Party is basically a stress test for that exclusion. Burns from fire-rope skipping, cuts from glass on the beach and scooter crashes on the way home are the greatest hits. Some of those are claims. Some are stories you tell for a decade and pay for yourself.",
+      "Island scooters deserve their own warning: steep, sandy roads, borrowed helmets and the same driving licence rules as the rest of Thailand. No valid licence, no valid claim, in a lot of wordings.",
+      "Compare with your real dates, the dive plans included, and read the activity list before the reef. Disordia does the jokes. HelloSafe sells the policy. The bucket remains uninsured.",
+    ],
+  },
+  {
+    slug: "indonesia-beyond-bali-nusa-penida-lombok",
+    title: "Beyond Bali: Nusa Penida stairs, Lombok volcanoes, Gili boats and Komodo dragons",
+    dek: "Nusa Penida tops the list of rising backpacker spots. The rest of Indonesia is right behind it, with steeper stairs and longer boat rides.",
+    region: "Asia",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price the islands, the boats and the stairs.",
+    paragraphs: [
+      "Bali is the airport. The trip happens next door. Nusa Penida, with its famous cliff-edge viewpoint and the stairs down to the beach that look like a dare, is currently the fastest-rising backpacker destination in the world. Then come the Gili Islands, Lombok and its volcano trek, and the boat trips through Komodo National Park, where the wildlife is literally a dragon.",
+      "Steep stairs, slippery rocks and fast boats are where most claims come from here. Speedboat transfers between Bali, Nusa Penida, Lombok and the Gilis can be rough and occasionally cancelled. If a missed boat means a missed flight, look at the travel delay and missed-departure lines.",
+      "Trekking Mount Rinjani on Lombok is a multi-day climb to well over 3,000 metres. Some policies cover trekking only up to a set altitude unless you add cover, so check yours before the summit sunrise. Same story with diving around Komodo or the Gilis: depth limits and certification apply.",
+      "Scooters are everywhere, and so are the licence rules. The Gilis are the exception: no motor vehicles at all, just bicycles and horse carts, which feels relaxing until you meet a bicycle at night with no lights.",
+      "Compare with Indonesia in the destination list and every island you plan to touch. Disordia does the jokes. HelloSafe sells the policy. The dragons do not accept insurance.",
+    ],
+  },
+  {
+    slug: "colombia-medellin-backpacking-insurance",
+    title: "Colombia: Medellín, Cartagena and the art of not giving papaya",
+    dek: "One of the most booked solo destinations in the world. Phone theft, altitude, jungle treks and nomad cafés, with the travel insurance bits explained.",
+    region: "Americas",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price Colombia before you give papaya.",
+    paragraphs: [
+      "Colombia is now one of the top solo travel destinations on the planet, and it shows: Medellín's coworking cafés, Cartagena's walled old town, the coffee region, Tayrona's beaches and the multi-day hike to the Lost City. The Colombians have a phrase for the main travel risk: 'no dar papaya'. Do not make it easy for someone to take your stuff.",
+      "Phone snatching is the classic. A phone on a café table near the street, or held out for a photo, is an invitation. For your policy, the questions are the single-item limit, whether 'left unattended' applies, and how fast you need a police report. Get the 'denuncia' the same day, even if the bureaucracy is a cultural experience in itself.",
+      "Altitude is the second surprise. Bogotá sits at around 2,600 metres, so the first evening of 'tired' might be the altitude, not the flight. Medical cover handles real altitude sickness, but only if you were not doing anything the policy excludes, like trekking above its limit.",
+      "Treks to the Lost City and stays in the jungle add mosquito-borne illness and remote locations to the list. That is where the evacuation line matters. Digital nomads staying for months should also look at long-stay or nomad cover rather than stretching a two-week policy.",
+      "Compare with Colombia in the destinations and the real length of your stay. Disordia does the jokes. HelloSafe sells the policy. The papaya is your responsibility.",
+    ],
+  },
+  {
+    slug: "peru-machu-picchu-altitude-insurance",
+    title: "Peru: Machu Picchu, Rainbow Mountain and the altitude that does not care about your cardio",
+    dek: "Cusco sits at around 3,400 metres, Rainbow Mountain goes above 5,000, and your policy has an opinion on both.",
+    region: "Americas",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price Peru before the altitude hits.",
+    paragraphs: [
+      "Peru is on every backpacker list for a reason: Cusco, the Sacred Valley, the Inca Trail or one of its alternatives, Machu Picchu at dawn, then Rainbow Mountain because the algorithm showed it to you. The views are spectacular. The oxygen is not.",
+      "Cusco is at around 3,400 metres, and Rainbow Mountain tops 5,000. Altitude sickness is common, occasionally serious, and treated with descent, oxygen and sometimes a hospital. Many travel policies cover trekking only up to a certain height unless you add trekking cover. Check the number before you book the hike, not at the top while gasping at a llama.",
+      "Then there are permits. Inca Trail permits are limited and sell out well in advance, and the treks are prepaid. If you have to cancel because you are ill or injured, cancellation cover can refund those costs; if the trek company cancels for weather or landslides, check what the policy says about 'supplier failure'.",
+      "Long bus journeys through the Andes, food that tests you and the odd protest that closes a road are the rest of the Peruvian experience. Travel delay and missed-departure cover deserve a look if your plans have tight connections.",
+      "Compare with Peru, your real dates and the treks you actually plan. Disordia does the jokes. HelloSafe sells the policy. The llama remains uninsured and unbothered.",
+    ],
+  },
+  {
+    slug: "guatemala-central-america-backpacking",
+    title: "Guatemala and Central America: volcano hikes, chicken buses and surf in El Salvador",
+    dek: "Guatemala is in the solo top 20 and El Salvador and Panama are among the fastest growers. The Central American loop, insured without the drama.",
+    region: "Americas",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price the whole loop, not just the first country.",
+    paragraphs: [
+      "Central America is the backpacker loop that keeps on growing. Guatemala gives you Antigua, Lake Atitlán and the overnight hike up Acatenango to watch the neighbouring Fuego volcano erupt. El Salvador has become a surf stop. Panama ends the loop with the San Blas islands and the sailing trip to Colombia.",
+      "Acatenango is a serious hike: close to 4,000 metres, cold at night, steep and loose underfoot. That is altitude and trekking in one, which some policies limit. Read the trekking clause and the altitude limit, and go with a guide, because many wordings expect you to.",
+      "Chicken buses, shuttle vans and long border days are part of the loop. Travel delay cover matters if a border queue makes you miss a flight. Theft on buses and in busy towns is the other classic, so check the single-item limit and the police report rules.",
+      "Surfing in El Salvador, diving in the Bay Islands of Honduras and the multi-day boat from Panama to Colombia each have their own clauses: surfing is often standard, diving has depth limits, and a multi-day sailing trip may need to be declared. Read before you board.",
+      "Compare with every country on the loop in the destination list. Disordia does the jokes. HelloSafe sells the policy. The chicken on the bus is not covered.",
+    ],
+  },
+  {
+    slug: "balkans-backpacking-albania-montenegro-bosnia",
+    title: "The Balkans on a budget: Albania, Montenegro, Bosnia and the health card that stops at the border",
+    dek: "Albania, Montenegro and Bosnia are among the fastest-growing solo destinations. Cheap, beautiful and outside the EU, which matters more than you think.",
+    region: "Europe",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price the Balkans before the border.",
+    paragraphs: [
+      "The Balkans are where Europe still feels like a secret, except everyone has heard the secret now. Albania's Riviera and the Theth to Valbona hike, Montenegro's Bay of Kotor, Bosnia's Mostar bridge and Sarajevo. Solo bookings to all three are growing faster than almost anywhere else.",
+      "Here is the catch for Europeans: Albania, Montenegro and Bosnia are not in the EU, so the European Health Insurance Card does not apply there. The card that was 'good enough' in Croatia stops working a few kilometres down the coast. Travel insurance is the thing that does not stop at the border.",
+      "Mountain hikes like Theth to Valbona are glorious and remote, with paths that turn serious in bad weather. Check the hiking and evacuation lines. In Mostar, the famous bridge divers are professionals; tourists jumping is the kind of 'activity' most policies will politely decline.",
+      "Furgons, night buses and the occasional ferry make delays a fact of life, and hostels in old towns are where phones go to start new lives. Read the travel delay, the single-item limit and the police report rules.",
+      "Compare with every Balkan country you plan to cross. Disordia does the jokes. HelloSafe sells the policy. The burek is your own risk.",
+    ],
+  },
+  {
+    slug: "new-zealand-adventure-bungee-insurance",
+    title: "New Zealand: bungee, skydives, glaciers and the accident scheme that does not fly you home",
+    dek: "New Zealand's ACC helps visitors after accidents. It does not cover illness, cancelled plans or getting home. The adventure capital, insured properly.",
+    region: "Oceania",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price New Zealand before the jump.",
+    paragraphs: [
+      "New Zealand is the adventure capital of the world and it wants you to know it: bungee jumps in Queenstown, skydives over lakes, glacier hikes, jet boats, multi-day tramps and a campervan you are not quite tall enough to sleep in. It is also on almost every working holiday wishlist.",
+      "The country has something unusual: ACC, a no-fault scheme that covers treatment for injuries from accidents in New Zealand, visitors included. Great news, with limits. It does not cover illness, it does not pay for delayed travel or lost income, and it does not fly you home. That is why the New Zealand government itself tells visitors they still need travel insurance.",
+      "Adventure activities are the other half. Many policies treat bungee, skydiving, glacier walks and jet boating as covered with an operator, as extras, or not at all. If the trip is the activity list, match it against the policy's activity list line by line.",
+      "Campervans and road trips add the 'whose insurance is this?' question. Travel insurance covers you; the rental agreement covers the van, sometimes with a huge excess. Some travel policies offer rental vehicle excess cover. Worth a look before you meet a gravel road.",
+      "Compare with New Zealand, your real dates and your actual activity list. Disordia does the jokes. HelloSafe sells the policy. The sheep are already insured by somebody.",
+    ],
+  },
+  {
+    slug: "sri-lanka-backpacking-insurance",
+    title: "Sri Lanka: the Ella train, Arugam Bay surf and tuk-tuks with opinions",
+    dek: "Sri Lanka is in the solo top 15 and climbing fast. Trains, surf, safaris and roads that keep the medical line busy.",
+    region: "Asia",
+    topic: "Backpacking",
+    date: "14 Dec 2026",
+    cta: "Price Sri Lanka before the train door.",
+    paragraphs: [
+      "Sri Lanka has quietly become one of the fastest-growing solo destinations: the Kandy to Ella train with your legs out of the door, surf in Arugam Bay and Weligama, leopards in Yala, tea hills and a coastline that seems designed for doing nothing productively.",
+      "The roads are the main risk. Tuk-tuks, buses that overtake on blind corners and scooters you rented from a man called 'brother'. Road accidents are among the most common reasons travellers end up in hospital here. Check the medical limit, the evacuation line and, if you ride, the licence and helmet conditions.",
+      "The famous train doorway photo is also a famous way to get hurt. Policies tend to frown on injuries from doing things that are obviously risky, and leaning out of a moving train counts. Take the photo, then sit down.",
+      "Surfing is often covered as standard; check yours. Safaris are generally fine with a licensed operator. Dengue and stomach bugs are the classic medical claims, so the medical line and the excess both matter.",
+      "Compare with Sri Lanka and your real dates. Disordia does the jokes. HelloSafe sells the policy. The tuk-tuk driver's cousin's shop is not part of the cover.",
+    ],
+  },
+  {
+    slug: "lisbon-madeira-digital-nomads-insurance",
+    title: "Lisbon and Madeira for digital nomads: pastéis, coworkings and a visa that wants insurance",
+    dek: "Portugal is one of the top-ranked countries for remote workers. What the D8 nomad visa asks for, and why your holiday policy will not keep up.",
+    region: "Europe",
+    topic: "Nomads",
+    date: "14 Dec 2026",
+    intent: "digitalNomad",
+    cta: "Price nomad cover for Portugal.",
+    paragraphs: [
+      "Portugal is one of the most popular bases for remote workers in Europe: Lisbon's hills and coworkings, Porto's cheaper rents, Ericeira's surf, the Algarve's beaches and Madeira, where the island has courted nomads for years. Sunshine, safety and pastéis de nata at a price that keeps the spreadsheet calm.",
+      "If you are from outside the EU and want to stay legally, Portugal's digital nomad visa, the D8, asks for travel insurance covering medical expenses, urgent care and repatriation when you apply. Once you live there, you will also be dealing with health insurance for your residence permit. Two stages, two kinds of cover, one patient consulate.",
+      "If you are an EU nomad, the European card helps with public care but does not do repatriation, private clinics or your stolen laptop. Lisbon's tram 28 is famous for its views and its pickpockets in roughly equal measure.",
+      "Long stays break holiday policies. Many cap trips at 30 to 90 days. Nomad and long-stay policies are built for months, renew from abroad and usually think about gadgets differently. Compare on trip length, gadget limits and whether you are covered when you pop home for Christmas.",
+      "Compare with Portugal and your real stay length. Disordia does the jokes. HelloSafe sells the policy. The pastel de nata is uninsurable and worth it.",
+    ],
+  },
+  {
+    slug: "chiang-mai-digital-nomads-thailand-dtv",
+    title: "Chiang Mai for digital nomads: the DTV visa, the burning season and the scooter you swore you would not rent",
+    dek: "Thailand's five-year Destination Thailand Visa turned Chiang Mai back into the nomad capital. The insurance side of 180 days at a time.",
+    region: "Asia",
+    topic: "Nomads",
+    date: "14 Dec 2026",
+    intent: "digitalNomad",
+    cta: "Price nomad cover for Thailand.",
+    paragraphs: [
+      "Chiang Mai has been the digital nomad's starter city for a decade: cheap, friendly, full of cafés with sockets and other people pretending to work. Thailand's Destination Thailand Visa made it easier to stay, with a five-year, multiple-entry visa that lets remote workers stay up to 180 days per entry.",
+      "A 180-day stay is not a holiday, and most single-trip travel policies are built for holidays. Check the maximum trip length, whether you can renew from Thailand, and whether you stay covered on a quick visa run to Laos or a weekend in Bangkok.",
+      "Every nomad in Chiang Mai rents a scooter 'just for the week'. The Thai licence rules and helmet clauses apply to you as much as to any backpacker, and scooter crashes are one of the most common reasons foreigners end up in Thai hospitals. Private hospitals here are good and they bill like it.",
+      "From roughly February to April, the burning season fills the valley with smoke. Respiratory problems are a medical claim, but the cheapest fix is a ticket to the islands. Cancellation and change cover will not refund 'I could not see the mountain', so plan your months around it.",
+      "Compare nomad and long-stay options with Thailand as the destination. Disordia does the jokes. HelloSafe sells the policy. The coworking's coffee is your own decision.",
+    ],
+  },
+  {
+    slug: "kuala-lumpur-digital-nomads-malaysia",
+    title: "Kuala Lumpur and Penang for digital nomads: fast Wi-Fi, faster street food and the DE Rantau pass",
+    dek: "Malaysia topped at least one 2026 ranking of nomad countries. What the nomad pass means for insurance, and why the gadget limit matters.",
+    region: "Asia",
+    topic: "Nomads",
+    date: "14 Dec 2026",
+    intent: "digitalNomad",
+    cta: "Price nomad cover for Malaysia.",
+    paragraphs: [
+      "Malaysia has been creeping up the digital nomad rankings and topped at least one of them in 2026: Kuala Lumpur's fast internet and skyline, Penang's street food, Langkawi's beaches and English widely spoken. It is the grown-up version of the Southeast Asia nomad life, with better air-conditioning.",
+      "The legal route for remote workers is the DE Rantau Nomad Pass, run by the Malaysia Digital Economy Corporation. The rules were reworked at the end of 2026, so check the current version, including any insurance requirement, on the official page before you apply. Do not rely on a blog from last year. Including this one.",
+      "Long stays again mean long-stay cover. A two-week holiday policy will not stretch to a year in KL. Look at nomad and long-stay policies, renewals from abroad and whether side trips to Bali or Bangkok are included.",
+      "Malaysia's private hospitals are good value by international standards and still not free. Dengue is the classic medical claim in the region, so the medical limit and the excess both matter. The other classic is the laptop: check the single-item limit and whether business equipment is covered at all.",
+      "Compare nomad options with Malaysia in the destinations. Disordia does the jokes. HelloSafe sells the policy. The nasi lemak is a lifestyle, not a risk.",
+    ],
+  },
+  {
+    slug: "tbilisi-georgia-digital-nomads-insurance",
+    title: "Tbilisi and Georgia: a year visa-free, wine at breakfast and insurance that is now compulsory",
+    dek: "Many passports can stay in Georgia for a year without a visa. Since 1 January 2026, foreigners entering also need travel health insurance. Here is the short version.",
+    region: "Asia",
+    topic: "Nomads",
+    date: "14 Dec 2026",
+    intent: "digitalNomad",
+    cta: "Get the cover Georgia now asks for.",
+    paragraphs: [
+      "Georgia has been a nomad favourite for years: Tbilisi's balconies and bathhouses, Batumi on the Black Sea, the Caucasus mountains in Kazbegi and Svaneti, and a wine culture that does not believe in lunch without it. Citizens of a long list of countries, including the EU, the UK and the US, can stay visa-free for up to a full year.",
+      "Here is the part that changed: since 1 January 2026, Georgian law requires foreigners entering the country to have travel health insurance for their stay, with medical cover of at least 30,000 lari. That makes insurance a border document, not a nice-to-have. Check the current rule before you fly, and make sure the policy covers the whole stay, not just the first fortnight.",
+      "Long stays need long-stay cover. If you plan months in Tbilisi with side trips to Armenia or Turkey, look at nomad and long-stay policies that renew from abroad and cover every country you will cross.",
+      "The mountains are the adventure side: hikes in Svaneti, ski touring in Gudauri, marshrutkas on mountain roads with drivers who believe in fate. Trekking altitude limits and winter sports clauses apply. Read them before the chacha.",
+      "Compare with Georgia and your real stay length. Disordia does the jokes. HelloSafe sells the policy. The supra toast is covered by tradition only.",
+    ],
+  },
+  {
+    slug: "da-nang-digital-nomads-vietnam",
+    title: "Da Nang for digital nomads: beach mornings, cheap rent and a policy that survives 90 days",
+    dek: "Da Nang is the rising star of Vietnam's nomad scene. Beach, coworkings, Hoi An next door, and the long-stay insurance question.",
+    region: "Asia",
+    topic: "Nomads",
+    date: "14 Dec 2026",
+    intent: "digitalNomad",
+    cta: "Price nomad cover for Vietnam.",
+    paragraphs: [
+      "Da Nang is what happens when a beach city gets fast internet: My Khe beach before work, coworkings with sea views, Hoi An's lanterns half an hour away and the Hai Van Pass for weekends. It keeps appearing in lists of the best cities for remote workers, and the rent is still kind.",
+      "Vietnam's e-visa allows stays of up to 90 days for many nationalities, which is long enough for a nomad season and too long for many holiday policies. Check the maximum trip length, renewals from abroad and cover for the inevitable trip to Bangkok or Bali in the middle.",
+      "The Hai Van Pass is the ride everyone wants to do. The same licence rules apply as on the Ha Giang Loop: Vietnam only recognises the 1968-convention International Driving Permit with your home licence. No valid licence, often no valid claim.",
+      "Typhoon season hits central Vietnam in the second half of the year, with floods and flight disruption. Travel delay, cancellation and cover for your stuff in a flooded flat are the relevant lines. The laptop, as always, needs its own look at the single-item limit.",
+      "Compare nomad options with Vietnam as the destination. Disordia does the jokes. HelloSafe sells the policy. The cà phê sữa đá is non-negotiable.",
+    ],
+  },
+  {
+    slug: "trekking-altitude-nepal-patagonia-insurance",
+    title: "Trekking insurance: Everest Base Camp, Annapurna, Patagonia and the altitude your policy stops at",
+    dek: "Most travel policies have an altitude limit for trekking. Base camp is above many of them. What to check before the boots go on.",
+    region: "Global",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price the trek, including the altitude.",
+    paragraphs: [
+      "Trekking is the adventure that looks harmless in the brochure: walking, but further. Everest Base Camp at around 5,364 metres, the Annapurna Circuit over the Thorong La pass, Torres del Paine's W Trek in Patagonia, Kilimanjaro if you are feeling ambitious. No ropes, no helmets, and a lot of distance between you and a hospital.",
+      "The key number in your policy is the altitude limit. Many travel policies cover trekking only up to a set height, sometimes well below base camp, unless you buy extra trekking cover. Above that number, a helicopter rescue for altitude sickness can be entirely your bill. In Nepal, those helicopters are fast, frequent and expensive.",
+      "Read the conditions too: trekking with a licensed guide or on recognised routes, no ropes or ice axes unless declared, and sensible acclimatisation. Insurers are not impressed by 'we did it in half the days'.",
+      "Patagonia brings wind, weather and remote huts rather than altitude. Evacuation and search-and-rescue cover matter there. In every case, cancellation cover protects the permits, flights and lodges you prepaid months ahead.",
+      "Compare with your trek's country, dates and maximum altitude in mind, then read the trekking clause before the price. Disordia does the jokes. HelloSafe sells the policy. The yak does not take cards.",
+    ],
+  },
+  {
+    slug: "surf-trip-travel-insurance",
+    title: "Surf trip insurance: reef cuts, board bags and the wave you should not have paddled for",
+    dek: "Raglan, Nosara, Hossegor, Siargao, Ericeira: surf towns are climbing the backpacker charts. What travel insurance does for surfers, and what it does not.",
+    region: "Global",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price the surf trip, board included.",
+    paragraphs: [
+      "Surf towns are everywhere on this year's backpacker lists: Raglan in New Zealand, Nosara in Costa Rica, Hossegor in France, Siargao in the Philippines, plus the classics from Bali to Ericeira. The plan is always the same: surf at dawn, nap, eat, surf again, pretend to be a local.",
+      "Most travel policies treat recreational surfing as covered, but not all, and some draw the line at big-wave surfing, competitions or surfing against local warnings. Read the activity list rather than assuming. If you are taking lessons, that is usually the safest category of all.",
+      "Reef cuts, board-to-head moments and shoulder dislocations are the classic surf claims. Medical cover and the excess are what matter, plus evacuation for remote breaks where the nearest clinic is a boat ride away.",
+      "Then the board. Surfboards are bulky, valuable and easily damaged by airlines. Many policies cover sports equipment only up to a limit or as an extra, and some exclude damage while in use. Check the limit for your quiver before you check it in.",
+      "Compare with the surf destination, your dates and the boards you are bringing. Disordia does the jokes. HelloSafe sells the policy. The local who drops in on you is not covered by anyone.",
+    ],
+  },
+  {
+    slug: "ski-season-worker-insurance",
+    title: "Doing a ski season: insurance for chalet hosts, lift attendants and powder-day 'sick days'",
+    dek: "A winter working in a ski resort is the cold-weather working holiday. Why a normal ski holiday policy is not built for it.",
+    region: "Europe",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price the whole season, not just a week.",
+    paragraphs: [
+      "Doing a ski season is the backpacker dream with snow: four or five months in the Alps, Canada, Japan or New Zealand, working as a chalet host, a lift attendant or a bartender, and skiing every day you are not hungover. It is a job and a holiday at once, which is exactly what confuses insurance.",
+      "Standard ski holiday policies are built for a week or two, not a whole season. Season policies exist for the full length, with winter sports cover for the whole time. Check the maximum trip length and what happens if you stay for spring skiing.",
+      "Work matters too. Some policies exclude injuries at work, or manual work in general, and your employer may or may not provide cover. Read what your contract includes, then fill the gaps. Off-piste skiing is another big one: often covered only with a guide, or not at all.",
+      "Equipment and lift passes are expensive and stolen from racks outside bars every night. Look at ski equipment cover, lift pass refunds if you are injured, and piste closure cover if the snow does not show up.",
+      "Compare with the resort country and the full season dates. Disordia does the jokes. HelloSafe sells the policy. The après-ski is a personal choice.",
+    ],
+  },
+  {
+    slug: "van-life-road-trip-insurance",
+    title: "Van life and road trips: travel insurance covers you, not the van",
+    dek: "Campervans in New Zealand, vans in Portugal, road trips across the US. The difference between travel insurance and vehicle insurance, explained before the gravel road.",
+    region: "Global",
+    topic: "Adventure",
+    date: "14 Dec 2026",
+    cta: "Price the road trip before the first fuel stop.",
+    paragraphs: [
+      "Van life looks like freedom on Instagram and like a very small kitchen in real life. Campervans in New Zealand and Australia, converted vans along the Portuguese coast, a hired car from Los Angeles to wherever the money runs out: road trips are how a lot of young travellers see a country.",
+      "The first thing to know is that travel insurance covers you, not the vehicle. Damage to the van, third-party liability on the road and theft of the van itself belong to the rental agreement or a motor policy. Travel insurance comes in for your medical bills, your cancelled plans and, sometimes, your stuff.",
+      "Rental companies often charge a large excess for any damage. Some travel policies offer rental vehicle excess cover that pays it back. It is worth comparing against the rental desk's own expensive add-on.",
+      "Belongings left in a parked van are a famous exclusion. Many policies do not cover theft from an unattended vehicle, or only when locked and out of sight. Your laptop in a van at a beach car park is, for insurers, a philosophical statement.",
+      "Compare with every country on the road trip. Disordia does the jokes. HelloSafe sells the policy. The playlist is not covered, and neither is the argument about it.",
+    ],
+  },
+  {
+    slug: "volunteering-abroad-insurance",
+    title: "Volunteering abroad: building schools, cuddling turtles and the clause about manual work",
+    dek: "Volunteering is part of a lot of gap years. Why the type of work matters to your policy, and which projects need a closer look.",
+    region: "Global",
+    topic: "Paperwork",
+    date: "14 Dec 2026",
+    cta: "Price the trip, the work included.",
+    paragraphs: [
+      "Volunteering is part of a lot of gap years and long trips: teaching English, building things, conservation projects with turtles or elephants, working in a hostel for a free bed. Good for the soul, sometimes good for the CV, and occasionally a surprise for your travel insurance.",
+      "Many policies treat light voluntary work, like teaching or office help, much like normal travel. Manual work is different. Building, farming and anything with tools or heights can be excluded or need declaring. Read the definition of manual work in your policy, then compare it with what the project will actually ask you to do.",
+      "Animal projects come with bites, scratches and the jabs you should have had before you left. Medical cover handles treatment abroad, but some policies exclude claims linked to vaccinations you were advised to have and skipped.",
+      "Remote projects mean long distances to hospitals, so the evacuation line matters. If the project is a long one, a long-stay or gap year policy is a better fit than stretching a holiday one.",
+      "Compare with the project's country and the real length of the stay, and declare the work. Disordia does the jokes. HelloSafe sells the policy. The turtle is fine either way.",
+    ],
+  },
   {
     slug: "solo-travel-insurance",
     title: "Solo travel insurance: nobody is coming to hold your hand, or your bag",
@@ -20,6 +367,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Global",
     topic: "Backpacking",
     date: "14 Dec 2026",
+    cta: "Price your solo trip. Nobody else will.",
     paragraphs: [
       "Solo travel is the purest form of freedom: no group vote on dinner, no friend who needs a nap at 4 p.m., and nobody to blame when the overnight bus was a mistake. It is also the trip where, if something goes wrong, the only emergency contact on site is you.",
       "That is why the boring part of the policy matters more when you go alone. Look for 24/7 assistance that actually organises things: a hospital that will see you, a doctor who speaks something you speak, and, if it gets serious, someone to get you home. Some policies also pay for a relative to fly out if you are admitted for a while. That line looks sentimental until you are in a ward abroad, eating jelly alone.",
@@ -35,6 +383,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Global",
     topic: "Backpacking",
     date: "14 Dec 2026",
+    cta: "Price the whole year, not just the first month.",
     paragraphs: [
       "A gap year is a beautiful idea with a terrible risk profile: twelve months, six countries, four bunk beds that collapsed, and one parent who keeps sending articles about scooters. A two-week holiday policy stretched over all of that will not stretch. It will snap, usually in a hospital.",
       "Start with the trip length. Long-stay and backpacker policies are built for months, not weekends, and each has a maximum duration. Check whether you can extend it from abroad if the year turns into fifteen months, because it often does.",
@@ -50,6 +399,8 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Oceania",
     topic: "Paperwork",
     date: "14 Dec 2026",
+    intent: "whv",
+    cta: "Price the working holiday before the first shift does.",
     paragraphs: [
       "A working holiday is two trips in one: a holiday that pays you, and a job that keeps interrupting the holiday. Insurance has to cover both halves, and the paperwork side is not a joke. Canada wants health insurance for your whole stay and may only give you a work permit that ends when your policy does. New Zealand asks for it too, depending on the agreement with your country. Check your own programme's rules before you book, because the border officer will not grade on effort.",
       "Then there is the job. Hospitality, farm work, construction and anything involving a ladder can sit outside a standard travel policy. Working holiday policies exist precisely because 'I was only helping' is not a recognised profession. Read what manual work is covered and whether the policy cares how high the ladder was.",
@@ -63,8 +414,10 @@ const raw: Array<Omit<Post, "minutes">> = [
     title: "Nomad insurance vs travel insurance: one is for a holiday, the other is for a lifestyle",
     dek: "Your office is a café in Lisbon, a co-working in Medellín and a hammock with suspicious Wi-Fi. Which policy follows you, and which one quits after 90 days.",
     region: "Global",
-    topic: "Backpacking",
+    topic: "Nomads",
     date: "14 Dec 2026",
+    intent: "digitalNomad",
+    cta: "Price nomad cover that does not quit after 90 days.",
     paragraphs: [
       "Travel insurance was designed for people who go somewhere and come back. Digital nomads go somewhere, then somewhere else, then renew a lease in a third place and call it 'home base' with a straight face. A holiday policy built for a fortnight is not designed for that, and it will say so in the exclusions.",
       "The first trap is trip length. Many single-trip and annual policies cap each trip at 30, 60 or 90 days. Nomad policies are built for long, open-ended stays and usually renew month by month. Check what happens when you stay longer than planned, because you will.",
@@ -80,6 +433,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Global",
     topic: "Bags",
     date: "14 Dec 2026",
+    cta: "Find a gadget limit you can live with.",
     paragraphs: [
       "Every backpacker eventually meets the guy in the dorm who checks out at 5 a.m. with more phones than he arrived with. Travel insurance can help with that morning, but it has opinions about how you got there.",
       "First, the numbers. Baggage cover has a total limit and a single-item limit, and the single-item one is usually the bad news. Your laptop or camera may be worth far more than it. Some policies let you add valuables cover; some exclude business equipment; most expect proof of purchase, so screenshot the receipts now.",
@@ -95,6 +449,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Global",
     topic: "Medical",
     date: "14 Dec 2026",
+    cta: "Price the trip before the wristband goes on.",
     paragraphs: [
       "Festival trips combine everything insurers fear: crowds, heat, mud, cheap beer, expensive tickets and the bravest decisions you will ever make in a field. The good news is that most of it can be covered. The bad news is the word 'alcohol'.",
       "Most policies exclude claims linked to being drunk or high. Not a beer at sunset; the kind of night where the story starts with 'so then I climbed'. A twisted ankle in the mosh pit is one claim. A twisted ankle from jumping off a speaker after a bucket at a Full Moon Party is often a different conversation.",
@@ -110,6 +465,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Europe",
     topic: "Backpacking",
     date: "14 Dec 2026",
+    cta: "Price the rail trip before the night train.",
     paragraphs: [
       "Interrail is the most romantic way to be lost in Europe: night trains that smell of sandwiches, a seat reservation you forgot, and the realisation at 1 a.m. that Ljubljana was not on the route. It is also a month of station platforms, shared dorms and bags left on luggage racks while you sleep.",
       "If you live in the EU, the EHIC or GHIC card is excellent and still not travel insurance. It gets you state healthcare on local terms. It does not fly you home, pay for a private clinic, replace a stolen phone or refund the Croatian island trip you had to cancel.",
@@ -125,6 +481,8 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Global",
     topic: "Cancellation",
     date: "14 Dec 2026",
+    intent: "groupTravel",
+    cta: "Price the group trip before someone drops out.",
     paragraphs: [
       "Every group trip begins with ten people in a group chat and ends with six people at the airport. The other four had reasons. Some of those reasons are covered by travel insurance. Most of them are not.",
       "Cancellation cover is personal. Your policy covers your reasons, usually illness, injury or a serious family emergency, for your share of the costs. It does not cover your mate getting cold feet, a new relationship or 'work stuff'. If one person paid the whole villa deposit, that person is holding most of the risk. Talk about it before the transfer.",
@@ -420,6 +778,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Asia",
     topic: "Backpacking",
     date: "8 Mar 2026",
+    cta: "Price the shoestring before it snaps.",
     paragraphs: [
       "Asia, as sold to you, is a montage: neon, noodles, a train window doing the work of a personality. Asia, as travelled, is also a 4 a.m. platform, a SIM card that only works if you stand on one leg, and a scooter helmet that has known many heads.",
       "The search demand is feral and deserved. Thailand, Japan, Vietnam, Indonesia, South Korea: people want the trip that looks cheap until the medical system asks who is paying. A bowl of noodles can cost less than a coffee at home. A night in a private hospital does not share that sense of humour.",
@@ -490,6 +849,8 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Europe",
     topic: "Paperwork",
     date: "16 Mar 2026",
+    intent: "schengenArea",
+    cta: "Get the certificate the officer actually wants.",
     paragraphs: [
       "A Schengen visa file is a still life: photos in which you are not smiling, bank statements that imply you have a life, and an insurance certificate with a medical floor the instructions actually name. Officers are not there to workshop your itinerary. They are there to see the number.",
       "People buy the cheapest PDF-shaped object on the internet and discover, in a queue, that the dates are wrong, the territory is wrong, or the document looks like it was designed in a moving vehicle. The joke is free. The rebooking is not.",
@@ -502,8 +863,10 @@ const raw: Array<Omit<Post, "minutes">> = [
     title: "Digital nomads and the Wi-Fi that was a lie",
     dek: "Working abroad is not a holiday with a laptop. Policies can tell the difference, unfortunately.",
     region: "Asia",
-    topic: "Backpacking",
+    topic: "Nomads",
     date: "23 Mar 2026",
+    intent: "digitalNomad",
+    cta: "Insure the lifestyle, not just the holiday.",
     paragraphs: [
       "The café promised 200 megabits and a sense of belonging. It delivered a password on a chalkboard and a connection that dies when someone microwaves hope. You are not on holiday. You are employed, in sandals, which is a category insurance forms greet with suspicion.",
       "Many travel policies assume leisure. Work, volunteering, and 'I live nowhere for eleven months' can shrink or void the cover you thought was worldly. Nomad and long-stay plans exist because the weekend-trip plan was not written for a person whose home address is a forwarding service.",
@@ -532,6 +895,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: "Asia",
     topic: "Destinations",
     date: "1 Apr 2026",
+    cta: "Price Thailand with the scooter clause in view.",
     paragraphs: [
       "You will be careful. Everyone is careful, right up until a dog, a pothole, or a friend saying 'it's literally straight' intervenes. Scooter hire in Thailand is a rite of passage and a claims statistic wearing a flower shirt.",
       "Licence rules are not a vibe. If the policy requires a valid motorcycle licence and you are holding a car licence plus confidence, you may be uninsured on a very pretty road. Helmet clauses are similar. 'It was hot' is not a coverage position.",
@@ -745,6 +1109,8 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: 'Global',
     topic: 'Paperwork',
     date: "14 Dec 2026",
+    intent: "annual",
+    cta: "Price a year of escapes in one go.",
     paragraphs: [
       'If you travel more than once a year, buying a new policy every time is how you end up with three PDFs and no idea which one is awake. An annual multi-trip policy is the adult version: you leave, you come back, you leave again, and the cover is already in the drawer being smug.',
       "Annual cover looks expensive until you divide it by the number of weekends you refuse to stay in your own city. It suits the person with three city breaks, a wedding abroad and a festival already in the calendar. The trap is the maximum days per trip. Ninety days is not 'however long the vibes last', and a six-month backpacking loop is a different policy.",
@@ -773,8 +1139,9 @@ const raw: Array<Omit<Post, "minutes">> = [
     title: 'Adventure sports: if it looks good on video, the exclusion is warming up',
     dek: 'Skiing, diving, trekking and the fine print that hates fun. What to check before the clip, not after the clinic.',
     region: 'Global',
-    topic: 'Medical',
+    topic: "Adventure",
     date: "14 Dec 2026",
+    cta: "Price cover for the thing you will actually do.",
     paragraphs: [
       "Standard travel insurance covers you walking to a museum. It gets shy around anything a friend would film: off-piste, scuba below a depth they bothered to write down, bungee, trekking where the word 'altitude' appears without irony. The exclusion is not a surprise to the policy. It is a surprise to you, which is the business model of not reading.",
       "Canyoning in Vietnam, diving in Koh Tao, a volcano hike someone sold you at a hostel bar: the hospital is a terrible place to learn the words 'optional extra'. If the trip is the activity, the activity has to be on the policy, not just in the group chat.",
@@ -790,6 +1157,8 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: 'Europe',
     topic: 'Paperwork',
     date: "14 Dec 2026",
+    intent: "schengenArea",
+    cta: "Get Schengen cover before the consulate gets bored.",
     paragraphs: [
       "US citizens do not get to improvise a Schengen visa. The file wants travel medical insurance that looks like it was written by an adult: cover for the whole stay, medical expenses people usually cite at a minimum of €30,000, and repatriation that is not 'my cousin has a car'. Your excellent doctor in Ohio does not attend the appointment in Madrid.",
       'The consulate does not accept vibes, and neither does a hospital in Prague at 2 a.m. after an Interrail night that got out of hand. A visa minimum and a sensible medical limit are not the same hobby. The officer wants the certificate. The hospital wants the limit. Collect both.',
@@ -895,6 +1264,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     region: 'Global',
     topic: "Backpacking",
     date: "14 Dec 2026",
+    cta: "Price the trip your backpack has planned.",
     paragraphs: [
       'A year of hostels is a financial plan until a scooter, a stomach or a dive disagrees. Backpacker policies exist for long, cheap, slightly feral trips. They are not an invitation to skip the medical limit because the traveller is young and the bananas were inexpensive.',
       'The search is huge because the trip is long and the bank account is a suggestion. Length is exactly why the medical line matters more, not less. You are out there for months. The injury does not respect the daily budget.',
@@ -928,12 +1298,25 @@ export const regions: Array<Region | "All"> = [
 export const topics: Array<Topic | "All"> = [
   "All",
   "Backpacking",
+  "Nomads",
+  "Adventure",
   "Destinations",
   "Bags",
   "Medical",
   "Cancellation",
   "Paperwork",
 ];
+
+/** Guides to read next: same topic first, then same region, then the newest. */
+export function relatedPosts(post: Post, n = 3): Post[] {
+  const others = posts.filter((p) => p.slug !== post.slug);
+  const score = (p: Post) => (p.topic === post.topic ? 2 : 0) + (p.region === post.region ? 1 : 0);
+  return others
+    .map((p, i) => ({ p, s: score(p), i }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, n)
+    .map((x) => x.p);
+}
 
 export function getPost(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
