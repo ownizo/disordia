@@ -18,9 +18,9 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Disordia">
             <img
-              src="/disordia-word.png"
+              src="/disordia-logo.svg"
               alt=""
-              className="h-7 w-auto max-w-[42vw] object-contain object-left sm:h-8 sm:max-w-[11rem]"
+              className="h-auto w-[8.75rem] max-w-[46vw] sm:w-[10.5rem]"
             />
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
@@ -77,7 +77,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-line bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <img src="/disordia-word.png" alt="Disordia" className="h-11 w-auto invert" />
+            <img src="/disordia-logo.svg" alt="Disordia" className="h-auto w-40 invert" />
             <p className="mt-3 max-w-md text-sm text-paper/80">
               A marketing and information platform for travel insurance. We are not an insurer and not
               your claims department. Policies are sold by HelloSafe, a regulated broker. The jokes are ours.
