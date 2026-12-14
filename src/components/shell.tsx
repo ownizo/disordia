@@ -17,7 +17,11 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Disordia">
-            <img src="/disordia-word.png" alt="" className="h-11 w-auto sm:h-12" />
+            <img
+              src="/disordia-word.png"
+              alt=""
+              className="h-7 w-auto max-w-[42vw] object-contain object-left sm:h-8 sm:max-w-[11rem]"
+            />
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
             {links.map((item) => (
