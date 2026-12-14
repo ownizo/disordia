@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { Mark } from "@/components/mark";
 
 const links = [
   { to: "/compare", label: "Compare" },
@@ -17,9 +16,8 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-paper text-ink">
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-            <Mark />
-            <span className="font-display text-2xl leading-none">Disordia</span>
+          <Link to="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Disordia">
+            <img src="/disordia-word.png" alt="" className="h-11 w-auto sm:h-12" />
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
             {links.map((item) => (
@@ -75,10 +73,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-line bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2">
-              <Mark />
-              <span className="font-display text-2xl">Disordia</span>
-            </div>
+            <img src="/disordia-word.png" alt="Disordia" className="h-11 w-auto invert" />
             <p className="mt-3 max-w-md text-sm text-paper/80">
               A marketing and information platform for travel insurance. We are not an insurer and not
               your claims department. Policies are sold by HelloSafe, a regulated broker. The jokes are ours.
