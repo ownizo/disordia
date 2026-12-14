@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 
-export const Route = createFileRoute("/compare")({ component: ComparePage });
+export const Route = createFileRoute("/compare")({
+  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Price your trip against 40+ travel insurers. Medical ceiling, excess, cancellation, bags: what to check before you buy from HelloSafe." }] }),
+  component: ComparePage,
+});
 
 const checks = [
   { title: "Medical ceiling", body: "The number that has to survive a US invoice or a private hospital with nice tiles. Sub-limits are where marketing goes to whisper." },

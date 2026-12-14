@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 
-export const Route = createFileRoute("/privacy")({ component: PrivacyPage });
+export const Route = createFileRoute("/privacy")({
+  head: () => ({ meta: [{ title: "Privacy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language." }] }),
+  component: PrivacyPage,
+});
 
 function PrivacyPage() {
   return (

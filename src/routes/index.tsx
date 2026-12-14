@@ -5,7 +5,10 @@ import { WidgetSlot } from "@/components/widget-slot";
 import { FromPrice } from "@/components/compare-nudge";
 import { posts } from "@/lib/posts";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Disordia · Travel insurance compared, minus the funeral voice" }, { name: "description", content: "Compare travel insurance from 40+ insurers with the jokes left in. Disordia is a marketing site; HelloSafe, a regulated broker, sells the policy." }] }),
+  component: Home,
+});
 
 const steps = [
   {

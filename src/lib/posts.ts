@@ -19,7 +19,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "The ball drops. Your hotel rate does not. What to sort before you freeze on a sidewalk in Midtown.",
     region: "Americas",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "New Year in New York is sold as a kiss and a countdown. It is also a security pen, a coat you underestimated, and a hotel that discovered the calendar. Times Square looks intimate on television. In person it is a very famous queue.",
       "The medical bill in the US does not care that you only came for one night and a pretzel. A sprained ankle from standing still for six hours is still an ankle. Cancellation cover cares why the flight died, not how romantic the plan was. Match the sum to the room you already paid for, not to the room you wish you had booked in October.",
@@ -33,7 +33,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "The Thames looks organised. The last train does not. A short guide to the night the city charges admission to midnight.",
     region: "Europe",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "London's New Year is a viewing area with a wristband and a joke about the weather that stopped being a joke in 1842. You will see the fireworks if you are in the right pen. You will see the back of a stranger's hood if you are not.",
       "The trip is short, which is how people talk themselves out of cover. A short trip can still cancel. A short trip can still end in a hospital that would like a method of payment before it likes your accent. The Tube will close when it feels like it. Your hotel will not refund the night because you watched the display from a bridge you were not supposed to be on.",
@@ -47,7 +47,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Champagne, a strike rumour, and the hotel that priced 31 December like a kidnapping.",
     region: "Europe",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Paris on New Year's Eve is a film you have already seen, shot in a street you cannot cross. The avenue fills. The metro sighs. Someone will suggest a cruise on the Seine as if the river has never met a tourist.",
       "December in Paris is also the month of 'the strike is a cultural event'. Cancellation cover is not a second RATP. It is a list of reasons. Illness and a collapsed flight are different hobbies from 'the restaurant lost our booking and I am emotionally elsewhere'.",
@@ -61,7 +61,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Fireworks over a ruin, a cobblestone with opinions, and a trattoria that was full in September.",
     region: "Europe",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Rome for Capodanno is a postcard that charges a supplement. You will stand near something ancient while something modern explodes overhead. The cobblestones are older than your ankles and more confident.",
       "A turned ankle on wet stone is the official sport of the last week of December. The medical limit is the number that matters, not the rating of the guesthouse with the view of a drainpipe. Evacuation is a clause, not a compliment.",
@@ -75,7 +75,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "A skyline, a bill, and the desert trip someone will suggest at 11 a.m. on 1 January.",
     region: "Asia",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Dubai at New Year is a mall that learned to throw a party. The fireworks are a production. The hotel is a production. Your budget is an extra who did not read the script. People fly in for one night and discover the one night costs as much as a week somewhere with worse lighting.",
       "The medical system is excellent and priced like it knows. A policy with a polite little ceiling is a paper hat at a black-tie event. Read the limit, the excess, and whether they want you to pay the hospital before they pay you back. 'I will sort it on WhatsApp' is not a claims process.",
@@ -89,7 +89,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Hatsumode, a silent train, and the moment a 'quick bowl' becomes a three-day stomach debate.",
     region: "Asia",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "New Year in Tokyo is orderly right up to the shrine gate, where it becomes a very polite crush. People fly in for the food and stay for the discovery that 1 January is the one day half the city agrees to rest. Your plan to 'just find a place' is a plan to walk.",
       "Clinics that are open are serious about payment. Travel medical cover is the difference between a receipt you can file and a receipt you frame. Read whether they bill the insurer or bill you and wish you luck at the airport.",
@@ -103,7 +103,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "The fireworks are famous. The patch of grass is not free. A note for the people who start 2027 fourteen hours early.",
     region: "Oceania",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Sydney celebrates 1 January while a lot of the planet is still pretending it is afternoon. The harbour does the fireworks. The foreshore does the crowd control. A 'free view' is often a hill, a friend, or a rumour.",
       "Australia's medical prices have a sense of theatre. Travel insurance is not a suggestion if the nearest plan is 'I'll be fine, it's one night'. One night includes ferries, alcohol, and a step that was decorative until it wasn't. Read the medical ceiling before you read the cruise menu.",
@@ -117,7 +117,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Countdown bars, a scooter someone will offer you, and a hospital that does not take vibes.",
     region: "Asia",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Bangkok for New Year is a rooftop with a minimum spend and a street with no minimum anything. The city is brilliant at night and committed to traffic as a lifestyle. You will be late to the thing you booked. The thing will still charge you.",
       "Scooters remain the fastest way to turn a celebration into a claim. Many policies treat them as undeclared sport, which is a polite way to leave you with the bill. Read that line before a stranger hands you a helmet with a history.",
@@ -131,7 +131,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "A strip, a resort fee, and the morning you discover what the weekend actually cost.",
     region: "Americas",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Vegas at New Year is a city that already lived at full volume and then turned the knob. Rooms are priced like confessions. Resort fees are the small print that learned to shout. You came for one night. The receipt came for a relationship.",
       "US medical costs are the reason a 'quick trip' still wants a ceiling with several zeroes. A slip by a pool in December is not cheaper because it is ironic. Read excess, direct billing, and the part where adventure on a casino stage is not a covered sport just because there was an audience.",
@@ -145,7 +145,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "The tradition takes a minute. The crowd takes the evening. Pickpockets take the rest if you let them.",
     region: "Europe",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Barcelona eats twelve grapes at midnight, one for each month, which is the only part of New Year that finishes on time. The rest is a crowd on the seafront, a dinner that started late, and a metro that has opinions.",
       "Bags on the Rambla do not need a holiday to go missing, but the holiday helps. Delay cover buys a shirt. It does not buy back the phone you held up for the grapes. Medical cover is the quieter clause: a night in a clinic is not priced like a menu del dia.",
@@ -159,7 +159,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "A countdown, then a day of silence. Scooters, stomachs, and the clinic that does not observe your vibe.",
     region: "Asia",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Bali's New Year is two events wearing one pair of sandals. There is the party the internet booked. Then there is Nyepi, the day of silence, when the island would like you to stay in and not treat it as a suggestion. Check the date before you plan a sunrise scooter tour through a ritual.",
       "Scooters are still how a lot of trips become claims. Read the exclusion while you are smug and shoed, not after. Clinics that look like villas still issue invoices that do not look like villas.",
@@ -173,7 +173,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "An all-inclusive, a catamaran, and the small print that stayed sober.",
     region: "Americas",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Cancún at New Year is a resort that has never heard of a quiet night. The wristband opens the bar. It does not open a hospital. People book the package because the thinking has been done, then discover the thinking stopped at the buffet.",
       "Excursions — the boat, the ruin, the scooter someone offers on the way back — are where policies get specific. Alcohol and a moving deck are not a personality. They are often an exclusion. Read it before the rep with the clipboard makes it sound included.",
@@ -187,7 +187,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Sambódromo nights, Venice with a mask, and the street party that does not pause for your ankle.",
     region: "Americas",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Carnival 2027 arrives early because Easter does. In Rio the Grupo Especial parades run 7, 8 and 9 February, with the champions' parade on 13 February, and Ash Wednesday falls on 10 February. Venice, Trinidad, Olinda, Cologne and the Canaries throw their own versions. The costume changes. The crowd does not.",
       "A parade is a lot of hours on your feet in a city that is also throwing a street party. Heat, a turned ankle, a phone that leaves with a new friend: ordinary. The medical ceiling is the part that is not ordinary if you need a private hospital in the middle of it. Theft of a bag you used as a drum is a claim with a cap, not a reunion.",
@@ -201,7 +201,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Rome, Seville, a Greek island that was 'quiet in the brochure', and a long weekend with a short refund window.",
     region: "Europe",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Easter Sunday 2027 is 28 March. Good Friday is 26 March. That is early, which means the flights go early and the 'we'll see' crowd discovers the hotels went in January. Rome and Seville fill with processions. The islands fill with people who called it a city break and packed for a beach.",
       "A long weekend is how travellers skip insurance. It is also how a cancelled flight becomes the whole holiday. The policy is not impressed that you were only going for four days. Four days of non-refundable rooms are still a number. Read the trigger list. A strike, a sickness, a schedule change: some are covered, some are a story you tell later for free.",
@@ -215,7 +215,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "July and August, again. Greece, Italy, Spain, the south of France, and the booking you made because February felt brave.",
     region: "Europe",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "Summer 2027 will be busy, hot, and surprised by neither fact. The same coastlines sell out. The same alley in the same old town contains the same person walking backwards into you. You will still go, because winter promised you would.",
       "Heat is not a covered peril called 'I am uncomfortable'. A cancellation because the apartment is a furnace is usually a review, not a claim. A cancellation because you are ill, or the airline deletes the route, might be. Read it in the spring, when you are still smug.",
@@ -229,7 +229,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Caribbean, Mediterranean, Alaska, a world cruise somebody will mention at dinner. The policy needs to know it is a ship.",
     region: "Global",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "A cruise is a holiday that moves, which is the entire trick and the entire claims problem. You fly to a port. The ship has a clock. Your bag has a different clock. Some policies cover cruises because you ticked a box. Some assume you are in a building. A ship is not a building, even when the carpet is trying.",
       "Miss the sailing and you are not 'a bit late'. You are in a city, and the hotel is heading for international waters. Cancellation and missed-departure are different sentences. Read both. The fare, the flights to the port, and the hotel the night before are the sum. A policy that refunds the cocktail package and forgets the cabin is a napkin.",
@@ -243,7 +243,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "Women's World Cup in Brazil, Rugby World Cup in Australia, cricket across southern Africa. The seat is paid. The knee is not.",
     region: "Global",
     topic: "Destinations",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "2027 is rude with sport. The FIFA Women's World Cup runs in Brazil from 24 June to 25 July. The men's Rugby World Cup is in Australia from 1 October to 13 November, the final in Sydney. The men's cricket World Cup is spread across South Africa, Zimbabwe and Namibia in October and November. Around them: the usual Grand Slams, the Tour, the Ryder Cup in Ireland, and whatever grand prix you already told your boss was a family obligation.",
       "A ticket is not a trip. The trip is the flight, the room, and the friend who 'will definitely pay you back'. Cancellation cover looks at why you cannot go, not at how much the seat meant. Illness with paperwork sometimes counts. A hangover does not. If the match is the whole point, the sum insured has to see the match, not just the airfare you found on sale.",
@@ -257,7 +257,7 @@ const raw: Array<Omit<Post, "minutes">> = [
     dek: "26 December to 1 January is not a shoulder season. It is the main event wearing a leftover jumper.",
     region: "Global",
     topic: "Cancellation",
-    date: "15 Dec 2026",
+    date: "14 Dec 2026",
     paragraphs: [
       "The days after Christmas are when everyone travels at once and acts shocked. Ski week, a city that still has its market up, a beach that is somehow peak, the family flight that was booked as a threat. There are no spare seats. There is no 'I'll go tomorrow'. Tomorrow is also full.",
       "This is cancellation season. Not because you are fickle. Because airlines, weather, and other people's viruses share a calendar. A policy pays for listed reasons, up to the sum you chose when you were feeling thrifty. If the trip is three cities and a dinner, the sum has to be able to count that high.",

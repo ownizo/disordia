@@ -10,6 +10,7 @@ export const Route = createFileRoute("/blog/")({
     region: typeof search.region === "string" ? search.region : "All",
     topic: typeof search.topic === "string" ? search.topic : "All",
   }),
+  head: () => ({ meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides by destination and topic: bags, hospitals, cancellations and paperwork, with a comparison one click away." }] }),
   component: BlogIndex,
 });
 
