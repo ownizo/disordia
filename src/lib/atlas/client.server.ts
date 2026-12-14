@@ -21,10 +21,20 @@ function sign(method: string, pathname: string, rawBody: string, ts: string): st
   return `v2=${hex}`;
 }
 
-async function atlas<T>(method: "GET" | "POST", pathname: string, body?: unknown): Promise<AtlasResult<T>> {
+export async function atlas<T>(
+  method: "GET" | "POST",
+  pathname: string,
+  body?: unknown,
+  query?: Record<string, string | number | undefined | null>,
+): Promise<AtlasResult<T>> {
   const rawBody = body === undefined ? "" : JSON.stringify(body);
   const ts = Math.floor(Date.now() / 1000).toString();
-  const response = await fetch(`${ORIGIN}${pathname}`, {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined && value !== null && value !== "") search.set(key, String(value));
+  }
+  const qs = search.toString();
+  const response = await fetch(`${ORIGIN}${pathname}${qs ? `?${qs}` : ""}`, {
     method,
     headers: {
       "content-type": "application/json",
@@ -33,6 +43,7 @@ async function atlas<T>(method: "GET" | "POST", pathname: string, body?: unknown
       "x-atlas-signature": sign(method, pathname, rawBody, ts),
     },
     body: method === "GET" ? undefined : rawBody,
+    signal: AbortSignal.timeout(20_000),
   });
   const data = (await response.json().catch(() => ({}))) as T;
   return { status: response.status, data };

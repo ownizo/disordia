@@ -43,31 +43,50 @@ export function WidgetSlot({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     const host = hostRef.current;
     if (!host || host.querySelector("script[data-ref]")) return;
+    let cancelled = false;
 
-    const script = document.createElement("script");
-    script.src = WIDGET_SRC;
-    script.async = true;
-    script.dataset.ref = REF;
-    script.dataset.lang = "en";
-    script.dataset.residence = "US";
-    script.dataset.intent = "forTourism";
-    script.dataset.bg = "transparent";
-    script.dataset.contact = "off";
-    script.dataset.height = "780";
-    host.appendChild(script);
+    const mount = (residence: string | null) => {
+      if (cancelled || host.querySelector("script[data-ref]")) return;
+      const script = document.createElement("script");
+      script.src = WIDGET_SRC;
+      script.async = true;
+      script.dataset.ref = REF;
+      script.dataset.lang = "en";
+      // Country of residence from the visitor's location; HelloSafe then shows its currency.
+      // Unknown location: no prefill, the traveller picks the country in the wizard.
+      if (residence) script.dataset.residence = residence;
+      script.dataset.intent = "forTourism";
+      script.dataset.bg = "transparent";
+      script.dataset.contact = "off";
+      script.dataset.height = "780";
+      host.appendChild(script);
+    };
+
+    const timer = window.setTimeout(() => mount(null), 2500);
+    fetch("/api/geo", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { country?: string | null } | null) => {
+        window.clearTimeout(timer);
+        mount(d?.country && /^[A-Z]{2}$/.test(d.country) ? d.country : null);
+      })
+      .catch(() => {
+        window.clearTimeout(timer);
+        mount(null);
+      });
 
     if (!analyticsBound) {
       analyticsBound = true;
       window.addEventListener("message", onHelloSafeMessage);
     }
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (
     <div className={compact ? "" : "rounded-card border border-line bg-card p-3 shadow-sm md:p-4"}>
       <div ref={hostRef} id="hellosafe-widget" data-embed="hellosafe" style={{ minHeight: 780 }} />
-      <p className="mt-2 text-xs text-muted">
-        Quotes and checkout are HelloSafe’s, for travellers resident in the US. Disordia does not take payment.
-      </p>
     </div>
   );
 }

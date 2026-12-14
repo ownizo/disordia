@@ -1,10 +1,18 @@
 # Disordia Atlas
 
-Stdio MCP for the HelloSafe Atlas API. Disordia does not sell the policy. HelloSafe does.
-
-This process is not hosted on disordia.com. Run it yourself. It reads keys from the environment and never prints them.
+MCP for the HelloSafe Atlas API. Disordia does not sell the policy. HelloSafe does.
 
 Registry name: `com.disordia/atlas`.
+
+## Hosted (for any agent)
+
+`https://disordia.com/mcp` — Streamable HTTP, no sign-in, no keys needed.
+Tools: `quote_trip`, `create_purchase_link`, `coach_cards`, `coach_bilan`.
+Code: `src/routes/mcp.ts` and `src/lib/mcp/server.server.ts`. The Atlas keys stay in the Netlify environment.
+
+## Local (owner only)
+
+`mcp/server.mjs` is the stdio version with the owner's own keys. It adds `atlas_status` and `list_sales`, which show account data and are never exposed on the hosted endpoint.
 
 ## Setup
 
