@@ -45,6 +45,7 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="/compare.html">Compare cover</a></li>
+            <li><a href="/guides/">Guides people search</a></li>
             <li><a href="/blog/">Travel chaos blog</a></li>
             <li><a href="/about.html">Who we are</a></li>
           </ul>
