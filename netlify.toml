@@ -44,3 +44,10 @@
   status = 301
   force = true
 
+
+# OpenAI Apps domain verification. Must be 200, text/plain.
+[[headers]]
+  for = "/.well-known/openai-apps-challenge"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "no-cache"
