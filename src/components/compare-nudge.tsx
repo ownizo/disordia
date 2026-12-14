@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { fromPrice } from "@/lib/from-price";
+import { fromPrice, useFromAmount } from "@/lib/from-price";
 
 export function FromPrice({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   const muted = tone === "paper" ? "text-paper/70" : "text-muted";
+  const amount = useFromAmount();
   return (
     <p className={`text-sm ${muted}`}>
-      From <span className="font-semibold">{fromPrice.amount}</span> for {fromPrice.trip}. That is the lobby, not your floor.{" "}
+      From <span className="font-semibold">{amount}</span> for {fromPrice.trip}. That is the lobby, not your floor.{" "}
       {fromPrice.source}, {fromPrice.asOf}. The widget prices the trip you actually type.
     </p>
   );
@@ -27,11 +28,12 @@ export function InlineCompare() {
 }
 
 export function CompareBar() {
+  const amount = useFromAmount();
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink px-4 py-3 text-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
         <p className="text-sm">
-          From <span className="font-semibold text-yolk">{fromPrice.amount}</span> if the holiday behaves.
+          From <span className="font-semibold text-yolk">{amount}</span> if the holiday behaves.
           <span className="hidden text-paper/70 sm:inline"> Yours might not.</span>
         </p>
         <Link

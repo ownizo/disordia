@@ -12,3 +12,35 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "no-cache"
+
+# Merged duplicate guides (14 Dec 2026): old URL -> the guide that replaces it.
+[[redirects]]
+  from = "/blog/senior-travel-knees-and-ceilings"
+  to = "/blog/seniors"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/australia-everything-bites"
+  to = "/blog/travel-insurance-australia"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/pre-existing-biography"
+  to = "/blog/travel-insurance-pre-existing-medical-conditions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/annual-multi-trip-cannot-stay-home"
+  to = "/blog/annual-multi-trip-travel-insurance"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/adventure-sports-policy-laughs"
+  to = "/blog/adventure-sports"
+  status = 301
+  force = true
+

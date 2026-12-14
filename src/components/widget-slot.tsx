@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { visitorCountry } from "@/lib/geo-client";
 import { currentSessionId, currentVisitId, sendTrack } from "@/components/visit-tracker";
 
 const WIDGET_SRC = "https://atlas.hellosafe.com/widget.js";
@@ -63,16 +64,10 @@ export function WidgetSlot({ compact = false }: { compact?: boolean }) {
     };
 
     const timer = window.setTimeout(() => mount(null), 2500);
-    fetch("/api/geo", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { country?: string | null } | null) => {
-        window.clearTimeout(timer);
-        mount(d?.country && /^[A-Z]{2}$/.test(d.country) ? d.country : null);
-      })
-      .catch(() => {
-        window.clearTimeout(timer);
-        mount(null);
-      });
+    void visitorCountry().then((country) => {
+      window.clearTimeout(timer);
+      mount(country);
+    });
 
     if (!analyticsBound) {
       analyticsBound = true;

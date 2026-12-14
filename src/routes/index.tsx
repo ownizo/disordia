@@ -4,6 +4,7 @@ import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { FromPrice } from "@/components/compare-nudge";
 import { posts } from "@/lib/posts";
+import { useFromAmount } from "@/lib/from-price";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Disordia · Travel insurance compared, minus the funeral voice" }, { name: "description", content: "Compare travel insurance from 40+ insurers with the jokes left in. Disordia is a marketing site; HelloSafe, a regulated broker, sells the policy." }] }),
@@ -51,6 +52,7 @@ const disasters = [
 
 function Home() {
   const latest = posts.slice(0, 6);
+  const fromAmount = useFromAmount();
 
   return (
     <Shell>
@@ -81,7 +83,7 @@ function Home() {
         <div className="md:col-span-5">
           <div className="rotate-1 rounded-card border border-ink bg-ink p-5 text-paper shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Tonight’s boarding pass</p>
-            <p className="mt-3 font-display text-3xl">From €9, if nobody twists anything.</p>
+            <p className="mt-3 font-display text-3xl">From {fromAmount}, if nobody twists anything.</p>
             <ul className="mt-4 space-y-2 text-sm text-paper/80">
               <li>Free to compare. No incense.</li>
               <li>Same price as buying from the broker.</li>
