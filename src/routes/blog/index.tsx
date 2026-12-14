@@ -2,20 +2,28 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { CompareBar, FromPrice } from "@/components/compare-nudge";
 import { filterPosts, regions, topics } from "@/lib/posts";
+import { canonical } from "@/lib/seo";
 
-type Search = { region: string; topic: string };
+type Search = { region?: string; topic?: string };
 
 export const Route = createFileRoute("/blog/")({
+  // "All" is the default and stays out of the URL, so /blog is the one indexable listing.
   validateSearch: (search: Record<string, unknown>): Search => ({
-    region: typeof search.region === "string" ? search.region : "All",
-    topic: typeof search.topic === "string" ? search.topic : "All",
+    ...(typeof search.region === "string" && search.region !== "All" ? { region: search.region } : {}),
+    ...(typeof search.topic === "string" && search.topic !== "All" ? { topic: search.topic } : {}),
   }),
-  head: () => ({ meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides by destination and topic: bags, hospitals, cancellations and paperwork, with a comparison one click away." }] }),
+  head: ({ match }) => ({
+    meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides by destination and topic: bags, hospitals, cancellations and paperwork, with a comparison one click away." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
+    links: [canonical("/blog")],
+  }),
   component: BlogIndex,
 });
 
 function BlogIndex() {
-  const { region, topic } = Route.useSearch();
+  const search = Route.useSearch();
+  const region = search.region ?? "All";
+  const topic = search.topic ?? "All";
+  const toSearch = (r: string, t: string) => ({ ...(r !== "All" ? { region: r } : {}), ...(t !== "All" ? { topic: t } : {}) });
   const list = filterPosts(region, topic);
 
   return (
@@ -38,7 +46,7 @@ function BlogIndex() {
             <Link
               key={item}
               to="/blog"
-              search={{ region: item, topic }}
+              search={toSearch(item, topic)}
               className={
                 item === region
                   ? "rounded-pill bg-ink px-3 py-2 text-sm font-semibold text-paper"
@@ -54,7 +62,7 @@ function BlogIndex() {
             <Link
               key={item}
               to="/blog"
-              search={{ region, topic: item }}
+              search={toSearch(region, item)}
               className={
                 item === topic
                   ? "rounded-pill bg-coral px-3 py-2 text-sm font-semibold text-coral-ink"

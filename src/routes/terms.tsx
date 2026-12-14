@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms · Disordia" }, { name: "description", content: "The terms of use of disordia.com, a travel insurance marketing and information site operated by Ownizo, Unipessoal Lda." }] }),
+  head: () => ({ meta: [{ title: "Terms · Disordia" }, { name: "description", content: "The terms of use of disordia.com, a travel insurance marketing and information site operated by Ownizo, Unipessoal Lda." }], links: [canonical("/terms")] }),
   component: TermsPage,
 });
 

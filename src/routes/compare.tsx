@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 
 export const Route = createFileRoute("/compare")({
-  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Price your trip against 40+ travel insurers. Medical ceiling, excess, cancellation, bags: what to check before you buy from HelloSafe." }] }),
+  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Price your trip against 40+ travel insurers. Medical ceiling, excess, cancellation, bags: what to check before you buy from HelloSafe." }], links: [canonical("/compare")] }),
   component: ComparePage,
 });
 

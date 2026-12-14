@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: "Privacy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language." }] }),
+  head: () => ({ meta: [{ title: "Privacy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language." }], links: [canonical("/privacy")] }),
   component: PrivacyPage,
 });
 

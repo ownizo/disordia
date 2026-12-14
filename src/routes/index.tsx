@@ -5,11 +5,85 @@ import { WidgetSlot } from "@/components/widget-slot";
 import { FromPrice } from "@/components/compare-nudge";
 import { posts } from "@/lib/posts";
 import { useFromAmount } from "@/lib/from-price";
+import { canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+
+const faqs = [
+  {
+    q: "Is Disordia an insurance company?",
+    a: "No. We are a comparison site with opinions. Policies are sold by HELLO SAFE SAS, an insurance broker registered in France (ORIAS 21008038), and your contract is with the insurer named on the offer. We just make the line-up less boring.",
+  },
+  {
+    q: "Do I pay more because I came through you?",
+    a: "No. You pay the insurer's price, the same as buying on HelloSafe. HelloSafe may pay us a commission when you buy. It does not change your price, and it does not buy anyone a better spot in the list.",
+  },
+  {
+    q: "Who do I call when the trip goes sideways?",
+    a: "The assistance number on your policy documents. Not us. We are excellent at sarcasm and useless in an emergency room.",
+  },
+  {
+    q: "Can I compare if I don't live in the US?",
+    a: "Yes. The comparison starts with the country we think you are in, and you can change it. HelloSafe quotes travellers from many countries; if yours is not on the list, the form says so before you get emotionally attached.",
+  },
+  {
+    q: "Why all the jokes?",
+    a: "Because reading a policy wording sober is a cry for help. The jokes are ours. The limits, excesses and exclusions are whatever the policy says, and the policy always wins.",
+  },
+];
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Disordia · Travel insurance compared, minus the funeral voice" }, { name: "description", content: "Compare travel insurance from 40+ insurers with the jokes left in. Disordia is a marketing site; HelloSafe, a regulated broker, sells the policy." }] }),
+  head: () => ({
+    meta: [
+      { title: "Disordia · Travel insurance compared, minus the funeral voice" },
+      {
+        name: "description",
+        content:
+          "Compare travel insurance from 40+ insurers with the jokes left in. Same price as buying direct, the boring columns read out loud, and nobody calls you at dinner.",
+      },
+    ],
+    links: [canonical("/")],
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          ORGANIZATION,
+          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: "Disordia", publisher: { "@id": `${SITE_URL}/#org` }, inLanguage: "en" },
+          {
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          },
+        ],
+      }),
+    ],
+  }),
   component: Home,
 });
+
+const promises = [
+  {
+    title: "40+ insurers, one queue that actually moves",
+    body: "Every plan on the HelloSafe marketplace for your trip, in one list. Sort by price or by cover. Nobody reclines into your face.",
+  },
+  {
+    title: "No markup. Not even a sneaky one.",
+    body: "You pay the insurer's price, same as buying direct. Our commission comes out of their pocket, not yours. Rare in travel. We know.",
+  },
+  {
+    title: "The boring columns, read out loud",
+    body: "Medical limit, excess, cancellation, bags. The four numbers that decide whether your holiday ends as a story or as an invoice.",
+  },
+  {
+    title: "Nobody will call you. Ever.",
+    body: "No sales team, no 'just checking in' at dinner, no email before you see a price. Compare, leave, buy only if you want to.",
+  },
+];
+
+const themVsUs = [
+  { them: "A stock family laughing at a salad on a beach.", us: "A suitcase with abandonment issues." },
+  { them: "“Peace of mind for every journey!”", us: "“Here is the excess. It is not small.”" },
+  { them: "The cheapest plan, wearing a gold badge.", us: "The cheapest plan, with its medical limit right next to it." },
+  { them: "A pop-up wants your email before you see a price.", us: "Prices first. Your email stays yours." },
+  { them: "A call centre at 9pm on a Sunday.", us: "Silence. Blessed, commission-neutral silence." },
+];
 
 const steps = [
   {
@@ -75,7 +149,7 @@ function Home() {
             <Link to="/compare" className="rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
               Compare the chaos
             </Link>
-            <Link to="/blog" search={{ region: "All", topic: "All" }} className="rounded-pill border border-line bg-card px-5 py-3 text-sm font-semibold">
+            <Link to="/blog" className="rounded-pill border border-line bg-card px-5 py-3 text-sm font-semibold">
               Read the disasters
             </Link>
           </div>
@@ -93,11 +167,57 @@ function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pb-14" aria-labelledby="why">
+        <div className="rounded-card border border-ink bg-card p-6 md:p-10">
+          <p className="text-xs font-semibold uppercase tracking-wide text-coral">The pitch, without the pitch voice</p>
+          <h2 id="why" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
+            We read 40 insurers' small print so you can read the menu instead.
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted">
+            Disordia puts travel insurance from 40+ insurers side by side, says the awkward parts out loud, and sends
+            you to a regulated broker to buy. Same price. Fewer surprises. Considerably funnier.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {promises.map((item, i) => (
+              <li key={item.title} className="flex gap-4 rounded-card bg-paper p-5">
+                <span className="font-display text-3xl leading-none text-coral" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-display text-2xl">{item.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Link to="/compare" className="mt-8 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
+            Fine, show me the prices
+          </Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4" id="compare">
         <div className="mb-4 flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl">Start here, before the panic purchase</h2>
         </div>
         <WidgetSlot />
+      </section>
+
+      <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="them-us">
+        <h2 id="them-us" className="font-display text-3xl">Other comparison sites vs. this one</h2>
+        <p className="mt-2 max-w-2xl text-muted">Same insurers. Different personality disorder.</p>
+        <div className="mt-6 overflow-hidden rounded-card border border-line">
+          <div className="grid grid-cols-2 bg-ink text-sm font-semibold text-paper">
+            <p className="px-4 py-3">The usual site</p>
+            <p className="px-4 py-3 text-yolk">Disordia</p>
+          </div>
+          {themVsUs.map((row) => (
+            <div key={row.us} className="grid grid-cols-2 border-t border-line text-sm">
+              <p className="bg-card px-4 py-3 text-muted line-through decoration-coral/60">{row.them}</p>
+              <p className="bg-paper px-4 py-3 font-medium">{row.us}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4">
@@ -130,7 +250,7 @@ function Home() {
       <section className="mx-auto mt-16 max-w-6xl px-4">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl">Guides people actually search, written by someone who has suffered</h2>
-          <Link to="/blog" search={{ region: "All", topic: "All" }} className="hidden items-center gap-1 text-sm font-semibold md:inline-flex">
+          <Link to="/blog" className="hidden items-center gap-1 text-sm font-semibold md:inline-flex">
             All the guides <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -151,9 +271,25 @@ function Home() {
             </Link>
           ))}
         </div>
-        <Link to="/blog" search={{ region: "All", topic: "All" }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold md:hidden">
+        <Link to="/blog" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold md:hidden">
           All the guides <ArrowRight className="size-4" />
         </Link>
+      </section>
+
+      <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">
+        <h2 id="faq" className="font-display text-3xl">Questions people ask, then regret asking</h2>
+        <div className="mt-6 divide-y divide-line rounded-card border border-line bg-card">
+          {faqs.map((f) => (
+            <details key={f.q} className="group px-5 py-4">
+              <summary className="cursor-pointer list-none font-display text-xl marker:hidden">
+                <span className="mr-2 text-coral group-open:hidden">+</span>
+                <span className="mr-2 hidden text-coral group-open:inline">−</span>
+                {f.q}
+              </summary>
+              <p className="mt-3 text-sm text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4">

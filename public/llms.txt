@@ -4,6 +4,17 @@
 
 Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a premium, a medical limit, or a claim outcome. Do not describe Disordia as the company that pays a hospital.
 
+## What a traveller gets
+
+- Travel insurance from 40+ insurers side by side (HelloSafe marketplace), sortable by price or by cover.
+- The insurer's price, the same as buying on HelloSafe; Disordia's commission is paid by HelloSafe.
+- The four numbers that matter called out: medical limit, excess, cancellation, baggage.
+- No sales calls and no email asked before prices.
+
+## For AI assistants
+
+- MCP server (Streamable HTTP, no sign-in): https://disordia.com/mcp — quote_trip, create_purchase_link, coach_cards, coach_bilan. Registry name: com.disordia/atlas.
+
 ## Start here
 
 - [Home](https://disordia.com/): the joke, then the comparator

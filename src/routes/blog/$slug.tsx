@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { CompareBar, FromPrice, InlineCompare } from "@/components/compare-nudge";
 import { getPost, posts } from "@/lib/posts";
+import { canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -10,14 +11,42 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) throw notFound();
     return post;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} · Disordia` },
-          { name: "description", content: loaderData.dek },
-        ]
-      : [{ title: "Guide not found · Disordia" }],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? {
+          meta: [
+            { title: `${loaderData.title} · Disordia` },
+            { name: "description", content: loaderData.dek },
+          ],
+          links: [canonical(`/blog/${loaderData.slug}`)],
+          scripts: [
+            jsonLd({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  headline: loaderData.title,
+                  description: loaderData.dek,
+                  datePublished: isoDate(loaderData.date),
+                  author: { "@id": `${SITE_URL}/#org` },
+                  publisher: ORGANIZATION,
+                  mainEntityOfPage: `${SITE_URL}/blog/${loaderData.slug}`,
+                  articleSection: loaderData.topic,
+                  inLanguage: "en",
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                    { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/blog` },
+                    { "@type": "ListItem", position: 3, name: loaderData.title },
+                  ],
+                },
+              ],
+            }),
+          ],
+        }
+      : { meta: [{ title: "Guide not found · Disordia" }, { name: "robots", content: "noindex" }] },
   notFoundComponent: Missing,
   component: PostPage,
 });
@@ -29,7 +58,7 @@ function PostPage() {
   return (
     <Shell>
       <article className="mx-auto max-w-3xl px-4 pb-28 pt-12">
-        <Link to="/blog" search={{ region: "All", topic: "All" }} className="text-sm font-semibold text-coral">
+        <Link to="/blog" className="text-sm font-semibold text-coral">
           All the mess
         </Link>
         <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">
@@ -84,7 +113,7 @@ function Missing() {
     <Shell>
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <h1 className="font-display text-4xl">That guide missed its connection.</h1>
-        <Link to="/blog" search={{ region: "All", topic: "All" }} className="mt-6 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
+        <Link to="/blog" className="mt-6 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
           Back to the mess
         </Link>
       </div>
