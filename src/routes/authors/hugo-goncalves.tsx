@@ -32,15 +32,27 @@ function AuthorPage() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The human behind the sarcasm</p>
         <div className="mt-3 flex items-center gap-4">
-          <span
-            className="grid size-16 shrink-0 place-items-center rounded-full bg-ink font-display text-2xl text-paper"
-            aria-hidden="true"
-          >
-            HG
-          </span>
+          <picture className="shrink-0">
+            <source srcSet={AUTHOR.photoWebp} type="image/webp" />
+            <img
+              src={AUTHOR.photo}
+              alt={`Portrait of ${AUTHOR.name}`}
+              width={96}
+              height={128}
+              className="h-32 w-24 rounded-card object-cover"
+            />
+          </picture>
           <div>
             <h1 className="font-display text-4xl md:text-5xl">{AUTHOR.name}</h1>
             <p className="mt-1 text-muted">{AUTHOR.role}</p>
+            <a
+              href={AUTHOR.linkedin}
+              target="_blank"
+              rel="me noopener"
+              className="mt-2 inline-block text-sm font-semibold underline"
+            >
+              LinkedIn
+            </a>
           </div>
         </div>
         <div className="mt-8 space-y-4 text-base text-ink/90">
