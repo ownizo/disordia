@@ -16,6 +16,8 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
+import { Route as ApiLeadRouteImport } from './routes/api/lead'
+import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api/lead-unsubscribe'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
@@ -55,6 +57,16 @@ const ApiGeoRoute = ApiGeoRouteImport.update({
   path: '/api/geo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeadRoute = ApiLeadRouteImport.update({
+  id: '/api/lead',
+  path: '/api/lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLeadUnsubscribeRoute = ApiLeadUnsubscribeRouteImport.update({
+  id: '/api/lead-unsubscribe',
+  path: '/api/lead-unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -79,6 +91,8 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/lead': typeof ApiLeadRoute
+  '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
@@ -91,6 +105,8 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/lead': typeof ApiLeadRoute
+  '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
@@ -104,6 +120,8 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
+  '/api/lead': typeof ApiLeadRoute
+  '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
@@ -118,6 +136,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/api/geo'
+    | '/api/lead'
+    | '/api/lead-unsubscribe'
     | '/blog/$slug'
     | '/blog/'
     | '/api/hellosafe/webhook'
@@ -130,6 +150,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/api/geo'
+    | '/api/lead'
+    | '/api/lead-unsubscribe'
     | '/blog/$slug'
     | '/blog'
     | '/api/hellosafe/webhook'
@@ -142,6 +164,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/api/geo'
+    | '/api/lead'
+    | '/api/lead-unsubscribe'
     | '/blog/$slug'
     | '/blog/'
     | '/api/hellosafe/webhook'
@@ -155,6 +179,8 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ApiGeoRoute: typeof ApiGeoRoute
+  ApiLeadRoute: typeof ApiLeadRoute
+  ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
@@ -211,6 +237,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/lead': {
+      id: '/api/lead'
+      path: '/api/lead'
+      fullPath: '/api/lead'
+      preLoaderRoute: typeof ApiLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/lead-unsubscribe': {
+      id: '/api/lead-unsubscribe'
+      path: '/api/lead-unsubscribe'
+      fullPath: '/api/lead-unsubscribe'
+      preLoaderRoute: typeof ApiLeadUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -243,6 +283,8 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ApiGeoRoute: ApiGeoRoute,
+  ApiLeadRoute: ApiLeadRoute,
+  ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
