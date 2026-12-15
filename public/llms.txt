@@ -21,6 +21,8 @@ Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a 
 - [Compare](https://disordia.com/compare): the HelloSafe quote widget
 - [The mess](https://disordia.com/blog): satirical guides
 - [Who we are](https://disordia.com/about): who runs the site, and who does not
+- [How we compare](https://disordia.com/methodology): where offers come from, how they are sorted, how guides are reviewed
+- [Hugo Gonçalves](https://disordia.com/authors/hugo-goncalves): the editor who writes and checks the guides
 
 ## Backpackers, solo travellers and nomads
 

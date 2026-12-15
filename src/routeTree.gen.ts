@@ -13,11 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
 import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api/lead-unsubscribe'
+import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-goncalves'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
@@ -40,6 +42,11 @@ const CompareRoute = CompareRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -67,6 +74,11 @@ const ApiLeadUnsubscribeRoute = ApiLeadUnsubscribeRouteImport.update({
   path: '/api/lead-unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthorsHugoGoncalvesRoute = AuthorsHugoGoncalvesRouteImport.update({
+  id: '/authors/hugo-goncalves',
+  path: '/authors/hugo-goncalves',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -88,11 +100,13 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/compare': typeof CompareRoute
   '/mcp': typeof McpRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
@@ -102,11 +116,13 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/compare': typeof CompareRoute
   '/mcp': typeof McpRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
@@ -117,11 +133,13 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/compare': typeof CompareRoute
   '/mcp': typeof McpRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
@@ -133,11 +151,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/compare'
     | '/mcp'
+    | '/methodology'
     | '/privacy'
     | '/terms'
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/blog/'
     | '/api/hellosafe/webhook'
@@ -147,11 +167,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/compare'
     | '/mcp'
+    | '/methodology'
     | '/privacy'
     | '/terms'
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/blog'
     | '/api/hellosafe/webhook'
@@ -161,11 +183,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/compare'
     | '/mcp'
+    | '/methodology'
     | '/privacy'
     | '/terms'
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/blog/'
     | '/api/hellosafe/webhook'
@@ -176,11 +200,13 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CompareRoute: typeof CompareRoute
   McpRoute: typeof McpRoute
+  MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLeadRoute: typeof ApiLeadRoute
   ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
+  AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
@@ -214,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -251,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLeadUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/authors/hugo-goncalves': {
+      id: '/authors/hugo-goncalves'
+      path: '/authors/hugo-goncalves'
+      fullPath: '/authors/hugo-goncalves'
+      preLoaderRoute: typeof AuthorsHugoGoncalvesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -280,11 +320,13 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CompareRoute: CompareRoute,
   McpRoute: McpRoute,
+  MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiLeadRoute: ApiLeadRoute,
   ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,
+  AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
