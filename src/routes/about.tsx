@@ -49,7 +49,7 @@ function AboutPage() {
           </p>
           <p>
             Questions about a policy you already bought go to HelloSafe or the insurer. Questions about this
-            website go to <a href="mailto:hello@disordia.com" className="font-semibold underline">hello@disordia.com</a>.
+            website go to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>.
             Ownizo, Unipessoal Lda., NIPC 517169029, Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisboa, Portugal.
           </p>
         </div>
