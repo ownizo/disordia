@@ -14,7 +14,7 @@ export const ORGANIZATION = {
   description:
     "Travel insurance comparison for backpackers, solo travellers and digital nomads, with the jokes left in. Policies are sold by HELLO SAFE SAS, insurance broker, ORIAS 21008038.",
   parentOrganization: { "@type": "Organization", name: "Ownizo, Unipessoal Lda.", address: { "@type": "PostalAddress", addressCountry: "PT" } },
-  email: "hello@disordia.com",
+  email: "info@disordia.com",
 };
 
 const MONTHS: Record<string, string> = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };

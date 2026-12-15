@@ -96,7 +96,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <span className="font-semibold text-yolk">The boring bits</span>
             <Link to="/privacy" className="text-paper/80">Privacy</Link>
             <Link to="/terms" className="text-paper/80">Terms</Link>
-            <a href="mailto:hello@disordia.com" className="text-paper/80">hello@disordia.com</a>
+            <a href="mailto:info@disordia.com" className="text-paper/80">info@disordia.com</a>
           </div>
         </div>
         <p className="mx-auto max-w-6xl px-4 pb-8 text-xs text-paper/60">

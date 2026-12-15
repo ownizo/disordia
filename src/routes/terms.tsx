@@ -74,7 +74,7 @@ function TermsPage() {
           </p>
           <h2 className="pt-4 font-display text-2xl">Contact</h2>
           <p>
-            Ownizo, Unipessoal Lda. — for website matters only, write to hello@disordia.com. For a policy,
+            Ownizo, Unipessoal Lda. — for website matters only, write to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>. For a policy,
             start with the documents HelloSafe or the insurer sent you.
           </p>
         </div>

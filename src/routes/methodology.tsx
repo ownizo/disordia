@@ -96,7 +96,7 @@ function MethodologyPage() {
 
           <h2 className="pt-2 font-display text-2xl">Found a mistake?</h2>
           <p>
-            Write to <a href="mailto:hello@disordia.com" className="font-semibold underline">hello@disordia.com</a>. We
+            Write to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>. We
             fix facts quickly and change the review date when we do. Questions about a policy you bought go to
             HelloSafe or the insurer.
           </p>

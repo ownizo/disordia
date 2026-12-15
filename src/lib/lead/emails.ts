@@ -80,7 +80,7 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: "hello@disordia.com", subject, html }),
+      body: JSON.stringify({ from, to: [to], reply_to: "info@disordia.com", subject, html }),
     });
     if (!res.ok) console.warn("[lead] Resend replied", res.status, await res.text());
     return res.ok;
