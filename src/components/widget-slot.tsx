@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { visitorCountry } from "@/lib/geo-client";
 import { currentSessionId, currentVisitId, sendTrack } from "@/components/visit-tracker";
 import type { Intent } from "@/lib/intents";
@@ -22,6 +22,26 @@ function onHelloSafeMessage(event: MessageEvent) {
   const target = window as Window & { dataLayer?: Record<string, unknown>[] };
   target.dataLayer = target.dataLayer || [];
   target.dataLayer.push({ event: `hellosafe_${msg.name}`, ...(msg.data ?? {}) });
+
+  // Quote email box (LeadBox below): shown after a quote, hidden after a purchase.
+  window.dispatchEvent(new CustomEvent("disordia:widget", { detail: msg.name }));
+  if (msg.name === "sale_confirmed") {
+    try {
+      sessionStorage.setItem("dz-lead-bought", "1");
+      // An email was left earlier in this session: tell the server, so the 24-hour reminder is skipped.
+      const leadEmail = sessionStorage.getItem("dz-lead-email");
+      if (leadEmail) {
+        void fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: leadEmail, bought: true }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }
 
   // Comparator metrics for the Site visits module of the Adler & Rochefort backoffice.
   if (TRACKED_EVENTS.has(msg.name)) {
@@ -98,8 +118,113 @@ export function WidgetSlot({
   }, [intent, campaign]);
 
   return (
-    <div className={compact ? "" : "rounded-card border border-line bg-card p-3 shadow-sm md:p-4"}>
-      <div ref={hostRef} id="hellosafe-widget" data-embed="hellosafe" style={{ minHeight: 780 }} />
-    </div>
+    <>
+      <div className={compact ? "" : "rounded-card border border-line bg-card p-3 shadow-sm md:p-4"}>
+        <div ref={hostRef} id="hellosafe-widget" data-embed="hellosafe" style={{ minHeight: 780 }} />
+      </div>
+      <LeadBox />
+    </>
+  );
+}
+
+const storageGet = (key: string) => {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const storageSet = (key: string, value: string) => {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable */
+  }
+};
+
+/**
+ * After a quote, and only if the visitor has not paid: one email field. Sends the comparison link and the
+ * DISORDIA5 code (5% off HelloSafe's service fee) straight away, and one reminder 24 hours later. Nothing else.
+ */
+function LeadBox() {
+  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    const onWidget = (event: Event) => {
+      const name = (event as CustomEvent<string>).detail;
+      if (name === "sale_confirmed") return setVisible(false);
+      if (name !== "quote_viewed" && name !== "offer_clicked") return;
+      if (storageGet("dz-lead-bought") || storageGet("dz-lead-sent")) return;
+      setVisible(true);
+    };
+    window.addEventListener("disordia:widget", onWidget);
+    return () => window.removeEventListener("disordia:widget", onWidget);
+  }, []);
+
+  if (!visible) return null;
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    const value = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setState("error");
+    setState("sending");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: value, path: window.location.pathname, search: window.location.search }),
+      });
+      if (!res.ok) throw new Error("lead");
+      storageSet("dz-lead-sent", "1");
+      storageSet("dz-lead-email", value.toLowerCase());
+      setState("done");
+    } catch {
+      setState("error");
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="mt-4 rounded-card border border-line bg-card p-5">
+      <p className="font-display text-xl">Not ready to commit? Have 5% off for the trust issues</p>
+      <p className="mt-1 text-sm leading-relaxed opacity-80">
+        Leave your email and we&rsquo;ll send you this comparison and a code for 5% off HelloSafe&rsquo;s service fee.
+        One reminder tomorrow, then silence. No calls, no newsletter.
+      </p>
+      {state === "done" ? (
+        <p className="mt-4 text-sm font-semibold">Sent. Check your inbox for the link and your code.</p>
+      ) : (
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <label className="sr-only" htmlFor="lead-email">
+            Email address
+          </label>
+          <input
+            id="lead-email"
+            type="email"
+            required
+            autoComplete="email"
+            maxLength={120}
+            placeholder="name@email.com"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (state === "error") setState("idle");
+            }}
+            className="min-w-0 flex-1 rounded-full border border-line bg-transparent px-5 py-3 text-sm outline-none"
+          />
+          <button type="submit" disabled={state === "sending"} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper">
+            Email me my 5% code
+          </button>
+        </div>
+      )}
+      {state === "error" ? <p className="mt-3 text-sm font-semibold">Enter a valid email address.</p> : null}
+      <p className="mt-3 text-xs leading-relaxed opacity-60">
+        We use your address only to send this comparison and one reminder, then delete it after 30 days.{" "}
+        <a href="/privacy" className="underline">
+          Privacy policy
+        </a>
+      </p>
+    </form>
   );
 }

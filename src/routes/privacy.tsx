@@ -38,6 +38,14 @@ function PrivacyPage() {
             goes to HelloSafe under their terms, not into a Disordia database.
           </p>
           <p>
+            After you have seen a price, and only if you have not bought, you can leave your email address under
+            the comparison. We then send you two emails and no others: straight away, the link back to that
+            comparison and a HelloSafe promo code (5% off HelloSafe’s service fee); and 24 hours later, one
+            reminder, unless a purchase was seen in your browser. We store the address, the page and a link back
+            to it, and delete them after 30 days or as soon as you use the unsubscribe link in either email. No
+            newsletter, no marketing, no phone calls. Emails are sent through Resend.
+          </p>
+          <p>
             If you email us, we keep the thread long enough to answer and to handle any legal gripe. Don’t
             send medical records to a comedy website. Send those to the insurer.
           </p>
@@ -55,7 +63,7 @@ function PrivacyPage() {
           </p>
           <h2 className="pt-4 font-display text-2xl">How long, and your rights</h2>
           <p>
-            Analytics are kept in aggregated or short-lived form. Emails are kept while the conversation is
+            Analytics are kept in aggregated or short-lived form. A quote-reminder address is kept for 30 days at most. Emails are kept while the conversation is
             alive and for a limited period after, unless we need them longer to defend a claim. Depending on
             where you live, you may have rights to access, correct, delete, or restrict your personal data, and
             to complain to a supervisory authority. To exercise a right, contact us via the address in the terms.
