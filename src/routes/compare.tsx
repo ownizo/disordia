@@ -9,7 +9,7 @@ export const Route = createFileRoute("/compare")({
     ...(isIntent(search.intent) && search.intent !== "forTourism" ? { intent: search.intent } : {}),
     ...(typeof search.from === "string" && /^[a-z0-9-]{1,60}$/.test(search.from) ? { from: search.from } : {}),
   }),
-  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers. Medical limit, excess, gadgets, cancellation: what to check before you buy." }], links: [canonical("/compare")] }),
+  head: () => ({ meta: [{ title: "Compare travel insurance · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across HelloSafe's 40+ insurers. Medical limit, excess, gadgets, cancellation: what to check before you buy." }], links: [canonical("/compare")] }),
   component: ComparePage,
 });
 

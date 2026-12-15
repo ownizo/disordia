@@ -41,8 +41,16 @@ function AboutPage() {
             and a clause disagree, the clause wins, which is frankly rude and also the law.
           </p>
           <p>
+            The guides are written and checked by{" "}
+            <Link to="/authors/hugo-goncalves" className="font-semibold underline">Hugo Gonçalves</Link>, who spent
+            more than twenty years in tourism before moving into insurance. His role here is editorial. How offers
+            are sourced and sorted, and how guides are reviewed, is on our{" "}
+            <Link to="/methodology" className="font-semibold underline">methodology page</Link>.
+          </p>
+          <p>
             Questions about a policy you already bought go to HelloSafe or the insurer. Questions about this
-            website go to the contact on our <Link to="/terms" className="font-semibold">terms</Link>.
+            website go to <a href="mailto:hello@disordia.com" className="font-semibold underline">hello@disordia.com</a>.
+            Ownizo, Unipessoal Lda., NIPC 517169029, Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisboa, Portugal.
           </p>
         </div>
         <Link to="/compare" className="mt-8 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">

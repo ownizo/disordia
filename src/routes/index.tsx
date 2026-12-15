@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across 40+ insurers with the jokes left in. Same price as buying direct. Nobody calls you at dinner.",
+          "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across HelloSafe's 40+ insurers with the jokes left in. Same price as buying direct. Nobody calls you at dinner.",
       },
     ],
     links: [canonical("/")],
@@ -77,12 +77,12 @@ const tribes = [
 
 const promises = [
   {
-    title: "40+ insurers, one queue that actually moves",
+    title: "HelloSafe's 40+ insurers, one queue that actually moves",
     body: "Every plan on the HelloSafe marketplace for your trip, in one list. Sort by price or by cover. Nobody reclines into your face.",
   },
   {
     title: "No markup. Not even a sneaky one.",
-    body: "You pay the insurer's price, same as buying direct. Our commission comes out of their pocket, not yours. Rare in travel. We know.",
+    body: "You pay the insurer's price, same as buying from HelloSafe direct. HelloSafe may pay us a commission. Your price does not move. Rare in travel. We know.",
   },
   {
     title: "The boring columns, read out loud",
@@ -189,11 +189,11 @@ function Home() {
         <div className="rounded-card border border-ink bg-card p-6 md:p-10">
           <p className="text-xs font-semibold uppercase tracking-wide text-coral">The pitch, without the pitch voice</p>
           <h2 id="why" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
-            We read 40 insurers' small print so you can read the menu instead.
+            We read the small print out loud so you can read the menu instead.
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">
             Backpacking, solo, remote-working or just running away for a while: Disordia puts travel insurance from
-            40+ insurers side by side, says the awkward parts out loud, and sends you to a regulated broker to buy.
+            HelloSafe&rsquo;s 40+ insurers side by side, says the awkward parts out loud, and sends you to a regulated broker to buy.
             Same price. Fewer surprises. Considerably funnier.
           </p>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">

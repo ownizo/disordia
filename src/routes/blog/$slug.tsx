@@ -5,6 +5,7 @@ import { CompareBar, FromPrice, InlineCompare } from "@/components/compare-nudge
 import { getPost, relatedPosts } from "@/lib/posts";
 import { WidgetSlot } from "@/components/widget-slot";
 import { canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { AUTHOR, AUTHOR_PATH, PERSON } from "@/lib/author";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -29,7 +30,8 @@ export const Route = createFileRoute("/blog/$slug")({
                   headline: loaderData.title,
                   description: loaderData.dek,
                   datePublished: isoDate(loaderData.date),
-                  author: { "@id": `${SITE_URL}/#org` },
+                  dateModified: isoDate(loaderData.updated ?? loaderData.date),
+                  author: PERSON,
                   publisher: ORGANIZATION,
                   mainEntityOfPage: `${SITE_URL}/blog/${loaderData.slug}`,
                   articleSection: loaderData.topic,
@@ -63,10 +65,27 @@ function PostPage() {
           All the mess
         </Link>
         <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">
-          {post.region} · {post.topic} · {post.date} · {post.minutes} min
+          {post.region} · {post.topic} · {post.minutes} min
         </p>
         <h1 className="mt-2 font-display text-5xl">{post.title}</h1>
         <p className="mt-4 text-lg text-muted">{post.dek}</p>
+        <p className="mt-4 text-sm text-muted">
+          By{" "}
+          <Link to={AUTHOR_PATH} className="font-semibold text-ink underline">
+            {AUTHOR.name}
+          </Link>{" "}
+          · Published <time dateTime={isoDate(post.date)}>{post.date}</time>
+          {post.updated && post.updated !== post.date ? (
+            <>
+              {" "}
+              · Reviewed <time dateTime={isoDate(post.updated)}>{post.updated}</time>
+            </>
+          ) : null}{" "}
+          ·{" "}
+          <Link to="/methodology" className="underline">
+            How we write
+          </Link>
+        </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
           <FromPrice />
           <a href="#price" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">
@@ -87,8 +106,8 @@ function PostPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Done laughing? Compare the repair.</p>
           <h2 className="mt-2 font-display text-3xl md:text-4xl">{post.cta ?? "Price this trip before it prices you."}</h2>
           <p className="mt-2 max-w-2xl text-sm text-paper/80">
-            Put in where you live, where you are going, the dates and the ages. You see live prices from 40+ insurers
-            and buy, if you want, from HelloSafe. Same price as buying direct. This guide is satire, not a policy.
+            Put in where you live, where you are going, the dates and the ages. You see live prices from HelloSafe&rsquo;s panel of
+            40+ insurers and buy, if you want, from HelloSafe. Same price as buying direct. This guide is satire, not a policy.
           </p>
           <div className="mt-5 text-ink">
             <WidgetSlot intent={post.intent ?? "forTourism"} campaign={`blog-${post.slug}`} />

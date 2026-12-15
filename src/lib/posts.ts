@@ -10,7 +10,10 @@ export type Post = {
   region: Region;
   topic: Topic;
   minutes: number;
+  /** Publication date, "14 Dec 2026". */
   date: string;
+  /** Last editorial review, same format. Defaults to the publication date. */
+  updated?: string;
   paragraphs: string[];
   /** Trip type the comparison at the end of the guide opens on. Default: forTourism. */
   intent?: Intent;

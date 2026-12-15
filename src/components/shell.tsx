@@ -89,15 +89,19 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link to="/compare" className="text-paper/80">Compare</Link>
             <Link to="/blog" className="text-paper/80">The unhelpful guides</Link>
             <Link to="/about" className="text-paper/80">About the disorder</Link>
+            <Link to="/methodology" className="text-paper/80">How we compare</Link>
+            <Link to="/authors/hugo-goncalves" className="text-paper/80">Who writes this</Link>
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <span className="font-semibold text-yolk">The boring bits</span>
             <Link to="/privacy" className="text-paper/80">Privacy</Link>
             <Link to="/terms" className="text-paper/80">Terms</Link>
+            <a href="mailto:hello@disordia.com" className="text-paper/80">hello@disordia.com</a>
           </div>
         </div>
         <p className="mx-auto max-w-6xl px-4 pb-8 text-xs text-paper/60">
-          Operated by Ownizo, Unipessoal Lda. Comparison and purchase run on HelloSafe SAS, ORIAS no. 21008038.
+          Operated by Ownizo, Unipessoal Lda. (NIPC 517169029, Lisbon, Portugal). Disordia is a marketing site and
+          does not act as an insurance intermediary. Comparison and purchase run on HelloSafe SAS, ORIAS no. 21008038.
           You pay the insurer’s price. We may be paid a commission by HelloSafe. That does not buy a better
           place in the list.
         </p>
