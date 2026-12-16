@@ -28,7 +28,7 @@ function ExperiencePage() {
     if (!ready) return;
     const ctrl = new AbortController();
     setState("loading");
-    fetch(`/api/experiences/product/${encodeURIComponent(code)}?cur=${currency}`, { signal: ctrl.signal })
+    fetch(`/api/experiences/product/${encodeURIComponent(code)}?cur=${currency}&v=2`, { signal: ctrl.signal })
       .then(async (r) => {
         if (r.status === 404) return setState("missing");
         if (!r.ok) return setState("error");

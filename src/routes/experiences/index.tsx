@@ -305,7 +305,7 @@ function Results({
 
   useEffect(() => {
     if (!ready) return;
-    const p = new URLSearchParams({ cur: currency, page: String(page) });
+    const p = new URLSearchParams({ cur: currency, page: String(page), v: "2" });
     if (search.d) {
       p.set("d", String(search.d));
       if (search.sort) p.set("sort", search.sort);
