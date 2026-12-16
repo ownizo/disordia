@@ -22,7 +22,10 @@ import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api/lead-unsubs
 import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-goncalves'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
+import { Route as EsBlogIndexRouteImport } from './routes/es/blog/index'
+import { Route as EsBlogSlugRouteImport } from './routes/es/blog/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -89,9 +92,24 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/es/',
+  path: '/es/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHellosafeWebhookRoute = ApiHellosafeWebhookRouteImport.update({
   id: '/api/hellosafe/webhook',
   path: '/api/hellosafe/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsBlogIndexRoute = EsBlogIndexRouteImport.update({
+  id: '/es/blog/',
+  path: '/es/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsBlogSlugRoute = EsBlogSlugRouteImport.update({
+  id: '/es/blog/$slug',
+  path: '/es/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -109,7 +127,10 @@ export interface FileRoutesByFullPath {
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/es/': typeof EsIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
+  '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/es/blog/': typeof EsBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -125,7 +146,10 @@ export interface FileRoutesByTo {
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/es': typeof EsIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
+  '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/es/blog': typeof EsBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,7 +166,10 @@ export interface FileRoutesById {
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/es/': typeof EsIndexRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
+  '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/es/blog/': typeof EsBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,7 +187,10 @@ export interface FileRouteTypes {
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/blog/'
+    | '/es/'
     | '/api/hellosafe/webhook'
+    | '/es/blog/$slug'
+    | '/es/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -176,7 +206,10 @@ export interface FileRouteTypes {
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/blog'
+    | '/es'
     | '/api/hellosafe/webhook'
+    | '/es/blog/$slug'
+    | '/es/blog'
   id:
     | '__root__'
     | '/'
@@ -192,7 +225,10 @@ export interface FileRouteTypes {
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/blog/'
+    | '/es/'
     | '/api/hellosafe/webhook'
+    | '/es/blog/$slug'
+    | '/es/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -209,7 +245,10 @@ export interface RootRouteChildren {
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  EsIndexRoute: typeof EsIndexRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
+  EsBlogSlugRoute: typeof EsBlogSlugRoute
+  EsBlogIndexRoute: typeof EsBlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -305,11 +344,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/': {
+      id: '/es/'
+      path: '/es'
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/hellosafe/webhook': {
       id: '/api/hellosafe/webhook'
       path: '/api/hellosafe/webhook'
       fullPath: '/api/hellosafe/webhook'
       preLoaderRoute: typeof ApiHellosafeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/blog/': {
+      id: '/es/blog/'
+      path: '/es/blog'
+      fullPath: '/es/blog/'
+      preLoaderRoute: typeof EsBlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/blog/$slug': {
+      id: '/es/blog/$slug'
+      path: '/es/blog/$slug'
+      fullPath: '/es/blog/$slug'
+      preLoaderRoute: typeof EsBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -329,7 +389,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  EsIndexRoute: EsIndexRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
+  EsBlogSlugRoute: EsBlogSlugRoute,
+  EsBlogIndexRoute: EsBlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

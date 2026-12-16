@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SITE_URL, firstEmail, leadStore, newToken, notifyInternal, sendEmail, unsubscribeUrl, type Lead } from "@/lib/lead/emails";
+import { SITE_URL, firstEmail, leadLang, leadStore, newToken, notifyInternal, sendEmail, unsubscribeUrl, type Lead } from "@/lib/lead/emails";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const json = (b: unknown, status = 200) =>
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/api/lead")({
         };
         await store.setJSON(email, lead);
         if (!previous) {
-          const { subject, html } = firstEmail(back, unsubscribeUrl(email, lead.token));
+          const { subject, html } = firstEmail(back, unsubscribeUrl(email, lead.token), leadLang(path));
           await sendEmail(email, subject, html);
         }
         await notifyInternal(lead, !previous);

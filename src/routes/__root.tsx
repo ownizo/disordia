@@ -1,4 +1,5 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
+import { langFromPath } from "@/lib/i18n";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { VisitTracker } from "@/components/visit-tracker";
@@ -33,8 +34,14 @@ export const Route = createRootRoute({
       },
     ],
   }),
-  component: () => (
-    <html lang="en" suppressHydrationWarning>
+  component: RootDocument,
+});
+
+function RootDocument() {
+  // Spanish pages live under /es; everything else is English.
+  const lang = langFromPath(useRouterState({ select: (s) => s.location.pathname }));
+  return (
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -47,5 +54,5 @@ export const Route = createRootRoute({
         <Scripts />
       </body>
     </html>
-  ),
-});
+  );
+}

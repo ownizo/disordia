@@ -5,7 +5,7 @@ import { WidgetSlot } from "@/components/widget-slot";
 import { FromPrice } from "@/components/compare-nudge";
 import { posts } from "@/lib/posts";
 import { useFromAmount } from "@/lib/from-price";
-import { canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
 const faqs = [
   {
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
           "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across 40+ insurers, jokes left in. Nobody calls you at dinner.",
       },
     ],
-    links: [canonical("/")],
+    links: [canonical("/"), ...alternates("/", "/es")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -146,7 +146,7 @@ function Home() {
   const fromAmount = useFromAmount();
 
   return (
-    <Shell>
+    <Shell alternate="/es">
       <section className="mx-auto grid max-w-6xl items-end gap-8 px-4 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-7">
           <p className="inline-flex rounded-pill bg-yolk px-3 py-1 text-xs font-semibold uppercase tracking-wide text-yolk-ink">

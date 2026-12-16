@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { visitorCountry } from "@/lib/geo-client";
 import { currentSessionId, currentVisitId, sendTrack } from "@/components/visit-tracker";
 import type { Intent } from "@/lib/intents";
+import type { Lang } from "@/lib/i18n";
 
 // Trip type of the widget on this page, for the backoffice metrics.
 let activeIntent: Intent = "forTourism";
@@ -70,10 +71,13 @@ export function WidgetSlot({
   compact = false,
   intent = "forTourism",
   campaign = "site",
+  lang = "en",
 }: {
   compact?: boolean;
   intent?: Intent;
   campaign?: string;
+  /** Widget language (HelloSafe supports "es"). Country of residence still comes from the visitor's location. */
+  lang?: Lang;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
@@ -88,7 +92,7 @@ export function WidgetSlot({
       script.src = WIDGET_SRC;
       script.async = true;
       script.dataset.ref = REF;
-      script.dataset.lang = "en";
+      script.dataset.lang = lang;
       // Country of residence from the visitor's location; HelloSafe then shows its currency.
       // Unknown location: no prefill, the traveller picks the country in the wizard.
       if (residence) script.dataset.residence = residence;
@@ -115,14 +119,14 @@ export function WidgetSlot({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [intent, campaign]);
+  }, [intent, campaign, lang]);
 
   return (
     <>
       <div className={compact ? "" : "rounded-card border border-line bg-card p-3 shadow-sm md:p-4"}>
         <div ref={hostRef} id="hellosafe-widget" data-embed="hellosafe" style={{ minHeight: 780 }} />
       </div>
-      <LeadBox />
+      <LeadBox lang={lang} />
     </>
   );
 }
@@ -146,7 +150,33 @@ const storageSet = (key: string, value: string) => {
  * After a quote, and only if the visitor has not paid: one email field. Sends the comparison link and the
  * DISORDIA5 code (5% off HelloSafe's service fee) straight away, and one reminder 24 hours later. Nothing else.
  */
-function LeadBox() {
+const LEAD_TEXT = {
+  en: {
+    title: "Not ready to commit? Have 5% off for the trust issues",
+    body: "Leave your email and we\u2019ll send you this comparison and a code for 5% off HelloSafe\u2019s service fee. One reminder tomorrow, then silence. No calls, no newsletter.",
+    done: "Sent. Check your inbox for the link and your code.",
+    label: "Email address",
+    placeholder: "name@email.com",
+    button: "Email me my 5% code",
+    error: "Enter a valid email address.",
+    privacy: "We use your address only to send this comparison and one reminder, then delete it after 30 days.",
+    privacyLink: "Privacy policy",
+  },
+  es: {
+    title: "¿Aún no te decides? Toma un 5% de descuento para tus problemas de confianza",
+    body: "Déjanos tu email y te enviamos esta comparación y un código del 5% de descuento en la tarifa de servicio de HelloSafe. Un recordatorio mañana y luego silencio. Sin llamadas ni newsletter.",
+    done: "Enviado. Revisa tu bandeja de entrada: ahí tienes el enlace y tu código.",
+    label: "Correo electrónico",
+    placeholder: "nombre@email.com",
+    button: "Envíame mi código del 5%",
+    error: "Escribe un email válido.",
+    privacy: "Usamos tu dirección solo para enviarte esta comparación y un recordatorio, y la borramos a los 30 días.",
+    privacyLink: "Política de privacidad",
+  },
+} as const;
+
+function LeadBox({ lang = "en" }: { lang?: Lang }) {
+  const t = LEAD_TEXT[lang];
   const [visible, setVisible] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [email, setEmail] = useState("");
@@ -187,17 +217,14 @@ function LeadBox() {
 
   return (
     <form onSubmit={submit} className="mt-4 rounded-card border border-line bg-card p-5">
-      <p className="font-display text-xl">Not ready to commit? Have 5% off for the trust issues</p>
-      <p className="mt-1 text-sm leading-relaxed opacity-80">
-        Leave your email and we&rsquo;ll send you this comparison and a code for 5% off HelloSafe&rsquo;s service fee.
-        One reminder tomorrow, then silence. No calls, no newsletter.
-      </p>
+      <p className="font-display text-xl">{t.title}</p>
+      <p className="mt-1 text-sm leading-relaxed opacity-80">{t.body}</p>
       {state === "done" ? (
-        <p className="mt-4 text-sm font-semibold">Sent. Check your inbox for the link and your code.</p>
+        <p className="mt-4 text-sm font-semibold">{t.done}</p>
       ) : (
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <label className="sr-only" htmlFor="lead-email">
-            Email address
+            {t.label}
           </label>
           <input
             id="lead-email"
@@ -205,7 +232,7 @@ function LeadBox() {
             required
             autoComplete="email"
             maxLength={120}
-            placeholder="name@email.com"
+            placeholder={t.placeholder}
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -214,15 +241,15 @@ function LeadBox() {
             className="min-w-0 flex-1 rounded-full border border-line bg-transparent px-5 py-3 text-sm outline-none"
           />
           <button type="submit" disabled={state === "sending"} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper">
-            Email me my 5% code
+            {t.button}
           </button>
         </div>
       )}
-      {state === "error" ? <p className="mt-3 text-sm font-semibold">Enter a valid email address.</p> : null}
+      {state === "error" ? <p className="mt-3 text-sm font-semibold">{t.error}</p> : null}
       <p className="mt-3 text-xs leading-relaxed opacity-60">
-        We use your address only to send this comparison and one reminder, then delete it after 30 days.{" "}
+        {t.privacy}{" "}
         <a href="/privacy" className="underline">
-          Privacy policy
+          {t.privacyLink}
         </a>
       </p>
     </form>

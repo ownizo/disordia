@@ -1,7 +1,8 @@
 import type { Intent } from "@/lib/intents";
+import { posts2027 } from "@/lib/posts-2027";
 
 export type Region = "Asia" | "Americas" | "Europe" | "Africa" | "Oceania" | "Global";
-export type Topic = "Backpacking" | "Nomads" | "Adventure" | "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork";
+export type Topic = "Backpacking" | "Nomads" | "Adventure" | "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork" | "Events" | "Answers";
 
 export type Post = {
   slug: string;
@@ -19,6 +20,10 @@ export type Post = {
   intent?: Intent;
   /** Heading above that comparison, in the guide's own joke. */
   cta?: string;
+  /** Search-result title (about 60 characters) when SEO_TITLES has none. */
+  seoTitle?: string;
+  /** Meta description when SEO_DESCRIPTIONS has none. */
+  seoDescription?: string;
 };
 
 const raw: Array<Omit<Post, "minutes">> = [
@@ -1283,7 +1288,7 @@ function minutesFor(paragraphs: string[]): number {
   return Math.max(3, Math.round(words / 180));
 }
 
-export const posts: Post[] = raw.map((post) => ({
+export const posts: Post[] = [...posts2027, ...raw].map((post) => ({
   ...post,
   minutes: minutesFor(post.paragraphs),
 }));
@@ -1308,6 +1313,8 @@ export const topics: Array<Topic | "All"> = [
   "Medical",
   "Cancellation",
   "Paperwork",
+  "Events",
+  "Answers",
 ];
 
 /**

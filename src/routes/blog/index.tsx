@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { CompareBar, FromPrice } from "@/components/compare-nudge";
 import { filterPosts, posts, regions, topics } from "@/lib/posts";
-import { canonical, pageGraph, SITE_URL } from "@/lib/seo";
+import { alternates, canonical, pageGraph, SITE_URL } from "@/lib/seo";
+import { topicLabel } from "@/lib/i18n";
 
 type Search = { region?: string; topic?: string };
 
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/blog/")({
   }),
   head: ({ match }) => ({
     meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides for backpackers, solo travellers and digital nomads: gap years, working holidays, festivals, theft, hospitals and paperwork." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
-    links: [canonical("/blog")],
+    links: [canonical("/blog"), ...alternates("/blog", "/es/blog")],
     scripts: [
       pageGraph("CollectionPage", "/blog", "Travel insurance guides", "Satirical travel insurance guides for backpackers, solo travellers and digital nomads.", {
         mainEntity: {
@@ -36,7 +37,7 @@ function BlogIndex() {
   const list = filterPosts(region, topic);
 
   return (
-    <Shell>
+    <Shell alternate="/es/blog">
       <section className="mx-auto max-w-6xl px-4 pb-28 pt-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Field notes</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">How a holiday files paperwork.</h1>
@@ -79,7 +80,7 @@ function BlogIndex() {
                   : "rounded-pill border border-line bg-card px-3 py-2 text-sm"
               }
             >
-              {item}
+              {topicLabel(item, "en")}
             </Link>
           ))}
         </div>
@@ -89,7 +90,7 @@ function BlogIndex() {
             <article key={post.slug} className="flex flex-col rounded-card border border-line bg-card p-5">
               <Link to="/blog/$slug" params={{ slug: post.slug }} className="flex-1 hover:opacity-80">
                 <p className="text-xs font-semibold uppercase tracking-wide text-coral">
-                  {post.region} · {post.topic} · {post.date}
+                  {post.region} · {topicLabel(post.topic, "en")} · {post.date}
                 </p>
                 <h2 className="mt-2 font-display text-2xl">{post.title}</h2>
                 <p className="mt-2 text-sm text-muted">{post.dek}</p>

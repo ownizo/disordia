@@ -38,20 +38,48 @@ export const unsubscribeUrl = (email: string, token: string) =>
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-const FOOTER =
-  "Disordia does not sell insurance. Policies, payment and claims are handled by HelloSafe (ORIAS 21008038).";
+/** Language of the follow-up emails: the page where the email was left (/es/... is Spanish). */
+export type LeadLang = "en" | "es";
+export const leadLang = (path: string | undefined): LeadLang => (/^\/es(\/|$)/.test(path ?? "") ? "es" : "en");
 
-function layout(body: string, unsub: string): string {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px">${body}<p style="font-size:12px;color:#666;margin-top:24px">${esc(FOOTER)} <a href="${esc(unsub)}" style="color:#666">Unsubscribe</a></p></div>`;
+const FOOTER: Record<LeadLang, string> = {
+  en: "Disordia does not sell insurance. Policies, payment and claims are handled by HelloSafe (ORIAS 21008038).",
+  es: "Disordia no vende seguros. Las pólizas, el pago y los siniestros los gestiona HelloSafe (ORIAS 21008038).",
+};
+const UNSUB: Record<LeadLang, string> = { en: "Unsubscribe", es: "Darse de baja" };
+
+function layout(body: string, unsub: string, lang: LeadLang = "en"): string {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px">${body}<p style="font-size:12px;color:#666;margin-top:24px">${esc(FOOTER[lang])} <a href="${esc(unsub)}" style="color:#666">${UNSUB[lang]}</a></p></div>`;
 }
 
 const button = (href: string, label: string) =>
   `<p><a href="${esc(href)}" style="display:inline-block;background:#1a1a1a;color:#ffffff;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:999px">${esc(label)}</a></p>`;
 
-const codeBox = () =>
-  `<div style="background:#f3f0e8;border-radius:10px;padding:12px 16px;margin:16px 0"><div style="font-size:12px;color:#666">Your promo code</div><div style="font-family:monospace;font-size:22px;font-weight:bold;letter-spacing:1px">${LEAD_CODE}</div><div style="font-size:13px;color:#666">Enter it at checkout on HelloSafe for 5% off HelloSafe's service fee. The insurer's premium is not discounted (insurers don't do discounts, they do exclusions).</div></div>`;
+const CODE_TEXT: Record<LeadLang, { label: string; note: string }> = {
+  en: {
+    label: "Your promo code",
+    note: "Enter it at checkout on HelloSafe for 5% off HelloSafe's service fee. The insurer's premium is not discounted (insurers don't do discounts, they do exclusions).",
+  },
+  es: {
+    label: "Tu código promocional",
+    note: "Introdúcelo al pagar en HelloSafe para un 5% de descuento en la tarifa de servicio de HelloSafe. La prima de la aseguradora no tiene descuento (las aseguradoras no hacen descuentos, hacen exclusiones).",
+  },
+};
 
-export function firstEmail(back: string, unsub: string) {
+const codeBox = (lang: LeadLang = "en") =>
+  `<div style="background:#f3f0e8;border-radius:10px;padding:12px 16px;margin:16px 0"><div style="font-size:12px;color:#666">${esc(CODE_TEXT[lang].label)}</div><div style="font-family:monospace;font-size:22px;font-weight:bold;letter-spacing:1px">${LEAD_CODE}</div><div style="font-size:13px;color:#666">${esc(CODE_TEXT[lang].note)}</div></div>`;
+
+export function firstEmail(back: string, unsub: string, lang: LeadLang = "en") {
+  if (lang === "es") {
+    return {
+      subject: "Tu comparación de Disordia (y un código del 5%)",
+      html: layout(
+        `<p>Aquí tienes la comparación de seguros de viaje que estabas mirando. Te la guardamos calentita.</p>${button(back, "Volver a mi comparación")}${codeBox("es")}`,
+        unsub,
+        "es",
+      ),
+    };
+  }
   return {
     subject: "Your Disordia comparison (and a 5% code)",
     html: layout(
@@ -61,7 +89,17 @@ export function firstEmail(back: string, unsub: string) {
   };
 }
 
-export function reminderEmail(back: string, unsub: string) {
+export function reminderEmail(back: string, unsub: string, lang: LeadLang = "en") {
+  if (lang === "es") {
+    return {
+      subject: "¿Sigues viajando sin seguro en tu cabeza?",
+      html: layout(
+        `<p>Tu comparación sigue aquí, y también tu código ${LEAD_CODE} para un 5% de descuento en la tarifa de servicio de HelloSafe.</p>${button(back, "Seguir donde lo dejé")}<p style="font-size:13px;color:#666">Es el único recordatorio que te enviaremos. Los precios pueden cambiar, así que revisa el precio en la página antes de pagar.</p>`,
+        unsub,
+        "es",
+      ),
+    };
+  }
   return {
     subject: "Still travelling uninsured in your head?",
     html: layout(

@@ -3,6 +3,16 @@ export const SITE_URL = "https://disordia.com";
 
 export const canonical = (path: string) => ({ rel: "canonical", href: `${SITE_URL}${path === "/" ? "/" : path.replace(/\/$/, "")}` });
 
+/** hreflang links for a page that exists in English and/or Spanish (x-default = English). */
+export function alternates(enPath?: string, esPath?: string) {
+  const url = (p: string) => `${SITE_URL}${p === "/" ? "/" : p.replace(/\/$/, "")}`;
+  return [
+    ...(enPath ? [{ rel: "alternate", hrefLang: "en", href: url(enPath) }] : []),
+    ...(esPath ? [{ rel: "alternate", hrefLang: "es", href: url(esPath) }] : []),
+    ...(enPath && esPath ? [{ rel: "alternate", hrefLang: "x-default", href: url(enPath) }] : []),
+  ];
+}
+
 export const jsonLd = (data: unknown) => ({ type: "application/ld+json", children: JSON.stringify(data) });
 
 export const ORGANIZATION = {

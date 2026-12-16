@@ -1,6 +1,7 @@
 import {
   LEAD_REMINDER_HOURS,
   LEAD_RETENTION_DAYS,
+  leadLang,
   leadStore,
   reminderEmail,
   sendEmail,
@@ -29,7 +30,7 @@ export default async () => {
     if (now - created < LEAD_REMINDER_HOURS * 3_600_000) continue;
     // Mark first, so a retry or an overlapping run can never send a second reminder.
     await store.setJSON(key, { ...lead, reminderSentAt: new Date().toISOString() });
-    const { subject, html } = reminderEmail(lead.back, unsubscribeUrl(lead.email, lead.token));
+    const { subject, html } = reminderEmail(lead.back, unsubscribeUrl(lead.email, lead.token), leadLang(lead.path));
     if (await sendEmail(lead.email, subject, html)) sent++;
   }
   console.log(`[lead-reminders] reminders sent ${sent}, records deleted ${deleted}, checked ${blobs.length}`);

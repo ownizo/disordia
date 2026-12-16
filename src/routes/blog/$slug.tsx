@@ -4,7 +4,10 @@ import { Shell } from "@/components/shell";
 import { CompareBar, FromPrice, InlineCompare } from "@/components/compare-nudge";
 import { getPost, relatedPosts } from "@/lib/posts";
 import { WidgetSlot } from "@/components/widget-slot";
-import { canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { alternates, canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { esSlugByEn } from "@/lib/posts-es";
+import { RichText } from "@/components/rich-text";
+import { topicLabel } from "@/lib/i18n";
 import { AUTHOR, AUTHOR_PATH, PERSON } from "@/lib/author";
 import { pageTitle, SEO_DESCRIPTIONS, SEO_TITLES } from "@/lib/seo-titles";
 
@@ -18,11 +21,14 @@ export const Route = createFileRoute("/blog/$slug")({
     loaderData
       ? {
           meta: [
-            { title: pageTitle(SEO_TITLES[loaderData.slug] ?? loaderData.title) },
-            { name: "description", content: SEO_DESCRIPTIONS[loaderData.slug] ?? loaderData.dek },
+            { title: pageTitle(SEO_TITLES[loaderData.slug] ?? loaderData.seoTitle ?? loaderData.title) },
+            { name: "description", content: SEO_DESCRIPTIONS[loaderData.slug] ?? loaderData.seoDescription ?? loaderData.dek },
             { property: "og:type", content: "article" },
           ],
-          links: [canonical(`/blog/${loaderData.slug}`)],
+          links: [
+            canonical(`/blog/${loaderData.slug}`),
+            ...(esSlugByEn[loaderData.slug] ? alternates(`/blog/${loaderData.slug}`, `/es/blog/${esSlugByEn[loaderData.slug]}`) : []),
+          ],
           scripts: [
             jsonLd({
               "@context": "https://schema.org",
@@ -61,15 +67,16 @@ export const Route = createFileRoute("/blog/$slug")({
 function PostPage() {
   const post = Route.useLoaderData();
   const more = relatedPosts(post);
+  const esSlug = esSlugByEn[post.slug];
 
   return (
-    <Shell>
+    <Shell alternate={esSlug ? `/es/blog/${esSlug}` : undefined}>
       <article className="mx-auto max-w-3xl px-4 pb-12 pt-12">
         <Link to="/blog" className="text-sm font-semibold text-coral">
           All the mess
         </Link>
         <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">
-          {post.region} · {post.topic} · {post.minutes} min
+          {post.region} · {topicLabel(post.topic, "en")} · {post.minutes} min
         </p>
         <h1 className="mt-2 font-display text-5xl">{post.title}</h1>
         <p className="mt-4 text-lg text-muted">{post.dek}</p>
@@ -99,7 +106,9 @@ function PostPage() {
         <div className="mt-8 space-y-4 text-base leading-relaxed">
           {post.paragraphs.map((paragraph, index) => (
             <Fragment key={paragraph.slice(0, 32)}>
-              <p>{paragraph}</p>
+              <p>
+                <RichText text={paragraph} />
+              </p>
               {index === 1 ? <InlineCompare anchor="price" /> : null}
             </Fragment>
           ))}

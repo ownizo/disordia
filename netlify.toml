@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build && node scripts/publish-mcp-registry.mjs"
+  command = "node scripts/build-sitemap.mjs && npm run build && node scripts/publish-mcp-registry.mjs"
   publish = "dist"
 
 [build.environment]

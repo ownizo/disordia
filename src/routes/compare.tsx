@@ -25,7 +25,7 @@ const checks = [
 function ComparePage() {
   const { intent, from } = Route.useSearch();
   return (
-    <Shell>
+    <Shell alternate="/es">
       <section className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The comparison</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">Line them up. Then buy from someone who is allowed to sell.</h1>
