@@ -6,6 +6,7 @@ import { getPost, relatedPosts } from "@/lib/posts";
 import { WidgetSlot } from "@/components/widget-slot";
 import { canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 import { AUTHOR, AUTHOR_PATH, PERSON } from "@/lib/author";
+import { pageTitle, SEO_DESCRIPTIONS, SEO_TITLES } from "@/lib/seo-titles";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -17,8 +18,9 @@ export const Route = createFileRoute("/blog/$slug")({
     loaderData
       ? {
           meta: [
-            { title: `${loaderData.title} · Disordia` },
-            { name: "description", content: loaderData.dek },
+            { title: pageTitle(SEO_TITLES[loaderData.slug] ?? loaderData.title) },
+            { name: "description", content: SEO_DESCRIPTIONS[loaderData.slug] ?? loaderData.dek },
+            { property: "og:type", content: "article" },
           ],
           links: [canonical(`/blog/${loaderData.slug}`)],
           scripts: [
@@ -34,6 +36,8 @@ export const Route = createFileRoute("/blog/$slug")({
                   author: PERSON,
                   publisher: ORGANIZATION,
                   mainEntityOfPage: `${SITE_URL}/blog/${loaderData.slug}`,
+                  url: `${SITE_URL}/blog/${loaderData.slug}`,
+                  image: `${SITE_URL}/og.jpg`,
                   articleSection: loaderData.topic,
                   inLanguage: "en",
                 },

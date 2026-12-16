@@ -10,7 +10,7 @@ export const Route = createFileRoute("/authors/hugo-goncalves")({
       {
         name: "description",
         content:
-          "Hugo Gonçalves writes and checks Disordia's travel insurance guides: 20+ years in tourism, now in insurance. Disordia is a marketing site, not an insurance intermediary.",
+          "Hugo Gonçalves writes and checks Disordia's travel insurance guides: 20+ years in tourism, now in insurance. Disordia is a marketing site, not a broker.",
       },
     ],
     links: [canonical(AUTHOR_PATH)],

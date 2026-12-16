@@ -41,11 +41,11 @@ const faqs = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Travel insurance for backpackers, solo travellers & nomads · Disordia" },
+      { title: "Backpacker & Nomad Travel Insurance, Compared · Disordia" },
       {
         name: "description",
         content:
-          "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across HelloSafe's 40+ insurers with the jokes left in. Same price as buying direct. Nobody calls you at dinner.",
+          "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across 40+ insurers, jokes left in. Nobody calls you at dinner.",
       },
     ],
     links: [canonical("/")],

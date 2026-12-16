@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { CompareBar, FromPrice } from "@/components/compare-nudge";
-import { filterPosts, regions, topics } from "@/lib/posts";
-import { canonical } from "@/lib/seo";
+import { filterPosts, posts, regions, topics } from "@/lib/posts";
+import { canonical, pageGraph, SITE_URL } from "@/lib/seo";
 
 type Search = { region?: string; topic?: string };
 
@@ -15,6 +15,15 @@ export const Route = createFileRoute("/blog/")({
   head: ({ match }) => ({
     meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides for backpackers, solo travellers and digital nomads: gap years, working holidays, festivals, theft, hospitals and paperwork." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
     links: [canonical("/blog")],
+    scripts: [
+      pageGraph("CollectionPage", "/blog", "Travel insurance guides", "Satirical travel insurance guides for backpackers, solo travellers and digital nomads.", {
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: posts.length,
+          itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/blog/${p.slug}`, name: p.title })),
+        },
+      }),
+    ],
   }),
   component: BlogIndex,
 });
