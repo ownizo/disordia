@@ -33,17 +33,20 @@ export type ExperienceDetail = ExperienceCard & {
 
 export type DestinationHit = { id: string; name: string; path: string; type?: string };
 
-export const CURRENCIES = ["EUR", "USD", "GBP", "AUD", "CAD", "NZD", "CHF", "BRL", "MXN", "JPY"] as const;
+export const CURRENCIES = ["EUR", "USD", "GBP", "AUD", "CAD", "NZD", "CHF", "DKK", "NOK", "SEK", "BRL", "MXN", "JPY", "INR", "ZAR", "HKD", "TWD"] as const;
 
 const COUNTRY_CURRENCY: Record<string, string> = {
-  US: "USD", GB: "GBP", AU: "AUD", CA: "CAD", NZ: "NZD", CH: "CHF", BR: "BRL", MX: "MXN", JP: "JPY",
+  US: "USD", PR: "USD", EC: "USD", SV: "USD", PA: "USD", GB: "GBP", IE: "EUR", AU: "AUD", CA: "CAD", NZ: "NZD",
+  CH: "CHF", LI: "CHF", BR: "BRL", MX: "MXN", JP: "JPY", DK: "DKK", NO: "NOK", SE: "SEK", IN: "INR", ZA: "ZAR",
+  HK: "HKD", TW: "TWD",
 };
 
 const CUR_KEY = "dz-currency";
 
 /** Visitor currency: saved choice, else from geolocation, else EUR. */
-export function useCurrency(): [string, (c: string) => void] {
+export function useCurrency(): [string, (c: string) => void, boolean] {
   const [cur, setCur] = useState("EUR");
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     let saved: string | null = null;
     try {
@@ -53,9 +56,17 @@ export function useCurrency(): [string, (c: string) => void] {
     }
     if (saved && (CURRENCIES as readonly string[]).includes(saved)) {
       setCur(saved);
+      setReady(true);
       return;
     }
-    void visitorCountry().then((c) => c && COUNTRY_CURRENCY[c] && setCur(COUNTRY_CURRENCY[c]));
+    // Geolocation decides, but never keeps the page waiting more than 1.5 s.
+    const t = setTimeout(() => setReady(true), 1500);
+    void visitorCountry().then((c) => {
+      if (c && COUNTRY_CURRENCY[c]) setCur(COUNTRY_CURRENCY[c]);
+      clearTimeout(t);
+      setReady(true);
+    });
+    return () => clearTimeout(t);
   }, []);
   const set = (c: string) => {
     setCur(c);
@@ -65,7 +76,7 @@ export function useCurrency(): [string, (c: string) => void] {
       /* storage unavailable */
     }
   };
-  return [cur, set];
+  return [cur, set, ready];
 }
 
 export function money(amount: number | null, currency: string): string | null {
@@ -101,3 +112,24 @@ export const POPULAR = [
   { name: "Tokyo", emoji: "🍜" },
   { name: "Marrakech", emoji: "🐪" },
 ] as const;
+
+/* Card handoff: the list already has the price in the visitor's currency, so the detail page reuses it. */
+const CARD_KEY = "dz-exp-cards";
+export function rememberCard(card: ExperienceCard) {
+  try {
+    const all = JSON.parse(sessionStorage.getItem(CARD_KEY) ?? "{}") as Record<string, ExperienceCard>;
+    all[card.code] = card;
+    const keys = Object.keys(all);
+    if (keys.length > 60) delete all[keys[0]];
+    sessionStorage.setItem(CARD_KEY, JSON.stringify(all));
+  } catch {
+    /* storage unavailable */
+  }
+}
+export function rememberedCard(code: string): ExperienceCard | null {
+  try {
+    return (JSON.parse(sessionStorage.getItem(CARD_KEY) ?? "{}") as Record<string, ExperienceCard>)[code] ?? null;
+  } catch {
+    return null;
+  }
+}

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Clock, ExternalLink, Languages, MapPin, ShieldCheck, Star, X } from "lucide-react";
 import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
-import { money, useCurrency, type ExperienceDetail } from "@/lib/experiences";
+import { CURRENCIES, money, rememberedCard, useCurrency, type ExperienceDetail } from "@/lib/experiences";
 
 export const Route = createFileRoute("/experiences/$code")({
   head: ({ params }) => ({
@@ -19,12 +19,13 @@ export const Route = createFileRoute("/experiences/$code")({
 
 function ExperiencePage() {
   const { code } = Route.useParams();
-  const [currency] = useCurrency();
+  const [currency, setCurrency, ready] = useCurrency();
   const [p, setP] = useState<ExperienceDetail | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "missing" | "error">("loading");
   const [shot, setShot] = useState(0);
 
   useEffect(() => {
+    if (!ready) return;
     const ctrl = new AbortController();
     setState("loading");
     fetch(`/api/experiences/product/${encodeURIComponent(code)}?cur=${currency}`, { signal: ctrl.signal })
@@ -32,6 +33,13 @@ function ExperiencePage() {
         if (r.status === 404) return setState("missing");
         if (!r.ok) return setState("error");
         const d = (await r.json()) as { product: ExperienceDetail };
+        // Same price the visitor clicked on in the list, when we have it in this currency.
+        const card = rememberedCard(code);
+        if (card && card.currency === currency && card.price != null) {
+          d.product.price = card.price;
+          d.product.priceBefore = card.priceBefore;
+          d.product.currency = card.currency;
+        }
         setP(d.product);
         setShot(0);
         setState("ok");
@@ -41,7 +49,7 @@ function ExperiencePage() {
         if ((e as Error).name !== "AbortError") setState("error");
       });
     return () => ctrl.abort();
-  }, [code, currency]);
+  }, [code, currency, ready]);
 
   return (
     <Shell>
@@ -66,15 +74,16 @@ function ExperiencePage() {
             </Link>
           </div>
         ) : (
-          <Detail p={p} shot={shot} setShot={setShot} currency={currency} />
+          <Detail p={p} shot={shot} setShot={setShot} currency={currency} setCurrency={setCurrency} />
         )}
       </div>
     </Shell>
   );
 }
 
-function Detail({ p, shot, setShot, currency }: { p: ExperienceDetail; shot: number; setShot: (n: number) => void; currency: string }) {
+function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDetail; shot: number; setShot: (n: number) => void; currency: string; setCurrency: (c: string) => void }) {
   const price = money(p.price, p.currency || currency);
+  const before = p.priceBefore && p.price && p.priceBefore > p.price ? money(p.priceBefore, p.currency || currency) : null;
   const book = p.url ? (
     <a
       href={p.url}
@@ -192,11 +201,20 @@ function Detail({ p, shot, setShot, currency }: { p: ExperienceDetail; shot: num
           <div className="rounded-card border border-line bg-card p-5">
             {price ? (
               <p className="text-sm text-muted">
-                from <span className="font-display text-3xl text-ink">{price}</span> {p.perPerson ? "per person" : "per group"}
+                from {before ? <s className="mr-1">{before}</s> : null}
+                <span className="font-display text-3xl text-ink">{price}</span> {p.perPerson ? "per person" : "per group"}
               </p>
             ) : (
               <p className="text-sm text-muted">Pick a date on Viator to see the price.</p>
             )}
+            <label className="mt-2 flex items-center gap-2 text-xs text-muted">
+              Show prices in
+              <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="rounded-pill border border-line bg-paper px-2 py-1 text-ink">
+                {CURRENCIES.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
             {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
             <div className="mt-5">{book}</div>
             <p className="mt-3 text-xs text-muted">

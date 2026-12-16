@@ -8,6 +8,7 @@ import {
   FLAG_LABELS,
   POPULAR,
   money,
+  rememberCard,
   useCurrency,
   type DestinationHit,
   type ExperienceCard,
@@ -73,7 +74,7 @@ export const Route = createFileRoute("/experiences/")({
 function ExperiencesPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/experiences/" });
-  const [currency, setCurrency] = useCurrency();
+  const [currency, setCurrency, currencyReady] = useCurrency();
   const active = Boolean(search.d || search.q);
 
   const go = (patch: Partial<Search>, keepPage = false) =>
@@ -112,7 +113,7 @@ function ExperiencesPage() {
       </section>
 
       {active ? (
-        <Results search={search} currency={currency} setCurrency={setCurrency} go={go} />
+        <Results search={search} currency={currency} setCurrency={setCurrency} go={go} ready={currencyReady} />
       ) : (
         <Intro />
       )}
@@ -289,7 +290,9 @@ function Results({
   currency,
   setCurrency,
   go,
+  ready,
 }: {
+  ready: boolean;
   search: Search;
   currency: string;
   setCurrency: (c: string) => void;
@@ -301,6 +304,7 @@ function Results({
   const page = search.page ?? 1;
 
   useEffect(() => {
+    if (!ready) return;
     const p = new URLSearchParams({ cur: currency, page: String(page) });
     if (search.d) {
       p.set("d", String(search.d));
@@ -322,7 +326,7 @@ function Results({
         if ((e as Error).name !== "AbortError") setState("error");
       });
     return () => ctrl.abort();
-  }, [search.d, search.q, search.sort, search.flags, search.max, search.rating, page, currency]);
+  }, [search.d, search.q, search.sort, search.flags, search.max, search.rating, page, currency, ready]);
 
   useEffect(() => {
     if (page > 1) document.getElementById("results")?.scrollIntoView({ behavior: "smooth" });
@@ -521,6 +525,7 @@ export function Card({ item }: { item: ExperienceCard }) {
     <Link
       to="/experiences/$code"
       params={{ code: item.code }}
+      onClick={() => rememberCard(item)}
       className="group flex flex-col overflow-hidden rounded-card border border-line bg-card transition hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative aspect-[4/3] bg-line">

@@ -272,14 +272,44 @@ export type ExperienceDetail = ExperienceCard & {
 const itemText = (i: { otherDescription?: string; typeDescription?: string; description?: string }) =>
   stripTags(i.otherDescription || i.description || i.typeDescription || "");
 
-export async function productDetail(code: string, currency: string): Promise<ExperienceDetail> {
+/** Rate from one currency to another via Viator's /exchange-rates, cached 6 h. Null if unavailable. */
+const rateCache = new Map<string, { at: number; rate: number }>();
+async function exchangeRate(from: string, to: string): Promise<number | null> {
+  if (from === to) return 1;
+  const key = `${from}>${to}`;
+  const hit = rateCache.get(key);
+  if (hit && Date.now() - hit.at < 6 * 3600_000) return hit.rate;
+  try {
+    const data = await viator<{ rates?: { sourceCurrency: string; targetCurrency: string; rate: number }[] }>("/exchange-rates", {
+      method: "POST",
+      body: { sourceCurrencies: [from], targetCurrencies: [to] },
+    });
+    const rate = data.rates?.find((r) => r.sourceCurrency === from && r.targetCurrency === to)?.rate;
+    if (!rate || !Number.isFinite(rate)) return null;
+    rateCache.set(key, { at: Date.now(), rate });
+    return rate;
+  } catch {
+    return null;
+  }
+}
+
+export async function productDetail(code: string, wanted: string): Promise<ExperienceDetail> {
   const p = await viator<RawProduct>(`/products/${encodeURIComponent(code)}`);
-  // Detail has no price; take the "from" price from a targeted search when possible.
+  // Schedules give the "from" price in the supplier's currency; convert it to the visitor's.
   let price: { fromPrice?: number; fromPriceBeforeDiscount?: number } | undefined;
+  let currency = wanted;
   try {
     const sched = await viator<{ summary?: { fromPrice?: number }; currency?: string }>(`/availability/schedules/${encodeURIComponent(code)}`);
-    price = sched.summary;
-    if (sched.currency) currency = sched.currency;
+    const supplier = sched.currency ?? wanted;
+    const from = sched.summary?.fromPrice;
+    if (from != null) {
+      const rate = await exchangeRate(supplier, wanted);
+      if (rate != null) price = { fromPrice: Math.round(from * rate * 100) / 100 };
+      else {
+        price = { fromPrice: from };
+        currency = supplier;
+      }
+    }
   } catch {
     /* price stays unknown, the Viator page shows it */
   }
@@ -308,7 +338,7 @@ export async function productDetail(code: string, currency: string): Promise<Exp
   };
 }
 
-export const CURRENCIES = ["EUR", "USD", "GBP", "AUD", "CAD", "NZD", "CHF", "BRL", "MXN", "JPY"] as const;
+export const CURRENCIES = ["EUR", "USD", "GBP", "AUD", "CAD", "NZD", "CHF", "DKK", "NOK", "SEK", "BRL", "MXN", "JPY", "INR", "ZAR", "HKD", "TWD"] as const;
 export function safeCurrency(c: unknown): string {
   return typeof c === "string" && (CURRENCIES as readonly string[]).includes(c) ? c : "EUR";
 }
