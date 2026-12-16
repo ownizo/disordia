@@ -19,6 +19,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
 import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api/lead-unsubscribe'
+import { Route as ApiViatorSandboxTestsRouteImport } from './routes/api/viator-sandbox-tests'
 import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-goncalves'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
@@ -82,6 +83,11 @@ const ApiLeadRoute = ApiLeadRouteImport.update({
 const ApiLeadUnsubscribeRoute = ApiLeadUnsubscribeRouteImport.update({
   id: '/api/lead-unsubscribe',
   path: '/api/lead-unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiViatorSandboxTestsRoute = ApiViatorSandboxTestsRouteImport.update({
+  id: '/api/viator-sandbox-tests',
+  path: '/api/viator-sandbox-tests',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthorsHugoGoncalvesRoute = AuthorsHugoGoncalvesRouteImport.update({
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/experiences/$code'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/experiences/$code'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/experiences/$code'
@@ -329,6 +341,7 @@ export interface RootRouteChildren {
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLeadRoute: typeof ApiLeadRoute
   ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
+  ApiViatorSandboxTestsRoute: typeof ApiViatorSandboxTestsRoute
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ExperiencesCodeRoute: typeof ExperiencesCodeRoute
@@ -415,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/api/lead-unsubscribe'
       fullPath: '/api/lead-unsubscribe'
       preLoaderRoute: typeof ApiLeadUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/viator-sandbox-tests': {
+      id: '/api/viator-sandbox-tests'
+      path: '/api/viator-sandbox-tests'
+      fullPath: '/api/viator-sandbox-tests'
+      preLoaderRoute: typeof ApiViatorSandboxTestsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/authors/hugo-goncalves': {
@@ -529,6 +549,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGeoRoute: ApiGeoRoute,
   ApiLeadRoute: ApiLeadRoute,
   ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,
+  ApiViatorSandboxTestsRoute: ApiViatorSandboxTestsRoute,
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
   ExperiencesCodeRoute: ExperiencesCodeRoute,
