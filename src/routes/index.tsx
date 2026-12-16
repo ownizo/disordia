@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Luggage, Stethoscope, Ban, ArrowRight } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
+import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
 import { posts } from "@/lib/posts";
 import { useFromAmount } from "@/lib/from-price";
@@ -33,6 +34,10 @@ const faqs = [
     a: "Often not. Many trip policies cap each trip at 30 to 90 days and assume you are going home. Nomad and long-stay policies exist for open-ended travel. Compare them on trip length, renewals from abroad and cover in your home country.",
   },
   {
+    q: "Do you sell tours and activities too?",
+    a: "Sort of. Things to do on Disordia shows over 300,000 tours, tickets, day trips and airport transfers from Viator, a Tripadvisor company. You book and pay on Viator, which handles tickets, changes and refunds. We may earn a commission. Same deal as the insurance: your price does not change.",
+  },
+  {
     q: "Why all the jokes?",
     a: "Because reading a policy wording sober is a cry for help. The jokes are ours. The limits, excesses and exclusions are whatever the policy says, and the policy always wins.",
   },
@@ -41,11 +46,11 @@ const faqs = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Backpacker & Nomad Travel Insurance, Compared · Disordia" },
+      { title: "Backpacker Travel Insurance Compared + Things to Do · Disordia" },
       {
         name: "description",
         content:
-          "Travel insurance for backpackers, solo travellers, digital nomads and gap years, compared across 40+ insurers, jokes left in. Nobody calls you at dinner.",
+          "Compare travel insurance for backpackers, solo travellers and digital nomads across 40+ insurers, then book tours, tickets and airport transfers worldwide. Jokes left in.",
       },
     ],
     links: [canonical("/"), ...alternates("/", "/es")],
@@ -115,8 +120,8 @@ const steps = [
   },
   {
     n: "03",
-    title: "Buy from the broker, not from us",
-    body: "HelloSafe sells the policy. The insurer owns the contract. We get a commission and keep the jokes.",
+    title: "Buy from the broker, then book the fun",
+    body: "HelloSafe sells the policy, the insurer owns the contract. Viator sells the tours. We get a commission and keep the jokes.",
   },
 ];
 
@@ -153,12 +158,13 @@ function Home() {
             Not an insurer. Worse: honest.
           </p>
           <h1 className="mt-4 font-display text-5xl text-ink md:text-6xl">
-            Travel insurance for backpackers, nomads and other optimists.
+            Travel insurance and things to do, for backpackers, nomads and other optimists.
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
             For people with one backpack, too many tabs open and an itinerary that says “we'll see”. Disordia
-            lines up travel policies the way a mate would: loudly, slightly unfairly, and before you are barefoot
-            at security. We are a marketing platform. A regulated broker sells the cover.
+            lines up travel policies the way a mate would, loudly and before you are barefoot at security, then
+            finds you the tours, tickets and airport transfers to fill the days. We are a marketing platform:
+            a regulated broker sells the cover and Viator sells the fun.
           </p>
           <div className="mt-3 max-w-xl">
             <FromPrice />
@@ -166,6 +172,9 @@ function Home() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/compare" className="rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
               Compare the chaos
+            </Link>
+            <Link to="/experiences" className="rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
+              Find things to do
             </Link>
             <Link to="/blog" className="rounded-pill border border-line bg-card px-5 py-3 text-sm font-semibold">
               Read the disasters
@@ -181,6 +190,13 @@ function Home() {
               <li>Same price as buying from the broker.</li>
               <li>Commission never buys a prettier ranking.</li>
             </ul>
+            <Link to="/experiences" className="mt-5 flex items-center justify-between gap-3 border-t border-paper/15 pt-4 text-sm">
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-wide text-yolk">Plus the fun part</span>
+                300,000+ tours, tickets and transfers
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-yolk" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -194,7 +210,8 @@ function Home() {
           <p className="mt-4 max-w-2xl text-lg text-muted">
             Backpacking, solo, remote-working or just running away for a while: Disordia puts travel insurance from
             HelloSafe&rsquo;s 40+ insurers side by side, says the awkward parts out loud, and sends you to a regulated broker to buy.
-            Same price. Fewer surprises. Considerably funnier.
+            Then it helps you plan the bit you actually travel for: tours, tickets and transfers from Viator.
+            Same prices. Fewer surprises. Considerably funnier.
           </p>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {promises.map((item, i) => (
@@ -221,6 +238,8 @@ function Home() {
         </div>
         <WidgetSlot campaign="home" />
       </section>
+
+      <ExperiencesTeaser />
 
       <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="them-us">
         <h2 id="them-us" className="font-display text-3xl">Other comparison sites vs. this one</h2>
@@ -334,14 +353,19 @@ function Home() {
 
       <section className="mx-auto mt-16 max-w-6xl px-4">
         <div className="rounded-card bg-coral px-6 py-10 text-coral-ink md:px-10">
-          <h2 className="max-w-xl font-display text-4xl">Compare before the group chat becomes a claims form.</h2>
+          <h2 className="max-w-xl font-display text-4xl">Compare before the group chat becomes a claims form. Then go and have the fun.</h2>
           <p className="mt-3 max-w-lg text-sm text-coral-ink/90">
             Free, no obligation, and still not a promise that the airline will behave. The policy is issued by
-            the insurer. HelloSafe handles the checkout.
+            the insurer and HelloSafe handles the checkout. Tours, tickets and transfers are booked on Viator.
           </p>
-          <Link to="/compare" className="mt-6 inline-flex rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
-            Open the comparison
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/compare" className="inline-flex rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
+              Open the comparison
+            </Link>
+            <Link to="/experiences" className="inline-flex rounded-pill bg-paper px-5 py-3 text-sm font-semibold text-ink">
+              Find things to do
+            </Link>
+          </div>
         </div>
       </section>
     </Shell>

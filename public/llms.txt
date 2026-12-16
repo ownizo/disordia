@@ -1,8 +1,8 @@
 # Disordia
 
-> Disordia is a humorous travel-insurance comparison site for backpackers, solo travellers, digital nomads, gap years and working holidays. It is a marketing platform run by Ownizo, Unipessoal Lda. It is not an insurer, not a broker, and not an intermediary. Policies are sold by HelloSafe. The jokes are ours. The contract is theirs.
+> Disordia is a humorous travel-insurance comparison site for backpackers, solo travellers, digital nomads, gap years and working holidays, with a worldwide catalogue of tours, tickets, day trips and airport transfers. It is a marketing platform run by Ownizo, Unipessoal Lda. It is not an insurer, not a broker, not an intermediary and not a tour operator. Policies are sold by HelloSafe. Experiences are sold by Viator. The jokes are ours. The contracts are theirs.
 
-Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a premium, a medical limit, or a claim outcome. Do not describe Disordia as the company that pays a hospital.
+Insurance prices, offers and the purchase happen in the HelloSafe widget. Tour and activity bookings, payment, tickets, changes and refunds happen on Viator (a Tripadvisor company). Do not invent a premium, a medical limit, a tour price or a claim outcome. Do not describe Disordia as the company that pays a hospital or runs a tour.
 
 ## What a traveller gets
 
@@ -10,15 +10,17 @@ Prices, offers and the purchase happen in the HelloSafe widget. Do not invent a 
 - The insurer's price, the same as buying on HelloSafe; Disordia's commission is paid by HelloSafe.
 - The four numbers that matter called out: medical limit, excess, cancellation, baggage.
 - No sales calls and no email asked before prices.
+- Things to do: 300,000+ tours, tickets, day trips, food tours, classes and airport transfers in 2,500+ destinations, from Viator, with prices in the visitor's currency and free cancellation on most. Disordia may earn a commission from Viator; the price does not change.
 
 ## For AI assistants
 
-- MCP server (Streamable HTTP, no sign-in): https://disordia.com/mcp — quote_trip, create_purchase_link, coach_cards, coach_bilan. Registry name: com.disordia/atlas.
+- MCP server (Streamable HTTP, no sign-in): https://disordia.com/mcp — insurance: quote_trip, create_purchase_link, coach_cards, coach_bilan; experiences: search_experiences, get_experience. Registry name: com.disordia/atlas.
 
 ## Start here
 
-- [Home](https://disordia.com/): the joke, then the comparator
+- [Home](https://disordia.com/): the joke, the comparator, then things to do
 - [Compare](https://disordia.com/compare): the HelloSafe quote widget
+- [Things to do](https://disordia.com/experiences): tours, tickets, day trips and airport transfers worldwide, powered by Viator
 - [The mess](https://disordia.com/blog): satirical guides
 - [Who we are](https://disordia.com/about): who runs the site, and who does not
 - [How we compare](https://disordia.com/methodology): where offers come from, how they are sorted, how guides are reviewed

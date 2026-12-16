@@ -298,6 +298,7 @@ function Results({
   setCurrency: (c: string) => void;
   go: (patch: Partial<Search>, keepPage?: boolean) => void;
 }) {
+  const navigate = useNavigate({ from: "/experiences/" });
   const [data, setData] = useState<ResultData | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "error" | "off">("loading");
   const flags = search.flags ? search.flags.split(",") : [];
@@ -319,7 +320,14 @@ function Results({
       .then(async (r) => {
         if (r.status === 503) return setState("off");
         if (!r.ok) return setState("error");
-        setData((await r.json()) as ResultData);
+        const d = (await r.json()) as ResultData;
+        // "Lisbon" typed as text: jump straight to the Lisbon catalogue, which has the filters.
+        const exact = search.q ? d.destinations?.find((x) => x.name.toLowerCase() === search.q!.trim().toLowerCase()) : undefined;
+        if (exact) {
+          void navigate({ search: { d: Number(exact.id), dn: exact.path }, replace: true });
+          return;
+        }
+        setData(d);
         setState("ok");
       })
       .catch((e: unknown) => {

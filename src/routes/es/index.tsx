@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Ban, Luggage, Stethoscope } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
+import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
 import { postsEs } from "@/lib/posts-es";
 import { useFromAmount } from "@/lib/from-price";
@@ -30,6 +31,10 @@ const faqs = [
     a: "Al número de asistencia de tu póliza. A nosotros no. Somos excelentes en sarcasmo e inútiles en urgencias.",
   },
   {
+    q: "¿También vendéis tours y actividades?",
+    a: "Más o menos. En “Qué hacer” mostramos más de 300.000 tours, entradas, excursiones y traslados al aeropuerto de Viator, una empresa de Tripadvisor. Reservas y pagas en Viator, que gestiona las entradas, los cambios y los reembolsos. Podemos cobrar una comisión. Igual que con el seguro: tu precio no cambia.",
+  },
+  {
     q: "¿Por qué tantos chistes?",
     a: "Porque leer un condicionado sobrio es un grito de auxilio. Los chistes son nuestros. Los límites, franquicias y exclusiones son lo que diga la póliza, y la póliza siempre gana.",
   },
@@ -38,11 +43,11 @@ const faqs = [
 export const Route = createFileRoute("/es/")({
   head: () => ({
     meta: [
-      { title: "Seguro de viaje para mochileros y nómadas, comparado · Disordia" },
+      { title: "Seguro de viaje para mochileros comparado + qué hacer · Disordia" },
       {
         name: "description",
         content:
-          "Compara seguros de viaje para mochileros, viajeros solos, nómadas digitales y festivales entre más de 40 aseguradoras, con los chistes incluidos. Nadie te llamará a la hora de cenar.",
+          "Compara seguros de viaje para mochileros, viajeros solos y nómadas digitales entre más de 40 aseguradoras, y reserva tours, entradas y traslados en todo el mundo. Con los chistes incluidos.",
       },
     ],
     links: [canonical("/es"), ...alternates("/", "/es")],
@@ -98,12 +103,13 @@ function HomeEs() {
             No somos una aseguradora. Peor: somos sinceros.
           </p>
           <h1 className="mt-4 font-display text-5xl text-ink md:text-6xl">
-            Seguro de viaje para mochileros, nómadas y otros optimistas.
+            Seguro de viaje y planes para mochileros, nómadas y otros optimistas.
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
             Para gente con una mochila, demasiadas pestañas abiertas y un itinerario que dice “ya veremos”. Disordia pone
-            las pólizas en fila como lo haría un amigo: en voz alta, un poco injusto y antes de que acabes descalzo en el
-            control de seguridad. Somos una plataforma de marketing. La póliza la vende un corredor regulado.
+            las pólizas en fila como lo haría un amigo, en voz alta y antes de que acabes descalzo en el control de
+            seguridad, y luego te encuentra los tours, las entradas y los traslados para llenar los días. Somos una
+            plataforma de marketing: la póliza la vende un corredor regulado y la diversión, Viator.
           </p>
           <div className="mt-3 max-w-xl">
             <FromPrice lang="es" />
@@ -112,6 +118,9 @@ function HomeEs() {
             <a href="#comparar" className="rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
               Comparar el caos
             </a>
+            <Link to="/experiences" className="rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
+              Buscar qué hacer
+            </Link>
             <Link to="/es/blog" className="rounded-pill border border-line bg-card px-5 py-3 text-sm font-semibold">
               Leer los desastres
             </Link>
@@ -126,6 +135,13 @@ function HomeEs() {
               <li>Mismo precio que comprando al corredor.</li>
               <li>La comisión nunca compra un ranking más bonito.</li>
             </ul>
+            <Link to="/experiences" className="mt-5 flex items-center justify-between gap-3 border-t border-paper/15 pt-4 text-sm">
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-wide text-yolk">Y la parte divertida</span>
+                Más de 300.000 tours, entradas y traslados
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-yolk" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -134,6 +150,8 @@ function HomeEs() {
         <h2 className="mb-4 font-display text-3xl">Empieza aquí, antes de la compra de pánico</h2>
         <WidgetSlot lang="es" campaign="es-home" />
       </section>
+
+      <ExperiencesTeaser lang="es" />
 
       <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="why">
         <div className="rounded-card border border-ink bg-card p-6 md:p-10">
@@ -236,14 +254,19 @@ function HomeEs() {
 
       <section className="mx-auto mt-16 max-w-6xl px-4">
         <div className="rounded-card bg-coral px-6 py-10 text-coral-ink md:px-10">
-          <h2 className="max-w-xl font-display text-4xl">Compara antes de que el grupo de WhatsApp se convierta en un parte de siniestro.</h2>
+          <h2 className="max-w-xl font-display text-4xl">Compara antes de que el grupo de WhatsApp se convierta en un parte de siniestro. Y luego, a disfrutar.</h2>
           <p className="mt-3 max-w-lg text-sm text-coral-ink/90">
-            Gratis, sin compromiso y sin prometer que la aerolínea se porte bien. La póliza la emite la aseguradora.
-            HelloSafe gestiona el pago.
+            Gratis, sin compromiso y sin prometer que la aerolínea se porte bien. La póliza la emite la aseguradora y
+            HelloSafe gestiona el pago. Los tours, entradas y traslados se reservan en Viator.
           </p>
-          <a href="#comparar" className="mt-6 inline-flex rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
-            Abrir el comparador
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#comparar" className="inline-flex rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
+              Abrir el comparador
+            </a>
+            <Link to="/experiences" className="inline-flex rounded-pill bg-paper px-5 py-3 text-sm font-semibold text-ink">
+              Buscar qué hacer
+            </Link>
+          </div>
         </div>
       </section>
     </Shell>

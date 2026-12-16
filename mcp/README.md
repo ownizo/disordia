@@ -1,14 +1,14 @@
 # Disordia Atlas
 
-MCP for the HelloSafe Atlas API. Disordia does not sell the policy. HelloSafe does.
+MCP for the HelloSafe Atlas API and the Viator experiences catalogue. Disordia does not sell the policy (HelloSafe does) or the tours (Viator does).
 
 Registry name: `com.disordia/atlas`.
 
 ## Hosted (for any agent)
 
 `https://disordia.com/mcp` — Streamable HTTP, no sign-in, no keys needed.
-Tools: `quote_trip`, `create_purchase_link`, `coach_cards`, `coach_bilan`.
-Code: `src/routes/mcp.ts` and `src/lib/mcp/server.server.ts`. The Atlas keys stay in the Netlify environment.
+Tools: `quote_trip`, `create_purchase_link`, `coach_cards`, `coach_bilan` (insurance) and `search_experiences`, `get_experience` (tours, tickets, day trips and airport transfers from Viator).
+Code: `src/routes/mcp.ts` and `src/lib/mcp/server.server.ts`. The Atlas keys and `VIATOR_API_KEY` stay in the Netlify environment.
 
 ## Local (owner only)
 

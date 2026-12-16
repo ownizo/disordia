@@ -1,17 +1,18 @@
 import { atlas } from "@/lib/atlas/client.server";
+import { destinations, freeText, productDetail, safeCurrency, searchProducts, viatorConfigured, type SortKey } from "@/lib/viator.server";
 
 // Public, hosted MCP for disordia.com (Streamable HTTP, stateless, JSON responses).
 // The Atlas keys stay on Netlify. Only traveller-facing tools are exposed here:
 // key status and credited sales stay in the local stdio server (mcp/server.mjs).
 
-export const SERVER_INFO = { name: "disordia-atlas", title: "Disordia Atlas", version: "1.1.0" };
+export const SERVER_INFO = { name: "disordia-atlas", title: "Disordia Atlas", version: "1.2.0" };
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 // HelloSafe tracking link code. Only sent when ATLAS_LINK_CODE is set: an unknown code makes
 // HelloSafe answer LINK_NOT_FOUND, so a rejected code is retried without it.
 const LINK_CODE = process.env.ATLAS_LINK_CODE?.trim() || null;
 
 const INSTRUCTIONS =
-  "Disordia compares travel insurance from the HelloSafe catalogue. Disordia is a marketing site, not an insurer or broker: HelloSafe SAS (ORIAS 21008038) sells the policy. Use quote_trip to price a trip, then create_purchase_link only when the traveller wants to buy. Prices are HelloSafe's. Never promise cover; point to the policy wording at checkout.";
+  "Disordia compares travel insurance from the HelloSafe catalogue. Disordia is a marketing site, not an insurer or broker: HelloSafe SAS (ORIAS 21008038) sells the policy. Use quote_trip to price a trip, then create_purchase_link only when the traveller wants to buy. Prices are HelloSafe's. Never promise cover; point to the policy wording at checkout. For the trip itself, search_experiences finds tours, tickets, day trips and airport transfers (Viator catalogue, 300,000+ products) and get_experience gives one product's details and booking link. Viator sells and fulfils experiences; Disordia may earn a commission. When a traveller books an activity such as diving, trekking, skiing or quad biking, suggest checking that their travel insurance covers it.";
 
 const INTENTS = [
   "forTourism",
@@ -119,6 +120,40 @@ export const TOOLS = [
         market: { type: "string", enum: ["fr", "us", "ca", "sg", "my", "universal"] },
       },
       required: ["residence", "destinations"],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+  },
+  {
+    name: "search_experiences",
+    title: "Search tours and things to do",
+    description:
+      "Find tours, tickets, day trips, food tours, classes and airport transfers in a destination, from the Viator catalogue (300,000+ products). Read-only. Give a destination name (city, region or country) and optionally a keyword such as 'airport transfer' or 'cooking class'. Returns titles, ratings, duration, from-prices and Viator booking links.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        destination: { type: "string", description: "City, region or country, e.g. Lisbon, Bali, Peru" },
+        query: { type: "string", description: "Optional keyword, e.g. 'airport transfer', 'food tour', 'skip the line'" },
+        sort: { type: "string", enum: ["recommended", "rating", "price-asc", "price-desc", "duration-asc", "newest"] },
+        maxPrice: { type: "number", description: "Maximum from-price in the chosen currency" },
+        freeCancellationOnly: { type: "boolean" },
+        currency: { type: "string", description: "ISO 4217, default EUR (e.g. USD, GBP, AUD)" },
+        limit: { type: "number", minimum: 1, maximum: 20, description: "Results to return, default 8" },
+      },
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+  },
+  {
+    name: "get_experience",
+    title: "Experience details",
+    description:
+      "Details of one tour or activity from search_experiences: description, inclusions, meeting point, cancellation policy, from-price and the Viator booking link. Read-only; booking and payment happen on Viator.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        productCode: { type: "string", description: "productCode from search_experiences" },
+        currency: { type: "string", description: "ISO 4217, default EUR" },
+      },
+      required: ["productCode"],
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
@@ -250,7 +285,107 @@ function logFailure(tool: string, detail: Record<string, unknown>) {
   console.log(JSON.stringify({ event: "mcp_tool_failed", tool, ...detail }));
 }
 
+const EXP_NOTE =
+  "Show each experience's title, rating, duration and from-price as returned, with its bookingUrl as a clickable link. Booking, payment, tickets, changes and refunds happen on Viator (a Tripadvisor company), not Disordia. Prices are from-prices and can change by date. Browse more at https://disordia.com/experiences.";
+
+async function experienceTool(name: string, args: Args) {
+  if (!viatorConfigured()) return result({ error: "Experiences are not available right now. Send the traveller to https://disordia.com/experiences." }, true);
+  const currency = safeCurrency(typeof args.currency === "string" ? args.currency.trim().toUpperCase() : "EUR");
+
+  if (name === "get_experience") {
+    const code = typeof args.productCode === "string" ? args.productCode.trim() : "";
+    if (!/^[A-Za-z0-9_-]{2,40}$/.test(code)) return result({ error: "productCode from search_experiences is required" }, true);
+    const p = await productDetail(code, currency);
+    return result({
+      productCode: p.code,
+      title: p.title,
+      rating: p.rating,
+      reviews: p.reviews,
+      duration: p.duration,
+      fromPrice: p.price,
+      currency: p.currency,
+      perPerson: p.perPerson,
+      description: p.description.slice(0, 1200),
+      inclusions: p.inclusions,
+      exclusions: p.exclusions,
+      meetingPoint: p.meetingPoint ?? p.pickup,
+      cancellation: p.cancellation,
+      languages: p.languages,
+      bookingUrl: p.url,
+      pageUrl: `https://disordia.com/experiences/${encodeURIComponent(p.code)}`,
+      note: EXP_NOTE,
+    });
+  }
+
+  const limit = Math.min(20, Math.max(1, Math.round(Number(args.limit) || 8)));
+  const dest = typeof args.destination === "string" ? args.destination.trim().slice(0, 80) : "";
+  const query = typeof args.query === "string" ? args.query.trim().slice(0, 80) : "";
+  if (!dest && !query) return result({ error: "Give a destination, a query, or both" }, true);
+
+  let destinationMatch: { id: string; name: string; path: string } | null = null;
+  if (dest) {
+    const norm = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const q = norm(dest);
+    const RANK: Record<string, number> = { CITY: 0, TOWN: 1, ISLAND: 2, REGION: 3, NATIONAL_PARK: 4, STATE: 5, PROVINCE: 5, COUNTRY: 6 };
+    const list = await destinations();
+    destinationMatch =
+      list
+        .filter((d) => norm(d.name) === q || norm(d.path) === q)
+        .sort((a, b) => (RANK[a.type] ?? 4) - (RANK[b.type] ?? 4))[0] ??
+      list.filter((d) => norm(d.name).startsWith(q)).sort((a, b) => (RANK[a.type] ?? 4) - (RANK[b.type] ?? 4) || a.name.length - b.name.length)[0] ??
+      null;
+  }
+
+  const shape = (items: Awaited<ReturnType<typeof searchProducts>>["items"]) =>
+    items.slice(0, limit).map((i) => ({
+      productCode: i.code,
+      title: i.title,
+      rating: i.rating,
+      reviews: i.reviews,
+      duration: i.duration,
+      fromPrice: i.price,
+      currency: i.currency,
+      freeCancellation: i.flags.includes("FREE_CANCELLATION"),
+      bookingUrl: i.url,
+    }));
+
+  // Destination without keyword: filtered catalogue. Otherwise free text ("airport transfer Lisbon").
+  if (destinationMatch && !query) {
+    const sort = (typeof args.sort === "string" && ["recommended", "rating", "price-asc", "price-desc", "duration-asc", "newest"].includes(args.sort) ? args.sort : "recommended") as SortKey;
+    const res = await searchProducts({
+      destination: destinationMatch.id,
+      sort,
+      flags: args.freeCancellationOnly === true ? ["FREE_CANCELLATION"] : [],
+      maxPrice: Number.isFinite(Number(args.maxPrice)) && Number(args.maxPrice) > 0 ? Number(args.maxPrice) : undefined,
+      page: 1,
+      perPage: Math.max(limit, 10),
+      currency,
+    });
+    return result({
+      destination: destinationMatch.path,
+      totalAvailable: res.total,
+      experiences: shape(res.items),
+      browseUrl: `https://disordia.com/experiences?d=${destinationMatch.id}&dn=${encodeURIComponent(destinationMatch.path)}`,
+      note: EXP_NOTE,
+    });
+  }
+
+  const term = [query, destinationMatch?.name ?? dest].filter(Boolean).join(" ");
+  const res = await freeText(term, currency, 1, Math.max(limit, 10));
+  let items = res.items;
+  if (args.freeCancellationOnly === true) items = items.filter((i) => i.flags.includes("FREE_CANCELLATION"));
+  if (Number(args.maxPrice) > 0) items = items.filter((i) => i.price == null || i.price <= Number(args.maxPrice));
+  return result({
+    search: term,
+    totalAvailable: res.total,
+    experiences: shape(items),
+    browseUrl: `https://disordia.com/experiences?q=${encodeURIComponent(term)}`,
+    note: EXP_NOTE,
+  });
+}
+
 async function callTool(name: string, args: Args) {
+  if (name === "search_experiences" || name === "get_experience") return experienceTool(name, args);
   if (name === "quote_trip") {
     if (!isObj(args.trip)) return result({ error: "trip is required" }, true);
     const trip = normaliseTrip(args.trip);
@@ -389,6 +524,9 @@ export async function handleRpc(msg: RpcRequest): Promise<RpcResponse | null> {
           state: trip?.stateResidence ?? null,
           destinations: trip?.arrivalCountries ?? args.destinations ?? null,
         });
+        if (name === "search_experiences" || name === "get_experience") {
+          return ok(msg.id, result({ error: "The Viator catalogue did not answer. Try again in a moment, or browse https://disordia.com/experiences." }, true));
+        }
         return ok(
           msg.id,
           result(

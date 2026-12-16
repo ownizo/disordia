@@ -1,0 +1,74 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Bus, Compass, Ticket, Utensils } from "lucide-react";
+import type { Lang } from "@/lib/i18n";
+
+const T = {
+  en: {
+    kicker: "Product two: the fun part",
+    title: "Insured? Good. Now fill the days.",
+    body: "Over 300,000 tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Free cancellation on most of them, prices in your currency, booking and refunds handled by Viator.",
+    cta: "Find things to do",
+    cats: [
+      { icon: Bus, t: "Airport transfers", b: "A driver holding your name beats 4% battery at 2am.", q: "airport transfer" },
+      { icon: Utensils, t: "Food tours", b: "Eat like a local, minus the 48-hour consequences.", q: "food tour" },
+      { icon: Compass, t: "Day trips", b: "The famous thing two hours away, without the bus poetry.", q: "day trip" },
+      { icon: Ticket, t: "Skip-the-line tickets", b: "Queues build character. You have enough.", q: "skip the line tickets" },
+    ],
+    places: "Popular right now:",
+  },
+  es: {
+    kicker: "Producto dos: la parte divertida",
+    title: "¿Asegurado? Bien. Ahora llena los días.",
+    body: "Más de 300.000 tours, entradas, excursiones, rutas gastronómicas y traslados al aeropuerto en más de 2.500 destinos, con Viator. Cancelación gratuita en la mayoría, precios en tu moneda, y la reserva y los reembolsos los gestiona Viator.",
+    cta: "Buscar qué hacer",
+    cats: [
+      { icon: Bus, t: "Traslados al aeropuerto", b: "Un conductor con tu nombre gana a un 4% de batería a las 2 de la mañana.", q: "airport transfer" },
+      { icon: Utensils, t: "Tours gastronómicos", b: "Come como un local, sin las consecuencias de 48 horas.", q: "food tour" },
+      { icon: Compass, t: "Excursiones de un día", b: "Lo famoso a dos horas, sin descifrar horarios de autobús.", q: "day trip" },
+      { icon: Ticket, t: "Entradas sin colas", b: "Las colas forjan el carácter. Ya tienes bastante.", q: "skip the line tickets" },
+    ],
+    places: "Lo más buscado:",
+  },
+} as const;
+
+const PLACES = ["Lisbon", "Barcelona", "Bangkok", "Bali", "Mexico City", "Cusco", "Tokyo", "Marrakech"];
+
+export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
+  const t = T[lang];
+  return (
+    <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="experiences">
+      <div className="rounded-card bg-ink p-6 text-paper md:p-10">
+        <p className="text-xs font-semibold uppercase tracking-wide text-yolk">{t.kicker}</p>
+        <h2 id="experiences" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
+          {t.title}
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg text-paper/80">{t.body}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.cats.map((c) => (
+            <Link
+              key={c.q}
+              to="/experiences"
+              search={{ q: c.q }}
+              className="group rounded-card border border-paper/15 bg-paper/5 p-5 transition hover:border-yolk"
+            >
+              <c.icon className="size-6 text-yolk" aria-hidden="true" />
+              <h3 className="mt-3 font-display text-2xl">{c.t}</h3>
+              <p className="mt-2 text-sm text-paper/70">{c.b}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-paper/60">{t.places}</span>
+          {PLACES.map((p) => (
+            <Link key={p} to="/experiences" search={{ q: p }} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
+              {p}
+            </Link>
+          ))}
+        </div>
+        <Link to="/experiences" className="mt-8 inline-flex items-center gap-2 rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">
+          {t.cta} <ArrowRight className="size-4" />
+        </Link>
+      </div>
+    </section>
+  );
+}
