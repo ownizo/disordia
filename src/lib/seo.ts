@@ -23,3 +23,30 @@ export function isoDate(d: string): string | undefined {
   const m = d.match(/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/);
   return m && MONTHS[m[2]] ? `${m[3]}-${MONTHS[m[2]]}-${m[1].padStart(2, "0")}` : undefined;
 }
+
+/** Home > page breadcrumb plus the page itself, for the simple top-level pages. */
+export function pageGraph(type: string, path: string, name: string, description: string, extra: Record<string, unknown> = {}) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${SITE_URL}${path}#page`,
+        url: `${SITE_URL}${path}`,
+        name,
+        description,
+        inLanguage: "en",
+        isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: "Disordia" },
+        publisher: { "@id": `${SITE_URL}/#org` },
+        ...extra,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
+        ],
+      },
+    ],
+  });
+}

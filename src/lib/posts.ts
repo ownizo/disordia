@@ -1310,13 +1310,18 @@ export const topics: Array<Topic | "All"> = [
   "Paperwork",
 ];
 
-/** Guides to read next: same topic first, then same region, then the newest. */
+/**
+ * Guides to read next: same topic first, then same region. Ties go to the guides that
+ * follow this one in the list (wrapping round), so every guide gets links from its
+ * neighbours instead of all of them pointing at the first few.
+ */
 export function relatedPosts(post: Post, n = 3): Post[] {
-  const others = posts.filter((p) => p.slug !== post.slug);
+  const self = posts.findIndex((p) => p.slug === post.slug);
   const score = (p: Post) => (p.topic === post.topic ? 2 : 0) + (p.region === post.region ? 1 : 0);
-  return others
-    .map((p, i) => ({ p, s: score(p), i }))
-    .sort((a, b) => b.s - a.s || a.i - b.i)
+  return posts
+    .map((p, i) => ({ p, s: score(p), d: (i - self + posts.length) % posts.length }))
+    .filter((x) => x.d !== 0)
+    .sort((a, b) => b.s - a.s || a.d - b.d)
     .slice(0, n)
     .map((x) => x.p);
 }

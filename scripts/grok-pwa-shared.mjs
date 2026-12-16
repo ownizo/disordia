@@ -344,6 +344,9 @@ export function grokOgHeadTags({
   appName = DEFAULT_APP_NAME,
   site = {},
   documentTitle = "",
+  documentDescription = "",
+  documentUrl = "",
+  documentType = "",
   cwd = process.cwd(),
 } = {}) {
   const title = resolveOgTitle(site, appName, host, documentTitle);
@@ -352,12 +355,19 @@ export function grokOgHeadTags({
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
   ];
-  const description = String(site.description ?? "").trim();
+  // Per-page share text: the page's own meta description wins over the site-wide one.
+  const description = String(documentDescription || site.description || "").trim();
   if (description) {
     tags.push(`<meta property="og:description" content="${escapeHtml(description)}">`);
+    tags.push(`<meta name="twitter:description" content="${escapeHtml(description)}">`);
   }
+  tags.push(`<meta name="twitter:title" content="${escapeHtml(title)}">`);
+  if (site.name) tags.push(`<meta property="og:site_name" content="${escapeHtml(site.name)}">`);
+  if (documentUrl) tags.push(`<meta property="og:url" content="${escapeHtml(documentUrl)}">`);
   if (String(site.type ?? "").toLowerCase() === "x:game") {
     tags.push(`<meta property="og:type" content="x:game">`);
+  } else {
+    tags.push(`<meta property="og:type" content="${escapeHtml(documentType || "website")}">`);
   }
   if (publicHost) {
     const asset = resolveOgCardAsset(site, cwd);
@@ -370,6 +380,7 @@ export function grokOgHeadTags({
     tags.push(`<meta property="og:image" content="${escapeHtml(image)}">`);
     tags.push(`<meta property="og:image:width" content="1200">`);
     tags.push(`<meta property="og:image:height" content="630">`);
+    tags.push(`<meta name="twitter:image" content="${escapeHtml(image)}">`);
     const banner = String(site.banner ?? "").trim();
     if (banner) {
       const bannerUrl = `https://${publicHost}${banner.startsWith("/") ? banner : `/${banner}`}`;
@@ -435,6 +446,21 @@ export function normalizeHeadContext(ctx = {}) {
   };
 }
 
+/** Value of `want` on the first <tag> whose `key` attribute equals `value` (either quote style). */
+export function headTagAttr(html, tag, key, value, want) {
+  const tags = String(html).match(new RegExp(`<${tag}\\b[^>]*>`, "gi")) ?? [];
+  const attr = (t, name) => {
+    const m = t.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
+    return m ? (m[1] ?? m[2]) : undefined;
+  };
+  for (const t of tags) {
+    if (String(attr(t, key) ?? "").toLowerCase() === value) {
+      return unescapeHtml(String(attr(t, want) ?? "").replaceAll("&#x27;", "'").replaceAll("&#039;", "'")).trim();
+    }
+  }
+  return "";
+}
+
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
   const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
@@ -445,6 +471,9 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
+  const documentDescription = headTagAttr(html, "meta", "name", "description", "content");
+  const documentUrl = headTagAttr(html, "link", "rel", "canonical", "href");
+  const documentType = headTagAttr(html, "meta", "property", "og:type", "content");
   let next = stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
@@ -458,7 +487,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
 
   next = insertAfterHeadOpen(
     next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    grokOgHeadTags({ host, appName, site, documentTitle, documentDescription, documentUrl, documentType, cwd }).join(""),
   );
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {

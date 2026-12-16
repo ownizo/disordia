@@ -16,10 +16,12 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-paper text-ink">
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Disordia">
+          <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
             <img
               src="/disordia-logo.svg"
-              alt=""
+              alt="Disordia, travel insurance compared"
+              width={168}
+              height={53}
               className="h-auto w-[8.75rem] max-w-[46vw] sm:w-[10.5rem]"
             />
           </Link>
@@ -77,7 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-line bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <img src="/disordia-logo.svg" alt="Disordia" className="h-auto w-40 invert" />
+            <img src="/disordia-logo.svg" alt="Disordia" width={160} height={50} loading="lazy" className="h-auto w-40 invert" />
             <p className="mt-3 max-w-md text-sm text-paper/80">
               A marketing and information platform for travel insurance. We are not an insurer and not
               your claims department. Policies are sold by HelloSafe, a regulated broker. The jokes are ours.
