@@ -16,7 +16,10 @@ const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const iso = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: string }) {
-  const bands = p.ageBands.length ? p.ageBands : [{ band: "ADULT", startAge: null, endAge: null, min: 1, max: 15 }];
+  const ORDER = ["ADULT", "TRAVELER", "SENIOR", "YOUTH", "CHILD", "INFANT"];
+  const bands = (p.ageBands.length ? [...p.ageBands] : [{ band: "ADULT", startAge: null, endAge: null, min: 1, max: 15 }]).sort(
+    (x, y) => ORDER.indexOf(x.band) - ORDER.indexOf(y.band),
+  );
   const [dates, setDates] = useState<Set<string> | null>(null);
   const [date, setDate] = useState<string | null>(null);
   const [pax, setPax] = useState<Record<string, number>>(() =>
