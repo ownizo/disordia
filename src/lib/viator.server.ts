@@ -1,0 +1,314 @@
+// Viator Partner API v2 (affiliate). Server-only: the key never reaches the browser.
+// Env (Netlify, scope Functions): VIATOR_API_KEY, optional VIATOR_API_BASE_URL.
+import { env } from "@/lib/env.server";
+
+const DEFAULT_BASE = "https://api.viator.com/partner";
+
+export class ViatorError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+  }
+}
+
+export function viatorConfigured(): boolean {
+  return Boolean(env("VIATOR_API_KEY"));
+}
+
+export async function viator<T>(
+  path: string,
+  init: { method?: "GET" | "POST"; body?: unknown; lang?: string } = {},
+): Promise<T> {
+  const key = env("VIATOR_API_KEY");
+  if (!key) throw new ViatorError("Viator API key is not configured", 503);
+  const base = (env("VIATOR_API_BASE_URL") ?? DEFAULT_BASE).replace(/\/$/, "");
+  const res = await fetch(`${base}${path}`, {
+    method: init.method ?? "GET",
+    headers: {
+      "exp-api-key": key,
+      Accept: "application/json;version=2.0",
+      "Accept-Language": init.lang ?? "en",
+      "Accept-Encoding": "gzip",
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: init.body ? JSON.stringify(init.body) : undefined,
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    console.error(`[viator] ${init.method ?? "GET"} ${path} -> ${res.status} ${text.slice(0, 300)}`);
+    throw new ViatorError(`Viator responded ${res.status}`, res.status);
+  }
+  return (await res.json()) as T;
+}
+
+/* ---------- Types (only the fields we use) ---------- */
+
+type ImageVariant = { url: string; width: number; height: number };
+type RawImage = { isCover?: boolean; caption?: string; variants?: ImageVariant[] };
+type RawReviews = { totalReviews?: number; combinedAverageRating?: number };
+type RawDuration = {
+  fixedDurationInMinutes?: number;
+  variableDurationFromMinutes?: number;
+  variableDurationToMinutes?: number;
+  unstructuredDuration?: string;
+};
+
+type RawSummary = {
+  productCode: string;
+  title: string;
+  description?: string;
+  images?: RawImage[];
+  reviews?: RawReviews;
+  duration?: RawDuration;
+  pricing?: { summary?: { fromPrice?: number; fromPriceBeforeDiscount?: number }; currency?: string };
+  productUrl?: string;
+  flags?: string[];
+  destinations?: { ref: string; primary?: boolean }[];
+};
+
+export type ExperienceCard = {
+  code: string;
+  title: string;
+  blurb: string;
+  image: string | null;
+  rating: number | null;
+  reviews: number;
+  duration: string | null;
+  price: number | null;
+  priceBefore: number | null;
+  currency: string;
+  url: string | null;
+  flags: string[];
+};
+
+export type Destination = { id: string; name: string; type: string; parentId: string | null; path: string };
+
+/* ---------- Mappers ---------- */
+
+function pickImage(images: RawImage[] | undefined, minWidth: number): string | null {
+  if (!images?.length) return null;
+  const img = images.find((i) => i.isCover) ?? images[0];
+  const variants = [...(img.variants ?? [])].sort((a, b) => a.width - b.width);
+  return (variants.find((v) => v.width >= minWidth) ?? variants[variants.length - 1])?.url ?? null;
+}
+
+export function formatDuration(d: RawDuration | undefined): string | null {
+  if (!d) return null;
+  const fmt = (m: number) => (m >= 1440 ? `${Math.round(m / 1440)} day${m >= 2880 ? "s" : ""}` : m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}` : `${m}m`);
+  if (d.fixedDurationInMinutes) return fmt(d.fixedDurationInMinutes);
+  if (d.variableDurationFromMinutes && d.variableDurationToMinutes) return `${fmt(d.variableDurationFromMinutes)} to ${fmt(d.variableDurationToMinutes)}`;
+  if (d.variableDurationFromMinutes) return `${fmt(d.variableDurationFromMinutes)}+`;
+  return d.unstructuredDuration ?? null;
+}
+
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+export function toCard(p: RawSummary, currency: string): ExperienceCard {
+  const desc = stripTags(p.description ?? "");
+  return {
+    code: p.productCode,
+    title: p.title,
+    blurb: desc.length > 180 ? `${desc.slice(0, 177).replace(/\s\S*$/, "")}…` : desc,
+    image: pickImage(p.images, 480),
+    rating: p.reviews?.combinedAverageRating ? Math.round(p.reviews.combinedAverageRating * 10) / 10 : null,
+    reviews: p.reviews?.totalReviews ?? 0,
+    duration: formatDuration(p.duration),
+    price: p.pricing?.summary?.fromPrice ?? null,
+    priceBefore: p.pricing?.summary?.fromPriceBeforeDiscount ?? null,
+    currency: p.pricing?.currency ?? currency,
+    url: p.productUrl ?? null,
+    flags: p.flags ?? [],
+  };
+}
+
+/* ---------- Destinations (cached in memory for 12 h per instance) ---------- */
+
+type RawDestination = { destinationId: number; name: string; type: string; parentDestinationId?: number; lookupId?: string };
+let destCache: { at: number; list: Destination[] } | null = null;
+
+export async function destinations(): Promise<Destination[]> {
+  if (destCache && Date.now() - destCache.at < 12 * 3600_000) return destCache.list;
+  const data = await viator<{ destinations: RawDestination[] }>("/destinations");
+  const byId = new Map(data.destinations.map((d) => [d.destinationId, d]));
+  const path = (d: RawDestination) => {
+    const names: string[] = [];
+    let cur: RawDestination | undefined = d;
+    let guard = 0;
+    while (cur && guard++ < 8) {
+      names.push(cur.name);
+      cur = cur.parentDestinationId && cur.parentDestinationId !== cur.destinationId ? byId.get(cur.parentDestinationId) : undefined;
+    }
+    // City, Country (skip the continent / region levels when deep)
+    return names.length > 2 ? `${names[0]}, ${names[names.length - 2]}` : names.join(", ");
+  };
+  const list = data.destinations.map((d) => ({
+    id: String(d.destinationId),
+    name: d.name,
+    type: d.type,
+    parentId: d.parentDestinationId ? String(d.parentDestinationId) : null,
+    path: path(d),
+  }));
+  destCache = { at: Date.now(), list };
+  return list;
+}
+
+/* ---------- Product search ---------- */
+
+export const SORTS = {
+  recommended: { sort: "DEFAULT" },
+  rating: { sort: "TRAVELER_RATING", order: "DESCENDING" },
+  "price-asc": { sort: "PRICE", order: "ASCENDING" },
+  "price-desc": { sort: "PRICE", order: "DESCENDING" },
+  "duration-asc": { sort: "ITINERARY_DURATION", order: "ASCENDING" },
+  newest: { sort: "DATE_ADDED", order: "DESCENDING" },
+} as const;
+export type SortKey = keyof typeof SORTS;
+
+export const FLAGS = ["FREE_CANCELLATION", "SKIP_THE_LINE", "PRIVATE_TOUR", "SPECIAL_OFFER", "LIKELY_TO_SELL_OUT", "NEW_ON_VIATOR"] as const;
+
+export type SearchInput = {
+  destination: string;
+  sort: SortKey;
+  flags: string[];
+  minPrice?: number;
+  maxPrice?: number;
+  minRating?: number;
+  maxDuration?: number;
+  startDate?: string;
+  endDate?: string;
+  tag?: number;
+  page: number;
+  perPage: number;
+  currency: string;
+  lang?: string;
+};
+
+export async function searchProducts(input: SearchInput): Promise<{ total: number; items: ExperienceCard[] }> {
+  const filtering: Record<string, unknown> = { destination: input.destination };
+  if (input.flags.length) filtering.flags = input.flags;
+  if (input.minPrice != null) filtering.lowestPrice = input.minPrice;
+  if (input.maxPrice != null) filtering.highestPrice = input.maxPrice;
+  if (input.minRating) filtering.rating = { from: input.minRating, to: 5 };
+  if (input.maxDuration) filtering.durationInMinutes = { from: 0, to: input.maxDuration };
+  if (input.startDate) filtering.startDate = input.startDate;
+  if (input.endDate) filtering.endDate = input.endDate;
+  if (input.tag) filtering.tags = [input.tag];
+  const data = await viator<{ products?: RawSummary[]; totalCount?: number }>("/products/search", {
+    method: "POST",
+    lang: input.lang,
+    body: {
+      filtering,
+      sorting: SORTS[input.sort],
+      pagination: { start: (input.page - 1) * input.perPage + 1, count: input.perPage },
+      currency: input.currency,
+    },
+  });
+  return { total: data.totalCount ?? 0, items: (data.products ?? []).map((p) => toCard(p, input.currency)) };
+}
+
+/* ---------- Free text (products + destinations) ---------- */
+
+export async function freeText(term: string, currency: string, page: number, perPage: number) {
+  const data = await viator<{
+    products?: { totalCount?: number; results?: RawSummary[] };
+    destinations?: { totalCount?: number; results?: { id: number | string; name: string; parentDestinationName?: string }[] };
+  }>("/search/freetext", {
+    method: "POST",
+    body: {
+      searchTerm: term,
+      searchTypes: [
+        { searchType: "PRODUCTS", pagination: { start: (page - 1) * perPage + 1, count: perPage } },
+        { searchType: "DESTINATIONS", pagination: { start: 1, count: 6 } },
+      ],
+      currency,
+    },
+  });
+  return {
+    total: data.products?.totalCount ?? 0,
+    items: (data.products?.results ?? []).map((p) => toCard(p, currency)),
+    destinations: (data.destinations?.results ?? []).map((d) => ({
+      id: String(d.id),
+      name: d.name,
+      path: d.parentDestinationName ? `${d.name}, ${d.parentDestinationName}` : d.name,
+    })),
+  };
+}
+
+/* ---------- Product detail ---------- */
+
+type RawProduct = RawSummary & {
+  status?: string;
+  inclusions?: { otherDescription?: string; typeDescription?: string; description?: string }[];
+  exclusions?: { otherDescription?: string; typeDescription?: string; description?: string }[];
+  additionalInfo?: { description?: string }[];
+  cancellationPolicy?: { description?: string; type?: string };
+  itinerary?: { duration?: RawDuration; itineraryType?: string };
+  logistics?: {
+    start?: { description?: string; location?: { ref?: string } }[];
+    travelerPickup?: { additionalInfo?: string; pickupOptionType?: string };
+  };
+  ticketInfo?: { ticketTypeDescription?: string };
+  pricingInfo?: { type?: string };
+  languageGuides?: { language?: string; type?: string }[];
+};
+
+export type ExperienceDetail = ExperienceCard & {
+  description: string;
+  images: string[];
+  inclusions: string[];
+  exclusions: string[];
+  info: string[];
+  cancellation: string | null;
+  meetingPoint: string | null;
+  pickup: string | null;
+  ticket: string | null;
+  perPerson: boolean;
+  languages: string[];
+};
+
+const itemText = (i: { otherDescription?: string; typeDescription?: string; description?: string }) =>
+  stripTags(i.otherDescription || i.description || i.typeDescription || "");
+
+export async function productDetail(code: string, currency: string): Promise<ExperienceDetail> {
+  const p = await viator<RawProduct>(`/products/${encodeURIComponent(code)}`);
+  // Detail has no price; take the "from" price from a targeted search when possible.
+  let price: { fromPrice?: number; fromPriceBeforeDiscount?: number } | undefined;
+  try {
+    const sched = await viator<{ summary?: { fromPrice?: number }; currency?: string }>(`/availability/schedules/${encodeURIComponent(code)}`);
+    price = sched.summary;
+    if (sched.currency) currency = sched.currency;
+  } catch {
+    /* price stays unknown, the Viator page shows it */
+  }
+  const card = toCard({ ...p, duration: p.itinerary?.duration ?? p.duration, pricing: price ? { summary: price, currency } : undefined }, currency);
+  const images = (p.images ?? [])
+    .map((img) => {
+      const v = [...(img.variants ?? [])].sort((a, b) => a.width - b.width);
+      return (v.find((x) => x.width >= 900) ?? v[v.length - 1])?.url;
+    })
+    .filter((u): u is string => Boolean(u))
+    .slice(0, 12);
+  const langs = [...new Set((p.languageGuides ?? []).map((l) => l.language).filter((l): l is string => Boolean(l)))];
+  return {
+    ...card,
+    description: stripTags(p.description ?? ""),
+    images,
+    inclusions: (p.inclusions ?? []).map(itemText).filter(Boolean),
+    exclusions: (p.exclusions ?? []).map(itemText).filter(Boolean),
+    info: (p.additionalInfo ?? []).map((i) => stripTags(i.description ?? "")).filter(Boolean).slice(0, 10),
+    cancellation: p.cancellationPolicy?.description ? stripTags(p.cancellationPolicy.description) : null,
+    meetingPoint: p.logistics?.start?.map((s) => stripTags(s.description ?? "")).filter(Boolean)[0] ?? null,
+    pickup: p.logistics?.travelerPickup?.additionalInfo ? stripTags(p.logistics.travelerPickup.additionalInfo) : null,
+    ticket: p.ticketInfo?.ticketTypeDescription ?? null,
+    perPerson: p.pricingInfo?.type !== "UNIT",
+    languages: langs,
+  };
+}
+
+export const CURRENCIES = ["EUR", "USD", "GBP", "AUD", "CAD", "NZD", "CHF", "BRL", "MXN", "JPY"] as const;
+export function safeCurrency(c: unknown): string {
+  return typeof c === "string" && (CURRENCIES as readonly string[]).includes(c) ? c : "EUR";
+}

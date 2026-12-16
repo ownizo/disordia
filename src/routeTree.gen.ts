@@ -23,9 +23,14 @@ import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
+import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
+import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
+import { Route as ApiExperiencesDestinationsRouteImport } from './routes/api/experiences/destinations'
+import { Route as ApiExperiencesSearchRouteImport } from './routes/api/experiences/search'
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
 import { Route as EsBlogIndexRouteImport } from './routes/es/blog/index'
 import { Route as EsBlogSlugRouteImport } from './routes/es/blog/$slug'
+import { Route as ApiExperiencesProductCodeRouteImport } from './routes/api/experiences/product/$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -97,6 +102,27 @@ const EsIndexRoute = EsIndexRouteImport.update({
   path: '/es/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperiencesIndexRoute = ExperiencesIndexRouteImport.update({
+  id: '/experiences/',
+  path: '/experiences/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperiencesCodeRoute = ExperiencesCodeRouteImport.update({
+  id: '/experiences/$code',
+  path: '/experiences/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiExperiencesDestinationsRoute =
+  ApiExperiencesDestinationsRouteImport.update({
+    id: '/api/experiences/destinations',
+    path: '/api/experiences/destinations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiExperiencesSearchRoute = ApiExperiencesSearchRouteImport.update({
+  id: '/api/experiences/search',
+  path: '/api/experiences/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHellosafeWebhookRoute = ApiHellosafeWebhookRouteImport.update({
   id: '/api/hellosafe/webhook',
   path: '/api/hellosafe/webhook',
@@ -112,6 +138,12 @@ const EsBlogSlugRoute = EsBlogSlugRouteImport.update({
   path: '/es/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiExperiencesProductCodeRoute =
+  ApiExperiencesProductCodeRouteImport.update({
+    id: '/api/experiences/product/$code',
+    path: '/api/experiences/product/$code',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -126,11 +158,16 @@ export interface FileRoutesByFullPath {
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/experiences/$code': typeof ExperiencesCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
+  '/experiences/': typeof ExperiencesIndexRoute
+  '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
+  '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
   '/es/blog/': typeof EsBlogIndexRoute
+  '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -145,11 +182,16 @@ export interface FileRoutesByTo {
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/experiences/$code': typeof ExperiencesCodeRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
+  '/experiences': typeof ExperiencesIndexRoute
+  '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
+  '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
   '/es/blog': typeof EsBlogIndexRoute
+  '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -165,11 +207,16 @@ export interface FileRoutesById {
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/experiences/$code': typeof ExperiencesCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
+  '/experiences/': typeof ExperiencesIndexRoute
+  '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
+  '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
   '/es/blog/': typeof EsBlogIndexRoute
+  '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -186,11 +233,16 @@ export interface FileRouteTypes {
     | '/api/lead-unsubscribe'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/experiences/$code'
     | '/blog/'
     | '/es/'
+    | '/experiences/'
+    | '/api/experiences/destinations'
+    | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
     | '/es/blog/'
+    | '/api/experiences/product/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -205,11 +257,16 @@ export interface FileRouteTypes {
     | '/api/lead-unsubscribe'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/experiences/$code'
     | '/blog'
     | '/es'
+    | '/experiences'
+    | '/api/experiences/destinations'
+    | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
     | '/es/blog'
+    | '/api/experiences/product/$code'
   id:
     | '__root__'
     | '/'
@@ -224,11 +281,16 @@ export interface FileRouteTypes {
     | '/api/lead-unsubscribe'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/experiences/$code'
     | '/blog/'
     | '/es/'
+    | '/experiences/'
+    | '/api/experiences/destinations'
+    | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
     | '/es/blog/'
+    | '/api/experiences/product/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -244,11 +306,16 @@ export interface RootRouteChildren {
   ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ExperiencesCodeRoute: typeof ExperiencesCodeRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
+  ExperiencesIndexRoute: typeof ExperiencesIndexRoute
+  ApiExperiencesDestinationsRoute: typeof ApiExperiencesDestinationsRoute
+  ApiExperiencesSearchRoute: typeof ApiExperiencesSearchRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
   EsBlogSlugRoute: typeof EsBlogSlugRoute
   EsBlogIndexRoute: typeof EsBlogIndexRoute
+  ApiExperiencesProductCodeRoute: typeof ApiExperiencesProductCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -351,6 +418,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experiences/': {
+      id: '/experiences/'
+      path: '/experiences'
+      fullPath: '/experiences/'
+      preLoaderRoute: typeof ExperiencesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiences/$code': {
+      id: '/experiences/$code'
+      path: '/experiences/$code'
+      fullPath: '/experiences/$code'
+      preLoaderRoute: typeof ExperiencesCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/experiences/destinations': {
+      id: '/api/experiences/destinations'
+      path: '/api/experiences/destinations'
+      fullPath: '/api/experiences/destinations'
+      preLoaderRoute: typeof ApiExperiencesDestinationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/experiences/search': {
+      id: '/api/experiences/search'
+      path: '/api/experiences/search'
+      fullPath: '/api/experiences/search'
+      preLoaderRoute: typeof ApiExperiencesSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/hellosafe/webhook': {
       id: '/api/hellosafe/webhook'
       path: '/api/hellosafe/webhook'
@@ -372,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/experiences/product/$code': {
+      id: '/api/experiences/product/$code'
+      path: '/api/experiences/product/$code'
+      fullPath: '/api/experiences/product/$code'
+      preLoaderRoute: typeof ApiExperiencesProductCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -388,11 +490,16 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ExperiencesCodeRoute: ExperiencesCodeRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,
+  ExperiencesIndexRoute: ExperiencesIndexRoute,
+  ApiExperiencesDestinationsRoute: ApiExperiencesDestinationsRoute,
+  ApiExperiencesSearchRoute: ApiExperiencesSearchRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
   EsBlogSlugRoute: EsBlogSlugRoute,
   EsBlogIndexRoute: EsBlogIndexRoute,
+  ApiExperiencesProductCodeRoute: ApiExperiencesProductCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,218 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Check, Clock, ExternalLink, Languages, MapPin, ShieldCheck, Star, X } from "lucide-react";
+import { canonical } from "@/lib/seo";
+import { Shell } from "@/components/shell";
+import { money, useCurrency, type ExperienceDetail } from "@/lib/experiences";
+
+export const Route = createFileRoute("/experiences/$code")({
+  head: ({ params }) => ({
+    meta: [
+      { title: "Experience details · Disordia" },
+      // Product content is Viator's: keep these pages out of the index, the /experiences hub is the one to rank.
+      { name: "robots", content: "noindex, follow" },
+    ],
+    links: [canonical(`/experiences/${params.code}`)],
+  }),
+  component: ExperiencePage,
+});
+
+function ExperiencePage() {
+  const { code } = Route.useParams();
+  const [currency] = useCurrency();
+  const [p, setP] = useState<ExperienceDetail | null>(null);
+  const [state, setState] = useState<"loading" | "ok" | "missing" | "error">("loading");
+  const [shot, setShot] = useState(0);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    setState("loading");
+    fetch(`/api/experiences/product/${encodeURIComponent(code)}?cur=${currency}`, { signal: ctrl.signal })
+      .then(async (r) => {
+        if (r.status === 404) return setState("missing");
+        if (!r.ok) return setState("error");
+        const d = (await r.json()) as { product: ExperienceDetail };
+        setP(d.product);
+        setShot(0);
+        setState("ok");
+        document.title = `${d.product.title} · Things to do · Disordia`;
+      })
+      .catch((e: unknown) => {
+        if ((e as Error).name !== "AbortError") setState("error");
+      });
+    return () => ctrl.abort();
+  }, [code, currency]);
+
+  return (
+    <Shell>
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <Link to="/experiences" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
+          <ArrowLeft className="size-4" /> All things to do
+        </Link>
+
+        {state === "loading" ? (
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
+            <div className="aspect-[16/10] animate-pulse rounded-card bg-line/60" />
+            <div className="h-64 animate-pulse rounded-card bg-line/60" />
+          </div>
+        ) : state !== "ok" || !p ? (
+          <div className="mt-8 rounded-card border border-line bg-card p-8 text-center">
+            <p className="font-display text-2xl">{state === "missing" ? "This one has left the building." : "Viator did not answer."}</p>
+            <p className="mx-auto mt-2 max-w-md text-muted">
+              {state === "missing" ? "The experience is no longer available. There are 299,999 others." : "Try again in a minute."}
+            </p>
+            <Link to="/experiences" className="mt-5 inline-block rounded-pill bg-coral px-5 py-2.5 text-sm font-semibold text-coral-ink">
+              Find something else
+            </Link>
+          </div>
+        ) : (
+          <Detail p={p} shot={shot} setShot={setShot} currency={currency} />
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+function Detail({ p, shot, setShot, currency }: { p: ExperienceDetail; shot: number; setShot: (n: number) => void; currency: string }) {
+  const price = money(p.price, p.currency || currency);
+  const book = p.url ? (
+    <a
+      href={p.url}
+      target="_blank"
+      rel="sponsored noopener"
+      className="flex items-center justify-center gap-2 rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink hover:opacity-95"
+    >
+      Check dates &amp; book <ExternalLink className="size-4" aria-hidden />
+    </a>
+  ) : null;
+
+  return (
+    <article className="mt-5">
+      <h1 className="max-w-4xl font-display text-3xl sm:text-4xl">{p.title}</h1>
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+        {p.rating ? (
+          <span className="flex items-center gap-1 text-ink">
+            <Star className="size-4 fill-yolk text-yolk" aria-hidden /> {p.rating.toFixed(1)}
+            <span className="text-muted">({p.reviews.toLocaleString("en")} reviews on Viator)</span>
+          </span>
+        ) : null}
+        {p.duration ? (
+          <span className="flex items-center gap-1">
+            <Clock className="size-4" aria-hidden /> {p.duration}
+          </span>
+        ) : null}
+        {p.languages.length ? (
+          <span className="flex items-center gap-1">
+            <Languages className="size-4" aria-hidden /> {p.languages.slice(0, 4).map((l) => l.toUpperCase()).join(", ")}
+          </span>
+        ) : null}
+      </div>
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
+        <div className="min-w-0">
+          {p.images.length ? (
+            <div>
+              <div className="aspect-[16/10] overflow-hidden rounded-card bg-line">
+                <img src={p.images[shot]} alt={p.title} className="size-full object-cover" />
+              </div>
+              {p.images.length > 1 ? (
+                <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                  {p.images.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setShot(i)}
+                      aria-label={`Photo ${i + 1}`}
+                      className={`h-16 w-24 shrink-0 overflow-hidden rounded-xl border-2 ${i === shot ? "border-coral" : "border-transparent opacity-80"}`}
+                    >
+                      <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          <section className="mt-8">
+            <h2 className="font-display text-2xl">What you are getting into</h2>
+            <p className="mt-3 whitespace-pre-line text-ink/85">{p.description}</p>
+          </section>
+
+          {p.inclusions.length || p.exclusions.length ? (
+            <section className="mt-8 grid gap-6 sm:grid-cols-2">
+              {p.inclusions.length ? (
+                <div>
+                  <h3 className="font-sans text-base font-semibold tracking-normal">Included</h3>
+                  <ul className="mt-2 space-y-2 text-sm">
+                    {p.inclusions.map((i) => (
+                      <li key={i} className="flex gap-2">
+                        <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden /> {i}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {p.exclusions.length ? (
+                <div>
+                  <h3 className="font-sans text-base font-semibold tracking-normal">Not included</h3>
+                  <ul className="mt-2 space-y-2 text-sm">
+                    {p.exclusions.map((i) => (
+                      <li key={i} className="flex gap-2">
+                        <X className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden /> {i}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+
+          {p.meetingPoint || p.pickup ? (
+            <section className="mt-8">
+              <h3 className="font-sans text-base font-semibold tracking-normal">Where it starts</h3>
+              <p className="mt-2 flex gap-2 text-sm text-ink/85">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-coral" aria-hidden /> {p.meetingPoint ?? p.pickup}
+              </p>
+            </section>
+          ) : null}
+
+          {p.info.length ? (
+            <section className="mt-8">
+              <h3 className="font-sans text-base font-semibold tracking-normal">The small print, before it bites</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/85">
+                {p.info.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
+
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-card border border-line bg-card p-5">
+            {price ? (
+              <p className="text-sm text-muted">
+                from <span className="font-display text-3xl text-ink">{price}</span> {p.perPerson ? "per person" : "per group"}
+              </p>
+            ) : (
+              <p className="text-sm text-muted">Pick a date on Viator to see the price.</p>
+            )}
+            {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
+            <div className="mt-5">{book}</div>
+            <p className="mt-3 text-xs text-muted">
+              You book and pay on Viator, which handles tickets, changes and refunds. Disordia may earn a commission.
+            </p>
+          </div>
+          <div className="mt-4 rounded-card bg-ink p-5 text-paper">
+            <ShieldCheck className="size-6 text-yolk" aria-hidden />
+            <p className="mt-2 font-display text-xl">Booked the fun part? Insure the person doing it.</p>
+            <p className="mt-1 text-sm text-paper/75">Check the policy covers this activity before you pay for either.</p>
+            <Link to="/compare" search={{ from: "experience" }} className="mt-4 inline-block rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
+              Compare travel insurance
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </article>
+  );
+}

@@ -30,7 +30,7 @@ const previous = Object.fromEntries(
 const entries = [];
 const add = (path, pair) => entries.push({ path, pair });
 
-for (const p of ["/", "/compare", "/blog", "/about", "/methodology", "/authors/hugo-goncalves", "/privacy", "/terms"]) {
+for (const p of ["/", "/compare", "/experiences", "/blog", "/about", "/methodology", "/authors/hugo-goncalves", "/privacy", "/terms"]) {
   add(p, p === "/" ? { en: "/", es: "/es" } : p === "/blog" ? { en: "/blog", es: "/es/blog" } : null);
 }
 add("/es", { en: "/", es: "/es" });

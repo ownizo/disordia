@@ -8,11 +8,13 @@ import { SPANISH_COUNTRIES, type Lang } from "@/lib/i18n";
 const NAV = {
   en: [
     { to: "/compare", label: "Compare" },
+    { to: "/experiences", label: "Things to do" },
     { to: "/blog", label: "The mess" },
     { to: "/about", label: "Who we are" },
   ],
   es: [
     { to: "/es", label: "Comparar" },
+    { to: "/experiences", label: "Qué hacer" },
     { to: "/es/blog", label: "El desastre" },
     { to: "/about", label: "Quiénes somos" },
   ],
@@ -148,6 +150,7 @@ export function Shell({ children, lang = "en", alternate }: { children: ReactNod
             ) : (
               <>
                 <Link to="/compare" className="text-paper/80">Compare</Link>
+                <Link to="/experiences" className="text-paper/80">Things to do</Link>
                 <Link to="/blog" className="text-paper/80">The unhelpful guides</Link>
                 <Link to="/about" className="text-paper/80">About the disorder</Link>
                 <Link to="/methodology" className="text-paper/80">How we compare</Link>
