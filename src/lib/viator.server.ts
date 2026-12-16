@@ -251,7 +251,8 @@ type RawProduct = RawSummary & {
     travelerPickup?: { additionalInfo?: string; pickupOptionType?: string };
   };
   ticketInfo?: { ticketTypeDescription?: string };
-  pricingInfo?: { type?: string };
+  pricingInfo?: { type?: string; ageBands?: { ageBand: string; startAge?: number; endAge?: number; minTravelersPerBooking?: number; maxTravelersPerBooking?: number }[] };
+  productOptions?: { productOptionCode: string; title?: string; description?: string }[];
   languageGuides?: { language?: string; type?: string }[];
 };
 
@@ -267,6 +268,8 @@ export type ExperienceDetail = ExperienceCard & {
   ticket: string | null;
   perPerson: boolean;
   languages: string[];
+  ageBands: AgeBand[];
+  options: ProductOption[];
 };
 
 const itemText = (i: { otherDescription?: string; typeDescription?: string; description?: string }) =>
@@ -335,10 +338,122 @@ export async function productDetail(code: string, wanted: string): Promise<Exper
     ticket: p.ticketInfo?.ticketTypeDescription ?? null,
     perPerson: p.pricingInfo?.type !== "UNIT",
     languages: langs,
+    ageBands: (p.pricingInfo?.ageBands ?? []).map((a) => ({ band: a.ageBand, startAge: a.startAge ?? null, endAge: a.endAge ?? null, min: a.minTravelersPerBooking ?? 0, max: a.maxTravelersPerBooking ?? 15 })),
+    options: (p.productOptions ?? []).map((o) => ({ code: o.productOptionCode, title: stripTags(o.title ?? ''), description: stripTags(o.description ?? '') })),
   };
 }
 
 export const CURRENCIES = ["EUR", "USD", "GBP", "AUD", "CAD", "NZD", "CHF", "DKK", "NOK", "SEK", "BRL", "MXN", "JPY", "INR", "ZAR", "HKD", "TWD"] as const;
 export function safeCurrency(c: unknown): string {
   return typeof c === "string" && (CURRENCIES as readonly string[]).includes(c) ? c : "EUR";
+}
+
+/* ---------- Availability calendar, exact price for a date, traveller reviews (Full Access) ---------- */
+
+export type AgeBand = { band: string; startAge: number | null; endAge: number | null; min: number; max: number };
+export type ProductOption = { code: string; title: string; description: string };
+
+type Season = {
+    startDate: string;
+    endDate?: string;
+    pricingRecords?: { daysOfWeek?: string[]; timedEntries?: { startTime: string; unavailableDates?: { date: string }[] }[]; unavailableDates?: { date: string }[] }[];
+};
+const DOW = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+/** Bookable dates (next `days` days) from the product's availability schedules. */
+export async function availableDates(code: string, days = 240): Promise<string[]> {
+    const data = await viator<{ bookableItems?: { seasons?: Season[] }[] }>(`/availability/schedules/${encodeURIComponent(code)}`);
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+    const limit = new Date(today.getTime() + days * 86400_000);
+    const out = new Set<string>();
+    for (const item of data.bookableItems ?? []) {
+        for (const season of item.seasons ?? []) {
+            const start = new Date(`${season.startDate}T00:00:00Z`);
+            const end = season.endDate ? new Date(`${season.endDate}T00:00:00Z`) : limit;
+            for (const rec of season.pricingRecords ?? []) {
+                const dows = new Set(rec.daysOfWeek ?? DOW);
+                const closed = new Set((rec.unavailableDates ?? []).map((u) => u.date));
+                for (let d = new Date(Math.max(start.getTime(), today.getTime())); d <= end && d <= limit; d = new Date(d.getTime() + 86400_000)) {
+                    const day = iso(d);
+                    if (out.has(day) || closed.has(day) || !dows.has(DOW[d.getUTCDay()])) continue;
+                    const entries = rec.timedEntries ?? [];
+                    // Timed products: the day is bookable when at least one start time is not blocked.
+                    if (!entries.length || entries.some((e) => !(e.unavailableDates ?? []).some((u) => u.date === day))) out.add(day);
+                }
+            }
+        }
+    }
+    return [...out].sort();
+}
+
+export type OptionPrice = {
+    optionCode: string;
+    startTime: string | null;
+    available: boolean;
+    reason: string | null;
+    total: number | null;
+    totalBefore: number | null;
+    remaining: number | null;
+};
+
+/** Exact price and availability for one date and one group of travellers. */
+export async function checkAvailability(code: string, date: string, pax: { band: string; count: number }[], currency: string): Promise<{ currency: string; items: OptionPrice[] }> {
+    type Price = { recommendedRetailPrice?: number };
+    const data = await viator<{
+        currency?: string;
+        bookableItems?: {
+            productOptionCode?: string;
+            startTime?: string;
+            available?: boolean;
+            unavailableReason?: string;
+            capacity?: { remainingCapacity?: number };
+            totalPrice?: { price?: Price; priceBeforeDiscount?: Price };
+        }[];
+    }>('/availability/check', {
+        method: 'POST',
+        body: { productCode: code, travelDate: date, currency, paxMix: pax.filter((p) => p.count > 0).map((p) => ({ ageBand: p.band, numberOfTravelers: p.count })) }
+    });
+    const items = (data.bookableItems ?? []).map((b) => ({
+        optionCode: b.productOptionCode ?? '',
+        startTime: b.startTime ?? null,
+        available: b.available === true,
+        reason: b.unavailableReason ?? null,
+        total: b.totalPrice?.price?.recommendedRetailPrice ?? null,
+        totalBefore: b.totalPrice?.priceBeforeDiscount?.recommendedRetailPrice ?? null,
+        remaining: b.capacity?.remainingCapacity ?? null
+    }));
+    items.sort((a, b) => Number(b.available) - Number(a.available) || (a.startTime ?? '').localeCompare(b.startTime ?? ''));
+    return { currency: data.currency ?? currency, items };
+}
+
+export type Review = { rating: number; title: string; text: string; author: string; date: string; provider: string; photos: string[]; translated: boolean };
+
+/** Traveller reviews and photos. Not cached and not stored: always the latest Viator response (Viator rules). */
+export async function productReviews(code: string, lang: string, start: number, count: number): Promise<{ total: number; counts: Record<string, number>; reviews: Review[] }> {
+    const data = await viator<{
+        reviews?: { rating?: number; title?: string; text?: string; userName?: string; publishedDate?: string; provider?: string; machineTranslated?: boolean; photosInfo?: { photoVersions?: { width: number; url: string }[] }[] }[];
+        totalReviewsSummary?: { totalReviews?: number; reviewCountTotals?: { rating: number; count: number }[] };
+        filteredReviewsSummary?: { totalReviews?: number };
+    }>('/reviews/product', {
+        method: 'POST',
+        lang,
+        body: { productCode: code, provider: 'ALL', start, count, sortBy: 'MOST_RECENT', reviewsForNonPrimaryLocale: true, showMachineTranslated: true }
+    });
+    const pickPhoto = (v: { width: number; url: string }[] = []) => [...v].sort((a, b) => a.width - b.width).find((x) => x.width >= 300)?.url ?? v[v.length - 1]?.url;
+    return {
+        total: data.filteredReviewsSummary?.totalReviews ?? data.totalReviewsSummary?.totalReviews ?? 0,
+        counts: Object.fromEntries((data.totalReviewsSummary?.reviewCountTotals ?? []).map((c) => [String(c.rating), c.count])),
+        reviews: (data.reviews ?? []).map((r) => ({
+            rating: r.rating ?? 0,
+            title: r.title ?? '',
+            text: (r.text ?? '').replace(/<[^>]+>/g, ' ').trim(),
+            author: r.userName ?? '',
+            date: (r.publishedDate ?? '').slice(0, 10),
+            provider: r.provider ?? '',
+            photos: (r.photosInfo ?? []).map((p) => pickPhoto(p.photoVersions)).filter((u): u is string => Boolean(u)).slice(0, 6),
+            translated: r.machineTranslated === true
+        }))
+    };
 }

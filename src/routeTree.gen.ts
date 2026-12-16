@@ -25,7 +25,9 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
 import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
+import { Route as ApiExperiencesAvailabilityRouteImport } from './routes/api/experiences/availability'
 import { Route as ApiExperiencesDestinationsRouteImport } from './routes/api/experiences/destinations'
+import { Route as ApiExperiencesReviewsRouteImport } from './routes/api/experiences/reviews'
 import { Route as ApiExperiencesSearchRouteImport } from './routes/api/experiences/search'
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
 import { Route as EsBlogIndexRouteImport } from './routes/es/blog/index'
@@ -112,12 +114,23 @@ const ExperiencesCodeRoute = ExperiencesCodeRouteImport.update({
   path: '/experiences/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiExperiencesAvailabilityRoute =
+  ApiExperiencesAvailabilityRouteImport.update({
+    id: '/api/experiences/availability',
+    path: '/api/experiences/availability',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiExperiencesDestinationsRoute =
   ApiExperiencesDestinationsRouteImport.update({
     id: '/api/experiences/destinations',
     path: '/api/experiences/destinations',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiExperiencesReviewsRoute = ApiExperiencesReviewsRouteImport.update({
+  id: '/api/experiences/reviews',
+  path: '/api/experiences/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiExperiencesSearchRoute = ApiExperiencesSearchRouteImport.update({
   id: '/api/experiences/search',
   path: '/api/experiences/search',
@@ -162,7 +175,9 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
+  '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
+  '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
@@ -186,7 +201,9 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
   '/experiences': typeof ExperiencesIndexRoute
+  '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
+  '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
@@ -211,7 +228,9 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
+  '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
+  '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
@@ -237,7 +256,9 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/es/'
     | '/experiences/'
+    | '/api/experiences/availability'
     | '/api/experiences/destinations'
+    | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
@@ -261,7 +282,9 @@ export interface FileRouteTypes {
     | '/blog'
     | '/es'
     | '/experiences'
+    | '/api/experiences/availability'
     | '/api/experiences/destinations'
+    | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
@@ -285,7 +308,9 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/es/'
     | '/experiences/'
+    | '/api/experiences/availability'
     | '/api/experiences/destinations'
+    | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
@@ -310,7 +335,9 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
   ExperiencesIndexRoute: typeof ExperiencesIndexRoute
+  ApiExperiencesAvailabilityRoute: typeof ApiExperiencesAvailabilityRoute
   ApiExperiencesDestinationsRoute: typeof ApiExperiencesDestinationsRoute
+  ApiExperiencesReviewsRoute: typeof ApiExperiencesReviewsRoute
   ApiExperiencesSearchRoute: typeof ApiExperiencesSearchRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
   EsBlogSlugRoute: typeof EsBlogSlugRoute
@@ -432,11 +459,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperiencesCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/experiences/availability': {
+      id: '/api/experiences/availability'
+      path: '/api/experiences/availability'
+      fullPath: '/api/experiences/availability'
+      preLoaderRoute: typeof ApiExperiencesAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/experiences/destinations': {
       id: '/api/experiences/destinations'
       path: '/api/experiences/destinations'
       fullPath: '/api/experiences/destinations'
       preLoaderRoute: typeof ApiExperiencesDestinationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/experiences/reviews': {
+      id: '/api/experiences/reviews'
+      path: '/api/experiences/reviews'
+      fullPath: '/api/experiences/reviews'
+      preLoaderRoute: typeof ApiExperiencesReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/experiences/search': {
@@ -494,7 +535,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,
   ExperiencesIndexRoute: ExperiencesIndexRoute,
+  ApiExperiencesAvailabilityRoute: ApiExperiencesAvailabilityRoute,
   ApiExperiencesDestinationsRoute: ApiExperiencesDestinationsRoute,
+  ApiExperiencesReviewsRoute: ApiExperiencesReviewsRoute,
   ApiExperiencesSearchRoute: ApiExperiencesSearchRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
   EsBlogSlugRoute: EsBlogSlugRoute,

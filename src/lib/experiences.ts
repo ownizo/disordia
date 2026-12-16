@@ -29,7 +29,21 @@ export type ExperienceDetail = ExperienceCard & {
   ticket: string | null;
   perPerson: boolean;
   languages: string[];
+  ageBands: { band: string; startAge: number | null; endAge: number | null; min: number; max: number }[];
+  options: { code: string; title: string; description: string }[];
 };
+
+export type OptionPrice = {
+  optionCode: string;
+  startTime: string | null;
+  available: boolean;
+  reason: string | null;
+  total: number | null;
+  totalBefore: number | null;
+  remaining: number | null;
+};
+
+export type Review = { rating: number; title: string; text: string; author: string; date: string; provider: string; photos: string[]; translated: boolean };
 
 export type DestinationHit = { id: string; name: string; path: string; type?: string };
 

@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Clock, ExternalLink, Languages, MapPin, ShieldCheck, Star, X } from "lucide-react";
+import { ArrowLeft, Check, Clock, Languages, MapPin, ShieldCheck, Star, X } from "lucide-react";
 import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
+import { BookingPanel, ReviewsSection } from "@/components/experience-booking";
 import { CURRENCIES, money, rememberedCard, useCurrency, type ExperienceDetail } from "@/lib/experiences";
 
 export const Route = createFileRoute("/experiences/$code")({
@@ -84,16 +85,6 @@ function ExperiencePage() {
 function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDetail; shot: number; setShot: (n: number) => void; currency: string; setCurrency: (c: string) => void }) {
   const price = money(p.price, p.currency || currency);
   const before = p.priceBefore && p.price && p.priceBefore > p.price ? money(p.priceBefore, p.currency || currency) : null;
-  const book = p.url ? (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="sponsored noopener"
-      className="flex items-center justify-center gap-2 rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink hover:opacity-95"
-    >
-      Check dates &amp; book <ExternalLink className="size-4" aria-hidden />
-    </a>
-  ) : null;
 
   return (
     <article className="mt-5">
@@ -195,6 +186,7 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
               </ul>
             </section>
           ) : null}
+          <ReviewsSection code={p.code} rating={p.rating} />
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -216,8 +208,10 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
               </select>
             </label>
             {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
-            <div className="mt-5">{book}</div>
-            <p className="mt-3 text-xs text-muted">
+          </div>
+          <div className="mt-4">
+            <BookingPanel p={p} currency={p.currency || currency} />
+            <p className="mt-3 px-1 text-xs text-muted">
               You book and pay on Viator, which handles tickets, changes and refunds. Disordia may earn a commission.
             </p>
           </div>

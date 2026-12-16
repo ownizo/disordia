@@ -1,0 +1,315 @@
+import { useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Minus, Plus, Star } from "lucide-react";
+import { money, type ExperienceDetail, type OptionPrice, type Review } from "@/lib/experiences";
+
+/* ---------------- Availability: calendar, travellers, exact price per option ---------------- */
+
+const BAND_LABEL: Record<string, string> = {
+  ADULT: "Adults",
+  SENIOR: "Seniors",
+  YOUTH: "Youth",
+  CHILD: "Children",
+  INFANT: "Infants",
+  TRAVELER: "Travellers",
+};
+const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const iso = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: string }) {
+  const bands = p.ageBands.length ? p.ageBands : [{ band: "ADULT", startAge: null, endAge: null, min: 1, max: 15 }];
+  const [dates, setDates] = useState<Set<string> | null>(null);
+  const [date, setDate] = useState<string | null>(null);
+  const [pax, setPax] = useState<Record<string, number>>(() =>
+    Object.fromEntries(bands.map((b, i) => [b.band, i === 0 ? Math.max(b.min || 1, Math.min(2, b.max || 2)) : 0])),
+  );
+  const [result, setResult] = useState<{ currency: string; items: OptionPrice[] } | null>(null);
+  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [picked, setPicked] = useState<string | null>(null);
+  const first = new Date();
+  const [month, setMonth] = useState({ y: first.getFullYear(), m: first.getMonth() });
+
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/experiences/availability?code=${encodeURIComponent(p.code)}`)
+      .then((r) => (r.ok ? r.json() : { dates: [] }))
+      .then((d: { dates?: string[] }) => {
+        if (!live) return;
+        const set = new Set(d.dates ?? []);
+        setDates(set);
+        const firstDate = [...set][0];
+        if (firstDate) setMonth({ y: Number(firstDate.slice(0, 4)), m: Number(firstDate.slice(5, 7)) - 1 });
+      })
+      .catch(() => live && setDates(new Set()));
+    return () => {
+      live = false;
+    };
+  }, [p.code]);
+
+  const paxKey = Object.entries(pax)
+    .filter(([, n]) => n > 0)
+    .map(([b, n]) => `${b}:${n}`)
+    .join(",");
+
+  useEffect(() => {
+    if (!date || !paxKey) return;
+    const ctrl = new AbortController();
+    setState("loading");
+    setPicked(null);
+    fetch(`/api/experiences/availability?code=${encodeURIComponent(p.code)}&date=${date}&pax=${paxKey}&cur=${currency}`, { signal: ctrl.signal })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        setResult((await r.json()) as { currency: string; items: OptionPrice[] });
+        setState("idle");
+      })
+      .catch((e: unknown) => {
+        if ((e as Error).name !== "AbortError") setState("error");
+      });
+    return () => ctrl.abort();
+  }, [date, paxKey, currency, p.code]);
+
+  const optionTitle = useMemo(() => Object.fromEntries(p.options.map((o) => [o.code, o.title])), [p.options]);
+  const total = Object.values(pax).reduce((a, b) => a + b, 0);
+  const cells = useMemo(() => {
+    const start = new Date(month.y, month.m, 1);
+    const offset = (start.getDay() + 6) % 7;
+    const days = new Date(month.y, month.m + 1, 0).getDate();
+    return [...Array.from({ length: offset }, () => null), ...Array.from({ length: days }, (_, i) => i + 1)];
+  }, [month]);
+  const monthName = new Date(month.y, month.m, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const shift = (n: number) => setMonth(({ y, m }) => ({ y: m + n < 0 ? y - 1 : m + n > 11 ? y + 1 : y, m: (m + n + 12) % 12 }));
+  const chosen = result?.items.find((i) => `${i.optionCode}|${i.startTime}` === picked);
+
+  return (
+    <div className="rounded-card border border-line bg-card p-5">
+      <p className="text-xs font-semibold uppercase tracking-wide text-coral">Check dates and prices</p>
+
+      <div className="mt-3">
+        <div className="flex items-center justify-between">
+          <button type="button" aria-label="Previous month" onClick={() => shift(-1)} className="grid size-8 place-items-center rounded-full hover:bg-paper">
+            <ChevronLeft className="size-4" />
+          </button>
+          <span className="text-sm font-semibold">{monthName}</span>
+          <button type="button" aria-label="Next month" onClick={() => shift(1)} className="grid size-8 place-items-center rounded-full hover:bg-paper">
+            <ChevronRight className="size-4" />
+          </button>
+        </div>
+        <div className="mt-2 grid grid-cols-7 gap-1 text-center text-xs">
+          {WEEKDAYS.map((w) => (
+            <span key={w} className="py-1 text-muted">
+              {w}
+            </span>
+          ))}
+          {cells.map((d, i) => {
+            if (d == null) return <span key={`e${i}`} />;
+            const day = iso(month.y, month.m, d);
+            const open = dates?.has(day);
+            return (
+              <button
+                key={day}
+                type="button"
+                disabled={!open}
+                onClick={() => setDate(day)}
+                className={`aspect-square rounded-lg text-sm ${day === date ? "bg-ink font-semibold text-paper" : open ? "bg-paper font-medium hover:bg-yolk/40" : "text-muted/40"}`}
+              >
+                {d}
+              </button>
+            );
+          })}
+        </div>
+        {dates && dates.size === 0 ? <p className="mt-2 text-xs text-muted">No dates published here. Check them on Viator.</p> : null}
+        {!dates ? <p className="mt-2 text-xs text-muted">Loading dates…</p> : null}
+      </div>
+
+      <div className="mt-4 space-y-2 border-t border-line pt-4">
+        {bands.map((b) => (
+          <div key={b.band} className="flex items-center justify-between gap-3 text-sm">
+            <span>
+              {BAND_LABEL[b.band] ?? b.band}
+              {b.startAge != null && b.endAge != null && b.band !== "TRAVELER" ? <span className="text-muted"> ({b.startAge}–{b.endAge})</span> : null}
+            </span>
+            <span className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label={`Fewer ${BAND_LABEL[b.band] ?? b.band}`}
+                disabled={(pax[b.band] ?? 0) <= 0 || total <= 1}
+                onClick={() => setPax((x) => ({ ...x, [b.band]: Math.max(0, (x[b.band] ?? 0) - 1) }))}
+                className="grid size-8 place-items-center rounded-full border border-line disabled:opacity-30"
+              >
+                <Minus className="size-3.5" />
+              </button>
+              <span className="w-5 text-center font-semibold">{pax[b.band] ?? 0}</span>
+              <button
+                type="button"
+                aria-label={`More ${BAND_LABEL[b.band] ?? b.band}`}
+                disabled={(pax[b.band] ?? 0) >= (b.max || 15)}
+                onClick={() => setPax((x) => ({ ...x, [b.band]: (x[b.band] ?? 0) + 1 }))}
+                className="grid size-8 place-items-center rounded-full border border-line disabled:opacity-30"
+              >
+                <Plus className="size-3.5" />
+              </button>
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 border-t border-line pt-4">
+        {!date ? (
+          <p className="text-sm text-muted">Pick a date to see the exact price for your group.</p>
+        ) : state === "loading" ? (
+          <p className="text-sm text-muted">Asking Viator…</p>
+        ) : state === "error" ? (
+          <p className="text-sm text-muted">Viator did not answer for that date. Try another one, or check on Viator.</p>
+        ) : result && result.items.length ? (
+          <ul className="space-y-2">
+            {result.items.map((it) => {
+              const key = `${it.optionCode}|${it.startTime}`;
+              return (
+                <li key={key}>
+                  <button
+                    type="button"
+                    disabled={!it.available}
+                    onClick={() => setPicked(key)}
+                    className={`w-full rounded-xl border p-3 text-left text-sm ${picked === key ? "border-ink bg-paper" : "border-line"} disabled:opacity-50`}
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span>
+                        <span className="block font-semibold">{optionTitle[it.optionCode] || p.title}</span>
+                        <span className="text-xs text-muted">
+                          {it.startTime ? `Starts ${it.startTime}` : "Flexible time"}
+                          {it.available && it.remaining != null && it.remaining <= 10 ? ` · ${it.remaining} spots left` : ""}
+                          {!it.available ? " · Not available" : ""}
+                        </span>
+                      </span>
+                      {it.total != null ? (
+                        <span className="shrink-0 text-right">
+                          {it.totalBefore && it.totalBefore > it.total ? <s className="block text-xs text-muted">{money(it.totalBefore, result.currency)}</s> : null}
+                          <span className="font-semibold">{money(it.total, result.currency)}</span>
+                        </span>
+                      ) : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted">Nothing left on that date for this group. Try another day.</p>
+        )}
+      </div>
+
+      {p.url ? (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="sponsored noopener"
+          className="mt-5 flex items-center justify-center gap-2 rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink hover:opacity-95"
+        >
+          {chosen ? `Book for ${money(chosen.total, result!.currency)} on Viator` : "Check dates & book"} <ExternalLink className="size-4" aria-hidden />
+        </a>
+      ) : null}
+      {chosen && date ? (
+        <p className="mt-2 text-xs text-muted">
+          On Viator, choose {new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}
+          {chosen.startTime ? ` at ${chosen.startTime}` : ""} and the same travellers. Total includes taxes and fees shown by Viator.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/* ---------------- Traveller reviews and photos (loaded in the browser only) ---------------- */
+
+export function ReviewsSection({ code, rating }: { code: string; rating: number | null }) {
+  const [data, setData] = useState<{ total: number; counts: Record<string, number>; reviews: Review[] } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const load = (start: number) => {
+    setLoading(true);
+    fetch(`/api/experiences/reviews?code=${encodeURIComponent(code)}&start=${start}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { total: number; counts: Record<string, number>; reviews: Review[] }) =>
+        setData((prev) => (prev && start > 1 ? { ...d, reviews: [...prev.reviews, ...d.reviews] } : d)),
+      )
+      .catch(() => setFailed(true))
+      .finally(() => setLoading(false));
+  };
+  useEffect(() => {
+    setData(null);
+    setFailed(false);
+    load(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code]);
+
+  if (failed && !data) return null;
+  if (!data) return <div className="mt-10 h-40 animate-pulse rounded-card bg-line/60" />;
+  if (!data.reviews.length) return null;
+  const photos = data.reviews.flatMap((r) => r.photos).slice(0, 10);
+  const totalCount = Object.values(data.counts).reduce((a, b) => a + b, 0) || data.total;
+
+  return (
+    <section className="mt-10" data-nosnippet>
+      <h2 className="font-display text-2xl">What other travellers survived</h2>
+      <div className="mt-4 grid gap-6 sm:grid-cols-[12rem_1fr]">
+        <div>
+          <p className="font-display text-5xl">{rating?.toFixed(1) ?? "–"}</p>
+          <p className="text-sm text-muted">{data.total.toLocaleString("en")} reviews on Viator and Tripadvisor</p>
+          <div className="mt-3 space-y-1">
+            {[5, 4, 3, 2, 1].map((n) => (
+              <div key={n} className="flex items-center gap-2 text-xs">
+                <span className="w-3">{n}</span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-line">
+                  <span className="block h-full bg-yolk" style={{ width: `${totalCount ? ((data.counts[String(n)] ?? 0) / totalCount) * 100 : 0}%` }} />
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+        {photos.length ? (
+          <div className="flex gap-2 overflow-x-auto pb-1">
+            {photos.map((src) => (
+              <img key={src} src={src} alt="" loading="lazy" className="h-28 w-36 shrink-0 rounded-xl object-cover" />
+            ))}
+          </div>
+        ) : null}
+      </div>
+      <ul className="mt-6 space-y-4">
+        {data.reviews.map((r, i) => (
+          <li key={`${r.author}-${r.date}-${i}`} className="rounded-card border border-line bg-card p-4">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="flex">
+                {Array.from({ length: 5 }, (_, k) => (
+                  <Star key={k} className={`size-3.5 ${k < r.rating ? "fill-yolk text-yolk" : "text-line"}`} aria-hidden />
+                ))}
+              </span>
+              <span className="font-semibold">{r.author || "Traveller"}</span>
+              <span className="text-xs text-muted">
+                {r.date} · {r.provider === "TRIPADVISOR" ? "Tripadvisor" : "Viator"}
+                {r.translated ? " · machine-translated" : ""}
+              </span>
+            </div>
+            {r.title ? <p className="mt-2 font-semibold">{r.title}</p> : null}
+            <p className="mt-1 text-sm text-ink/85">{r.text}</p>
+            {r.photos.length ? (
+              <div className="mt-3 flex gap-2">
+                {r.photos.slice(0, 4).map((src) => (
+                  <img key={src} src={src} alt="" loading="lazy" className="size-16 rounded-lg object-cover" />
+                ))}
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      {data.reviews.length < data.total ? (
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => load(data.reviews.length + 1)}
+          className="mt-4 rounded-pill border border-line bg-card px-5 py-2 text-sm font-semibold disabled:opacity-50"
+        >
+          {loading ? "Loading…" : "More reviews"}
+        </button>
+      ) : null}
+    </section>
+  );
+}
