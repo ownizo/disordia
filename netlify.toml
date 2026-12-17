@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "node scripts/build-sitemap.mjs && npm run build && node scripts/publish-mcp-registry.mjs"
   publish = "dist"
@@ -76,3 +78,13 @@
   to = "/blog"
   status = 301
   force = true
+
+# IndexNow: notify participating search engines only after production deploys.
+[[plugins]]
+  package = "./netlify/plugins/indexnow"
+
+[[headers]]
+  for = "/indexnow-manifest.json"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
