@@ -4,12 +4,13 @@ export const SITE_URL = "https://disordia.com";
 export const canonical = (path: string) => ({ rel: "canonical", href: `${SITE_URL}${path === "/" ? "/" : path.replace(/\/$/, "")}` });
 
 /** hreflang links for a page that exists in English and/or Spanish (x-default = English). */
-export function alternates(enPath?: string, esPath?: string) {
+export function alternates(enPath?: string, esPath?: string, frPath?: string) {
   const url = (p: string) => `${SITE_URL}${p === "/" ? "/" : p.replace(/\/$/, "")}`;
   return [
     ...(enPath ? [{ rel: "alternate", hrefLang: "en", href: url(enPath) }] : []),
     ...(esPath ? [{ rel: "alternate", hrefLang: "es", href: url(esPath) }] : []),
-    ...(enPath && esPath ? [{ rel: "alternate", hrefLang: "x-default", href: url(enPath) }] : []),
+    ...(frPath ? [{ rel: "alternate", hrefLang: "fr", href: url(frPath) }] : []),
+    ...(enPath && (esPath || frPath) ? [{ rel: "alternate", hrefLang: "x-default", href: url(enPath) }] : []),
   ];
 }
 
@@ -60,3 +61,4 @@ export function pageGraph(type: string, path: string, name: string, description:
     ],
   });
 }
+

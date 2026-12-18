@@ -1,0 +1,313 @@
+[
+  {
+    "slug": "annulation-motifs-garantis-ou-toutes-causes-justifiees",
+    "key": "cancellation-reasons",
+    "path": "/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees",
+    "kind": "guide",
+    "title": "Annulation : le motif qui fait foi, pas votre prose",
+    "dek": "« Il y avait une mauvaise ambiance » est un excellent début de roman. C'est rarement le titre d'une garantie.",
+    "seoTitle": "Annulation : motifs garantis ou toutes causes justifiées",
+    "seoDescription": "Les trois formes de garantie annulation comparées : remboursement, franchise, justificatifs demandés et comment choisir.",
+    "category": "Annulation",
+    "date": "2026-12-18",
+    "sourceDate": "2026-11-27",
+    "sourceUpdated": "2026-11-29",
+    "minutes": 3,
+    "body": "Deux contrats peuvent afficher « annulation incluse » et réagir très différemment le jour où vous en avez besoin. Tout dépend des **motifs** qui déclenchent le remboursement.\n\n## 1. Les motifs garantis\n\nLe contrat énumère les événements couverts. Exemples courants :\n\n- maladie grave, accident ou décès de l’assuré, d’un compagnon de voyage ou d’un proche ;\n- complications de grossesse ;\n- dommages graves au domicile ou aux locaux professionnels ;\n- licenciement ou convocation devant un tribunal.\n\n**Points forts :** prime plus basse, franchise faible ou nulle pour les motifs médicaux.\n**Point faible :** si votre motif n’est pas listé — urgence professionnelle, bouchon sur la route de l’aéroport, petite maladie qui vous empêche quand même de partir —, c’est refusé. Les listes varient beaucoup d’un contrat à l’autre.\n\n## 2. Toutes causes justifiées\n\nAu lieu d’une liste fermée, le contrat accepte **tout événement** :\n\n- **extérieur** et **indépendant de votre volonté**,\n- **soudain** et **imprévisible** au moment de la souscription,\n- **justifiable** par des documents,\n- et directement à l’origine de l’annulation.\n\nCela couvre beaucoup de cas qu’une liste oublie. Mais le mot clé est **justifiées**, pas « toutes » : il faut un vrai événement et des preuves. Un changement d’avis n’est pas couvert. Une **franchise en pourcentage** s’applique souvent.\n\n## 3. Annulation sans motif (« cancel for any reason »)\n\nNi motif ni justificatif, mais un remboursement **partiel** — en général 50 % à 75 % — et des délais stricts. Voir notre [guide de l’annulation sans motif](/fr/blog/assurance-annulation-toutes-causes-sans-motif).\n\n## Comparatif\n\n| | Motifs garantis | Toutes causes justifiées | Sans motif (CFAR) |\n| --- | --- | --- | --- |\n| Motif demandé | Oui, dans la liste | Oui, tout événement imprévisible | Non |\n| Justificatif | Oui | Oui | Non |\n| Remboursement habituel | Jusqu’à 100 % moins franchise | Jusqu’à 100 % moins franchise | 50 à 75 % |\n| Franchise | Faible | Souvent en pourcentage | Comprise dans le remboursement partiel |\n| Prix | Le plus bas | Plus élevé | Le plus élevé |\n\n## Comment choisir\n\n1. **Quelle est votre principale crainte ?** Maladie ou urgence familiale : les motifs garantis couvrent bien, pour moins cher.\n2. **Votre vie est-elle prévisible ?** Indépendants, enfants, parents âgés : « toutes causes justifiées » laisse de la place à l’imprévu.\n3. **Quelle part est non remboursable ?** Plus vous avez payé d’avance, plus une garantie large se justifie.\n4. **Lisez la franchise.** Deux contrats « toutes causes justifiées » peuvent avoir des franchises et des plafonds très différents.\n\nDans le détail des offres et leurs conditions, recherchez **« Motifs listés »** ou **« Tout motif justifié »** pour l’annulation, avec un lien vers l’IPID et les conditions générales.\n\n[Comparer les garanties annulation](/fr?purpose=cancellation).\n\n## Encore de la lecture, promis sans formulaire\n\nPour la suite : [l’annulation sans motif](/fr/blog/assurance-annulation-toutes-causes-sans-motif), [annulation seule ou multirisque ?](/fr/blog/assurance-annulation-seule-ou-multirisque) et [annuler par peur](/fr/blog/annuler-voyage-par-peur).",
+    "faqs": [
+      {
+        "q": "Qu’est-ce qu’un « motif garanti » ?",
+        "a": "Un motif énuméré dans le contrat : maladie grave, accident, décès d’un proche, dommages au domicile, licenciement… Si votre motif n’y figure pas, la demande est refusée."
+      },
+      {
+        "q": "Que veut dire « toutes causes justifiées » ?",
+        "a": "Tout événement extérieur, soudain, imprévisible, indépendant de votre volonté et prouvé par des justificatifs. Bien plus large qu’une liste, mais ce n’est pas une annulation libre."
+      },
+      {
+        "q": "Quelle formule a la franchise la plus élevée ?",
+        "a": "En général, plus la garantie est large, plus la franchise est élevée. « Toutes causes justifiées » comporte souvent une franchise en pourcentage, et l’annulation sans justificatif davantage encore."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UE — Règlement d’exécution (UE) 2017/1469 : le document d’information normalisé (IPID)",
+        "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/1469/oj"
+      },
+      {
+        "title": "UE — Droits des voyages à forfait (L’Europe est à vous)",
+        "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_fr.htm"
+      }
+    ],
+    "related": [
+      "/fr/blog/assurance-annulation-toutes-causes-sans-motif",
+      "/fr/blog/assurance-annulation-voyage",
+      "/fr/blog/assurance-annulation-seule-ou-multirisque",
+      "/fr/blog/annuler-voyage-par-peur"
+    ],
+    "intent": "cancellation",
+    "planning": false,
+    "senior": false,
+    "region": "Monde",
+    "cta": "Comparer le chaos : les garanties annulation"
+  },
+  {
+    "slug": "annuler-voyage-par-peur",
+    "key": "fear-of-travelling",
+    "path": "/fr/blog/annuler-voyage-par-peur",
+    "kind": "guide",
+    "title": "Annuler par peur : le billet ne lit pas dans vos pensées",
+    "dek": "Votre cerveau a déjà annulé. Le prestataire, lui, attend un motif prévu au contrat.",
+    "seoTitle": "Annuler un voyage par peur : est-ce couvert ?",
+    "seoDescription": "La peur de voyager n’est pas un motif garanti par l’assurance annulation classique. Quand les avis officiels, les « causes justifiées » ou l’annulation.",
+    "category": "Annulation",
+    "date": "2026-12-18",
+    "sourceDate": "2026-11-29",
+    "sourceUpdated": "2026-11-29",
+    "minutes": 3,
+    "body": "**La version sans somnifère :** non, pas avec une garantie annulation classique. La peur d’un attentat, d’une épidémie ou d’une situation politique n’est pas un motif garanti, sauf évolution des avis officiels ou garantie **annulation toutes causes sans motif**. Les voyages à forfait offrent parfois des droits supplémentaires.\n\n## Pourquoi la peur n’est pas couverte\n\nL’assurance annulation paie des événements prévus et vérifiables : maladie, accident, décès d’un proche, dommages au domicile… « Je ne me sens plus en sécurité » est une décision, pas un événement. Même les contrats [toutes causes justifiées](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees) exigent un événement imprévu et justifié.\n\n## Ce qui peut changer la réponse\n\n| Situation | Issue possible |\n| --- | --- |\n| Destination déconseillée après la souscription | Certains contrats couvrent l’annulation |\n| Voyage à forfait et circonstances exceptionnelles | Résolution sans frais selon le Code du tourisme |\n| Annulation sans motif | Remboursement d’un pourcentage — voir [annulation sans motif](/fr/blog/assurance-annulation-toutes-causes-sans-motif) |\n| Inaptitude certifiée par un médecin | Couverte par certains contrats |\n\n## Avant d’annuler\n\n1. Consultez les conseils aux voyageurs.\n2. Demandez à la compagnie, à l’hôtel ou au voyagiste un report gratuit ou un avoir.\n3. Lisez les motifs d’annulation et les exclusions guerre, terrorisme, épidémie — voir [grève, troubles, guerre et terrorisme](/fr/blog/greve-troubles-guerre-terrorisme-assurance-voyage).\n\n## Ce qui doit rentrer dans votre sac, au moins mentalement\n\nSi la souplesse compte plus que le prix, choisissez l’annulation sans motif ou des réservations remboursables. L’assurance annulation classique n’est pas faite pour les hésitations.",
+    "faqs": [
+      {
+        "q": "Serai-je remboursé si j’annule parce que j’ai peur ?",
+        "a": "Pas avec une garantie annulation classique. La peur, l’inquiétude ou un changement d’avis ne sont pas des motifs garantis. Une garantie annulation sans motif, si elle est disponible, peut rembourser un pourcentage."
+      },
+      {
+        "q": "Et si France Diplomatie déconseille la destination après ma réservation ?",
+        "a": "Certains contrats couvrent alors l’annulation si l’avis est postérieur à la souscription. Pour un voyage à forfait, le Code du tourisme permet de résoudre sans frais en cas de circonstances exceptionnelles et inévitables."
+      },
+      {
+        "q": "Un trouble anxieux est-il un motif couvert ?",
+        "a": "Une affection diagnostiquée qui, selon un médecin, vous rend inapte au voyage peut être couverte par certains contrats, sous réserve des règles sur les maladies préexistantes. La peur générale d’une destination, non."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Your Europe — Voyages à forfait : droit de résiliation",
+        "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_fr.htm"
+      }
+    ],
+    "related": [
+      "/fr/blog/assurance-annulation-toutes-causes-sans-motif",
+      "/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees",
+      "/fr/blog/greve-troubles-guerre-terrorisme-assurance-voyage"
+    ],
+    "intent": "forTourism",
+    "planning": false,
+    "senior": false,
+    "region": "Monde",
+    "cta": "Comparer le chaos : les garanties annulation"
+  },
+  {
+    "slug": "assurance-annulation-seule-ou-multirisque",
+    "key": "cancellation-only-vs-full",
+    "path": "/fr/blog/assurance-annulation-seule-ou-multirisque",
+    "kind": "guide",
+    "title": "Annulation ou multirisque : deux menus, deux additions",
+    "dek": "Un contrat annulation protège le départ ; il ne se transforme pas spontanément en assistance médicale une fois à bord.",
+    "seoTitle": "Assurance annulation seule ou multirisque ?",
+    "seoDescription": "L’assurance annulation rembourse les frais payés si vous ne pouvez pas partir ; la multirisque ajoute frais médicaux, rapatriement et assistance pendant.",
+    "category": "Annulation",
+    "date": "2026-12-18",
+    "sourceDate": "2026-11-29",
+    "sourceUpdated": "2026-11-29",
+    "minutes": 3,
+    "body": "**La version sans somnifère :** l’assurance annulation protège l’argent déjà versé si vous ne pouvez pas partir ; la multirisque vous protège aussi **pendant** le voyage — frais médicaux, rapatriement, assistance, bagages. Sans autre couverture médicale pour la destination, l’annulation seule ne suffit pas.\n\n## Ce que fait chacune\n\n| | Annulation seule | Multirisque |\n| --- | --- | --- |\n| Remboursement si vous ne partez pas | Oui | Souvent (si annulation incluse) |\n| Interruption de séjour | Parfois | Souvent |\n| Frais médicaux à l’étranger | Non | Oui |\n| Rapatriement et assistance | Non | Oui |\n| Bagages, retard, RC | Non | En général |\n\n## Quand l’annulation seule a du sens\n\n- Vous avez déjà un [contrat annuel](/fr/blog/assurance-voyage-annuelle) ou une [carte haut de gamme](/fr/blog/assurance-voyage-carte-bancaire) avec frais médicaux élevés mais sans annulation.\n- Vous voyagez en France et le principal risque est de perdre une réservation non remboursable.\n\n## Quand il faut une multirisque\n\n- Tout voyage hors d’Europe.\n- [Seniors](/fr/assurance-voyage/senior) et personnes avec une maladie préexistante.\n- Longs voyages, sports d’aventure, destinations isolées.\n\n## Les motifs couverts comptent plus que le nom\n\nUn contrat annulation liste les motifs acceptés. Comparez **motifs dénommés** et **toutes causes justifiées** — voir [motifs garantis ou toutes causes justifiées](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees) — et lisez sur [l’annulation sans motif](/fr/blog/assurance-annulation-toutes-causes-sans-motif) si vous voulez une flexibilité maximale.\n\n## Ce qui doit rentrer dans votre sac, au moins mentalement\n\nL’annulation protège votre budget avant le départ ; l’assurance voyage vous protège sur place. La plupart des voyages à l’étranger demandent les deux.",
+    "faqs": [
+      {
+        "q": "Que couvre une assurance annulation seule ?",
+        "a": "Le remboursement des frais non remboursables si vous devez annuler avant le départ — et souvent interrompre le séjour — pour un motif prévu au contrat : maladie, accident, décès d’un proche, etc."
+      },
+      {
+        "q": "L’annulation seule suffit-elle pour partir à l’étranger ?",
+        "a": "Seulement si vous avez déjà une bonne couverture frais médicaux et rapatriement, par un contrat annuel ou une carte haut de gamme. Sinon, vous êtes protégé avant le départ mais pas pendant le voyage."
+      },
+      {
+        "q": "Peut-on comparer l’annulation seule sur Disordia ?",
+        "a": "Oui, choisissez le type de voyage « Annulation seule » : le comparateur affiche les offres destinées à protéger le prix du voyage."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Your Europe — Droits en cas de voyage à forfait",
+        "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_fr.htm"
+      }
+    ],
+    "related": [
+      "/fr/blog/assurance-annulation-voyage",
+      "/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees",
+      "/fr/blog/assurance-annulation-toutes-causes-sans-motif"
+    ],
+    "intent": "cancellation",
+    "planning": false,
+    "senior": false,
+    "region": "Monde",
+    "cta": "Comparer le chaos : annulation seule et multirisque"
+  },
+  {
+    "slug": "assurance-annulation-toutes-causes-sans-motif",
+    "key": "cfar",
+    "path": "/fr/blog/assurance-annulation-toutes-causes-sans-motif",
+    "kind": "guide",
+    "title": "Annuler sans motif : même la spontanéité a des conditions",
+    "dek": "La liberté de changer d'avis peut exister. Elle vient rarement sans pourcentage, délai ou astérisque.",
+    "seoTitle": "Assurance annulation sans motif (CFAR) : le guide",
+    "seoDescription": "Ce que rembourse une assurance annulation sans motif (CFAR), les délais pour la souscrire et pour annuler, son coût et quand elle vaut le coup.",
+    "category": "Annulation",
+    "date": "2026-12-18",
+    "sourceDate": "2026-11-27",
+    "sourceUpdated": "2026-11-29",
+    "minutes": 4,
+    "body": "« Finalement, je n’ai plus envie de partir. » Aucune assurance annulation classique ne rembourse ce cas. L’option **« cancel for any reason »** (CFAR), ou annulation **sans motif**, est conçue précisément pour cela — avec des conditions à connaître avant de compter dessus.\n\n## Ce qu’est l’annulation sans motif\n\nC’est une **option** ajoutée à une assurance voyage complète. Elle permet d’annuler pour une raison que la garantie classique refuserait — changement de projet, contrainte professionnelle, inquiétude sur la destination — et de récupérer **une partie de l’argent**.\n\nIl existe trois grandes formes de garantie annulation :\n\n| Type | Ce qui déclenche le remboursement | Remboursement habituel |\n| --- | --- | --- |\n| **Motifs garantis** | Uniquement les événements listés (maladie, accident, décès d’un proche…) | Jusqu’à 100 % du montant assuré, moins la franchise |\n| **Toutes causes justifiées** | Tout événement imprévisible, indépendant de votre volonté et prouvé | Jusqu’à 100 %, souvent avec une franchise plus élevée |\n| **Sans motif (CFAR)** | Aucun motif demandé | En général **50 % à 75 %** du montant assuré |\n\nLes deux premières sont détaillées dans notre guide [motifs garantis ou toutes causes justifiées](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees).\n\n## Les règles quasi universelles\n\nGénéreuse sur les motifs, l’option est stricte sur les délais :\n\n1. **Souscrire tôt.** Elle doit être prise peu après le **premier paiement** du voyage — souvent dans les 10 à 21 jours.\n2. **Assurer la totalité.** Il faut en général assurer **100 % des frais prépayés non remboursables**.\n3. **Annuler à temps.** Le plus souvent **au moins 48 à 72 heures avant le départ**.\n4. **Seulement la part non remboursable.** Tout remboursement, avoir ou bon d’achat obtenu de la compagnie ou de l’hôtel est déduit.\n\n## Combien ça coûte ?\n\nEn tant qu’option, elle **augmente la prime** du contrat de base. Son intérêt dépend de la probabilité que vos projets changent et de la part non remboursable du voyage.\n\nPetit test : en cas d’annulation, vous récupérez souvent 50 % à 75 %. Comparez avec le supplément de prime et avec les conditions d’annulation de vos réservations — un tarif hôtel flexible ou un billet modifiable peut coûter moins cher.\n\n## Quand c’est utile\n\n- **Voyages coûteux et non remboursables**, réservés longtemps à l’avance : safari, croisière, voyage de noces, voyage de groupe.\n- **Projets incertains** : changement d’emploi, situation familiale, destination à la situation instable.\n- Voyages où un motif garanti a peu de chances de s’appliquer, mais où vous voulez une porte de sortie.\n\n## Quand ce n’est pas utile\n\n- Voyages peu chers ou largement remboursables.\n- Si votre crainte principale est la maladie ou l’accident : la **garantie classique rembourse jusqu’à 100 %**.\n- Réservations de dernière minute : le délai de souscription est souvent dépassé.\n\n## Où la trouver\n\nLe CFAR est surtout répandu sur le marché nord-américain. En Europe, les assureurs proposent plus souvent la garantie **« toutes causes justifiées »** ; certains lancent désormais une annulation **sans justificatif**, généralement avec une franchise nettement plus élevée.\n\nDans chaque offre et sa notice, vérifiez le fonctionnement de l’annulation : **« Motifs listés »** ou **« Tout motif justifié »**. Vérifiez dans l’IPID et les conditions générales la franchise, le délai de souscription et les exclusions.\n\n[Comparer les garanties annulation](/fr?purpose=cancellation).\n\n## Disponibilité, délais et pourcentages à vérifier\n\nLa garantie « Cancel For Any Reason » est surtout répandue dans les contrats vendus aux résidents américains, en option. Conditions habituelles : souscription peu après le premier paiement du voyage (souvent 10 à 21 jours), assurance de la totalité du coût non remboursable, annulation au moins 48 heures avant le départ et remboursement partiel — couramment 50 % à 75 %. Sur les marchés européens, une vraie annulation « sans motif » est plus rare ; on trouve plus souvent l’annulation « toutes causes justifiées », expliquée dans notre guide [motifs garantis ou toutes causes justifiées](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees).\n\nCes valeurs sont indicatives, pas universelles. Avant de souscrire, lisez l’IPID et les conditions : délai de souscription, pourcentage remboursé, délai avant le départ et éligibilité de votre pays de résidence.\n\nSi vous craignez un événement précis, lisez [annuler un voyage par peur](/fr/blog/annuler-voyage-par-peur).",
+    "faqs": [
+      {
+        "q": "L’annulation sans motif rembourse-t-elle 100 % du voyage ?",
+        "a": "Non. Le « cancel for any reason » rembourse en général 50 % à 75 % des frais prépayés non remboursables assurés. Seule une garantie annulation classique, pour un motif couvert, peut rembourser jusqu’à 100 %."
+      },
+      {
+        "q": "Quand faut-il souscrire ?",
+        "a": "En général dans un délai court après le premier paiement du voyage — souvent entre 10 et 21 jours selon l’assureur. Passé ce délai, l’option n’est plus disponible pour ce voyage."
+      },
+      {
+        "q": "Puis-je annuler la veille du départ ?",
+        "a": "En règle générale, non. La plupart des contrats exigent d’annuler au moins 48 à 72 heures avant le départ."
+      },
+      {
+        "q": "Est-ce la même chose que « toutes causes justifiées » ?",
+        "a": "Non. « Toutes causes justifiées » exige toujours un événement imprévisible, indépendant de votre volonté et prouvé. L’annulation sans motif ne demande aucune raison, mais ne rembourse qu’une partie."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UE — Règlement d’exécution (UE) 2017/1469 : le document d’information normalisé (IPID)",
+        "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/1469/oj"
+      },
+      {
+        "title": "NAIC (US insurance regulators) — Travel insurance: background and CFAR",
+        "url": "https://content.naic.org/insurance-topics/travel-insurance"
+      }
+    ],
+    "related": [
+      "/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees",
+      "/fr/blog/assurance-annulation-voyage",
+      "/fr/blog/annuler-voyage-par-peur",
+      "/fr/blog/quand-souscrire-assurance-voyage"
+    ],
+    "intent": "cancellation",
+    "planning": false,
+    "senior": false,
+    "region": "Monde",
+    "cta": "Comparer le chaos : les contrats avec garantie annulation"
+  },
+  {
+    "slug": "assurance-annulation-voyage",
+    "key": "cancellation",
+    "path": "/fr/blog/assurance-annulation-voyage",
+    "kind": "guide",
+    "title": "Annulation voyage : le canapé gagne, qui rembourse ?",
+    "dek": "Vous avez payé l'hôtel. L'univers a modifié le programme. Reste à savoir si le contrat accepte son excuse.",
+    "seoTitle": "Assurance annulation voyage : comment ça marche",
+    "seoDescription": "Ce que rembourse l’assurance annulation, les motifs couverts, quand la souscrire et quel montant de voyage assurer.",
+    "category": "Annulation",
+    "date": "2026-12-18",
+    "sourceDate": "2026-11-27",
+    "sourceUpdated": "2026-11-29",
+    "minutes": 3,
+    "body": "Vous réservez des mois à l’avance, versez un acompte, achetez les billets… puis l’imprévu arrive. L’assurance annulation est faite pour ce moment : elle rembourse ce que compagnies aériennes, hôtels et voyagistes ne vous rendront pas si vous devez annuler pour un motif couvert.\n\n## Ce qui est remboursé\n\nLes frais non remboursables du voyage, dans la limite du montant assuré :\n\n- billets d’avion et de train,\n- hébergement et locations de vacances,\n- séjours, circuits et croisières,\n- acomptes et frais d’annulation facturés par le prestataire.\n\nLes taxes que la compagnie doit de toute façon rembourser (certaines taxes aéroportuaires) ne sont généralement pas couvertes : réclamez-les d’abord à la compagnie.\n\n## Les motifs couverts\n\n**Motifs listés.** Les conditions énumèrent chaque événement. Exemples typiques :\n\n- maladie grave, accident ou décès de l’assuré, d’un compagnon de voyage ou d’un proche ;\n- complications de grossesse ;\n- dommages graves au domicile ou aux locaux professionnels (incendie, dégât des eaux, cambriolage) ;\n- licenciement ou nouvel emploi ;\n- convocation devant un tribunal ;\n- vol des papiers d’identité peu avant le départ.\n\n**Tout motif justifié.** Les contrats plus larges couvrent tout événement imprévisible et indépendant de votre volonté que vous pouvez prouver, parfois avec une franchise plus élevée.\n\nVous voulez pouvoir annuler sans motif ? Voir notre guide de l’[annulation sans motif (cancel for any reason)](/fr/blog/assurance-annulation-toutes-causes-sans-motif) et le comparatif [motifs garantis, toutes causes justifiées ou sans motif](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees).\n\nJamais couverts : un motif existant ou prévisible au moment de la souscription, et le simple changement d’avis.\n\n## Quand souscrire\n\n**Dès la réservation.** La garantie démarre le jour de la souscription : chaque semaine de retard est une semaine sans protection. De nombreux assureurs imposent aussi un délai après le premier paiement pour accepter l’ensemble des motifs.\n\n## Quel montant assurer\n\nIndiquez le **prix total du voyage pour tout le groupe**, y compris ce qui reste à payer. Dans HelloSafe, recherchez une garantie annulation et indiquez le montant demandé : les prix sont calculés pour cette valeur exacte. En cas de sous-assurance, le remboursement est proportionnel.\n\n## Annulation seule ou assurance voyage complète ?\n\n- **Annulation seule** : si vous avez déjà une couverture médicale pour le voyage (par exemple via un contrat annuel).\n- **Assurance voyage complète avec annulation** : le plus simple pour la plupart des voyages — un seul contrat, une seule assistance, de la réservation au retour.\n\nAvant d’acheter, vérifiez si votre **carte bancaire** inclut déjà une garantie annulation et à quelles conditions. Notre [guide de l’assurance carte bancaire](/fr/blog/assurance-voyage-carte-bancaire) détaille les limites habituelles.\n\n## Déclarer un sinistre\n\n1. Annulez auprès de la compagnie, de l’hôtel ou du voyagiste **dès** la survenance du motif : les frais augmentent souvent à l’approche du départ, et l’assureur ne rembourse que les frais dus au jour de l’événement.\n2. Rassemblez les justificatifs : certificat médical, acte de décès, lettre de l’employeur, dépôt de plainte.\n3. Envoyez factures, frais d’annulation et justificatifs à l’assureur dans le délai prévu.\n\n[Comparer les garanties annulation](/fr?purpose=cancellation).\n\n## Encore de la lecture, promis sans formulaire\n\nChoisissez le bon niveau avec [motifs garantis ou toutes causes justifiées](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees) et [l’annulation sans motif](/fr/blog/assurance-annulation-toutes-causes-sans-motif), et vérifiez [quand souscrire](/fr/blog/quand-souscrire-assurance-voyage).",
+    "faqs": [
+      {
+        "q": "Peut-on souscrire une assurance annulation après la réservation ?",
+        "a": "Oui, mais le plus tôt possible. De nombreux assureurs exigent une souscription dans un délai donné après la réservation, et un motif déjà connu au moment de la souscription n’est jamais couvert."
+      },
+      {
+        "q": "L’assurance annulation couvre-t-elle un simple changement d’avis ?",
+        "a": "Non. Un changement de projet sans motif couvert n’est pas remboursé. Seules les formules « annulation toutes causes », rares et plus chères, le prévoient, généralement avec un remboursement partiel."
+      },
+      {
+        "q": "Quel montant assurer ?",
+        "a": "Le coût total non remboursable du voyage pour tout le groupe — vols, hébergement, excursions et acomptes — et pas seulement la part déjà payée."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UE — Règlement d’exécution (UE) 2017/1469 : le document d’information normalisé (IPID)",
+        "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/1469/oj"
+      },
+      {
+        "title": "UE — Droits des voyages à forfait (L’Europe est à vous)",
+        "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_fr.htm"
+      }
+    ],
+    "related": [
+      "/fr/blog/reservation-anticipee-ete-2027-assurance-voyage",
+      "/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees",
+      "/fr/blog/assurance-annulation-toutes-causes-sans-motif",
+      "/fr/blog/assurance-annulation-seule-ou-multirisque",
+      "/fr/blog/quand-souscrire-assurance-voyage"
+    ],
+    "intent": "cancellation",
+    "planning": false,
+    "senior": false,
+    "region": "Monde",
+    "cta": "Comparer le chaos : les contrats avec garantie annulation"
+  },
+  {
+    "slug": "reservation-anticipee-ete-2027-assurance-voyage",
+    "key": "early-booking-summer",
+    "path": "/fr/blog/reservation-anticipee-ete-2027-assurance-voyage",
+    "kind": "guide",
+    "title": "Été 2027 : réservez tôt, lisez tôt",
+    "dek": "Le premier acompte arrive bien avant les vacances. Les garanties d'annulation peuvent avoir le même calendrier.",
+    "seoTitle": "Réservation anticipée été 2027 : quelle assurance voyage ?",
+    "seoDescription": "Les offres de réservation anticipée pour l’été 2027 ouvrent en janvier. Pourquoi l’annulation doit jouer dès la réservation, quel montant assurer et quoi.",
+    "category": "Annulation",
+    "date": "2026-12-18",
+    "sourceDate": "2026-12-05",
+    "sourceUpdated": "2026-12-05",
+    "minutes": 4,
+    "body": "**La version sans somnifère :** si vous réservez l’été 2027 pendant la période de réservation anticipée de janvier, souscrivez une assurance voyage avec garantie annulation **le jour même où vous versez l’acompte**. Six ou sept mois vont s’écouler avant le départ, et la garantie annulation ne couvre que les événements survenus après la souscription.\n\n## Pourquoi la réservation anticipée change la donne\n\nEn janvier, voyagistes, compagnies aériennes et locations de vacances mettent en avant leurs offres anticipées pour l’été suivant. La remise se paie généralement en souplesse : tarifs non remboursables, acomptes perdus en cas d’annulation, conditions de modification plus strictes.\n\nIl en résulte une longue période d’exposition :\n\n- **Plus de mois, plus de risques.** Entre janvier et juillet, un voyageur ou un proche peut tomber malade, un emploi peut changer, une date d’examen peut être déplacée.\n- **L’argent est engagé tôt.** L’acompte est payé tout de suite et le solde généralement quelques semaines avant le départ, quoi qu’il arrive entre-temps.\n- **Les événements connus sont exclus.** Une grève, une tempête ou une maladie déjà en cours au moment de la souscription ne sont pas couvertes. Souscrire en janvier plutôt qu’en juin garde davantage d’événements futurs dans la couverture.\n\nLa règle générale figure dans notre guide [quand souscrire une assurance voyage](/fr/blog/quand-souscrire-assurance-voyage) ; pour une réservation anticipée, elle compte plus que jamais.\n\n## Quel montant assurer\n\nAssurez le **coût total non remboursable du voyage pour tout le groupe**, pas seulement ce qui est déjà payé :\n\n- vols et billets de train,\n- forfait, hôtel ou location de vacances, solde compris,\n- excursions, transferts, billets et location de voiture prépayés,\n- acomptes et frais d’annulation que le prestataire peut facturer.\n\nSi vous ajoutez des réservations plus tard, vérifiez que le plafond de la police couvre toujours le nouveau total.\n\n## Forfait, location ou réservations séparées\n\n**Voyage à forfait (UE) :** la directive sur les voyages à forfait vous permet d’annuler à tout moment avant le départ, mais l’organisateur peut facturer des frais de résiliation appropriés. Ils ne sont supprimés qu’en cas de circonstances exceptionnelles et inévitables à destination affectant considérablement le voyage. Les motifs personnels, comme une maladie, n’en font pas partie : c’est ce vide que couvre l’[assurance annulation](/fr/blog/assurance-annulation-voyage).\n\n**Location ou hôtel réservés en direct :** chaque hébergeur fixe ses propres conditions, souvent strictes pour les dates d’été. Lisez-les avant de payer.\n\n**Vols et hébergement séparés :** chaque réservation a ses règles. Une seule police pour tout le voyage est plus simple que plusieurs conditions de remboursement différentes.\n\n## Quelles garanties comparer\n\n- **Annulation pour motifs dénommés :** la garantie standard, pour les motifs listés au contrat (maladie, accident, décès d’un proche, etc.). Voir [les motifs couverts](/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees).\n- **Annulation toutes causes / sans motif (CFAR) :** rembourse une partie du coût même sans motif listé. Utile si vos projets sont réellement incertains des mois à l’avance, mais plus chère et soumise à des conditions strictes — voir [annulation sans motif](/fr/blog/assurance-annulation-toutes-causes-sans-motif).\n- **Frais médicaux et rapatriement :** la partie qui compte une fois sur place. Comparez les plafonds, pas seulement le prix.\n- **Assurance annuelle multivoyage :** si vous réservez plusieurs voyages en 2027, une [police annuelle](/fr/blog/assurance-voyage-annuelle) peut être plus simple. Vérifiez le plafond d’annulation par voyage.\n\n## Avant de payer\n\n1. Réservez le voyage, puis souscrivez le jour même ou au plus vite.\n2. Vérifiez dans les conditions le **délai de souscription** de la garantie annulation.\n3. Indiquez le **coût total du voyage** et tous les voyageurs.\n4. Lisez les documents (IPID et conditions) joints à chaque offre avant d’acheter.\n5. Conservez les conditions de réservation et les justificatifs : ils seront nécessaires en cas de sinistre.\n\n## Le récapitulatif avant de fermer l’onglet\n\nRéserver tôt fait économiser sur le voyage ; l’assurer le jour même protège cette économie pendant les mois qui précèdent le départ. Comparez ci-dessous les offres avec garantie annulation — prix, plafonds et documents arrivent en temps réel des assureurs.",
+    "faqs": [
+      {
+        "q": "Quand souscrire l’assurance pour des vacances d’été 2027 réservées en janvier ?",
+        "a": "Le jour de la réservation, ou le plus tôt possible ensuite. La garantie annulation ne couvre que les événements survenus après la souscription, et certains assureurs imposent un délai de souscription compté à partir de la réservation."
+      },
+      {
+        "q": "Les remises de réservation anticipée sont-elles remboursables ?",
+        "a": "Souvent non, ou en partie seulement. Beaucoup de tarifs « early booking » sont non remboursables ou exigent un acompte perdu en cas d’annulation. C’est précisément cette partie non remboursable que l’assurance annulation protège."
+      },
+      {
+        "q": "Quel montant assurer si je n’ai versé qu’un acompte ?",
+        "a": "Le coût total non remboursable du voyage pour tous les voyageurs, solde à venir compris. N’assurer que l’acompte laisse le solde sans protection une fois payé."
+      },
+      {
+        "q": "Un voyage à forfait rend-il l’assurance inutile ?",
+        "a": "Non. Selon les règles européennes, l’annulation sans frais n’est possible qu’en cas de circonstances exceptionnelles et inévitables à destination qui affectent considérablement le voyage. Pour un motif personnel, comme une maladie, l’organisateur peut facturer des frais de résiliation — que l’assurance annulation peut rembourser."
+      },
+      {
+        "q": "L’annulation « toutes causes / sans motif » vaut-elle le coup pour une réservation anticipée ?",
+        "a": "Elle peut l’être, car plus l’écart entre réservation et départ est long, plus les choses peuvent changer. Ces formules coûtent plus cher, ne remboursent qu’une partie du voyage et ont des conditions strictes ; comparez-les d’abord avec la garantie annulation classique."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Directive (UE) 2015/2302 relative aux voyages à forfait et aux prestations de voyage liées",
+        "url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj"
+      },
+      {
+        "title": "L’Europe est à vous — Droits en matière de voyages à forfait",
+        "url": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_fr.htm"
+      }
+    ],
+    "related": [
+      "/fr/blog/assurance-voyage-residents-france-2027",
+      "/fr/blog/quand-souscrire-assurance-voyage",
+      "/fr/blog/assurance-annulation-voyage",
+      "/fr/blog/assurance-annulation-toutes-causes-sans-motif",
+      "/fr/blog/annulation-motifs-garantis-ou-toutes-causes-justifiees",
+      "/fr/blog/assurance-voyage-annuelle"
+    ],
+    "intent": "cancellation",
+    "planning": false,
+    "senior": false,
+    "region": "Monde",
+    "cta": "Comparer le chaos : l’assurance annulation pour votre été 2027"
+  }
+]

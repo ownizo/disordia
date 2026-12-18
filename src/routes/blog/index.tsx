@@ -15,7 +15,7 @@ export const Route = createFileRoute("/blog/")({
   }),
   head: ({ match }) => ({
     meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides for backpackers, solo travellers and digital nomads: gap years, working holidays, festivals, theft, hospitals and paperwork." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
-    links: [canonical("/blog"), ...alternates("/blog", "/es/blog")],
+    links: [canonical("/blog"), ...alternates("/blog", "/es/blog", "/fr/blog")],
     scripts: [
       pageGraph("CollectionPage", "/blog", "Travel insurance guides", "Satirical travel insurance guides for backpackers, solo travellers and digital nomads.", {
         mainEntity: {
@@ -37,7 +37,7 @@ function BlogIndex() {
   const list = filterPosts(region, topic);
 
   return (
-    <Shell alternate="/es/blog">
+    <Shell alternate="/es/blog" alternatives={{fr:"/fr/blog"}}>
       <section className="mx-auto max-w-6xl px-4 pb-28 pt-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Field notes</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">How a holiday files paperwork.</h1>
@@ -106,3 +106,4 @@ function BlogIndex() {
     </Shell>
   );
 }
+

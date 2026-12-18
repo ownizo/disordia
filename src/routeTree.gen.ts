@@ -26,6 +26,12 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
 import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
+import { Route as FrIndexRouteImport } from './routes/fr/index'
+import { Route as FrPageRouteImport } from './routes/fr/$page'
+import { Route as FrActivitesRouteImport } from './routes/fr/activites'
+import { Route as FrComparerRouteImport } from './routes/fr/comparer'
+import { Route as FrSimulateurFraisMedicauxRouteImport } from './routes/fr/simulateur-frais-medicaux'
+import { Route as FrVoyagesRouteImport } from './routes/fr/voyages'
 import { Route as ApiExperiencesAvailabilityRouteImport } from './routes/api/experiences/availability'
 import { Route as ApiExperiencesDestinationsRouteImport } from './routes/api/experiences/destinations'
 import { Route as ApiExperiencesReviewsRouteImport } from './routes/api/experiences/reviews'
@@ -33,6 +39,13 @@ import { Route as ApiExperiencesSearchRouteImport } from './routes/api/experienc
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
 import { Route as EsBlogIndexRouteImport } from './routes/es/blog/index'
 import { Route as EsBlogSlugRouteImport } from './routes/es/blog/$slug'
+import { Route as FrAssuranceVoyageIndexRouteImport } from './routes/fr/assurance-voyage/index'
+import { Route as FrAssuranceVoyageSlugRouteImport } from './routes/fr/assurance-voyage/$slug'
+import { Route as FrAuteursHugoGoncalvesRouteImport } from './routes/fr/auteurs/hugo-goncalves'
+import { Route as FrBlogIndexRouteImport } from './routes/fr/blog/index'
+import { Route as FrBlogSlugRouteImport } from './routes/fr/blog/$slug'
+import { Route as FrOutilsVoyageIndexRouteImport } from './routes/fr/outils-voyage/index'
+import { Route as FrOutilsVoyageToolRouteImport } from './routes/fr/outils-voyage/$tool'
 import { Route as ApiExperiencesProductCodeRouteImport } from './routes/api/experiences/product/$code'
 
 const IndexRoute = IndexRouteImport.update({
@@ -120,6 +133,37 @@ const ExperiencesCodeRoute = ExperiencesCodeRouteImport.update({
   path: '/experiences/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FrIndexRoute = FrIndexRouteImport.update({
+  id: '/fr/',
+  path: '/fr/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrPageRoute = FrPageRouteImport.update({
+  id: '/fr/$page',
+  path: '/fr/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrActivitesRoute = FrActivitesRouteImport.update({
+  id: '/fr/activites',
+  path: '/fr/activites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrComparerRoute = FrComparerRouteImport.update({
+  id: '/fr/comparer',
+  path: '/fr/comparer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrSimulateurFraisMedicauxRoute =
+  FrSimulateurFraisMedicauxRouteImport.update({
+    id: '/fr/simulateur-frais-medicaux',
+    path: '/fr/simulateur-frais-medicaux',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FrVoyagesRoute = FrVoyagesRouteImport.update({
+  id: '/fr/voyages',
+  path: '/fr/voyages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiExperiencesAvailabilityRoute =
   ApiExperiencesAvailabilityRouteImport.update({
     id: '/api/experiences/availability',
@@ -157,6 +201,41 @@ const EsBlogSlugRoute = EsBlogSlugRouteImport.update({
   path: '/es/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FrAssuranceVoyageIndexRoute = FrAssuranceVoyageIndexRouteImport.update({
+  id: '/fr/assurance-voyage/',
+  path: '/fr/assurance-voyage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrAssuranceVoyageSlugRoute = FrAssuranceVoyageSlugRouteImport.update({
+  id: '/fr/assurance-voyage/$slug',
+  path: '/fr/assurance-voyage/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrAuteursHugoGoncalvesRoute = FrAuteursHugoGoncalvesRouteImport.update({
+  id: '/fr/auteurs/hugo-goncalves',
+  path: '/fr/auteurs/hugo-goncalves',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrBlogIndexRoute = FrBlogIndexRouteImport.update({
+  id: '/fr/blog/',
+  path: '/fr/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrBlogSlugRoute = FrBlogSlugRouteImport.update({
+  id: '/fr/blog/$slug',
+  path: '/fr/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrOutilsVoyageIndexRoute = FrOutilsVoyageIndexRouteImport.update({
+  id: '/fr/outils-voyage/',
+  path: '/fr/outils-voyage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrOutilsVoyageToolRoute = FrOutilsVoyageToolRouteImport.update({
+  id: '/fr/outils-voyage/$tool',
+  path: '/fr/outils-voyage/$tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiExperiencesProductCodeRoute =
   ApiExperiencesProductCodeRouteImport.update({
     id: '/api/experiences/product/$code',
@@ -179,16 +258,29 @@ export interface FileRoutesByFullPath {
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
+  '/fr/$page': typeof FrPageRoute
+  '/fr/activites': typeof FrActivitesRoute
+  '/fr/comparer': typeof FrComparerRoute
+  '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
+  '/fr/voyages': typeof FrVoyagesRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
+  '/fr/': typeof FrIndexRoute
   '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
   '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/fr/assurance-voyage/$slug': typeof FrAssuranceVoyageSlugRoute
+  '/fr/auteurs/hugo-goncalves': typeof FrAuteursHugoGoncalvesRoute
+  '/fr/blog/$slug': typeof FrBlogSlugRoute
+  '/fr/outils-voyage/$tool': typeof FrOutilsVoyageToolRoute
   '/es/blog/': typeof EsBlogIndexRoute
+  '/fr/assurance-voyage/': typeof FrAssuranceVoyageIndexRoute
+  '/fr/blog/': typeof FrBlogIndexRoute
+  '/fr/outils-voyage/': typeof FrOutilsVoyageIndexRoute
   '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRoutesByTo {
@@ -206,16 +298,29 @@ export interface FileRoutesByTo {
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
+  '/fr/$page': typeof FrPageRoute
+  '/fr/activites': typeof FrActivitesRoute
+  '/fr/comparer': typeof FrComparerRoute
+  '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
+  '/fr/voyages': typeof FrVoyagesRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
   '/experiences': typeof ExperiencesIndexRoute
+  '/fr': typeof FrIndexRoute
   '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
   '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/fr/assurance-voyage/$slug': typeof FrAssuranceVoyageSlugRoute
+  '/fr/auteurs/hugo-goncalves': typeof FrAuteursHugoGoncalvesRoute
+  '/fr/blog/$slug': typeof FrBlogSlugRoute
+  '/fr/outils-voyage/$tool': typeof FrOutilsVoyageToolRoute
   '/es/blog': typeof EsBlogIndexRoute
+  '/fr/assurance-voyage': typeof FrAssuranceVoyageIndexRoute
+  '/fr/blog': typeof FrBlogIndexRoute
+  '/fr/outils-voyage': typeof FrOutilsVoyageIndexRoute
   '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRoutesById {
@@ -234,16 +339,29 @@ export interface FileRoutesById {
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
+  '/fr/$page': typeof FrPageRoute
+  '/fr/activites': typeof FrActivitesRoute
+  '/fr/comparer': typeof FrComparerRoute
+  '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
+  '/fr/voyages': typeof FrVoyagesRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
+  '/fr/': typeof FrIndexRoute
   '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
   '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/fr/assurance-voyage/$slug': typeof FrAssuranceVoyageSlugRoute
+  '/fr/auteurs/hugo-goncalves': typeof FrAuteursHugoGoncalvesRoute
+  '/fr/blog/$slug': typeof FrBlogSlugRoute
+  '/fr/outils-voyage/$tool': typeof FrOutilsVoyageToolRoute
   '/es/blog/': typeof EsBlogIndexRoute
+  '/fr/assurance-voyage/': typeof FrAssuranceVoyageIndexRoute
+  '/fr/blog/': typeof FrBlogIndexRoute
+  '/fr/outils-voyage/': typeof FrOutilsVoyageIndexRoute
   '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRouteTypes {
@@ -263,16 +381,29 @@ export interface FileRouteTypes {
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/experiences/$code'
+    | '/fr/$page'
+    | '/fr/activites'
+    | '/fr/comparer'
+    | '/fr/simulateur-frais-medicaux'
+    | '/fr/voyages'
     | '/blog/'
     | '/es/'
     | '/experiences/'
+    | '/fr/'
     | '/api/experiences/availability'
     | '/api/experiences/destinations'
     | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
+    | '/fr/assurance-voyage/$slug'
+    | '/fr/auteurs/hugo-goncalves'
+    | '/fr/blog/$slug'
+    | '/fr/outils-voyage/$tool'
     | '/es/blog/'
+    | '/fr/assurance-voyage/'
+    | '/fr/blog/'
+    | '/fr/outils-voyage/'
     | '/api/experiences/product/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -290,16 +421,29 @@ export interface FileRouteTypes {
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/experiences/$code'
+    | '/fr/$page'
+    | '/fr/activites'
+    | '/fr/comparer'
+    | '/fr/simulateur-frais-medicaux'
+    | '/fr/voyages'
     | '/blog'
     | '/es'
     | '/experiences'
+    | '/fr'
     | '/api/experiences/availability'
     | '/api/experiences/destinations'
     | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
+    | '/fr/assurance-voyage/$slug'
+    | '/fr/auteurs/hugo-goncalves'
+    | '/fr/blog/$slug'
+    | '/fr/outils-voyage/$tool'
     | '/es/blog'
+    | '/fr/assurance-voyage'
+    | '/fr/blog'
+    | '/fr/outils-voyage'
     | '/api/experiences/product/$code'
   id:
     | '__root__'
@@ -317,16 +461,29 @@ export interface FileRouteTypes {
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
     | '/experiences/$code'
+    | '/fr/$page'
+    | '/fr/activites'
+    | '/fr/comparer'
+    | '/fr/simulateur-frais-medicaux'
+    | '/fr/voyages'
     | '/blog/'
     | '/es/'
     | '/experiences/'
+    | '/fr/'
     | '/api/experiences/availability'
     | '/api/experiences/destinations'
     | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
+    | '/fr/assurance-voyage/$slug'
+    | '/fr/auteurs/hugo-goncalves'
+    | '/fr/blog/$slug'
+    | '/fr/outils-voyage/$tool'
     | '/es/blog/'
+    | '/fr/assurance-voyage/'
+    | '/fr/blog/'
+    | '/fr/outils-voyage/'
     | '/api/experiences/product/$code'
   fileRoutesById: FileRoutesById
 }
@@ -345,16 +502,29 @@ export interface RootRouteChildren {
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ExperiencesCodeRoute: typeof ExperiencesCodeRoute
+  FrPageRoute: typeof FrPageRoute
+  FrActivitesRoute: typeof FrActivitesRoute
+  FrComparerRoute: typeof FrComparerRoute
+  FrSimulateurFraisMedicauxRoute: typeof FrSimulateurFraisMedicauxRoute
+  FrVoyagesRoute: typeof FrVoyagesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
   ExperiencesIndexRoute: typeof ExperiencesIndexRoute
+  FrIndexRoute: typeof FrIndexRoute
   ApiExperiencesAvailabilityRoute: typeof ApiExperiencesAvailabilityRoute
   ApiExperiencesDestinationsRoute: typeof ApiExperiencesDestinationsRoute
   ApiExperiencesReviewsRoute: typeof ApiExperiencesReviewsRoute
   ApiExperiencesSearchRoute: typeof ApiExperiencesSearchRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
   EsBlogSlugRoute: typeof EsBlogSlugRoute
+  FrAssuranceVoyageSlugRoute: typeof FrAssuranceVoyageSlugRoute
+  FrAuteursHugoGoncalvesRoute: typeof FrAuteursHugoGoncalvesRoute
+  FrBlogSlugRoute: typeof FrBlogSlugRoute
+  FrOutilsVoyageToolRoute: typeof FrOutilsVoyageToolRoute
   EsBlogIndexRoute: typeof EsBlogIndexRoute
+  FrAssuranceVoyageIndexRoute: typeof FrAssuranceVoyageIndexRoute
+  FrBlogIndexRoute: typeof FrBlogIndexRoute
+  FrOutilsVoyageIndexRoute: typeof FrOutilsVoyageIndexRoute
   ApiExperiencesProductCodeRoute: typeof ApiExperiencesProductCodeRoute
 }
 
@@ -479,6 +649,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperiencesCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fr/': {
+      id: '/fr/'
+      path: '/fr'
+      fullPath: '/fr/'
+      preLoaderRoute: typeof FrIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/$page': {
+      id: '/fr/$page'
+      path: '/fr/$page'
+      fullPath: '/fr/$page'
+      preLoaderRoute: typeof FrPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/activites': {
+      id: '/fr/activites'
+      path: '/fr/activites'
+      fullPath: '/fr/activites'
+      preLoaderRoute: typeof FrActivitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/comparer': {
+      id: '/fr/comparer'
+      path: '/fr/comparer'
+      fullPath: '/fr/comparer'
+      preLoaderRoute: typeof FrComparerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/simulateur-frais-medicaux': {
+      id: '/fr/simulateur-frais-medicaux'
+      path: '/fr/simulateur-frais-medicaux'
+      fullPath: '/fr/simulateur-frais-medicaux'
+      preLoaderRoute: typeof FrSimulateurFraisMedicauxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/voyages': {
+      id: '/fr/voyages'
+      path: '/fr/voyages'
+      fullPath: '/fr/voyages'
+      preLoaderRoute: typeof FrVoyagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/experiences/availability': {
       id: '/api/experiences/availability'
       path: '/api/experiences/availability'
@@ -528,6 +740,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fr/assurance-voyage/': {
+      id: '/fr/assurance-voyage/'
+      path: '/fr/assurance-voyage'
+      fullPath: '/fr/assurance-voyage/'
+      preLoaderRoute: typeof FrAssuranceVoyageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/assurance-voyage/$slug': {
+      id: '/fr/assurance-voyage/$slug'
+      path: '/fr/assurance-voyage/$slug'
+      fullPath: '/fr/assurance-voyage/$slug'
+      preLoaderRoute: typeof FrAssuranceVoyageSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/auteurs/hugo-goncalves': {
+      id: '/fr/auteurs/hugo-goncalves'
+      path: '/fr/auteurs/hugo-goncalves'
+      fullPath: '/fr/auteurs/hugo-goncalves'
+      preLoaderRoute: typeof FrAuteursHugoGoncalvesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/blog/': {
+      id: '/fr/blog/'
+      path: '/fr/blog'
+      fullPath: '/fr/blog/'
+      preLoaderRoute: typeof FrBlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/blog/$slug': {
+      id: '/fr/blog/$slug'
+      path: '/fr/blog/$slug'
+      fullPath: '/fr/blog/$slug'
+      preLoaderRoute: typeof FrBlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/outils-voyage/': {
+      id: '/fr/outils-voyage/'
+      path: '/fr/outils-voyage'
+      fullPath: '/fr/outils-voyage/'
+      preLoaderRoute: typeof FrOutilsVoyageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/outils-voyage/$tool': {
+      id: '/fr/outils-voyage/$tool'
+      path: '/fr/outils-voyage/$tool'
+      fullPath: '/fr/outils-voyage/$tool'
+      preLoaderRoute: typeof FrOutilsVoyageToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/experiences/product/$code': {
       id: '/api/experiences/product/$code'
       path: '/api/experiences/product/$code'
@@ -553,16 +814,29 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
   ExperiencesCodeRoute: ExperiencesCodeRoute,
+  FrPageRoute: FrPageRoute,
+  FrActivitesRoute: FrActivitesRoute,
+  FrComparerRoute: FrComparerRoute,
+  FrSimulateurFraisMedicauxRoute: FrSimulateurFraisMedicauxRoute,
+  FrVoyagesRoute: FrVoyagesRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,
   ExperiencesIndexRoute: ExperiencesIndexRoute,
+  FrIndexRoute: FrIndexRoute,
   ApiExperiencesAvailabilityRoute: ApiExperiencesAvailabilityRoute,
   ApiExperiencesDestinationsRoute: ApiExperiencesDestinationsRoute,
   ApiExperiencesReviewsRoute: ApiExperiencesReviewsRoute,
   ApiExperiencesSearchRoute: ApiExperiencesSearchRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
   EsBlogSlugRoute: EsBlogSlugRoute,
+  FrAssuranceVoyageSlugRoute: FrAssuranceVoyageSlugRoute,
+  FrAuteursHugoGoncalvesRoute: FrAuteursHugoGoncalvesRoute,
+  FrBlogSlugRoute: FrBlogSlugRoute,
+  FrOutilsVoyageToolRoute: FrOutilsVoyageToolRoute,
   EsBlogIndexRoute: EsBlogIndexRoute,
+  FrAssuranceVoyageIndexRoute: FrAssuranceVoyageIndexRoute,
+  FrBlogIndexRoute: FrBlogIndexRoute,
+  FrOutilsVoyageIndexRoute: FrOutilsVoyageIndexRoute,
   ApiExperiencesProductCodeRoute: ApiExperiencesProductCodeRoute,
 }
 export const routeTree = rootRouteImport

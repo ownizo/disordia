@@ -27,8 +27,17 @@ const previous = Object.fromEntries(
   [...read("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]),
 );
 
+const frenchPosts = files.filter(f=>f.startsWith("fr-") && f.endsWith(".json")).flatMap(f=>JSON.parse(read(`src/lib/content/${f}`)));
+const frFixed = ["/fr","/fr/blog","/fr/assurance-voyage","/fr/comparer","/fr/activites","/fr/voyages","/fr/outils-voyage","/fr/simulateur-frais-medicaux","/fr/a-propos","/fr/methodologie","/fr/confidentialite","/fr/conditions-generales","/fr/cookies","/fr/mentions-legales","/fr/assistants-ia","/fr/auteurs/hugo-goncalves"];
+const frTools = ["assurance-voyage-par-age","comparateur-cartes-bancaires","assurance-voyage-obligatoire-par-pays","calculateur-budget-voyage","calendrier-vacances-ponts-2027","checklist-voyage","calculateur-annulation-voyage","destinations-seniors"];
+const frPairs = {"/":"/fr","/blog":"/fr/blog","/compare":"/fr/comparer","/experiences":"/fr/activites","/about":"/fr/a-propos","/methodology":"/fr/methodologie","/authors/hugo-goncalves":"/fr/auteurs/hugo-goncalves","/privacy":"/fr/confidentialite","/terms":"/fr/conditions-generales"};
+for(const age of [60,70,80]) frPairs["/blog/backpacker-travel-insurance-over-"+age]="/fr/blog/assurance-voyage-backpacker-"+age+"-ans";
 const entries = [];
-const add = (path, pair) => entries.push({ path, pair });
+const add = (path, pair) => {
+  const en = pair?.en ?? (frPairs[path] ? path : Object.keys(frPairs).find(p=>frPairs[p]===path));
+  const fr = en && frPairs[en];
+  entries.push({path, pair: fr ? { ...pair, en, fr, ...(en==="/" ? {es:"/es"} : en==="/blog" ? {es:"/es/blog"} : en.startsWith("/blog/") && esByEn[en.slice(6)] ? {es:"/es/blog/"+esByEn[en.slice(6)]} : {}) } : pair});
+};
 
 for (const p of ["/", "/compare", "/experiences", "/blog", "/about", "/methodology", "/authors/hugo-goncalves", "/privacy", "/terms"]) {
   add(p, p === "/" ? { en: "/", es: "/es" } : p === "/blog" ? { en: "/blog", es: "/es/blog" } : null);
@@ -38,13 +47,12 @@ add("/es/blog", { en: "/blog", es: "/es/blog" });
 for (const s of [...new Set(enSlugs)]) add(`/blog/${s}`, esByEn[s] ? { en: `/blog/${s}`, es: `/es/blog/${esByEn[s]}` } : null);
 for (const s of esSlugs) add(`/es/blog/${s}`, enByEs[s] ? { en: `/blog/${enByEs[s]}`, es: `/es/blog/${s}` } : null);
 
+for(const path of [...frFixed,...frTools.map(t=>"/fr/outils-voyage/"+t),...frenchPosts.map(p=>p.path)]) add(path,{fr:path});
 const url = (p) => `${SITE}${p}`;
 const body = entries
   .map(({ path, pair }) => {
     const loc = url(path);
-    const alt = pair
-      ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${url(pair.en)}"/>\n    <xhtml:link rel="alternate" hreflang="es" href="${url(pair.es)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url(pair.en)}"/>\n  `
-      : "";
+    const alt = pair ? "\n"+Object.entries({...pair,...(pair.en?{"x-default":pair.en}:{})}).filter(([,p])=>p).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${url(p)}"/>`).join("\n")+"\n  " : "";
     return `  <url><loc>${loc}</loc><lastmod>${previous[loc] ?? today}</lastmod>${alt}</url>`;
   })
   .join("\n");
@@ -54,3 +62,4 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`,
 );
 console.log(`sitemap: ${entries.length} URLs (${Object.keys(esByEn).length} en/es pairs)`);
+

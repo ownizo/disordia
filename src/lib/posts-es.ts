@@ -1,3 +1,4 @@
+import { esSeniors } from "@/lib/content/es-seniors";
 import type { Post } from "@/lib/posts";
 import { esEvents } from "@/lib/content/es-events";
 import { esAnswers } from "@/lib/content/es-answers";
@@ -7,7 +8,7 @@ import { esMisc } from "@/lib/content/es-misc";
 export type PostEs = Omit<Post, "minutes"> & { enSlug?: string };
 export type PostEsFull = PostEs & { minutes: number };
 
-const raw: PostEs[] = [...esEvents, ...esMisc, ...esAnswers];
+const raw: PostEs[] = [...esSeniors, ...esEvents, ...esMisc, ...esAnswers];
 
 function minutesFor(paragraphs: string[]): number {
   const words = paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
@@ -38,3 +39,4 @@ export function relatedPostsEs(post: PostEsFull, n = 3): PostEsFull[] {
     .slice(0, n)
     .map((x) => x.p);
 }
+

@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonical, pageGraph } from "@/lib/seo";
+import { alternates, canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About Disordia: Travel Insurance With Jokes" }, { name: "description", content: "Disordia is a travel insurance marketing and information platform run by Ownizo. HelloSafe SAS (ORIAS 21008038) sells the policies." }], links: [canonical("/about")], scripts: [pageGraph("AboutPage", "/about", "About Disordia", "Disordia is a travel insurance marketing and information platform run by Ownizo. HelloSafe SAS sells the policies.")] }),
+  head: () => ({ meta: [{ title: "About Disordia: Travel Insurance With Jokes" }, { name: "description", content: "Disordia is a travel insurance marketing and information platform run by Ownizo. HelloSafe SAS (ORIAS 21008038) sells the policies." }], links: [canonical("/about"), ...alternates("/about", undefined, "/fr/a-propos")], scripts: [pageGraph("AboutPage", "/about", "About Disordia", "Disordia is a travel insurance marketing and information platform run by Ownizo. HelloSafe SAS sells the policies.")] }),
   component: AboutPage,
 });
 
 function AboutPage() {
   return (
-    <Shell>
+    <Shell alternatives={{fr:"/fr/a-propos"}}>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The small print, said out loud</p>
         <h1 className="mt-2 font-display text-5xl">We sell the joke. They sell the policy.</h1>
@@ -60,3 +60,4 @@ function AboutPage() {
     </Shell>
   );
 }
+

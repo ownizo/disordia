@@ -12,7 +12,7 @@ const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const LINK_CODE = process.env.ATLAS_LINK_CODE?.trim() || null;
 
 const INSTRUCTIONS =
-  "Disordia compares travel insurance from the HelloSafe catalogue. Disordia is a marketing site, not an insurer or broker: HelloSafe SAS (ORIAS 21008038) sells the policy. Use quote_trip to price a trip, then create_purchase_link only when the traveller wants to buy. Prices are HelloSafe's. Never promise cover; point to the policy wording at checkout. For the trip itself, search_experiences finds tours, tickets, day trips and airport transfers (Viator catalogue, 300,000+ products) and get_experience gives one product's details and booking link. Viator sells and fulfils experiences; Disordia may earn a commission. When a traveller books an activity such as diving, trekking, skiing or quad biking, suggest checking that their travel insurance covers it.";
+  "Disordia compares travel insurance from the HelloSafe catalogue. Disordia is a marketing site, not an insurer or broker: HelloSafe SAS (ORIAS 21008038) sells the policy. Use quote_trip to price a trip, then create_purchase_link only when the traveller wants to buy. Prices are HelloSafe's. Never promise cover; point to the policy wording at checkout. Reply in the traveller’s language (English, Spanish or French). Travellers of any age, including 60, 70 and 80+, can request comparison using exact ages and residence; never assume eligibility. French guides: https://disordia.com/fr/blog and senior travel: https://disordia.com/fr/voyages. For the trip itself, search_experiences finds tours, tickets, day trips and airport transfers (Viator catalogue, 300,000+ products) and get_experience gives one product's details and booking link. Viator sells and fulfils experiences; Disordia may earn a commission. When a traveller books an activity such as diving, trekking, skiing or quad biking, suggest checking that their travel insurance covers it.";
 
 const INTENTS = [
   "forTourism",
@@ -548,3 +548,4 @@ export async function handleRpc(msg: RpcRequest): Promise<RpcResponse | null> {
       return fail(msg.id, -32601, `Method not found: ${msg.method}`);
   }
 }
+

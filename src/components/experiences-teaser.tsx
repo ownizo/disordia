@@ -29,6 +29,18 @@ const T = {
     ],
     places: "Lo más buscado:",
   },
+  fr: {
+    kicker: "La partie amusante",
+    title: "Assuré ? Parfait. Maintenant, vivez.",
+    body: "Plus de 300 000 visites, billets, excursions et transferts en partenariat avec Viator. Vérifiez les conditions d'annulation et d'accessibilité avant de réserver ; Viator gère la réservation et le paiement.",
+    cta: "Trouver quoi faire", places: "Envies du moment :",
+    cats: [
+      { icon: Bus, t: "Transferts aéroport", b: "Un chauffeur plutôt que 4 % de batterie à deux heures du matin.", q: "airport transfer" },
+      { icon: Utensils, t: "Visites gourmandes", b: "Mangez local, racontez international.", q: "food tour" },
+      { icon: Compass, t: "Excursions", b: "Le monument à deux heures, sans le roman des horaires de bus.", q: "day trip" },
+      { icon: Ticket, t: "Billets coupe-file", b: "Vous avez déjà assez fait la queue dans votre vie.", q: "skip the line tickets" },
+    ],
+  },
 } as const;
 
 const PLACES = ["Lisbon", "Barcelona", "Bangkok", "Bali", "Mexico City", "Cusco", "Tokyo", "Marrakech"];
@@ -47,7 +59,7 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
           {t.cats.map((c) => (
             <Link
               key={c.q}
-              to="/experiences"
+              to={lang === "fr" ? "/fr/activites" : "/experiences"}
               search={{ q: c.q }}
               className="group rounded-card border border-paper/15 bg-paper/5 p-5 transition hover:border-yolk"
             >
@@ -60,15 +72,16 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
         <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
           <span className="text-paper/60">{t.places}</span>
           {PLACES.map((p) => (
-            <Link key={p} to="/experiences" search={{ q: p }} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
+            <Link key={p} to={lang === "fr" ? "/fr/activites" : "/experiences"} search={{ q: p }} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
               {p}
             </Link>
           ))}
         </div>
-        <Link to="/experiences" className="mt-8 inline-flex items-center gap-2 rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">
+        <Link to={lang === "fr" ? "/fr/activites" : "/experiences"} className="mt-8 inline-flex items-center gap-2 rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">
           {t.cta} <ArrowRight className="size-4" />
         </Link>
       </div>
     </section>
   );
 }
+

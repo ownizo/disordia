@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
           "Compare travel insurance for backpackers, solo travellers and digital nomads across 40+ insurers, then book tours, tickets and airport transfers worldwide. Jokes left in.",
       },
     ],
-    links: [canonical("/"), ...alternates("/", "/es")],
+    links: [canonical("/"), ...alternates("/", "/es", "/fr")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -72,6 +72,7 @@ export const Route = createFileRoute("/")({
 });
 
 const tribes = [
+  { slug: "backpacker-travel-insurance-over-60", who: "Backpackers 60+", line: "Your passport has not retired. Read the age limits before departure." },
   { slug: "backpacker-travel-insurance", who: "Backpackers", line: "Your backpack is your personality. Your medical limit should not be a vibe." },
   { slug: "solo-travel-insurance", who: "Solo travellers", line: "Nobody is coming to hold your hand. Or watch your bag." },
   { slug: "digital-nomad-insurance-vs-travel-insurance", who: "Digital nomads", line: "Your office is a café. Your policy quits after 90 days." },
@@ -371,3 +372,4 @@ function Home() {
     </Shell>
   );
 }
+
