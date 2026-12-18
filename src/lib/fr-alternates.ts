@@ -1,7 +1,4 @@
-// Only real equivalents are paired; French-only articles are self-canonical.
-const agePairs = [60,70,80].map(age=> ({
- en: "/blog/backpacker-travel-insurance-over-"+age,
- es: "/es/blog/seguro-de-viaje-mochileros-mayores-"+age,
- fr: "/fr/blog/assurance-voyage-backpacker-"+age+"-ans",
-}));
-export const frArticlePair=(path:string)=>agePairs.find(pair=>Object.values(pair).includes(path));
+// The same editorial subject has genuinely equivalent English, Spanish and French pages.
+import pairs from "./content/senior-pairs.json";
+const hub = {en:"/senior-travel",es:"/es/viajar-sin-edad",fr:"/fr/voyages"};
+export const frArticlePair=(path:string)=>[...pairs,hub].find(pair=>[pair.en,pair.es,pair.fr].includes(path));

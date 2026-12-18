@@ -1,3 +1,4 @@
+import { SeniorExtras } from "@/components/senior-extras";
 import { frArticlePair } from "@/lib/fr-alternates";
 import { Fragment } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/blog/$slug")({
                   articleSection: loaderData.topic,
                   inLanguage: "en",
                 },
+                ...(loaderData.faqs?.length ? [{"@type":"FAQPage",mainEntity:loaderData.faqs.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}] : []),
                 {
                   "@type": "BreadcrumbList",
                   itemListElement: [
@@ -114,6 +116,7 @@ function PostPage() {
             </Fragment>
           ))}
         </div>
+        <SeniorExtras post={post} lang="en"/>
       </article>
       <section id="price" className="mx-auto max-w-5xl scroll-mt-20 px-4">
         <div className="rounded-card bg-ink p-5 text-paper md:p-8">

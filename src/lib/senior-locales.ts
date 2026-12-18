@@ -1,0 +1,13 @@
+import rows from "./content/senior-locales.json";
+import pairs from "./content/senior-pairs.json";
+import type { Post } from "./posts";
+import type { PostEs } from "./posts-es";
+import type { Intent } from "./intents";
+type Localised = Pick<Post, "slug"|"title"|"dek"|"seoTitle"|"paragraphs"|"faqs"|"sources">;
+type Row = {key:string;fr:string;topic:Post["topic"];region:Post["region"];intent:Intent;planning:boolean;en:Localised;es:Localised};
+const data=rows as Row[];
+const date="18 Dec 2026";
+export const enSeniorLocalised: Omit<Post,"minutes">[]=data.map(r=>({...r.en,region:r.region,topic:r.topic,intent:r.intent,date:r.key==="pre-existing"?"14 Dec 2026":date,...(r.key==="pre-existing"?{updated:date}:{}),senior:true,planning:r.planning,seoDescription:r.en.dek}));
+export const esSeniorLocalised: PostEs[]=data.map(r=>({...r.es,enSlug:r.en.slug,region:r.region,topic:r.topic,intent:r.intent,date,senior:true,planning:r.planning,seoDescription:r.es.dek}));
+export const seniorPairs=pairs;
+export const seniorPaths = {en:"/senior-travel",es:"/es/viajar-sin-edad",fr:"/fr/voyages"} as const;

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/blog/")({
     ...(typeof search.topic === "string" && search.topic !== "All" ? { topic: search.topic } : {}),
   }),
   head: ({ match }) => ({
-    meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides for backpackers, solo travellers and digital nomads: gap years, working holidays, festivals, theft, hospitals and paperwork." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
+    meta: [{ title: "Travel insurance guides · Disordia" }, { name: "description", content: "Satirical travel insurance guides for backpackers of all ages, seniors, solo travellers and digital nomads: gap years, working holidays, festivals, theft, hospitals and paperwork." }, ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : [])],
     links: [canonical("/blog"), ...alternates("/blog", "/es/blog", "/fr/blog")],
     scripts: [
       pageGraph("CollectionPage", "/blog", "Travel insurance guides", "Satirical travel insurance guides for backpackers, solo travellers and digital nomads.", {
@@ -42,10 +42,11 @@ function BlogIndex() {
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Field notes</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">How a holiday files paperwork.</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          For backpackers, solo travellers, nomads and gap-year optimists: bags, hospitals, hostels, visas and
+          For backpackers of every age, senior adventurers, solo travellers, nomads and gap-year optimists: bags, hospitals, hostels, visas and
           cancellations. Satire on top, the comparison one click away. None of this is medical, legal, or airline
           advice.
         </p>
+        <a href="/senior-travel" className="mt-4 inline-block font-semibold text-coral underline">Travel without age: all our 50+ guides →</a>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
           <FromPrice />
           <Link to="/compare" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">

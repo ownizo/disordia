@@ -58,5 +58,5 @@ export const guidesFr=postsFr.filter(p=>p.kind==="guide");
 export const productsFr=postsFr.filter(p=>p.kind==="product");
 export const byPathFr=(path:string)=>postsFr.find(p=>p.path===path);
 export const byKeyFr=(key:string)=>postsFr.find(p=>p.key===key);
-export const seniorFr=guidesFr.filter(p=>p.senior||p.planning);
+export const seniorFr=postsFr.filter(p=>p.senior||p.planning||p.key==="pre-existing");
 export const relatedFr=(post:FrPost)=>[...new Set([...post.related,...postsFr.filter(p=>p.category===post.category&&p.path!==post.path).map(p=>p.path)])].map(byPathFr).filter((p):p is FrPost=>Boolean(p)).slice(0,5);

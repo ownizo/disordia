@@ -47,7 +47,7 @@ export const Route = createFileRoute("/es/")({
       {
         name: "description",
         content:
-          "Compara seguros de viaje para mochileros, viajeros solos y nómadas digitales entre más de 40 aseguradoras, y reserva tours, entradas y traslados en todo el mundo. Con los chistes incluidos.",
+          "Compara seguros de viaje para mochileros de todas las edades, viajeros sénior, solos y nómadas digitales entre más de 40 aseguradoras, y reserva tours, entradas y traslados en todo el mundo. Con los chistes incluidos.",
       },
     ],
     links: [canonical("/es"), ...alternates("/", "/es", "/fr")],
@@ -153,6 +153,7 @@ function HomeEs() {
       </section>
 
       <ExperiencesTeaser lang="es" />
+      <section className="mx-auto mt-12 max-w-6xl px-4"><div className="rounded-card border border-line bg-card p-6 md:p-8"><h2 className="font-display text-3xl">La mochila no tiene fecha de caducidad</h2><p className="mt-2 max-w-2xl text-muted">Explora guías, cruceros y seguros para viajeros de 60, 70, 80 años y más.</p><a href="/es/viajar-sin-edad" className="mt-4 inline-block rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">Viajar sin edad →</a></div></section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="why">
         <div className="rounded-card border border-ink bg-card p-6 md:p-10">

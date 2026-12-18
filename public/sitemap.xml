@@ -59,6 +59,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog"/>
   </url>
+  <url><loc>https://disordia.com/senior-travel</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/senior-travel"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/viajar-sin-edad"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/voyages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/senior-travel"/>
+  </url>
+  <url><loc>https://disordia.com/es/viajar-sin-edad</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/senior-travel"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/viajar-sin-edad"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/voyages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/senior-travel"/>
+  </url>
   <url><loc>https://disordia.com/blog/vietnam-ha-giang-loop-travel-insurance</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://disordia.com/blog/laos-cambodia-backpacking-insurance</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://disordia.com/blog/philippines-siargao-island-hopping-insurance</loc><lastmod>2026-12-14</lastmod></url>
@@ -150,7 +162,12 @@
   <url><loc>https://disordia.com/blog/bought-insurance-at-1147pm</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://disordia.com/blog/travel-insurance-australia</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://disordia.com/blog/travel-insurance-turkey</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-enfermedades-preexistentes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-maladies-preexistantes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions"/>
+  </url>
   <url><loc>https://disordia.com/blog/annual-multi-trip-travel-insurance</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://disordia.com/blog/buy-travel-insurance-after-leaving-home</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://disordia.com/blog/adventure-sports</loc><lastmod>2026-12-14</lastmod></url>
@@ -403,6 +420,186 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-mochileros-mayores-80"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-backpacker-80-ans"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/backpacker-travel-insurance-over-80"/>
+  </url>
+  <url><loc>https://disordia.com/blog/credit-card-travel-insurance-over-70</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/credit-card-travel-insurance-over-70"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mayores-70"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-carte-bancaire-apres-70-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/credit-card-travel-insurance-over-70"/>
+  </url>
+  <url><loc>https://disordia.com/blog/credit-card-travel-insurance-over-90-days</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/credit-card-travel-insurance-over-90-days"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mas-90-dias"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-carte-bancaire-sejour-plus-90-jours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/credit-card-travel-insurance-over-90-days"/>
+  </url>
+  <url><loc>https://disordia.com/blog/travel-insurance-after-heart-attack</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-after-heart-attack"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-despues-infarto"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-apres-infarctus"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-after-heart-attack"/>
+  </url>
+  <url><loc>https://disordia.com/blog/travel-insurance-seniors-diabetes</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-seniors-diabetes"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-diabetes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-diabete"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-seniors-diabetes"/>
+  </url>
+  <url><loc>https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-sin-cuestionario-medico"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-sans-questionnaire-medical"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire"/>
+  </url>
+  <url><loc>https://disordia.com/blog/senior-travel-insurance</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/senior-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/assurance-voyage/senior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/senior-travel-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/blog/france-ancv-seniors-vacances-insurance</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/france-ancv-seniors-vacances-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/francia-ancv-seniors-en-vacances-seguro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ancv-seniors-en-vacances-assurance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/france-ancv-seniors-vacances-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/blog/travel-cancellation-insurance-relative-illness</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-cancellation-insurance-relative-illness"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-cancelacion-viaje-enfermedad-familiar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-annulation-maladie-proche"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-cancellation-insurance-relative-illness"/>
+  </url>
+  <url><loc>https://disordia.com/blog/cruise-travel-insurance-over-75</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/cruise-travel-insurance-over-75"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-crucero-mayores-75"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-croisiere-seniors-plus-75-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/cruise-travel-insurance-over-75"/>
+  </url>
+  <url><loc>https://disordia.com/blog/retirement-winter-morocco-travel-insurance</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/retirement-winter-morocco-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-marruecos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-retraites-hiver-maroc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/retirement-winter-morocco-travel-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/blog/retirement-winter-portugal-travel-insurance</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/retirement-winter-portugal-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-portugal"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-retraites-hiver-portugal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/retirement-winter-portugal-travel-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/blog/annual-travel-insurance-over-65</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/annual-travel-insurance-over-65"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-anual-mayores-65"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-annuelle-senior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/annual-travel-insurance-over-65"/>
+  </url>
+  <url><loc>https://disordia.com/blog/travel-insurance-over-80</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-over-80"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-80"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-apres-80-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-over-80"/>
+  </url>
+  <url><loc>https://disordia.com/blog/travel-insurance-retired-abroad</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-retired-abroad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-jubilados-extranjero"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-retraites-etranger"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-retired-abroad"/>
+  </url>
+  <url><loc>https://disordia.com/blog/morocco-ten-day-senior-itinerary</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/morocco-ten-day-senior-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/marruecos-circuito-diez-dias-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/circuit-maroc-10-jours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/morocco-ten-day-senior-itinerary"/>
+  </url>
+  <url><loc>https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/vietnam-circuito-quince-dias-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/circuit-vietnam-seniors-15-jours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary"/>
+  </url>
+  <url><loc>https://disordia.com/blog/nile-cruise-over-60-itinerary</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/nile-cruise-over-60-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/crucero-nilo-mayores-60"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/croisiere-nil-apres-60-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/nile-cruise-over-60-itinerary"/>
+  </url>
+  <url><loc>https://disordia.com/blog/accessible-europe-travel-for-seniors</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/accessible-europe-travel-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/destinos-europa-mayores-movilidad-reducida"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/destinations-europe-seniors-mobilite-reduite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/accessible-europe-travel-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/blog/best-travel-destinations-over-70</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/best-travel-destinations-over-70"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/mejores-destinos-viajar-mayores-70"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/destinations-voyager-apres-70-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/best-travel-destinations-over-70"/>
+  </url>
+  <url><loc>https://disordia.com/blog/winter-sun-retirement-destinations</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/winter-sun-retirement-destinations"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/destinos-invierno-sol-jubilados"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/hiver-soleil-retraite-destinations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/winter-sun-retirement-destinations"/>
+  </url>
+  <url><loc>https://disordia.com/blog/best-cruises-for-seniors</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/best-cruises-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/mejores-cruceros-para-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/meilleures-croisieres-seniors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/best-cruises-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/blog/where-to-go-for-sun-in-january</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/where-to-go-for-sun-in-january"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/donde-ir-al-sol-enero"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ou-partir-soleil-janvier"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/where-to-go-for-sun-in-january"/>
+  </url>
+  <url><loc>https://disordia.com/blog/where-to-travel-in-retirement</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/where-to-travel-in-retirement"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/donde-viajar-en-la-jubilacion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ou-partir-vacances-retraite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/where-to-travel-in-retirement"/>
+  </url>
+  <url><loc>https://disordia.com/blog/europe-off-season-travel-seniors</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/europe-off-season-travel-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/europa-temporada-baja-viajeros-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/partir-hors-saison-europe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/europe-off-season-travel-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/blog/winter-in-portugal-retirement</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/winter-in-portugal-retirement"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/pasar-invierno-portugal-jubilado"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/passer-hiver-portugal-retraite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/winter-in-portugal-retirement"/>
+  </url>
+  <url><loc>https://disordia.com/blog/all-inclusive-holidays-for-seniors</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/all-inclusive-holidays-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/vacaciones-todo-incluido-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/vacances-seniors-tout-compris"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/all-inclusive-holidays-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/blog/japan-itinerary-over-65</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/japan-itinerary-over-65"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/visitar-japon-mayores-65-itinerario"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/visiter-japon-apres-65-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/japan-itinerary-over-65"/>
+  </url>
+  <url><loc>https://disordia.com/blog/solo-group-travel-for-seniors</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/solo-group-travel-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/viajes-organizados-para-mayores-que-viajan-solos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/voyage-organise-seniors-seuls"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/solo-group-travel-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/blog/travelling-with-grandchildren-insurance</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travelling-with-grandchildren-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/viajar-con-nietos-seguro-de-viaje"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/voyager-avec-petits-enfants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travelling-with-grandchildren-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/blog/schengen-visa-insurance-over-75</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/schengen-visa-insurance-over-75"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-visado-schengen-mayores-75"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-visa-schengen-plus-de-75-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/schengen-visa-insurance-over-75"/>
   </url>
   <url><loc>https://disordia.com/es/blog/seguro-de-viaje-cubre-festival-cancelado</loc><lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/does-travel-insurance-cover-cancelled-festival"/>
@@ -672,6 +869,192 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-backpacker-80-ans"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/backpacker-travel-insurance-over-80"/>
   </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mayores-70</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/credit-card-travel-insurance-over-70"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mayores-70"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-carte-bancaire-apres-70-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/credit-card-travel-insurance-over-70"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mas-90-dias</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/credit-card-travel-insurance-over-90-days"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mas-90-dias"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-carte-bancaire-sejour-plus-90-jours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/credit-card-travel-insurance-over-90-days"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-de-viaje-enfermedades-preexistentes</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-enfermedades-preexistentes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-maladies-preexistantes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-mayores-despues-infarto</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-after-heart-attack"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-despues-infarto"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-apres-infarctus"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-after-heart-attack"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-mayores-diabetes</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-seniors-diabetes"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-diabetes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-diabete"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-seniors-diabetes"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-mayores-sin-cuestionario-medico</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-sin-cuestionario-medico"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-sans-questionnaire-medical"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-de-viaje-mayores</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/senior-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/assurance-voyage/senior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/senior-travel-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/francia-ancv-seniors-en-vacances-seguro</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/france-ancv-seniors-vacances-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/francia-ancv-seniors-en-vacances-seguro"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ancv-seniors-en-vacances-assurance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/france-ancv-seniors-vacances-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-cancelacion-viaje-enfermedad-familiar</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-cancellation-insurance-relative-illness"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-cancelacion-viaje-enfermedad-familiar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-annulation-maladie-proche"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-cancellation-insurance-relative-illness"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-crucero-mayores-75</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/cruise-travel-insurance-over-75"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-crucero-mayores-75"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-croisiere-seniors-plus-75-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/cruise-travel-insurance-over-75"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-marruecos</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/retirement-winter-morocco-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-marruecos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-retraites-hiver-maroc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/retirement-winter-morocco-travel-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-portugal</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/retirement-winter-portugal-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-portugal"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-retraites-hiver-portugal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/retirement-winter-portugal-travel-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-anual-mayores-65</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/annual-travel-insurance-over-65"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-anual-mayores-65"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-annuelle-senior"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/annual-travel-insurance-over-65"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-viaje-mayores-80</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-over-80"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-80"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-apres-80-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-over-80"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-de-viaje-jubilados-extranjero</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-retired-abroad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-jubilados-extranjero"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-retraites-etranger"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-retired-abroad"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/marruecos-circuito-diez-dias-mayores</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/morocco-ten-day-senior-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/marruecos-circuito-diez-dias-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/circuit-maroc-10-jours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/morocco-ten-day-senior-itinerary"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/vietnam-circuito-quince-dias-mayores</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/vietnam-circuito-quince-dias-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/circuit-vietnam-seniors-15-jours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/crucero-nilo-mayores-60</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/nile-cruise-over-60-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/crucero-nilo-mayores-60"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/croisiere-nil-apres-60-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/nile-cruise-over-60-itinerary"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/destinos-europa-mayores-movilidad-reducida</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/accessible-europe-travel-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/destinos-europa-mayores-movilidad-reducida"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/destinations-europe-seniors-mobilite-reduite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/accessible-europe-travel-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/mejores-destinos-viajar-mayores-70</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/best-travel-destinations-over-70"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/mejores-destinos-viajar-mayores-70"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/destinations-voyager-apres-70-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/best-travel-destinations-over-70"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/destinos-invierno-sol-jubilados</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/winter-sun-retirement-destinations"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/destinos-invierno-sol-jubilados"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/hiver-soleil-retraite-destinations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/winter-sun-retirement-destinations"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/mejores-cruceros-para-mayores</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/best-cruises-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/mejores-cruceros-para-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/meilleures-croisieres-seniors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/best-cruises-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/donde-ir-al-sol-enero</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/where-to-go-for-sun-in-january"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/donde-ir-al-sol-enero"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ou-partir-soleil-janvier"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/where-to-go-for-sun-in-january"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/donde-viajar-en-la-jubilacion</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/where-to-travel-in-retirement"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/donde-viajar-en-la-jubilacion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ou-partir-vacances-retraite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/where-to-travel-in-retirement"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/europa-temporada-baja-viajeros-mayores</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/europe-off-season-travel-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/europa-temporada-baja-viajeros-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/partir-hors-saison-europe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/europe-off-season-travel-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/pasar-invierno-portugal-jubilado</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/winter-in-portugal-retirement"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/pasar-invierno-portugal-jubilado"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/passer-hiver-portugal-retraite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/winter-in-portugal-retirement"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/vacaciones-todo-incluido-mayores</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/all-inclusive-holidays-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/vacaciones-todo-incluido-mayores"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/vacances-seniors-tout-compris"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/all-inclusive-holidays-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/visitar-japon-mayores-65-itinerario</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/japan-itinerary-over-65"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/visitar-japon-mayores-65-itinerario"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/visiter-japon-apres-65-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/japan-itinerary-over-65"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/viajes-organizados-para-mayores-que-viajan-solos</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/solo-group-travel-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/viajes-organizados-para-mayores-que-viajan-solos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/voyage-organise-seniors-seuls"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/solo-group-travel-for-seniors"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/viajar-con-nietos-seguro-de-viaje</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travelling-with-grandchildren-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/viajar-con-nietos-seguro-de-viaje"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/voyager-avec-petits-enfants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travelling-with-grandchildren-insurance"/>
+  </url>
+  <url><loc>https://disordia.com/es/blog/seguro-visado-schengen-mayores-75</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/schengen-visa-insurance-over-75"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-visado-schengen-mayores-75"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-visa-schengen-plus-de-75-ans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/schengen-visa-insurance-over-75"/>
+  </url>
   <url><loc>https://disordia.com/fr</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/"/>
@@ -698,7 +1081,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/experiences"/>
   </url>
   <url><loc>https://disordia.com/fr/voyages</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/senior-travel"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/viajar-sin-edad"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/voyages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/senior-travel"/>
   </url>
   <url><loc>https://disordia.com/fr/outils-voyage</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/outils-voyage"/>
@@ -766,9 +1152,15 @@
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-carte-bancaire-apres-70-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-carte-bancaire-apres-70-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/credit-card-travel-insurance-over-70"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mayores-70"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/credit-card-travel-insurance-over-70"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-carte-bancaire-sejour-plus-90-jours</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-carte-bancaire-sejour-plus-90-jours"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/credit-card-travel-insurance-over-90-days"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mas-90-dias"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/credit-card-travel-insurance-over-90-days"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-alcool</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-alcool"/>
@@ -1015,15 +1407,27 @@
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-maladies-preexistantes</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-maladies-preexistantes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-enfermedades-preexistentes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-senior-apres-infarctus</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-apres-infarctus"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-after-heart-attack"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-despues-infarto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-after-heart-attack"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-senior-diabete</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-diabete"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-seniors-diabetes"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-diabetes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-seniors-diabetes"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-senior-sans-questionnaire-medical</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-senior-sans-questionnaire-medical"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-sin-cuestionario-medico"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/senior-travel-insurance-no-medical-questionnaire"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/carte-europeenne-assurance-maladie-voyage</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/carte-europeenne-assurance-maladie-voyage"/>
@@ -1048,36 +1452,60 @@
   </url>
   <url><loc>https://disordia.com/fr/assurance-voyage/senior</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/assurance-voyage/senior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/senior-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-mayores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/senior-travel-insurance"/>
   </url>
   <url><loc>https://disordia.com/fr/assurance-voyage/sports-extremes</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/assurance-voyage/sports-extremes"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/ancv-seniors-en-vacances-assurance</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ancv-seniors-en-vacances-assurance"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/france-ancv-seniors-vacances-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/francia-ancv-seniors-en-vacances-seguro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/france-ancv-seniors-vacances-insurance"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-annulation-maladie-proche</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-annulation-maladie-proche"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-cancellation-insurance-relative-illness"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-cancelacion-viaje-enfermedad-familiar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-cancellation-insurance-relative-illness"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-croisiere-seniors-plus-75-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-croisiere-seniors-plus-75-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/cruise-travel-insurance-over-75"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-crucero-mayores-75"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/cruise-travel-insurance-over-75"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-retraites-hiver-maroc</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-retraites-hiver-maroc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/retirement-winter-morocco-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-marruecos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/retirement-winter-morocco-travel-insurance"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-retraites-hiver-portugal</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-retraites-hiver-portugal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/retirement-winter-portugal-travel-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-jubilados-invierno-portugal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/retirement-winter-portugal-travel-insurance"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-ski-sports-hiver</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-ski-sports-hiver"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-annuelle-senior</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-annuelle-senior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/annual-travel-insurance-over-65"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-anual-mayores-65"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/annual-travel-insurance-over-65"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-annuelle</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-annuelle"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-apres-80-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-apres-80-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-over-80"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-viaje-mayores-80"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-over-80"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-backpacker</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-backpacker"/>
@@ -1090,6 +1518,9 @@
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-retraites-etranger</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-retraites-etranger"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travel-insurance-retired-abroad"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-de-viaje-jubilados-extranjero"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travel-insurance-retired-abroad"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-visa-schengen</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-visa-schengen"/>
@@ -1099,48 +1530,93 @@
   </url>
   <url><loc>https://disordia.com/fr/blog/circuit-maroc-10-jours</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/circuit-maroc-10-jours"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/morocco-ten-day-senior-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/marruecos-circuito-diez-dias-mayores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/morocco-ten-day-senior-itinerary"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/circuit-vietnam-seniors-15-jours</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/circuit-vietnam-seniors-15-jours"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/vietnam-circuito-quince-dias-mayores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/vietnam-fifteen-day-senior-itinerary"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/croisiere-nil-apres-60-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/croisiere-nil-apres-60-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/nile-cruise-over-60-itinerary"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/crucero-nilo-mayores-60"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/nile-cruise-over-60-itinerary"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/destinations-europe-seniors-mobilite-reduite</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/destinations-europe-seniors-mobilite-reduite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/accessible-europe-travel-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/destinos-europa-mayores-movilidad-reducida"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/accessible-europe-travel-for-seniors"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/destinations-voyager-apres-70-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/destinations-voyager-apres-70-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/best-travel-destinations-over-70"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/mejores-destinos-viajar-mayores-70"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/best-travel-destinations-over-70"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/hiver-soleil-retraite-destinations</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/hiver-soleil-retraite-destinations"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/winter-sun-retirement-destinations"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/destinos-invierno-sol-jubilados"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/winter-sun-retirement-destinations"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/meilleures-croisieres-seniors</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/meilleures-croisieres-seniors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/best-cruises-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/mejores-cruceros-para-mayores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/best-cruises-for-seniors"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/ou-partir-soleil-janvier</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ou-partir-soleil-janvier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/where-to-go-for-sun-in-january"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/donde-ir-al-sol-enero"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/where-to-go-for-sun-in-january"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/ou-partir-vacances-retraite</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/ou-partir-vacances-retraite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/where-to-travel-in-retirement"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/donde-viajar-en-la-jubilacion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/where-to-travel-in-retirement"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/partir-hors-saison-europe</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/partir-hors-saison-europe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/europe-off-season-travel-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/europa-temporada-baja-viajeros-mayores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/europe-off-season-travel-seniors"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/passer-hiver-portugal-retraite</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/passer-hiver-portugal-retraite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/winter-in-portugal-retirement"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/pasar-invierno-portugal-jubilado"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/winter-in-portugal-retirement"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/vacances-seniors-tout-compris</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/vacances-seniors-tout-compris"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/all-inclusive-holidays-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/vacaciones-todo-incluido-mayores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/all-inclusive-holidays-for-seniors"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/visiter-japon-apres-65-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/visiter-japon-apres-65-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/japan-itinerary-over-65"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/visitar-japon-mayores-65-itinerario"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/japan-itinerary-over-65"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/voyage-organise-seniors-seuls</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/voyage-organise-seniors-seuls"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/solo-group-travel-for-seniors"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/viajes-organizados-para-mayores-que-viajan-solos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/solo-group-travel-for-seniors"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/voyager-avec-petits-enfants</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/voyager-avec-petits-enfants"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/travelling-with-grandchildren-insurance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/viajar-con-nietos-seguro-de-viaje"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/travelling-with-grandchildren-insurance"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-voyage-backpacker-60-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-voyage-backpacker-60-ans"/>
@@ -1171,6 +1647,9 @@
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-visa-schengen-plus-de-75-ans</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-visa-schengen-plus-de-75-ans"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disordia.com/blog/schengen-visa-insurance-over-75"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://disordia.com/es/blog/seguro-visado-schengen-mayores-75"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disordia.com/blog/schengen-visa-insurance-over-75"/>
   </url>
   <url><loc>https://disordia.com/fr/blog/assurance-visa-schengen-ressortissants-chinois</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://disordia.com/fr/blog/assurance-visa-schengen-ressortissants-chinois"/>
