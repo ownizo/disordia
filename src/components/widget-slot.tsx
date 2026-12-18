@@ -173,6 +173,15 @@ const LEAD_TEXT = {
     privacy: "Usamos tu dirección solo para enviarte esta comparación y un recordatorio, y la borramos a los 30 días.",
     privacyLink: "Política de privacidad",
   },
+  fr: {
+    title: "Pas encore décidé ? Voici 5 % pour vos problèmes de confiance",
+    body: "Laissez votre adresse : on vous envoie le lien et un code de réduction de 5 % sur les frais de service HelloSafe. Un rappel demain, puis silence radio. Aucun appel ni newsletter.",
+    done: "Envoyé. Votre boîte mail contient le lien et le code.",
+    label: "Adresse e-mail", placeholder: "nom@email.com", button: "Envoyez-moi le code",
+    error: "Vérifiez votre adresse e-mail et réessayez.",
+    privacy: "Votre adresse sert à envoyer ce lien et un rappel. Elle est supprimée après 30 jours.",
+    privacyLink: "Politique de confidentialité",
+  },
 } as const;
 
 function LeadBox({ lang = "en" }: { lang?: Lang }) {
@@ -248,10 +257,11 @@ function LeadBox({ lang = "en" }: { lang?: Lang }) {
       {state === "error" ? <p className="mt-3 text-sm font-semibold">{t.error}</p> : null}
       <p className="mt-3 text-xs leading-relaxed opacity-60">
         {t.privacy}{" "}
-        <a href="/privacy" className="underline">
+        <a href={lang === "fr" ? "/fr/confidentialite" : "/privacy"} className="underline">
           {t.privacyLink}
         </a>
       </p>
     </form>
   );
 }
+

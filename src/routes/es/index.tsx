@@ -50,7 +50,7 @@ export const Route = createFileRoute("/es/")({
           "Compara seguros de viaje para mochileros, viajeros solos y nómadas digitales entre más de 40 aseguradoras, y reserva tours, entradas y traslados en todo el mundo. Con los chistes incluidos.",
       },
     ],
-    links: [canonical("/es"), ...alternates("/", "/es")],
+    links: [canonical("/es"), ...alternates("/", "/es", "/fr")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -70,6 +70,7 @@ export const Route = createFileRoute("/es/")({
 });
 
 const tribes = [
+  { slug: "seguro-de-viaje-mochileros-mayores-60", who: "Mochileros 60+", line: "Tu pasaporte no se ha jubilado. Comprueba las edades admitidas." },
   { slug: "seguro-de-viaje-mochileros", who: "Mochileros", line: "Tu mochila es tu personalidad. Tu límite médico no debería ser una vibra." },
   { slug: "seguro-de-viaje-para-viajar-solo", who: "Viajeros solos", line: "Nadie va a darte la mano. Ni a vigilarte la mochila." },
   { slug: "seguro-nomada-digital-vs-seguro-de-viaje", who: "Nómadas digitales", line: "Tu oficina es una cafetería. Tu póliza se rinde a los 90 días." },
@@ -272,3 +273,4 @@ function HomeEs() {
     </Shell>
   );
 }
+

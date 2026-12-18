@@ -48,16 +48,16 @@
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "no-cache"
 
-# Retired off-audience guides (14 Dec 2026). Seniors go to Voyelis, the group's senior travel site.
+# Legacy guides: senior backpackers now have dedicated Disordia guides.
 [[redirects]]
   from = "/blog/seniors"
-  to = "https://voyelis.com/travel-insurance/seniors"
+  to = "/blog/backpacker-travel-insurance-over-70"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/senior-travel-knees-and-ceilings"
-  to = "https://voyelis.com/travel-insurance/seniors"
+  to = "/blog/backpacker-travel-insurance-over-70"
   status = 301
   force = true
 
@@ -88,3 +88,4 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-cache"
+

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Clock, MapPin, Search, Star, X } from "lucide-react";
-import { canonical, pageGraph } from "@/lib/seo";
+import { alternates, canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 import {
   CURRENCIES,
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/experiences/")({
           "Tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Book the plan, then insure the person carrying it out.",
       },
     ],
-    links: [canonical("/experiences")],
+    links: [canonical("/experiences"), ...alternates("/experiences", undefined, "/fr/activites")],
     scripts: [pageGraph("CollectionPage", "/experiences", "Things to do", "Tours, tickets and activities worldwide, powered by Viator.")],
   }),
   component: ExperiencesPage,
@@ -90,7 +90,7 @@ function ExperiencesPage() {
   const freeSearch = (q: string) => void navigate({ search: { q } });
 
   return (
-    <Shell>
+    <Shell alternatives={{fr:"/fr/activites"}}>
       <section className="border-b border-line bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10">
           <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Things to do</p>
@@ -611,3 +611,4 @@ function Intro() {
     </section>
   );
 }
+

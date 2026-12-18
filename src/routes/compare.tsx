@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonical, pageGraph } from "@/lib/seo";
+import { alternates, canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { isIntent, type Intent } from "@/lib/intents";
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/compare")({
     ...(isIntent(search.intent) && search.intent !== "forTourism" ? { intent: search.intent } : {}),
     ...(typeof search.from === "string" && /^[a-z0-9-]{1,60}$/.test(search.from) ? { from: search.from } : {}),
   }),
-  head: () => ({ meta: [{ title: "Compare Travel Insurance for Backpackers · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers. Medical limit, excess, gadgets: what to check first." }], links: [canonical("/compare")], scripts: [pageGraph("WebPage", "/compare", "Compare travel insurance", "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers.")] }),
+  head: () => ({ meta: [{ title: "Compare Travel Insurance for Backpackers · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers. Medical limit, excess, gadgets: what to check first." }], links: [canonical("/compare"), ...alternates("/compare", undefined, "/fr/comparer")], scripts: [pageGraph("WebPage", "/compare", "Compare travel insurance", "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers.")] }),
   component: ComparePage,
 });
 
@@ -25,7 +25,7 @@ const checks = [
 function ComparePage() {
   const { intent, from } = Route.useSearch();
   return (
-    <Shell alternate="/es">
+    <Shell alternate="/es" alternatives={{fr:"/fr/comparer"}}>
       <section className="mx-auto max-w-6xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The comparison</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">Line them up. Then buy from someone who is allowed to sell.</h1>
@@ -57,3 +57,4 @@ function ComparePage() {
     </Shell>
   );
 }
+

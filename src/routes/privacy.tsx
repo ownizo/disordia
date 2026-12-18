@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { canonical } from "@/lib/seo";
+import { alternates, canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: "Privacy Policy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language: what we collect, why, how long we keep it and your rights." }], links: [canonical("/privacy")] }),
+  head: () => ({ meta: [{ title: "Privacy Policy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language: what we collect, why, how long we keep it and your rights." }], links: [canonical("/privacy"), ...alternates("/privacy", undefined, "/fr/confidentialite")] }),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
   return (
-    <Shell>
+    <Shell alternatives={{fr:"/fr/confidentialite"}}>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Privacy</p>
         <h1 className="mt-2 font-display text-5xl">We want less of your life than the airline does.</h1>
@@ -84,3 +84,4 @@ function PrivacyPage() {
     </Shell>
   );
 }
+

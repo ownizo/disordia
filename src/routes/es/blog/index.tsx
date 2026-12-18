@@ -23,7 +23,7 @@ export const Route = createFileRoute("/es/blog/")({
       { name: "description", content: DESCRIPTION },
       ...(match.search.region || match.search.topic ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
-    links: [canonical("/es/blog"), ...alternates("/blog", "/es/blog")],
+    links: [canonical("/es/blog"), ...alternates("/blog", "/es/blog", "/fr/blog")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -54,7 +54,7 @@ function BlogIndexEs() {
   const list = filterPostsEs(region, topic);
 
   return (
-    <Shell lang="es" alternate="/blog">
+    <Shell lang="es" alternate="/blog" alternatives={{fr:"/fr/blog"}}>
       <section className="mx-auto max-w-6xl px-4 pb-28 pt-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Cuaderno de campo</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">Cómo rellena papeles un viaje.</h1>
@@ -114,3 +114,4 @@ function BlogIndexEs() {
     </Shell>
   );
 }
+

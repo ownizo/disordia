@@ -5,6 +5,7 @@ import { dateLabel, type Lang } from "@/lib/i18n";
 export function FromPrice({ tone = "ink", lang = "en" }: { tone?: "ink" | "paper"; lang?: Lang }) {
   const muted = tone === "paper" ? "text-paper/70" : "text-muted";
   const amount = useFromAmount(lang);
+  if (lang === "fr") return <p className={`text-sm ${muted}`}>Dès <span className="font-semibold">{amount}</span> pour un court séjour. C'est l'entrée, pas l'addition finale. Tarif public de départ HelloSafe, {dateLabel(fromPrice.asOf, "fr")}. Le comparateur chiffre votre vrai voyage.</p>;
   if (lang === "es") {
     return (
       <p className={`text-sm ${muted}`}>
@@ -25,17 +26,17 @@ export function FromPrice({ tone = "ink", lang = "en" }: { tone?: "ink" | "paper
 export function InlineCompare({ anchor, lang = "en" }: { anchor?: string; lang?: Lang }) {
   const cls = "mt-3 inline-flex rounded-pill bg-ink px-4 py-2 text-sm font-semibold text-paper";
   const es = lang === "es";
-  const label = es ? "Ver lo que cuesta este viaje de verdad" : "See what this trip actually costs";
+  const label = lang === "fr" ? "Voir le véritable prix du voyage" : es ? "Ver lo que cuesta este viaje de verdad" : "See what this trip actually costs";
   return (
     <aside className="my-2 rounded-card border border-line bg-yolk/40 p-4">
-      <p className="font-display text-2xl">{es ? "Pausa el chiste. Cotiza el viaje." : "Pause the bit. Price the trip."}</p>
+      <p className="font-display text-2xl">{lang === "fr" ? "Pause sarcasme : chiffrez le voyage." : es ? "Pausa el chiste. Cotiza el viaje." : "Pause the bit. Price the trip."}</p>
       <FromPrice lang={lang} />
       {anchor ? (
         <a href={`#${anchor}`} className={cls}>
           {label}
         </a>
       ) : (
-        <Link to={es ? "/es" : "/compare"} className={cls}>
+        <Link to={lang === "fr" ? "/fr" : es ? "/es" : "/compare"} className={cls}>
           {label}
         </Link>
       )}
@@ -50,20 +51,21 @@ export function CompareBar({ anchor, lang = "en" }: { anchor?: string; lang?: La
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink px-4 py-3 text-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
         <p className="text-sm">
-          {es ? "Desde" : "From"} <span className="font-semibold text-yolk">{amount}</span>{" "}
-          {es ? "si el viaje se porta bien." : "if the holiday behaves."}
-          <span className="hidden text-paper/70 sm:inline">{es ? " El tuyo igual no." : " Yours might not."}</span>
+          {lang === "fr" ? "Dès" : es ? "Desde" : "From"} <span className="font-semibold text-yolk">{amount}</span>{" "}
+          {lang === "fr" ? "si le voyage reste sage." : es ? "si el viaje se porta bien." : "if the holiday behaves."}
+          <span className="hidden text-paper/70 sm:inline">{lang === "fr" ? " Le vôtre, on verra." : es ? " El tuyo igual no." : " Yours might not."}</span>
         </p>
         {anchor ? (
           <a href={`#${anchor}`} className="shrink-0 rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
-            {es ? "Cotizar mi viaje" : "Price my trip"}
+            {lang === "fr" ? "Chiffrer mon voyage" : es ? "Cotizar mi viaje" : "Price my trip"}
           </a>
         ) : (
-          <Link to={es ? "/es" : "/compare"} hash={es ? "comparar" : undefined} className="shrink-0 rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
-            {es ? "Ver el daño" : "See the damage"}
+          <Link to={lang === "fr" ? "/fr" : es ? "/es" : "/compare"} hash={lang === "fr" ? "comparer" : es ? "comparar" : undefined} className="shrink-0 rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
+            {lang === "fr" ? "Voir les dégâts" : es ? "Ver el daño" : "See the damage"}
           </Link>
         )}
       </div>
     </div>
   );
 }
+

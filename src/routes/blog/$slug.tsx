@@ -1,3 +1,4 @@
+import { frArticlePair } from "@/lib/fr-alternates";
 import { Fragment } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/blog/$slug")({
           ],
           links: [
             canonical(`/blog/${loaderData.slug}`),
-            ...(esSlugByEn[loaderData.slug] ? alternates(`/blog/${loaderData.slug}`, `/es/blog/${esSlugByEn[loaderData.slug]}`) : []),
+            ...(esSlugByEn[loaderData.slug] ? alternates(`/blog/${loaderData.slug}`, `/es/blog/${esSlugByEn[loaderData.slug]}`, frArticlePair(`/blog/${loaderData.slug}`)?.fr) : []),
           ],
           scripts: [
             jsonLd({
@@ -70,7 +71,7 @@ function PostPage() {
   const esSlug = esSlugByEn[post.slug];
 
   return (
-    <Shell alternate={esSlug ? `/es/blog/${esSlug}` : undefined}>
+    <Shell alternatives={{fr:frArticlePair(`/blog/${post.slug}`)?.fr??"/fr/blog"}} alternate={esSlug ? `/es/blog/${esSlug}` : undefined}>
       <article className="mx-auto max-w-3xl px-4 pb-12 pt-12">
         <Link to="/blog" className="text-sm font-semibold text-coral">
           All the mess
@@ -156,3 +157,4 @@ function Missing() {
     </Shell>
   );
 }
+

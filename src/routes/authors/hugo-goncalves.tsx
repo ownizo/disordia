@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { AUTHOR, AUTHOR_PATH, PERSON } from "@/lib/author";
-import { canonical, jsonLd, SITE_URL } from "@/lib/seo";
+import { alternates, canonical, jsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/authors/hugo-goncalves")({
   head: () => ({
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/authors/hugo-goncalves")({
           "Hugo Gonçalves writes and checks Disordia's travel insurance guides: 20+ years in tourism, now in insurance. Disordia is a marketing site, not a broker.",
       },
     ],
-    links: [canonical(AUTHOR_PATH)],
+    links: [canonical(AUTHOR_PATH), ...alternates(AUTHOR_PATH, undefined, "/fr/auteurs/hugo-goncalves")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/authors/hugo-goncalves")({
 
 function AuthorPage() {
   return (
-    <Shell>
+    <Shell alternatives={{fr:"/fr/auteurs/hugo-goncalves"}}>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The human behind the sarcasm</p>
         <div className="mt-3 flex items-center gap-4">
@@ -101,3 +101,4 @@ function AuthorPage() {
     </Shell>
   );
 }
+
