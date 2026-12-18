@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Compare travel insurance for backpackers, solo travellers and digital nomads across 40+ insurers, then book tours, tickets and airport transfers worldwide. Jokes left in.",
+          "Compare travel insurance for backpackers of all ages, senior explorers, solo travellers and digital nomads across 40+ insurers, then book tours, tickets and airport transfers worldwide. Jokes left in.",
       },
     ],
     links: [canonical("/"), ...alternates("/", "/es", "/fr")],
@@ -241,6 +241,7 @@ function Home() {
       </section>
 
       <ExperiencesTeaser />
+      <section className="mx-auto mt-12 max-w-6xl px-4"><div className="rounded-card border border-line bg-card p-6 md:p-8"><h2 className="font-display text-3xl">The backpack has no expiry date</h2><p className="mt-2 max-w-2xl text-muted">Explore guides, cruise ideas and insurance for travellers in their 60s, 70s, 80s and beyond.</p><a href="/senior-travel" className="mt-4 inline-block rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">Travel without age →</a></div></section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="them-us">
         <h2 id="them-us" className="font-display text-3xl">Other comparison sites vs. this one</h2>

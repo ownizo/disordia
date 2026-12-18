@@ -10,7 +10,7 @@ type Search = { region?: string; topic?: string };
 
 const TITLE = "Guías de seguro de viaje (con sarcasmo) · Disordia";
 const DESCRIPTION =
-  "Guías satíricas de seguro de viaje para mochileros, viajeros solos y nómadas: festivales, eclipse 2027, Schengen, robos, hospitales y la letra pequeña.";
+  "Guías satíricas de seguro de viaje para mochileros de todas las edades, viajeros sénior, viajeros solos y nómadas: festivales, eclipse 2027, Schengen, robos, hospitales y la letra pequeña.";
 
 export const Route = createFileRoute("/es/blog/")({
   validateSearch: (search: Record<string, unknown>): Search => ({
@@ -62,6 +62,7 @@ function BlogIndexEs() {
           Para mochileros, viajeros solos, nómadas y optimistas en año sabático: maletas, hospitales, hostales, visados y
           cancelaciones. Sátira por encima, el comparador a un clic. Nada de esto es consejo médico, legal ni de aerolínea.
         </p>
+        <a href="/es/viajar-sin-edad" className="mt-4 inline-block font-semibold text-coral underline">Viajar sin edad: todas las guías 50+ →</a>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
           <FromPrice lang="es" />
           <Link to="/es" hash="comparar" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">

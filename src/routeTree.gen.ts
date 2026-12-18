@@ -15,6 +15,7 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SeniorTravelRouteImport } from './routes/senior-travel'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
@@ -24,6 +25,7 @@ import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
+import { Route as EsViajarSinEdadRouteImport } from './routes/es/viajar-sin-edad'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
 import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
 import { Route as FrIndexRouteImport } from './routes/fr/index'
@@ -78,6 +80,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeniorTravelRoute = SeniorTravelRouteImport.update({
+  id: '/senior-travel',
+  path: '/senior-travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -121,6 +128,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 const EsIndexRoute = EsIndexRouteImport.update({
   id: '/es/',
   path: '/es/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsViajarSinEdadRoute = EsViajarSinEdadRouteImport.update({
+  id: '/es/viajar-sin-edad',
+  path: '/es/viajar-sin-edad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperiencesIndexRoute = ExperiencesIndexRouteImport.update({
@@ -250,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
@@ -257,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
@@ -290,6 +304,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
@@ -297,6 +312,7 @@ export interface FileRoutesByTo {
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
@@ -331,6 +347,7 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
@@ -338,6 +355,7 @@ export interface FileRoutesById {
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
@@ -373,6 +391,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
+    | '/senior-travel'
     | '/terms'
     | '/api/geo'
     | '/api/lead'
@@ -380,6 +399,7 @@ export interface FileRouteTypes {
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/fr/$page'
     | '/fr/activites'
@@ -413,6 +433,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
+    | '/senior-travel'
     | '/terms'
     | '/api/geo'
     | '/api/lead'
@@ -420,6 +441,7 @@ export interface FileRouteTypes {
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/fr/$page'
     | '/fr/activites'
@@ -453,6 +475,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
+    | '/senior-travel'
     | '/terms'
     | '/api/geo'
     | '/api/lead'
@@ -460,6 +483,7 @@ export interface FileRouteTypes {
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/fr/$page'
     | '/fr/activites'
@@ -494,6 +518,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
+  SeniorTravelRoute: typeof SeniorTravelRoute
   TermsRoute: typeof TermsRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLeadRoute: typeof ApiLeadRoute
@@ -501,6 +526,7 @@ export interface RootRouteChildren {
   ApiViatorSandboxTestsRoute: typeof ApiViatorSandboxTestsRoute
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  EsViajarSinEdadRoute: typeof EsViajarSinEdadRoute
   ExperiencesCodeRoute: typeof ExperiencesCodeRoute
   FrPageRoute: typeof FrPageRoute
   FrActivitesRoute: typeof FrActivitesRoute
@@ -572,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/senior-travel': {
+      id: '/senior-travel'
+      path: '/senior-travel'
+      fullPath: '/senior-travel'
+      preLoaderRoute: typeof SeniorTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -633,6 +666,13 @@ declare module '@tanstack/react-router' {
       path: '/es'
       fullPath: '/es/'
       preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/viajar-sin-edad': {
+      id: '/es/viajar-sin-edad'
+      path: '/es/viajar-sin-edad'
+      fullPath: '/es/viajar-sin-edad'
+      preLoaderRoute: typeof EsViajarSinEdadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experiences/': {
@@ -806,6 +846,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
+  SeniorTravelRoute: SeniorTravelRoute,
   TermsRoute: TermsRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiLeadRoute: ApiLeadRoute,
@@ -813,6 +854,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiViatorSandboxTestsRoute: ApiViatorSandboxTestsRoute,
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
+  EsViajarSinEdadRoute: EsViajarSinEdadRoute,
   ExperiencesCodeRoute: ExperiencesCodeRoute,
   FrPageRoute: FrPageRoute,
   FrActivitesRoute: FrActivitesRoute,

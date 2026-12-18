@@ -1,5 +1,6 @@
 import type { Intent } from "@/lib/intents";
 import { posts2027 } from "@/lib/posts-2027";
+import { seniorPairs, enSeniorLocalised } from "@/lib/senior-locales";
 
 export type Region = "Asia" | "Americas" | "Europe" | "Africa" | "Oceania" | "Global";
 export type Topic = "Backpacking" | "Nomads" | "Adventure" | "Destinations" | "Bags" | "Medical" | "Cancellation" | "Paperwork" | "Events" | "Answers";
@@ -24,6 +25,10 @@ export type Post = {
   seoTitle?: string;
   /** Meta description when SEO_DESCRIPTIONS has none. */
   seoDescription?: string;
+  senior?: boolean;
+  planning?: boolean;
+  faqs?: {q:string;a:string}[];
+  sources?: {title:string;url:string}[];
 };
 
 const raw: Array<Omit<Post, "minutes">> = [
@@ -1288,8 +1293,10 @@ function minutesFor(paragraphs: string[]): number {
   return Math.max(3, Math.round(words / 180));
 }
 
-export const posts: Post[] = [...posts2027, ...raw].map((post) => ({
+const replaced = new Set(enSeniorLocalised.map(p=>p.slug));
+export const posts: Post[] = [...posts2027, ...raw.filter(p=>!replaced.has(p.slug))].map((post) => ({
   ...post,
+  senior: post.senior || seniorPairs.some(p=>p.en===`/blog/${post.slug}`),
   minutes: minutesFor(post.paragraphs),
 }));
 
@@ -1324,7 +1331,7 @@ export const topics: Array<Topic | "All"> = [
  */
 export function relatedPosts(post: Post, n = 3): Post[] {
   const self = posts.findIndex((p) => p.slug === post.slug);
-  const score = (p: Post) => (p.topic === post.topic ? 2 : 0) + (p.region === post.region ? 1 : 0);
+  const score = (p: Post) => (post.senior && p.senior ? 4 : 0) + (p.topic === post.topic ? 2 : 0) + (p.region === post.region ? 1 : 0);
   return posts
     .map((p, i) => ({ p, s: score(p), d: (i - self + posts.length) % posts.length }))
     .filter((x) => x.d !== 0)

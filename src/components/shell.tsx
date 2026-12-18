@@ -6,12 +6,12 @@ import { SPANISH_COUNTRIES, type Lang } from "@/lib/i18n";
 
 const T = {
   en: { home: "/", cta: "Compare the chaos", ctaTo: "/compare", logoAlt: "Disordia, travel insurance compared", open: "Open menu", close: "Close menu",
-    nav: [["/compare","Compare"],["/experiences","Things to do"],["/blog","The mess"],["/about","Who we are"]],
+    nav: [["/compare","Compare"],["/experiences","Things to do"],["/blog","The mess"],["/senior-travel","Travel without age"],["/about","Who we are"]],
     about: "A marketing and information platform for travel insurance. We are not an insurer and not your claims department. Policies are sold by HelloSafe, a regulated broker. The jokes are ours. The contract is not.",
     wander: "Wander", boring: "The boring bits", legal: "Operated by Ownizo, Unipessoal Lda. (NIPC 517169029, Lisbon, Portugal). Disordia is a marketing site and does not act as an insurance intermediary. Comparison and purchase run on HelloSafe SAS, ORIAS no. 21008038. You pay the insurer’s price. We may be paid a commission by HelloSafe. That does not buy a better place in the list.",
     details: [["/methodology","How we compare"],["/authors/hugo-goncalves","Who writes this"]], privacy: "Privacy", terms:"Terms", privacyTo:"/privacy", termsTo:"/terms" },
   es: { home: "/es", cta: "Comparar el caos", ctaTo: "/es", logoAlt: "Disordia, seguros de viaje comparados", open: "Abrir menú", close: "Cerrar menú",
-    nav: [["/es","Comparar"],["/experiences","Qué hacer"],["/es/blog","El desastre"],["/about","Quiénes somos"]],
+    nav: [["/es","Comparar"],["/experiences","Qué hacer"],["/es/blog","El desastre"],["/es/viajar-sin-edad","Viajar sin edad"],["/about","Quiénes somos"]],
     about: "Una plataforma de marketing e información sobre seguros de viaje. No somos una aseguradora ni tu departamento de siniestros. Las pólizas las vende HelloSafe, un corredor regulado. Los chistes son nuestros. El contrato, no.",
     wander: "Explora", boring: "La parte aburrida", legal: "Gestionado por Ownizo, Unipessoal Lda. (NIPC 517169029, Lisboa, Portugal). Disordia es un sitio de marketing y no actúa como intermediario de seguros. La comparación y la compra se hacen en HelloSafe SAS, ORIAS n.º 21008038. Pagas el precio de la aseguradora. HelloSafe puede pagarnos una comisión. Eso no compra un mejor puesto en la lista.",
     details: [["/methodology","Cómo comparamos (EN)"],["/authors/hugo-goncalves","Quién escribe esto"]],privacy:"Privacidad (EN)",terms:"Condiciones (EN)",privacyTo:"/privacy",termsTo:"/terms" },
