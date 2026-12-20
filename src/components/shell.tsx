@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useVisitorCountry } from "@/lib/geo-client";
 import { homeSales } from "@/components/home-purchase";
+import { articleSalesLabel } from "@/components/compare-nudge";
 import { SPANISH_COUNTRIES, type Lang } from "@/lib/i18n";
 
 const T = {
@@ -25,11 +26,11 @@ const T = {
 const LANGS = ["en","es","fr"] as const;
 const LABELS = {en:"English",es:"Español",fr:"Français"};
 
-export function Shell({children,lang="en",alternate,alternatives,homeQuoteAnchor}: {children:ReactNode;lang?:Lang;alternate?:string;alternatives?:Partial<Record<Lang,string>>;homeQuoteAnchor?:string}) {
+export function Shell({children,lang="en",alternate,alternatives,homeQuoteAnchor,articleQuoteAnchor}: {children:ReactNode;lang?:Lang;alternate?:string;alternatives?:Partial<Record<Lang,string>>;homeQuoteAnchor?:string;articleQuoteAnchor?:string}) {
   const [open,setOpen]=useState(false);
   const t=T[lang];
-  const quoteHref=homeQuoteAnchor?`#${homeQuoteAnchor}`:t.ctaTo;
-  const quoteLabel=homeQuoteAnchor?homeSales(lang).button:t.cta;
+  const quoteHref=articleQuoteAnchor?`#${articleQuoteAnchor}`:homeQuoteAnchor?`#${homeQuoteAnchor}`:t.ctaTo;
+  const quoteLabel=articleQuoteAnchor?articleSalesLabel(lang):homeQuoteAnchor?homeSales(lang).button:t.cta;
   const hrefs: Record<Lang,string>={en:"/",es:"/es",fr:"/fr",...(alternate ? {[lang==="en"?"es":"en"]:alternate}:{}),...alternatives};
   const switches = LANGS.filter(l=>l!==lang).map(l=><a key={l} href={hrefs[l]} lang={l} hrefLang={l} title={LABELS[l]} className="rounded-full border border-line px-2 py-1 text-xs font-semibold hover:text-coral">{l.toUpperCase()}</a>);
   return <div className="min-h-screen bg-paper text-ink">
