@@ -3,7 +3,7 @@ import { frArticlePair } from "@/lib/fr-alternates";
 import { Fragment } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
-import { CompareBar, FromPrice, InlineCompare } from "@/components/compare-nudge";
+import { CompareBar, InlineCompare } from "@/components/compare-nudge";
 import { getPost, relatedPosts } from "@/lib/posts";
 import { WidgetSlot } from "@/components/widget-slot";
 import { alternates, canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
@@ -73,7 +73,7 @@ function PostPage() {
   const esSlug = esSlugByEn[post.slug];
 
   return (
-    <Shell alternatives={{fr:frArticlePair(`/blog/${post.slug}`)?.fr??"/fr/blog"}} alternate={esSlug ? `/es/blog/${esSlug}` : undefined}>
+    <Shell articleQuoteAnchor="price" alternatives={{fr:frArticlePair(`/blog/${post.slug}`)?.fr??"/fr/blog"}} alternate={esSlug ? `/es/blog/${esSlug}` : undefined}>
       <article className="mx-auto max-w-3xl px-4 pb-12 pt-12">
         <Link to="/blog" className="text-sm font-semibold text-coral">
           All the mess
@@ -100,12 +100,7 @@ function PostPage() {
             How we write
           </Link>
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
-          <FromPrice />
-          <a href="#price" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">
-            Compare this mess
-          </a>
-        </div>
+        <InlineCompare anchor="price" lang="en" position="top" />
         <div className="mt-8 space-y-4 text-base leading-relaxed">
           {post.paragraphs.map((paragraph, index) => (
             <Fragment key={paragraph.slice(0, 32)}>
@@ -117,6 +112,7 @@ function PostPage() {
           ))}
         </div>
         <SeniorExtras post={post} lang="en"/>
+        <InlineCompare anchor="price" lang="en" position="final" />
       </article>
       <section id="price" className="mx-auto max-w-5xl scroll-mt-20 px-4">
         <div className="rounded-card bg-ink p-5 text-paper md:p-8">
