@@ -3,7 +3,7 @@ import { frArticlePair } from "@/lib/fr-alternates";
 import { Fragment } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
-import { CompareBar, FromPrice, InlineCompare } from "@/components/compare-nudge";
+import { CompareBar, InlineCompare } from "@/components/compare-nudge";
 import { WidgetSlot } from "@/components/widget-slot";
 import { RichText } from "@/components/rich-text";
 import { getPostEs, relatedPostsEs } from "@/lib/posts-es";
@@ -73,7 +73,7 @@ function PostPageEs() {
   const enPath = post.enSlug && getPost(post.enSlug) ? `/blog/${post.enSlug}` : undefined;
 
   return (
-    <Shell lang="es" alternate={enPath} alternatives={{fr:frArticlePair(`/es/blog/${post.slug}`)?.fr??"/fr/blog"}}>
+    <Shell articleQuoteAnchor="precio" lang="es" alternate={enPath} alternatives={{fr:frArticlePair(`/es/blog/${post.slug}`)?.fr??"/fr/blog"}}>
       <article className="mx-auto max-w-3xl px-4 pb-12 pt-12">
         <Link to="/es/blog" className="text-sm font-semibold text-coral">
           Todo el desastre
@@ -96,12 +96,7 @@ function PostPageEs() {
             </>
           ) : null}
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
-          <FromPrice lang="es" />
-          <a href="#precio" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">
-            Comparar este desastre
-          </a>
-        </div>
+        <InlineCompare anchor="precio" lang="es" position="top" />
         <div className="mt-8 space-y-4 text-base leading-relaxed">
           {post.paragraphs.map((paragraph, index) => (
             <Fragment key={paragraph.slice(0, 32)}>
@@ -113,6 +108,7 @@ function PostPageEs() {
           ))}
         </div>
         <SeniorExtras post={post} lang="es"/>
+        <InlineCompare anchor="precio" lang="es" position="final" />
       </article>
       <section id="precio" className="mx-auto max-w-5xl scroll-mt-20 px-4">
         <div className="rounded-card bg-ink p-5 text-paper md:p-8">
