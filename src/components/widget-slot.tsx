@@ -277,15 +277,36 @@ export function WidgetSlot({
     setTripIntent(intent);
     if (intent === "cancellation") setCancellation(true);
   }, [intent]);
+  // Phone back button closes the checkout window instead of leaving the page.
+  const histLen = useRef(0);
+  const closeCheckout = () => {
+    const len = histLen.current;
+    histLen.current = 0;
+    setCheckout(null);
+    if (len && window.history.state?.dzCheckout && window.history.length === len) window.history.back();
+  };
   useEffect(() => {
     if (!checkout) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setCheckout(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeCheckout();
+    const onPop = () => {
+      histLen.current = 0;
+      setCheckout(null);
+    };
+    try {
+      window.history.pushState({ ...(window.history.state || {}), dzCheckout: true }, "");
+      histLen.current = window.history.length;
+    } catch {
+      histLen.current = 0;
+    }
     document.addEventListener("keydown", onKey);
+    window.addEventListener("popstate", onPop);
     document.documentElement.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onPop);
       document.documentElement.style.overflow = "";
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkout]);
 
   const money = (amount: number, currency: string, digits = 2) => {
@@ -612,7 +633,7 @@ export function WidgetSlot({
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <a href={checkout.url} target="_blank" rel="noopener" className="hidden text-xs font-semibold underline sm:inline">{t.newTab}</a>
-                <button type="button" autoFocus className="rounded-pill bg-ink px-4 py-2 text-sm font-semibold text-paper" onClick={() => setCheckout(null)}>
+                <button type="button" autoFocus className="rounded-pill bg-ink px-4 py-2 text-sm font-semibold text-paper" onClick={closeCheckout}>
                   {t.close}
                 </button>
               </div>
