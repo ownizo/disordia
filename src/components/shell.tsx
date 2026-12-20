@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useVisitorCountry } from "@/lib/geo-client";
+import { homeSales } from "@/components/home-purchase";
 import { SPANISH_COUNTRIES, type Lang } from "@/lib/i18n";
 
 const T = {
@@ -24,9 +25,11 @@ const T = {
 const LANGS = ["en","es","fr"] as const;
 const LABELS = {en:"English",es:"Español",fr:"Français"};
 
-export function Shell({children,lang="en",alternate,alternatives}: {children:ReactNode;lang?:Lang;alternate?:string;alternatives?:Partial<Record<Lang,string>>}) {
+export function Shell({children,lang="en",alternate,alternatives,homeQuoteAnchor}: {children:ReactNode;lang?:Lang;alternate?:string;alternatives?:Partial<Record<Lang,string>>;homeQuoteAnchor?:string}) {
   const [open,setOpen]=useState(false);
   const t=T[lang];
+  const quoteHref=homeQuoteAnchor?`#${homeQuoteAnchor}`:t.ctaTo;
+  const quoteLabel=homeQuoteAnchor?homeSales(lang).button:t.cta;
   const hrefs: Record<Lang,string>={en:"/",es:"/es",fr:"/fr",...(alternate ? {[lang==="en"?"es":"en"]:alternate}:{}),...alternatives};
   const switches = LANGS.filter(l=>l!==lang).map(l=><a key={l} href={hrefs[l]} lang={l} hrefLang={l} title={LABELS[l]} className="rounded-full border border-line px-2 py-1 text-xs font-semibold hover:text-coral">{l.toUpperCase()}</a>);
   return <div className="min-h-screen bg-paper text-ink">
@@ -37,13 +40,14 @@ export function Shell({children,lang="en",alternate,alternatives}: {children:Rea
         <nav className="hidden items-center gap-4 lg:flex">
           {t.nav.map(([to,label])=><a href={to} key={to} className="text-sm font-medium text-ink/80 hover:text-coral">{label}</a>)}
           <div className="flex items-center gap-1">{switches}</div>
-          <a href={t.ctaTo} className="rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">{t.cta}</a>
+          <a href={quoteHref} className="rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">{quoteLabel}</a>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">{switches}<button type="button" className="grid size-11 place-items-center rounded-full border border-line" aria-label={open?t.close:t.open} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X className="size-5"/>:<Menu className="size-5"/>}</button></div>
       </div>
-      {open&&<nav className="flex flex-col gap-1 border-t border-line px-4 py-3 lg:hidden">{t.nav.map(([to,label])=><a key={to} href={to} onClick={()=>setOpen(false)} className="rounded-card px-3 py-3 text-sm font-semibold hover:bg-card">{label}</a>)}<a href={t.ctaTo} onClick={()=>setOpen(false)} className="rounded-pill bg-coral px-4 py-3 text-center text-sm font-semibold text-coral-ink">{t.cta}</a></nav>}
+      {open&&<nav className="flex flex-col gap-1 border-t border-line px-4 py-3 lg:hidden">{t.nav.map(([to,label])=><a key={to} href={to} onClick={()=>setOpen(false)} className="rounded-card px-3 py-3 text-sm font-semibold hover:bg-card">{label}</a>)}<a href={quoteHref} onClick={()=>setOpen(false)} className="rounded-pill bg-coral px-4 py-3 text-center text-sm font-semibold text-coral-ink">{quoteLabel}</a></nav>}
     </header>
     <main>{children}</main>
+    {homeQuoteAnchor && <HomeMobileQuote anchor={homeQuoteAnchor} label={quoteLabel}/> }
     <footer className="mt-16 border-t border-line bg-ink text-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-2"><img src="/disordia-logo.svg" alt="Disordia" width={160} height={50} loading="lazy" className="h-auto w-40 invert"/><p className="mt-3 max-w-md text-sm text-paper/80">{t.about}</p></div>
@@ -52,6 +56,25 @@ export function Shell({children,lang="en",alternate,alternatives}: {children:Rea
       </div><p className="mx-auto max-w-6xl px-4 pb-8 text-xs text-paper/60">{t.legal}</p>
     </footer>
   </div>;
+}
+function HomeMobileQuote({anchor,label}:{anchor:string;label:string}) {
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{
+    const widget=document.getElementById("hellosafe-widget");
+    if(!widget)return;
+    let inView=false,used=false;
+    const update=()=>setVisible(window.scrollY>320&&!inView&&!used);
+    const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update();});
+    observer.observe(widget);
+    const onWidget=(e:Event)=>{if(["quote_viewed","offer_clicked","sale_confirmed"].includes((e as CustomEvent).detail)){used=true;update();}};
+    const onBlur=()=>{if(document.activeElement?.tagName==="IFRAME"&&widget.contains(document.activeElement)){used=true;update();}};
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("disordia:widget",onWidget);
+    window.addEventListener("blur",onBlur);
+    return ()=>{observer.disconnect();window.removeEventListener("scroll",update);window.removeEventListener("disordia:widget",onWidget);window.removeEventListener("blur",onBlur);};
+  },[anchor]);
+  if(!visible)return null;
+  return <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-sm lg:hidden"><a href={`#${anchor}`} className="block rounded-pill bg-coral px-5 py-3 text-center font-semibold text-coral-ink">{label}</a></div>;
 }
 const FRENCH_COUNTRIES=new Set(["FR","BE","MC","LU","SN","CI","BJ","BF","ML","NE","TG","GN","GA","CG","CD","DJ","MG","TD"]);
 function LanguageNudge({lang,hrefs}:{lang:Lang;hrefs:Record<Lang,string>}) {
