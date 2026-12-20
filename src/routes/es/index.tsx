@@ -5,7 +5,8 @@ import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
 import { postsEs } from "@/lib/posts-es";
-import { useFromAmount } from "@/lib/from-price";
+import { HomePurchaseSteps, homeSales } from "@/components/home-purchase";
+import { isIntent, type Intent } from "@/lib/intents";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 import { regionLabel, topicLabel } from "@/lib/i18n";
 
@@ -41,13 +42,14 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/es/")({
+  validateSearch: (search: Record<string, unknown>): { intent?: Intent } => ({ intent: isIntent(search.intent) ? search.intent : undefined }),
   head: () => ({
     meta: [
-      { title: "Seguro de viaje para mochileros comparado + qué hacer · Disordia" },
+      { title: homeSales("es").title },
       {
         name: "description",
         content:
-          "Compara seguros de viaje para mochileros de todas las edades, viajeros sénior, solos y nómadas digitales entre más de 40 aseguradoras, y reserva tours, entradas y traslados en todo el mundo. Con los chistes incluidos.",
+          homeSales("es").desc,
       },
     ],
     links: [canonical("/es"), ...alternates("/", "/es", "/fr")],
@@ -73,7 +75,7 @@ const tribes = [
   { slug: "seguro-de-viaje-mochileros-mayores-60", who: "Mochileros 60+", line: "Tu pasaporte no se ha jubilado. Comprueba las edades admitidas." },
   { slug: "seguro-de-viaje-mochileros", who: "Mochileros", line: "Tu mochila es tu personalidad. Tu límite médico no debería ser una vibra." },
   { slug: "seguro-de-viaje-para-viajar-solo", who: "Viajeros solos", line: "Nadie va a darte la mano. Ni a vigilarte la mochila." },
-  { slug: "seguro-nomada-digital-vs-seguro-de-viaje", who: "Nómadas digitales", line: "Tu oficina es una cafetería. Tu póliza se rinde a los 90 días." },
+  { slug: "seguro-nomada-digital-vs-seguro-de-viaje", who: "Nómadas digitales", line: "Tu oficina es una cafetería. Comprueba si tu póliza se rinde antes que tú." },
   { slug: "seguro-de-viaje-schengen", who: "Rumbo a Europa", line: "30.000 € de cobertura y un funcionario que sí lee el certificado." },
   { slug: "seguro-de-viaje-festivales", who: "Gente de festival", line: "La tienda de campaña no es un riesgo cubierto. El cubo tampoco." },
   { slug: "eclipse-2027-seguro-de-viaje", who: "Eclipse 2027", line: "Seis minutos de oscuridad y una factura de hotel que dura todo el año." },
@@ -83,7 +85,7 @@ const promises = [
   { title: "Más de 40 aseguradoras de HelloSafe, una cola que avanza", body: "Todas las pólizas del marketplace de HelloSafe para tu viaje, en una lista. Ordena por precio o por cobertura. Nadie reclina el asiento sobre tu cara." },
   { title: "Sin recargo. Ni uno disimulado.", body: "Pagas el precio de la aseguradora, igual que comprando directamente en HelloSafe. HelloSafe puede pagarnos una comisión. Tu precio no se mueve." },
   { title: "Las columnas aburridas, leídas en voz alta", body: "Límite médico, franquicia, cancelación y equipaje. Los cuatro números que deciden si tu viaje acaba en anécdota o en factura." },
-  { title: "Nadie te va a llamar. Nunca.", body: "Sin comerciales, sin 'solo quería saber qué tal' a la hora de cenar, sin pedirte el email antes de ver un precio." },
+  { title: "Primero el precio. Disordia no te llama.", body: "Sin comerciales, sin 'solo quería saber qué tal' a la hora de cenar, sin pedirte el email antes de ver un precio." },
 ];
 
 const disasters = [
@@ -94,66 +96,30 @@ const disasters = [
 
 function HomeEs() {
   const latest = postsEs.slice(0, 6);
-  const fromAmount = useFromAmount("es");
+  const h = homeSales("es");
+  const { intent } = Route.useSearch();
 
   return (
-    <Shell lang="es" alternate="/">
-      <section className="mx-auto grid max-w-6xl items-end gap-8 px-4 py-12 md:grid-cols-12 md:py-16">
-        <div className="md:col-span-7">
-          <p className="inline-flex rounded-pill bg-yolk px-3 py-1 text-xs font-semibold uppercase tracking-wide text-yolk-ink">
-            No somos una aseguradora. Peor: somos sinceros.
-          </p>
-          <h1 className="mt-4 font-display text-5xl text-ink md:text-6xl">
-            Seguro de viaje y planes para mochileros, nómadas y otros optimistas.
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-muted">
-            Para gente con una mochila, demasiadas pestañas abiertas y un itinerario que dice “ya veremos”. Disordia pone
-            las pólizas en fila como lo haría un amigo, en voz alta y antes de que acabes descalzo en el control de
-            seguridad, y luego te encuentra los tours, las entradas y los traslados para llenar los días. Somos una
-            plataforma de marketing: la póliza la vende un corredor regulado y la diversión, Viator.
-          </p>
-          <div className="mt-3 max-w-xl">
-            <FromPrice lang="es" />
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#comparar" className="rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
-              Comparar el caos
-            </a>
-            <Link to="/experiences" className="rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
-              Buscar qué hacer
-            </Link>
-            <Link to="/es/blog" className="rounded-pill border border-line bg-card px-5 py-3 text-sm font-semibold">
-              Leer los desastres
-            </Link>
-          </div>
-        </div>
-        <div className="md:col-span-5">
-          <div className="rotate-1 rounded-card border border-ink bg-ink p-5 text-paper shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Tu tarjeta de embarque de hoy</p>
-            <p className="mt-3 font-display text-3xl">Desde {fromAmount}, si nadie se tuerce nada.</p>
-            <ul className="mt-4 space-y-2 text-sm text-paper/80">
-              <li>Comparar es gratis. Sin incienso.</li>
-              <li>Mismo precio que comprando al corredor.</li>
-              <li>La comisión nunca compra un ranking más bonito.</li>
-            </ul>
-            <Link to="/experiences" className="mt-5 flex items-center justify-between gap-3 border-t border-paper/15 pt-4 text-sm">
-              <span>
-                <span className="block text-xs font-semibold uppercase tracking-wide text-yolk">Y la parte divertida</span>
-                Más de 300.000 tours, entradas y traslados
-              </span>
-              <ArrowRight className="size-4 shrink-0 text-yolk" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
+    <Shell lang="es" alternate="/" homeQuoteAnchor="comparar">
+      <section className="mx-auto max-w-6xl px-4 pb-5 pt-7 md:pt-12 md:pb-7">
+        <p className="text-sm font-semibold text-coral">{h.eyebrow}</p>
+        <h1 className="mt-3 max-w-4xl font-display text-4xl leading-tight text-ink md:text-6xl">{h.h1}</h1>
+        <p className="mt-3 max-w-3xl text-base text-muted md:text-lg">{h.intro}</p>
+        <a href="#comparar" className="mt-5 inline-flex rounded-pill bg-coral px-6 py-3.5 font-semibold text-coral-ink">{h.button}</a>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">{h.trust.map(item=><li key={item}><span aria-hidden="true" className="text-coral">✓ </span>{item}</li>)}</ul>
       </section>
-
-      <section className="mx-auto max-w-6xl scroll-mt-20 px-4" id="comparar">
-        <h2 className="mb-4 font-display text-3xl">Empieza aquí, antes de la compra de pánico</h2>
-        <WidgetSlot lang="es" campaign="es-home" />
+      <section className="mx-auto max-w-6xl scroll-mt-24 px-4" id="comparar">
+        <h2 className="font-display text-2xl md:text-3xl">{h.form}</h2>
+        <p className="mb-4 mt-2 max-w-3xl text-sm text-muted">{h.instructions}</p>
+        <WidgetSlot lang="es" intent={intent ?? "forTourism"} campaign="es-home" />
+        <div className="mt-3"><FromPrice lang="es"/></div>
       </section>
+      <HomePurchaseSteps lang="es" anchor="comparar"/>
 
-      <ExperiencesTeaser lang="es" />
-      <section className="mx-auto mt-12 max-w-6xl px-4"><div className="rounded-card border border-line bg-card p-6 md:p-8"><h2 className="font-display text-3xl">La mochila no tiene fecha de caducidad</h2><p className="mt-2 max-w-2xl text-muted">Explora guías, cruceros y seguros para viajeros de 60, 70, 80 años y más.</p><a href="/es/viajar-sin-edad" className="mt-4 inline-block rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">Viajar sin edad →</a></div></section>
+
+
+
+      <section className="mx-auto mt-12 max-w-6xl px-4"><div className="rounded-card border border-line bg-card p-6 md:p-8"><h2 className="font-display text-3xl">La mochila no tiene fecha de caducidad</h2><p className="mt-2 max-w-2xl text-muted">Explora guías, cruceros y seguros para viajeros de 60, 70, 80 años y más.</p><div className="mt-4 flex flex-wrap items-center gap-4"><a href="#comparar" className="rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">{h.senior}</a><a href="/es/viajar-sin-edad" className="font-semibold underline">{h.guide}</a></div></div></section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="why">
         <div className="rounded-card border border-ink bg-card p-6 md:p-10">
@@ -238,6 +204,7 @@ function HomeEs() {
         </div>
       </section>
 
+      <ExperiencesTeaser lang="es" />
       <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">
         <h2 id="faq" className="font-display text-3xl">Preguntas que la gente hace y luego se arrepiente</h2>
         <div className="mt-6 divide-y divide-line rounded-card border border-line bg-card">
@@ -256,16 +223,16 @@ function HomeEs() {
 
       <section className="mx-auto mt-16 max-w-6xl px-4">
         <div className="rounded-card bg-coral px-6 py-10 text-coral-ink md:px-10">
-          <h2 className="max-w-xl font-display text-4xl">Compara antes de que el grupo de WhatsApp se convierta en un parte de siniestro. Y luego, a disfrutar.</h2>
+          <h2 className="max-w-xl font-display text-4xl">{h.close}</h2>
           <p className="mt-3 max-w-lg text-sm text-coral-ink/90">
             Gratis, sin compromiso y sin prometer que la aerolínea se porte bien. La póliza la emite la aseguradora y
             HelloSafe gestiona el pago. Los tours, entradas y traslados se reservan en Viator.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#comparar" className="inline-flex rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">
-              Abrir el comparador
+              {h.button}
             </a>
-            <Link to="/experiences" className="inline-flex rounded-pill bg-paper px-5 py-3 text-sm font-semibold text-ink">
+            <Link to="/experiences" className="inline-flex items-center px-2 py-3 text-sm font-semibold underline">
               Buscar qué hacer
             </Link>
           </div>
