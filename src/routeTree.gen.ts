@@ -17,9 +17,11 @@ import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SeniorTravelRouteImport } from './routes/senior-travel'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
 import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api/lead-unsubscribe'
+import { Route as ApiQuoteRouteImport } from './routes/api/quote'
 import { Route as ApiViatorSandboxTestsRouteImport } from './routes/api/viator-sandbox-tests'
 import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-goncalves'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -90,6 +92,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
+  id: '/api/checkout',
+  path: '/api/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGeoRoute = ApiGeoRouteImport.update({
   id: '/api/geo',
   path: '/api/geo',
@@ -103,6 +110,11 @@ const ApiLeadRoute = ApiLeadRouteImport.update({
 const ApiLeadUnsubscribeRoute = ApiLeadUnsubscribeRouteImport.update({
   id: '/api/lead-unsubscribe',
   path: '/api/lead-unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiQuoteRoute = ApiQuoteRouteImport.update({
+  id: '/api/quote',
+  path: '/api/quote',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiViatorSandboxTestsRoute = ApiViatorSandboxTestsRouteImport.update({
@@ -264,9 +276,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/api/quote': typeof ApiQuoteRoute
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -306,9 +320,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/api/quote': typeof ApiQuoteRoute
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -349,9 +365,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
+  '/api/quote': typeof ApiQuoteRoute
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -393,9 +411,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/senior-travel'
     | '/terms'
+    | '/api/checkout'
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/api/quote'
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
@@ -435,9 +455,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/senior-travel'
     | '/terms'
+    | '/api/checkout'
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/api/quote'
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
@@ -477,9 +499,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/senior-travel'
     | '/terms'
+    | '/api/checkout'
     | '/api/geo'
     | '/api/lead'
     | '/api/lead-unsubscribe'
+    | '/api/quote'
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
@@ -520,9 +544,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SeniorTravelRoute: typeof SeniorTravelRoute
   TermsRoute: typeof TermsRoute
+  ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLeadRoute: typeof ApiLeadRoute
   ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
+  ApiQuoteRoute: typeof ApiQuoteRoute
   ApiViatorSandboxTestsRoute: typeof ApiViatorSandboxTestsRoute
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -612,6 +638,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/checkout': {
+      id: '/api/checkout'
+      path: '/api/checkout'
+      fullPath: '/api/checkout'
+      preLoaderRoute: typeof ApiCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/geo': {
       id: '/api/geo'
       path: '/api/geo'
@@ -631,6 +664,13 @@ declare module '@tanstack/react-router' {
       path: '/api/lead-unsubscribe'
       fullPath: '/api/lead-unsubscribe'
       preLoaderRoute: typeof ApiLeadUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/quote': {
+      id: '/api/quote'
+      path: '/api/quote'
+      fullPath: '/api/quote'
+      preLoaderRoute: typeof ApiQuoteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/viator-sandbox-tests': {
@@ -848,9 +888,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SeniorTravelRoute: SeniorTravelRoute,
   TermsRoute: TermsRoute,
+  ApiCheckoutRoute: ApiCheckoutRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiLeadRoute: ApiLeadRoute,
   ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,
+  ApiQuoteRoute: ApiQuoteRoute,
   ApiViatorSandboxTestsRoute: ApiViatorSandboxTestsRoute,
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
