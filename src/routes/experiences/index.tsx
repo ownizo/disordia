@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Clock, MapPin, Search, Star, X } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Search, Star, X } from "lucide-react";
 import { alternates, canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 import {
@@ -95,7 +95,7 @@ function ExperiencesPage() {
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10">
           <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Things to do</p>
           <h1 className="mt-2 max-w-3xl font-display text-4xl sm:text-5xl">
-            The plan for the bit between the flight and the bad decisions.
+            Find & book unforgettable travel experiences.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-paper/80">
             Over 300,000 tours, tickets, day trips, food walks and airport transfers in pretty much every place with
@@ -217,8 +217,8 @@ function DestinationSearch({
             <X className="size-4" />
           </button>
         ) : null}
-        <button type="submit" className="rounded-pill bg-coral px-5 py-2.5 text-sm font-semibold text-coral-ink">
-          Find stuff
+        <button type="submit" className="dz-primary text-sm" data-cta="experiences-search">
+          Find experiences
         </button>
       </form>
       {open && hits.length ? (
@@ -534,6 +534,7 @@ export function Card({ item }: { item: ExperienceCard }) {
       to="/experiences/$code"
       params={{ code: item.code }}
       onClick={() => rememberCard(item)}
+      data-cta="experience-card"
       className="group flex flex-col overflow-hidden rounded-card border border-line bg-card transition hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative aspect-[4/3] bg-line">
@@ -573,6 +574,7 @@ export function Card({ item }: { item: ExperienceCard }) {
             <p className="text-sm text-muted">See prices</p>
           )}
         </div>
+        <span className="dz-product-action mt-3">Check availability <ArrowRight className="size-4" aria-hidden="true"/></span>
       </div>
     </Link>
   );

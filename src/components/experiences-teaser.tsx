@@ -4,10 +4,10 @@ import type { Lang } from "@/lib/i18n";
 
 const T = {
   en: {
-    kicker: "Product two: the fun part",
-    title: "Insured? Good. Now fill the days.",
+    kicker: "Travel experiences · Viator",
+    title: "Your next adventure is waiting.",
     body: "Over 300,000 tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Free cancellation on most of them, prices in your currency, booking and refunds handled by Viator.",
-    cta: "Find things to do",
+    cta: "Find & book experiences",
     cats: [
       { icon: Bus, t: "Airport transfers", b: "A driver holding your name beats 4% battery at 2am.", q: "airport transfer" },
       { icon: Utensils, t: "Food tours", b: "Eat like a local, minus the 48-hour consequences.", q: "food tour" },
@@ -17,10 +17,10 @@ const T = {
     places: "Popular right now:",
   },
   es: {
-    kicker: "Producto dos: la parte divertida",
-    title: "¿Asegurado? Bien. Ahora llena los días.",
+    kicker: "Experiencias de viaje · Viator",
+    title: "Tu próxima aventura te espera.",
     body: "Más de 300.000 tours, entradas, excursiones, rutas gastronómicas y traslados al aeropuerto en más de 2.500 destinos, con Viator. Cancelación gratuita en la mayoría, precios en tu moneda, y la reserva y los reembolsos los gestiona Viator.",
-    cta: "Buscar qué hacer",
+    cta: "Buscar y reservar actividades",
     cats: [
       { icon: Bus, t: "Traslados al aeropuerto", b: "Un conductor con tu nombre gana a un 4% de batería a las 2 de la mañana.", q: "airport transfer" },
       { icon: Utensils, t: "Tours gastronómicos", b: "Come como un local, sin las consecuencias de 48 horas.", q: "food tour" },
@@ -30,10 +30,10 @@ const T = {
     places: "Lo más buscado:",
   },
   fr: {
-    kicker: "La partie amusante",
-    title: "Assuré ? Parfait. Maintenant, vivez.",
+    kicker: "Activités de voyage · Viator",
+    title: "Votre prochaine aventure vous attend.",
     body: "Plus de 300 000 visites, billets, excursions et transferts en partenariat avec Viator. Vérifiez les conditions d'annulation et d'accessibilité avant de réserver ; Viator gère la réservation et le paiement.",
-    cta: "Trouver quoi faire", places: "Envies du moment :",
+    cta: "Trouver et réserver des activités", places: "Envies du moment :",
     cats: [
       { icon: Bus, t: "Transferts aéroport", b: "Un chauffeur plutôt que 4 % de batterie à deux heures du matin.", q: "airport transfer" },
       { icon: Utensils, t: "Visites gourmandes", b: "Mangez local, racontez international.", q: "food tour" },
@@ -61,11 +61,11 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
               key={c.q}
               to={lang === "fr" ? "/fr/activites" : "/experiences"}
               search={{ q: c.q }}
-              className="group rounded-card border border-paper/15 bg-paper/5 p-5 transition hover:border-yolk"
+              className="group rounded-card border border-paper/25 bg-paper/10 p-5 transition hover:border-yolk"
             >
               <c.icon className="size-6 text-yolk" aria-hidden="true" />
               <h3 className="mt-3 font-display text-2xl">{c.t}</h3>
-              <p className="mt-2 text-sm text-paper/70">{c.b}</p>
+              <p className="mt-2 text-sm text-paper/90">{c.b}</p><ArrowRight className="mt-4 size-5 text-yolk" aria-hidden="true"/>
             </Link>
           ))}
         </div>
@@ -77,7 +77,7 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
             </Link>
           ))}
         </div>
-        <Link to={lang === "fr" ? "/fr/activites" : "/experiences"} className="mt-8 inline-flex items-center gap-2 rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">
+        <Link to={lang === "fr" ? "/fr/activites" : "/experiences"} className="dz-primary mt-8 w-full sm:w-auto" data-cta="experiences-teaser">
           {t.cta} <ArrowRight className="size-4" />
         </Link>
       </div>

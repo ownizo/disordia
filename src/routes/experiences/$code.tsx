@@ -108,8 +108,8 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
         ) : null}
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
-        <div className="min-w-0">
+      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           {p.images.length ? (
             <div>
               <div className="aspect-[16/10] overflow-hidden rounded-card bg-line">
@@ -133,7 +133,44 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
             </div>
           ) : null}
 
-          <section className="mt-8">
+        </div>
+        <aside id="booking" className="scroll-mt-24 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
+          <div className="rounded-card border border-line bg-card p-5">
+            {price ? (
+              <p className="text-sm text-muted">
+                from {before ? <s className="mr-1">{before}</s> : null}
+                <span className="font-display text-3xl text-ink">{price}</span> {p.perPerson ? "per person" : "per group"}
+              </p>
+            ) : (
+              <p className="text-sm text-muted">Pick a date on Viator to see the price.</p>
+            )}
+            <label className="mt-2 flex items-center gap-2 text-xs text-muted">
+              Show prices in
+              <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="rounded-pill border border-line bg-paper px-2 py-1 text-ink">
+                {CURRENCIES.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
+          </div>
+          <div className="mt-4">
+            <BookingPanel p={p} currency={p.currency || currency} />
+            <p className="mt-3 px-1 text-xs text-muted">
+              You book and pay on Viator, which handles tickets, changes and refunds. Disordia may earn a commission.
+            </p>
+          </div>
+          <div className="mt-4 rounded-card bg-ink p-5 text-paper">
+            <ShieldCheck className="size-6 text-yolk" aria-hidden />
+            <p className="mt-2 font-display text-xl">Booked the fun part? Insure the person doing it.</p>
+            <p className="mt-1 text-sm text-paper/75">Check the policy covers this activity before you pay for either.</p>
+            <Link to="/compare" search={{ from: "experience" }} className="mt-4 inline-block rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
+              Compare travel insurance
+            </Link>
+          </div>
+        </aside>
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <section>
             <h2 className="font-display text-2xl">What you are getting into</h2>
             <p className="mt-3 whitespace-pre-line text-ink/85">{p.description}</p>
           </section>
@@ -188,42 +225,6 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
           ) : null}
           <ReviewsSection code={p.code} rating={p.rating} />
         </div>
-
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-card border border-line bg-card p-5">
-            {price ? (
-              <p className="text-sm text-muted">
-                from {before ? <s className="mr-1">{before}</s> : null}
-                <span className="font-display text-3xl text-ink">{price}</span> {p.perPerson ? "per person" : "per group"}
-              </p>
-            ) : (
-              <p className="text-sm text-muted">Pick a date on Viator to see the price.</p>
-            )}
-            <label className="mt-2 flex items-center gap-2 text-xs text-muted">
-              Show prices in
-              <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="rounded-pill border border-line bg-paper px-2 py-1 text-ink">
-                {CURRENCIES.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-            {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
-          </div>
-          <div className="mt-4">
-            <BookingPanel p={p} currency={p.currency || currency} />
-            <p className="mt-3 px-1 text-xs text-muted">
-              You book and pay on Viator, which handles tickets, changes and refunds. Disordia may earn a commission.
-            </p>
-          </div>
-          <div className="mt-4 rounded-card bg-ink p-5 text-paper">
-            <ShieldCheck className="size-6 text-yolk" aria-hidden />
-            <p className="mt-2 font-display text-xl">Booked the fun part? Insure the person doing it.</p>
-            <p className="mt-1 text-sm text-paper/75">Check the policy covers this activity before you pay for either.</p>
-            <Link to="/compare" search={{ from: "experience" }} className="mt-4 inline-block rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
-              Compare travel insurance
-            </Link>
-          </div>
-        </aside>
       </div>
     </article>
   );

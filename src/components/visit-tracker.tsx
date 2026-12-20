@@ -103,5 +103,18 @@ export function VisitTracker() {
     };
   }, []);
 
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const element = event.target instanceof Element ? event.target.closest("[data-cta]") : null;
+      const cta = element?.getAttribute("data-cta");
+      if (!cta) return;
+      const target = window as Window & { dataLayer?: Record<string, unknown>[] };
+      target.dataLayer = target.dataLayer || [];
+      target.dataLayer.push({ event: "disordia_cta_click", cta, path: window.location.pathname });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   return null;
 }
