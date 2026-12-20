@@ -27,7 +27,7 @@ export function FrMarkdown({text}:{text:string}) {
 
 export function FrArticle({post}:{post:FrPost}) {
   const formatDate=(d:string)=>new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(d));
-  return <Shell lang="fr" alternatives={frArticlePair(post.path)??{en:"/blog",es:"/es/blog"}}>
+  return <Shell lang="fr" articleQuoteAnchor="prix" alternatives={frArticlePair(post.path)??{en:"/blog",es:"/es/blog"}}>
     <article className="mx-auto max-w-3xl px-4 pb-12 pt-12">
       <a href={post.kind==="product"?"/fr/assurance-voyage":"/fr/blog"} className="text-sm font-semibold text-coral">← Tout le bazar</a>
       <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">{post.region} · {post.category} · {post.minutes} min</p>
@@ -35,7 +35,7 @@ export function FrArticle({post}:{post:FrPost}) {
       <p className="mt-4 text-xl text-muted">{post.dek}</p>
       <p className="mt-4 text-sm text-muted">Rédaction Disordia · Publié le <time dateTime={post.date}>{formatDate(post.date)}</time> · <a href="/fr/auteurs/hugo-goncalves" className="underline">{AUTHOR.name}</a> (responsable éditorial)</p>
       {post.answer&&<div className="mt-6 rounded-card border border-line bg-card p-5"><h2 className="font-display text-xl">L'essentiel, sans la sieste</h2><p className="mt-2">{post.answer}</p></div>}
-      <div className="mt-6"><InlineCompare anchor="prix" lang="fr"/></div>
+      <div className="mt-6"><InlineCompare anchor="prix" lang="fr" position="top"/></div>
       {post.picks&&<section className="mt-8 rounded-card border border-line bg-card p-5">
         <h2 className="font-display text-2xl">Des exemples de contrats, pas une promesse</h2>
         <p className="mt-2 text-sm text-muted">Données de comparaison historiques de décembre 2026. Vérifiez les offres réellement disponibles selon vos dates, votre âge et votre résidence.</p>
@@ -47,10 +47,12 @@ export function FrArticle({post}:{post:FrPost}) {
         <p className="mt-4 text-xs text-muted">{post.picks.disclaimer}</p>
       </section>}
       <div className="mt-8"><FrMarkdown text={post.body}/></div>
+      <InlineCompare anchor="prix" lang="fr" position="body"/>
       {post.faqs.length>0&&<section className="mt-10"><h2 className="font-display text-2xl">Les questions qui fâchent (et leurs réponses)</h2><div className="mt-4 divide-y divide-line rounded-card border border-line bg-card">{post.faqs.map(f=><details key={f.q} className="p-4"><summary className="cursor-pointer font-semibold">{f.q}</summary><p className="mt-3 text-sm leading-relaxed">{f.a}</p></details>)}</div></section>}
       {post.sources.length>0&&<section className="mt-8 text-sm"><h2 className="font-display text-2xl">Les sources, elles, ne font pas de blagues</h2><ul className="mt-3 list-disc space-y-2 pl-5">{post.sources.map(x=><li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer" className="underline">{x.title}</a></li>)}</ul></section>}
       {post.sourceUpdated&&<p className="mt-5 text-xs text-muted">Informations d'origine recensées au {formatDate(post.sourceUpdated)}. Les données tarifaires reprises sont historiques, non des devis actuels. Vérifiez auprès des autorités et des prestataires les règles en vigueur.</p>}
       <p className="mt-4 text-xs text-muted">Ce guide est informatif et satirique, pas un conseil médical, juridique ni une recommandation de contrat. La police et son IPID font foi.</p>
+      <InlineCompare anchor="prix" lang="fr" position="final"/>
     </article>
     <section id="prix" className="mx-auto max-w-5xl scroll-mt-24 px-4">
       <div className="rounded-card bg-ink p-5 text-paper md:p-8"><p className="text-xs font-semibold uppercase tracking-wide text-yolk">On rit. Puis on lit les exclusions.</p><h2 className="mt-2 font-display text-3xl">{post.cta??"Chiffrez ce voyage avant qu'il ne vous chiffre."}</h2><p className="mt-3 text-sm text-paper/80">Indiquez résidence, destination, dates et âges exacts. L'éligibilité et les garanties dépendent des offres HelloSafe. Les contrats sont commercialisés par HelloSafe SAS, courtier ORIAS 21008038.</p><div className="mt-5 text-ink"><WidgetSlot key={post.slug} lang="fr" intent={post.intent} campaign={"fr-"+post.slug}/></div></div>
