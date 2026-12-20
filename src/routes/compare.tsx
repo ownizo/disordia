@@ -26,14 +26,13 @@ function ComparePage() {
   const { intent, from } = Route.useSearch();
   return (
     <Shell alternate="/es" alternatives={{fr:"/fr/comparer"}}>
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <p className="text-xs font-semibold uppercase tracking-wide text-coral">The comparison</p>
-        <h1 className="mt-2 max-w-3xl font-display text-5xl">Line them up. Then buy from someone who is allowed to sell.</h1>
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
+        <p className="text-xs font-semibold uppercase tracking-wide text-coral">Travel insurance · HelloSafe</p>
+        <h1 className="mt-2 max-w-3xl font-display text-5xl">Compare travel insurance prices & buy online.</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Tell the widget where you are going. The prices are HelloSafe’s, not a sketch we made up.
-          Disordia does not bind cover or take payment.
+          Enter your trip details, compare available prices and cover, and choose a policy through HelloSafe. Free comparison, no obligation. Disordia does not bind cover or take payment.
         </p>
-        <div className="mt-8">
+        <div className="dz-quote-panel mt-5 p-3 sm:p-5">
           <WidgetSlot intent={intent ?? "forTourism"} campaign={from ? `compare-${from}` : "compare"} />
         </div>
       </section>

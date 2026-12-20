@@ -83,8 +83,8 @@ export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: s
   const chosen = result?.items.find((i) => `${i.optionCode}|${i.startTime}` === picked);
 
   return (
-    <div className="rounded-card border border-line bg-card p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-coral">Check dates and prices</p>
+    <div className="dz-quote-panel p-5">
+      <h2 className="font-display text-xl">Check dates & prices</h2>
 
       <div className="mt-3">
         <div className="flex items-center justify-between">
@@ -163,7 +163,7 @@ export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: s
         ) : state === "error" ? (
           <p className="text-sm text-muted">Viator did not answer for that date. Try another one, or check on Viator.</p>
         ) : result && result.items.length ? (
-          <ul className="space-y-2">
+          <ul className="max-h-80 space-y-2 overflow-y-auto overscroll-contain pr-1" aria-label="Available options">
             {result.items.map((it) => {
               const key = `${it.optionCode}|${it.startTime}`;
               return (
@@ -205,9 +205,9 @@ export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: s
           href={p.url}
           target="_blank"
           rel="sponsored noopener"
-          className="mt-5 flex items-center justify-center gap-2 rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink hover:opacity-95"
+          className="dz-primary mt-5 w-full" data-cta="viator-book"
         >
-          {chosen ? `Book for ${money(chosen.total, result!.currency)} on Viator` : "Check dates & book"} <ExternalLink className="size-4" aria-hidden />
+          {chosen ? `Book for ${money(chosen.total, result!.currency)} on Viator` : "Check dates & book on Viator"} <ExternalLink className="size-4" aria-hidden />
         </a>
       ) : null}
       {chosen && date ? (

@@ -123,8 +123,8 @@ export function WidgetSlot({
 
   return (
     <>
-      <div className={compact ? "" : "rounded-card border border-line bg-card p-3 shadow-sm md:p-4"}>
-        <div ref={hostRef} id="hellosafe-widget" data-embed="hellosafe" style={{ minHeight: 780 }} />
+      <div className={compact ? "" : "dz-widget-card border border-line p-2 sm:p-4"}>
+        <div ref={hostRef} className="max-w-full" id="hellosafe-widget" data-embed="hellosafe" style={{ minHeight: 780 }} />
       </div>
       <LeadBox lang={lang} />
     </>
@@ -249,7 +249,7 @@ function LeadBox({ lang = "en" }: { lang?: Lang }) {
             }}
             className="min-w-0 flex-1 rounded-full border border-line bg-transparent px-5 py-3 text-sm outline-none"
           />
-          <button type="submit" disabled={state === "sending"} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper">
+          <button type="submit" disabled={state === "sending"} className="dz-primary text-sm" data-cta="quote-reminder">
             {t.button}
           </button>
         </div>

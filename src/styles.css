@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1c1612;
-  --color-paper: #f4ebdd;
-  --color-card: #fffaf3;
-  --color-coral: #e23b2a;
-  --color-coral-ink: #fff6f3;
-  --color-yolk: #e6b325;
-  --color-yolk-ink: #1c1612;
-  --color-muted: #6e645b;
-  --color-line: #e3d5c4;
-  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --color-ink: #102F36;
+  --color-paper: #F7FAF8;
+  --color-card: #FFFFFF;
+  --color-coral: #AD3618;
+  --color-coral-ink: #FFFFFF;
+  --color-yolk: #FFC247;
+  --color-yolk-ink: #102F36;
+  --color-muted: #496065;
+  --color-line: #D7E3DE;
+  --font-display: "Manrope", "Inter", "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --radius-card: 1.25rem;
   --radius-pill: 999px;
 }
@@ -24,12 +24,15 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    line-height: 1.55;
+    line-height: 1.65;
+    font-size: 16px;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     line-height: 1.08;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    overflow-wrap: anywhere;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -49,20 +52,88 @@
   }
 }
 
-/* Editorial conversion buttons: strong contrast, one brief attention animation, no looping. */
-a.article-sales-button {
-  display:inline-flex; align-items:center; justify-content:center; gap:.75rem;
-  min-height:48px; max-width:100%; padding:.85rem 1.25rem; border-radius:999px;
-  background:#ffd84d; color:#1c1612; font-size:.95rem; line-height:1.25; font-weight:750;
-  text-align:center; text-decoration:none; white-space:normal; box-shadow:0 4px 12px #0003;
+/* A single high-contrast action color; coral remains an editorial/error accent.
+   Keep the third-party HelloSafe iframe untouched. */
+:root {
+  --dz-action: #FFC247;
+  --dz-action-hover: #FFDA80;
+  --dz-action-ink: #102F36;
 }
-a.article-sales-button::after { content:"→"; flex:none; }
-a.article-sales-button:hover { background:#ffea92; color:#1c1612; }
-a.article-sales-button:focus-visible { outline:3px solid #fff; outline-offset:3px; box-shadow:0 0 0 6px #1c1612; }
-@media (prefers-reduced-motion:no-preference) {
-  a.article-sales-button { transition:transform 150ms ease,box-shadow 150ms ease,background 150ms ease; }
-  a.article-sales-button:hover { transform:translateY(-2px); }
-  a.article-sales-button:active { transform:scale(.98); }
-  [data-article-sales="top"] a.article-sales-button { animation:dz-article-attention 1.3s ease-in-out 2 .35s; }
+@layer base {
+  :focus-visible { outline: 3px solid #AD3618; outline-offset: 3px; }
+  input, select, textarea { accent-color: #166B60; }
+  :where(h1,h2,h3) { text-wrap: balance; }
 }
-@keyframes dz-article-attention { 0%,100% {box-shadow:0 4px 12px #0003} 50% {box-shadow:0 4px 12px #0003,0 0 0 5px #ffd84d55} }
+:is(a,button).bg-coral, :is(a,button).bg-yolk, .article-sales-button, .dz-primary {
+  background: var(--dz-action);
+  color: var(--dz-action-ink);
+  font-weight: 750;
+  min-height: 44px;
+  box-shadow: 0 3px 0 #9B680F;
+  text-decoration: none;
+  border-radius: 999px;
+}
+:is(a,button).bg-coral:hover, :is(a,button).bg-yolk:hover, .article-sales-button:hover, .dz-primary:hover {
+  background: var(--dz-action-hover);
+  color: var(--dz-action-ink);
+  box-shadow: 0 5px 0 #9B680F;
+}
+:is(a,button).bg-coral:focus-visible, :is(a,button).bg-yolk:focus-visible,
+.article-sales-button:focus-visible, .dz-primary:focus-visible {
+  outline: 3px solid #AD3618;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px #FFFFFF;
+}
+button:disabled { cursor: not-allowed; }
+.fill-yolk.text-yolk { color: #96610B; fill: #B97712; }
+.dz-home-hero :focus-visible { outline-color: #FFC247; }
+.dz-home-hero input:focus-visible { outline-color: #AD3618; }
+.article-sales-button, .dz-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  padding: .8rem 1.3rem; max-width: 100%; text-align: center; line-height: 1.25;
+}
+.article-sales-button::after { content: "→"; flex: none; }
+.dz-home-hero {
+  background: linear-gradient(120deg, #102F36 10%, #175A53 100%);
+  border-radius: 1.5rem;
+  color: #FFFFFF;
+}
+.dz-home-hero h1 { font-size: clamp(2.15rem, 4.3vw, 3.75rem); line-height: 1.07; }
+.dz-home-hero .dz-secondary {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 1px solid #E5F0EA; border-radius: 999px;
+  color: #FFFFFF; font-weight: 700; min-height: 48px; text-align: center; padding: .65rem .95rem;
+}
+.dz-home-hero .dz-secondary:hover { background: #FFFFFF; color: #102F36; }
+.dz-quote-panel {
+  border: 1px solid #C2D8CE;
+  background: #FFFFFF;
+  box-shadow: 0 10px 32px #102f3610;
+  border-radius: 1.5rem;
+}
+.dz-widget-card { color: #102F36; background: #FFFFFF; border-radius: 1rem; }
+.dz-widget-card iframe { max-width: 100%; }
+.dz-product-action {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; background: var(--dz-action); color: var(--dz-action-ink);
+  padding: .7rem .8rem; min-height: 44px; font-size: .9rem; font-weight: 750;
+  text-align: center;
+}
+a:hover .dz-product-action { background: var(--dz-action-hover); }
+.dz-sticky-active { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(a,button).bg-coral, :is(a,button).bg-yolk, .article-sales-button, .dz-primary {
+    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+  :is(a,button).bg-coral:active, :is(a,button).bg-yolk:active, .article-sales-button:active, .dz-primary:active {
+    transform: translateY(2px); box-shadow: 0 1px 0 #9B680F;
+  }
+}
+
+/* Let the provider's own responsive iframe control the height after it mounts. */
+#hellosafe-widget:has(iframe) { min-height: 0 !important; }
+.dz-home-hero a.dz-secondary { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 639px) {
+  .dz-home-hero h1 { font-size: clamp(1.95rem, 8.5vw, 2.4rem); }
+  .dz-home-hero { gap: 1rem; }
+}

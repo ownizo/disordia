@@ -5,7 +5,7 @@ import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
 import { posts } from "@/lib/posts";
-import { HomePurchaseSteps, homeSales } from "@/components/home-purchase";
+import { HomePurchaseSteps, HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
 const faqs = [
@@ -135,20 +135,13 @@ function Home() {
 
   return (
     <Shell alternate="/es" homeQuoteAnchor="compare">
-      <section className="mx-auto max-w-6xl px-4 pb-5 pt-7 md:pt-12 md:pb-7">
-        <p className="text-sm font-semibold text-coral">{h.eyebrow}</p>
-        <h1 className="mt-3 max-w-4xl font-display text-4xl leading-tight text-ink md:text-6xl">{h.h1}</h1>
-        <p className="mt-3 max-w-3xl text-base text-muted md:text-lg">{h.intro}</p>
-        <a href="#compare" className="mt-5 inline-flex rounded-pill bg-coral px-6 py-3.5 font-semibold text-coral-ink">{h.button}</a>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">{h.trust.map(item=><li key={item}><span aria-hidden="true" className="text-coral">✓ </span>{item}</li>)}</ul>
-      </section>
-      <section className="mx-auto max-w-6xl scroll-mt-24 px-4" id="compare">
-        <h2 className="font-display text-2xl md:text-3xl">{h.form}</h2>
-        <p className="mb-4 mt-2 max-w-3xl text-sm text-muted">{h.instructions}</p>
+      <HomeSalesHero lang="en" anchor="compare"/>
+      <HomeQuotePanel lang="en" anchor="compare">
         <WidgetSlot campaign="home" />
         <div className="mt-3"><FromPrice /></div>
-      </section>
+      </HomeQuotePanel>
       <HomePurchaseSteps lang="en" anchor="compare"/>
+      <ExperiencesTeaser />
 
       <section className="mx-auto max-w-6xl px-4 pb-14" aria-labelledby="why">
         <div className="rounded-card border border-ink bg-card p-6 md:p-10">
@@ -267,7 +260,7 @@ function Home() {
         </Link>
       </section>
 
-      <ExperiencesTeaser />
+      
       <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">
         <h2 id="faq" className="font-display text-3xl">Questions people ask, then regret asking</h2>
         <div className="mt-6 divide-y divide-line rounded-card border border-line bg-card">
@@ -285,14 +278,14 @@ function Home() {
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="rounded-card bg-coral px-6 py-10 text-coral-ink md:px-10">
+        <div className="rounded-card bg-ink px-6 py-10 text-paper md:px-10">
           <h2 className="max-w-xl font-display text-4xl">{h.close}</h2>
-          <p className="mt-3 max-w-lg text-sm text-coral-ink/90">
+          <p className="mt-3 max-w-lg text-sm text-paper/90">
             Free, no obligation, and still not a promise that the airline will behave. The policy is issued by
             the insurer and HelloSafe handles the checkout. Tours, tickets and transfers are booked on Viator.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#compare" className="inline-flex rounded-pill bg-ink px-5 py-3 text-sm font-semibold text-paper">{h.button}</a>
+            <a href="#compare" className="inline-flex rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">{h.button}</a>
             <Link to="/experiences" className="inline-flex items-center px-2 py-3 text-sm font-semibold underline">
               Find things to do
             </Link>
