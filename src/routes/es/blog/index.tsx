@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
-import { CompareBar, FromPrice } from "@/components/compare-nudge";
+import { CompareBar, InlineCompare } from "@/components/compare-nudge";
 import { regions, topics } from "@/lib/posts";
 import { filterPostsEs, postsEs } from "@/lib/posts-es";
 import { alternates, canonical, jsonLd, SITE_URL } from "@/lib/seo";
@@ -63,12 +63,7 @@ function BlogIndexEs() {
           cancelaciones. Sátira por encima, el comparador a un clic. Nada de esto es consejo médico, legal ni de aerolínea.
         </p>
         <a href="/es/viajar-sin-edad" className="mt-4 inline-block font-semibold text-coral underline">Viajar sin edad: todas las guías 50+ →</a>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
-          <FromPrice lang="es" />
-          <Link to="/es" hash="comparar" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">
-            Saltarme la lectura
-          </Link>
-        </div>
+        <InlineCompare lang="es" position="listing" />
         <div className="mt-6 flex flex-wrap gap-2">
           {usedRegions.map((item) => (
             <Link
