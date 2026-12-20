@@ -152,7 +152,7 @@ const HERO_EXPERIENCES = {
 export function HomeSalesHero({lang,anchor}:{lang:Lang;anchor:string}) {
   const h=homeSales(lang), exp=HERO_EXPERIENCES[lang];
   return <section className="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
-    <div className="dz-home-hero grid items-center gap-6 p-5 sm:p-8 lg:grid-cols-[1.65fr_1fr] lg:gap-10 lg:p-10">
+    <div className="dz-home-hero grid items-center gap-6 p-5 sm:p-8 lg:grid-cols-[1.65fr_1fr] lg:gap-10 lg:p-8">
       <div>
         <p className="flex items-center gap-2 text-sm font-bold text-yolk"><ShieldCheck className="size-5 shrink-0" aria-hidden="true"/>{h.eyebrow}</p>
         <h1 className="mt-3 max-w-3xl font-display">{h.h1}</h1>
@@ -168,7 +168,7 @@ export function HomeSalesHero({lang,anchor}:{lang:Lang;anchor:string}) {
           <input id="home-experience-search" name="q" className="min-w-0 rounded-xl bg-white px-4 py-3 text-ink" placeholder={exp.placeholder} minLength={2} maxLength={80} required/>
           <button type="submit" className="dz-secondary" data-cta="home-experience-search">{exp.go}<ArrowRight className="size-4" aria-hidden="true"/></button>
         </form>
-        <a href={exp.to} className="dz-secondary mt-3 lg:mt-4 lg:border-transparent lg:underline lg:underline-offset-4" data-cta="home-experiences">{exp.button}<ArrowRight className="size-4 shrink-0" aria-hidden="true"/></a>
+        <a href={exp.to} className="dz-secondary mt-2 lg:mt-3" data-cta="home-experiences">{exp.button}<ArrowRight className="size-4 shrink-0" aria-hidden="true"/></a>
       </div>
     </div>
   </section>;

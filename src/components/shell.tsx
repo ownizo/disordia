@@ -26,12 +26,12 @@ const T = {
 const LANGS = ["en","es","fr"] as const;
 const LABELS = {en:"English",es:"Español",fr:"Français"};
 
-export function Shell({children,lang="en",alternate,alternatives,homeQuoteAnchor,articleQuoteAnchor}: {children:ReactNode;lang?:Lang;alternate?:string;alternatives?:Partial<Record<Lang,string>>;homeQuoteAnchor?:string;articleQuoteAnchor?:string}) {
+export function Shell({children,lang="en",alternate,alternatives,homeQuoteAnchor,articleQuoteAnchor,primaryAction}: {children:ReactNode;lang?:Lang;alternate?:string;alternatives?:Partial<Record<Lang,string>>;homeQuoteAnchor?:string;articleQuoteAnchor?:string;primaryAction?:{href:string;label:string}}) {
   const [open,setOpen]=useState(false);
   const t=T[lang];
   const [stickySpace,setStickySpace]=useState(false);
-  const quoteHref=articleQuoteAnchor?`#${articleQuoteAnchor}`:homeQuoteAnchor?`#${homeQuoteAnchor}`:t.ctaTo;
-  const quoteLabel=articleQuoteAnchor?articleSalesLabel(lang):homeQuoteAnchor?homeSales(lang).button:t.cta;
+  const quoteHref=primaryAction?.href??(articleQuoteAnchor?`#${articleQuoteAnchor}`:homeQuoteAnchor?`#${homeQuoteAnchor}`:t.ctaTo);
+  const quoteLabel=primaryAction?.label??(articleQuoteAnchor?articleSalesLabel(lang):homeQuoteAnchor?homeSales(lang).button:t.cta);
   const hrefs: Record<Lang,string>={en:"/",es:"/es",fr:"/fr",...(alternate ? {[lang==="en"?"es":"en"]:alternate}:{}),...alternatives};
   const switches = LANGS.filter(l=>l!==lang).map(l=><a key={l} href={hrefs[l]} lang={l} hrefLang={l} title={LABELS[l]} className="rounded-full border border-line px-2 py-1 text-xs font-semibold hover:text-coral">{l.toUpperCase()}</a>);
   return <div className={`min-h-screen bg-paper text-ink ${stickySpace?"pb-24 lg:pb-0":""}`}>
@@ -42,11 +42,11 @@ export function Shell({children,lang="en",alternate,alternatives,homeQuoteAnchor
         <nav className="hidden items-center gap-4 lg:flex">
           {t.nav.map(([to,label])=><a href={to} key={to} className="text-sm font-medium text-ink/80 hover:text-coral">{label}</a>)}
           <div className="flex items-center gap-1">{switches}</div>
-          <a href={quoteHref} className="dz-primary text-sm" data-cta="header-quote">{quoteLabel}</a>
+          <a href={quoteHref} className="dz-primary text-sm" data-cta={primaryAction?"header-experience":"header-quote"}>{quoteLabel}</a>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">{switches}<button type="button" className="grid size-11 place-items-center rounded-full border border-line" aria-label={open?t.close:t.open} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X className="size-5"/>:<Menu className="size-5"/>}</button></div>
       </div>
-      {open&&<nav className="flex flex-col gap-1 border-t border-line px-4 py-3 lg:hidden">{t.nav.map(([to,label])=><a key={to} href={to} onClick={()=>setOpen(false)} className="rounded-card px-3 py-3 text-sm font-semibold hover:bg-card">{label}</a>)}<a href={quoteHref} onClick={()=>setOpen(false)} className="dz-primary text-sm" data-cta="menu-quote">{quoteLabel}</a></nav>}
+      {open&&<nav className="flex flex-col gap-1 border-t border-line px-4 py-3 lg:hidden">{t.nav.map(([to,label])=><a key={to} href={to} onClick={()=>setOpen(false)} className="rounded-card px-3 py-3 text-sm font-semibold hover:bg-card">{label}</a>)}<a href={quoteHref} onClick={()=>setOpen(false)} className="dz-primary text-sm" data-cta={primaryAction?"menu-experience":"menu-quote"}>{quoteLabel}</a></nav>}
     </header>
     <main>{children}</main>
     {homeQuoteAnchor && <HomeMobileQuote anchor={homeQuoteAnchor} label={quoteLabel} onVisible={setStickySpace}/> }

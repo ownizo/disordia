@@ -53,7 +53,7 @@ function ExperiencePage() {
   }, [code, currency, ready]);
 
   return (
-    <Shell>
+    <Shell primaryAction={state==="ok"&&p?{href:"#booking",label:"Check dates & book"}:{href:"/experiences",label:"Find experiences"}}>
       <div className="mx-auto max-w-6xl px-4 py-8">
         <Link to="/experiences" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
           <ArrowLeft className="size-4" /> All things to do
@@ -108,6 +108,7 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
         ) : null}
       </div>
 
+      <a href="#booking" className="dz-primary mt-5 w-full lg:hidden" data-cta="experience-mobile-booking">Check dates & book</a>
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           {p.images.length ? (
@@ -154,7 +155,7 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
             </label>
             {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
           </div>
-          <div className="mt-4">
+          <div className="mt-4" id="booking-dates">
             <BookingPanel p={p} currency={p.currency || currency} />
             <p className="mt-3 px-1 text-xs text-muted">
               You book and pay on Viator, which handles tickets, changes and refunds. Disordia may earn a commission.

@@ -90,8 +90,8 @@ function ExperiencesPage() {
   const freeSearch = (q: string) => void navigate({ search: { q } });
 
   return (
-    <Shell alternatives={{fr:"/fr/activites"}}>
-      <section className="border-b border-line bg-ink text-paper">
+    <Shell alternatives={{fr:"/fr/activites"}} primaryAction={{href:"#find-experiences",label:"Find experiences"}}>
+      <section id="find-experiences" className="scroll-mt-24 border-b border-line bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10">
           <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Things to do</p>
           <h1 className="mt-2 max-w-3xl font-display text-4xl sm:text-5xl">
@@ -349,12 +349,12 @@ function Results({
   const heading = search.d ? search.dn ?? "Your destination" : `“${search.q}”`;
 
   return (
-    <section id="results" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-10">
+    <section id="results" className="scroll-mt-24 mx-auto max-w-6xl scroll-mt-20 px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-3xl sm:text-4xl">Things to do in {heading}</h2>
           <p className="mt-1 text-sm text-muted">
-            {state === "ok" && data ? `${data.total.toLocaleString("en")} options. Choice paralysis is included at no extra cost.` : " "}
+            {state === "ok" && data ? `${data.total.toLocaleString("en")} options. Compare prices, ratings and availability.` : " "}
           </p>
         </div>
         <label className="flex items-center gap-2 text-sm text-muted">

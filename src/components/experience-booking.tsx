@@ -163,7 +163,7 @@ export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: s
         ) : state === "error" ? (
           <p className="text-sm text-muted">Viator did not answer for that date. Try another one, or check on Viator.</p>
         ) : result && result.items.length ? (
-          <ul className="space-y-2">
+          <ul className="max-h-80 space-y-2 overflow-y-auto overscroll-contain pr-1" aria-label="Available options">
             {result.items.map((it) => {
               const key = `${it.optionCode}|${it.startTime}`;
               return (
