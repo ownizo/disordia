@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {Shell} from "@/components/shell";
-import {CompareBar} from "@/components/compare-nudge";
+import {CompareBar,InlineCompare} from "@/components/compare-nudge";
 import {type FrPost} from "@/lib/posts-fr";
 import {alternates,canonical,jsonLd,SITE_URL} from "@/lib/seo";
 
@@ -13,6 +13,7 @@ export function FrList({items,title,intro,filter=true,alternatives}:{items:FrPos
   const normalize=(s:string)=>s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
   const list=items.filter(p=>(cat==="Tout"||cat===p.category)&&(region==="Tout"||region===p.region)&&(!senior||p.senior||p.planning||p.key==="pre-existing")&&normalize(p.title+" "+p.seoTitle+" "+p.dek).includes(normalize(query)));
   return <Shell lang="fr" alternatives={alternatives}><section className="mx-auto max-w-6xl px-4 pb-28 pt-12"><h1 className="font-display text-4xl sm:text-5xl">{title}</h1><p className="mt-4 max-w-3xl text-lg text-muted">{intro}</p>
+  <InlineCompare lang="fr" position="listing"/>
   {filter&&<div className="mt-6 rounded-card border border-line bg-card p-4"><label className="block text-sm font-semibold" htmlFor="guide-search">Chercher dans le désordre</label><input id="guide-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex. Japon, 80 ans, carte Visa…" className="mt-2 w-full rounded-card border border-line bg-paper p-3"/><div className="mt-4 flex flex-wrap gap-2">{["Tout",...new Set(items.map(p=>p.category))].map(x=><button type="button" key={x} aria-pressed={x===cat} onClick={()=>setCat(x)} className={"rounded-pill px-3 py-2 text-sm "+(cat===x?"bg-ink text-paper":"border border-line")}>{x}</button>)}</div><div className="mt-4 flex flex-wrap gap-2">{["Tout",...new Set(items.map(p=>p.region))].map(x=><button type="button" key={x} aria-pressed={x===region} onClick={()=>setRegion(x)} className={"rounded-pill px-3 py-2 text-sm "+(region===x?"bg-coral text-coral-ink":"border border-line")}>{x}</button>)}</div><label className="mt-4 flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={senior} onChange={e=>setSenior(e.target.checked)}/> Voyages 50+, seniors et itinéraires</label></div>}
   <p className="my-5 text-sm text-muted" aria-live="polite">{list.length} guide{list.length!==1?"s":""} qui vous parlent encore.</p>{list.length?<FrCards items={list}/>:<p className="rounded-card bg-card p-5">Rien dans ce filtre. Le chaos est ailleurs : élargissez la recherche.</p>}</section><CompareBar lang="fr"/></Shell>;
 }

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
-import { CompareBar, FromPrice } from "@/components/compare-nudge";
+import { CompareBar, InlineCompare } from "@/components/compare-nudge";
 import { filterPosts, posts, regions, topics } from "@/lib/posts";
 import { alternates, canonical, pageGraph, SITE_URL } from "@/lib/seo";
 import { topicLabel } from "@/lib/i18n";
@@ -47,12 +47,7 @@ function BlogIndex() {
           advice.
         </p>
         <a href="/senior-travel" className="mt-4 inline-block font-semibold text-coral underline">Travel without age: all our 50+ guides →</a>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3">
-          <FromPrice />
-          <Link to="/compare" className="shrink-0 rounded-pill bg-coral px-4 py-2 text-sm font-semibold text-coral-ink">
-            Skip the reading
-          </Link>
-        </div>
+        <InlineCompare lang="en" position="listing" />
         <div className="mt-6 flex flex-wrap gap-2">
           {regions.map((item) => (
             <Link

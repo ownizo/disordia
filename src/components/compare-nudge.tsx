@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { fromPrice, useFromAmount } from "@/lib/from-price";
 import { dateLabel, type Lang } from "@/lib/i18n";
 
@@ -22,50 +23,49 @@ export function FromPrice({ tone = "ink", lang = "en" }: { tone?: "ink" | "paper
   );
 }
 
-/** anchor: id of the comparison further down the same page (guides keep the reader on the page). */
-export function InlineCompare({ anchor, lang = "en" }: { anchor?: string; lang?: Lang }) {
-  const cls = "mt-3 inline-flex rounded-pill bg-ink px-4 py-2 text-sm font-semibold text-paper";
-  const es = lang === "es";
-  const label = lang === "fr" ? "Voir le véritable prix du voyage" : es ? "Ver lo que cuesta este viaje de verdad" : "See what this trip actually costs";
-  return (
-    <aside className="my-2 rounded-card border border-line bg-yolk/40 p-4">
-      <p className="font-display text-2xl">{lang === "fr" ? "Pause sarcasme : chiffrez le voyage." : es ? "Pausa el chiste. Cotiza el viaje." : "Pause the bit. Price the trip."}</p>
-      <FromPrice lang={lang} />
-      {anchor ? (
-        <a href={`#${anchor}`} className={cls}>
-          {label}
-        </a>
-      ) : (
-        <Link to={lang === "fr" ? "/fr" : es ? "/es" : "/compare"} className={cls}>
-          {label}
-        </Link>
-      )}
-    </aside>
-  );
+const SALES = {
+  en: { title: "Price your trip, not the disaster.", description: "Compare the available prices, medical cover and exclusions for your own journey, then buy online through HelloSafe if a plan suits you.", button: "See prices & buy online", reassurance: "Free comparison · No obligation" },
+  es: { title: "Cotiza tu viaje, no el desastre.", description: "Compara precios, cobertura médica y exclusiones para tu viaje. Si un plan te conviene, contrata en línea a través de HelloSafe.", button: "Ver precios y contratar", reassurance: "Comparación gratis · Sin compromiso" },
+  fr: { title: "Chiffrez le voyage, pas le chaos.", description: "Comparez les prix, les garanties médicales et les exclusions pour votre voyage, puis souscrivez en ligne via HelloSafe si une offre vous convient.", button: "Voir les prix et souscrire", reassurance: "Comparatif gratuit · Sans engagement" },
+};
+export const articleSalesLabel = (lang: Lang) => SALES[lang].button;
+const quoteHref = (lang: Lang, anchor?: string) => anchor ? `#${anchor}` : lang === "fr" ? "/fr#comparer" : lang === "es" ? "/es#comparar" : "/compare";
+
+/** Native links keep the existing campaign and prefilled on-page widget intact. */
+export function InlineCompare({ anchor, lang = "en", position = "body" }: { anchor?: string; lang?: Lang; position?: "top"|"body"|"final"|"listing" }) {
+  const c = SALES[lang];
+  return <aside data-article-sales={position} className="my-5 rounded-card border-2 border-ink bg-ink p-5 text-paper sm:p-6">
+    <div className="flex flex-wrap items-center gap-4">
+      <div className="min-w-0 flex-[1_1_16rem]"><p className="font-display text-xl text-paper sm:text-2xl">{c.title}</p><p className="mt-2 text-sm leading-relaxed text-paper/85">{c.description}</p></div>
+      <a href={quoteHref(lang, anchor)} className="article-sales-button w-full sm:w-auto" data-cta={`article-${position}`}>{c.button}</a>
+    </div>
+    <p className="mt-3 text-xs font-semibold text-paper/85">{c.reassurance}</p>
+  </aside>;
 }
 
 export function CompareBar({ anchor, lang = "en" }: { anchor?: string; lang?: Lang }) {
-  const amount = useFromAmount(lang);
-  const es = lang === "es";
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink px-4 py-3 text-paper">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <p className="text-sm">
-          {lang === "fr" ? "Dès" : es ? "Desde" : "From"} <span className="font-semibold text-yolk">{amount}</span>{" "}
-          {lang === "fr" ? "si le voyage reste sage." : es ? "si el viaje se porta bien." : "if the holiday behaves."}
-          <span className="hidden text-paper/70 sm:inline">{lang === "fr" ? " Le vôtre, on verra." : es ? " El tuyo igual no." : " Yours might not."}</span>
-        </p>
-        {anchor ? (
-          <a href={`#${anchor}`} className="shrink-0 rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
-            {lang === "fr" ? "Chiffrer mon voyage" : es ? "Cotizar mi viaje" : "Price my trip"}
-          </a>
-        ) : (
-          <Link to={lang === "fr" ? "/fr" : es ? "/es" : "/compare"} hash={lang === "fr" ? "comparer" : es ? "comparar" : undefined} className="shrink-0 rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
-            {lang === "fr" ? "Voir les dégâts" : es ? "Ver el daño" : "See the damage"}
-          </Link>
-        )}
-      </div>
+  const [visible, setVisible] = useState(false);
+  const path = useRouterState({select: s => s.location.pathname});
+  useEffect(() => {
+    let inView = false, used = false;
+    const widget = document.getElementById("hellosafe-widget");
+    const update = () => setVisible(window.scrollY > 180 && !inView && !used);
+    const observer = widget && typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => {inView = entry.isIntersecting; update();}) : null;
+    if (widget && observer) observer.observe(widget);
+    const onWidget = (e:Event) => {if (["quote_viewed","offer_clicked","sale_confirmed"].includes((e as CustomEvent).detail)) {used = true; update();}};
+    const onBlur = () => {if (widget && document.activeElement?.tagName === "IFRAME" && widget.contains(document.activeElement)) {used=true; update();}};
+    addEventListener("scroll",update,{passive:true});
+    addEventListener("disordia:widget",onWidget);
+    addEventListener("blur",onBlur);
+    update();
+    return () => {observer?.disconnect(); removeEventListener("scroll",update); removeEventListener("disordia:widget",onWidget); removeEventListener("blur",onBlur);};
+  }, [path, anchor]);
+  if (!visible) return null;
+  const c=SALES[lang];
+  return <div data-article-sticky className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink px-4 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] text-paper shadow-lg">
+    <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+      <p className="hidden text-sm font-semibold sm:block">{c.reassurance}</p>
+      <a href={quoteHref(lang,anchor)} data-cta="article-sticky" className="article-sales-button w-full sm:w-auto">{c.button}</a>
     </div>
-  );
+  </div>;
 }
-
