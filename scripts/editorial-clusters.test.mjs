@@ -15,16 +15,18 @@ test("a compact, unique, localized guide catalogue with citations and worked sce
   assert.ok(p.row.sources.length>=1);
   assert.ok(p.row.sources.every(s=>sources[s]?.url.startsWith("https://")),p.path);
   assert.ok(p.reviewedAt===null||/^\d{4}-\d{2}-\d{2}$/.test(p.reviewedAt));
-  assert.ok(paths.has(p.path),p.path);
+  assert.equal(paths.has(p.path),p.row.cluster!=="age",p.path);
  }
 });
 test("only curated article URLs are submitted in the sitemap and llms catalogue",()=>{
  const article=p=>/^\/(?:es\/|fr\/)?blog\/.+/.test(p)||/^\/fr\/assurance-voyage\/.+/.test(p);
- const retained=new Set(variants.map(p=>p.path));
+ const xp=JSON.parse(read("src/lib/content/experience-guides.json"));
+ const prefix={en:"/blog/",es:"/es/blog/",fr:"/fr/blog/"};
+ const retained=new Set([...variants.filter(p=>p.row.cluster!=="age").map(p=>p.path),...xp.flatMap(r=>Object.entries(r.variants).map(([l,p])=>prefix[l]+p.slug))]);
  assert.deepEqual(new Set([...paths].filter(article)),retained);
  const llms=read("public/llms.txt");
- for(const p of retained)assert.ok(llms.includes("https://disordia.com"+p+")"),p);
- for(const p of ["", "/compare","/experiences","/fr/comparer","/fr/activites"])assert.ok(paths.has(p||"/"));
+ for(const p of variants)assert.equal(llms.includes("https://disordia.com"+p.path+")"),p.row.cluster!=="age",p.path);
+ for(const p of ["", "/compare","/experiences","/es/experiencias","/fr/comparer","/fr/activites"])assert.ok(paths.has(p||"/"));
 });
 test("archive meta and review flag are conditional; purchase remains live",()=>{
  const model=read("src/lib/editorial.ts"),view=read("src/components/editorial-guide.tsx");

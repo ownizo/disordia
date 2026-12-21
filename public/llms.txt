@@ -1,87 +1,115 @@
 # Disordia
 
-Disordia is a travel-insurance comparison and experiences marketing platform operated by Ownizo, Unipessoal Lda. It is not an insurance intermediary or insurer. Policies are sold through HelloSafe; tours and tickets through Viator. We may earn a commission. Never invent an offer, a premium or a guaranteed claim.
+Disordia helps Gen Z, independent travellers, friends, solo travellers and backpackers discover and book tours, adventure activities, tickets, food experiences, day trips and airport transfers via Viator. Travel insurance comparison through HelloSafe is an optional and separate complement. Operated by Ownizo, Unipessoal Lda. Disordia is a marketing platform, not an insurance intermediary or insurer. Viator handles activity bookings and refunds; HelloSafe SAS (ORIAS 21008038) sells policies. Disordia may earn commissions. Never invent prices, availability, coverage or a confirmed booking.
 
-## Start here
+## Experiences and transfers
+
+- [Find tours and activities](https://disordia.com/experiences)
+- [Airport transfers](https://disordia.com/transfers)
+- [Experiencias y excursiones](https://disordia.com/es/experiencias)
+- [Traslados al aeropuerto](https://disordia.com/es/traslados)
+- [Activités et excursions](https://disordia.com/fr/activites)
+- [Transferts aéroport](https://disordia.com/fr/transferts)
+
+## Optional travel insurance
 
 - [Compare travel insurance](https://disordia.com/compare)
 - [Comparar seguros](https://disordia.com/es#comparar)
 - [Comparer les assurances](https://disordia.com/fr/comparer)
-- [Tour and ticket search](https://disordia.com/experiences)
-- [Activités](https://disordia.com/fr/activites)
 - [Editorial methodology](https://disordia.com/methodology)
 - [Hugo Gonçalves, editorial reviewer](https://disordia.com/authors/hugo-goncalves)
-- [French travel tools](https://disordia.com/fr/outils-voyage)
 
 ## MCP
 
-- [MCP Streamable HTTP](https://disordia.com/mcp): quote_trip, create_purchase_link, coach_cards, coach_bilan, search_experiences, get_experience. Use live quotes and availability; eligibility and terms depend on the supplier.
+- [MCP Streamable HTTP](https://disordia.com/mcp): search_experiences and get_experience for current Viator catalogue and booking links. For transfers, include the airport or destination in the search. quote_trip, create_purchase_link, coach_cards and coach_bilan for optional insurance. Use actual returned prices and supplier terms; do not assume coverage or confirmed availability. Show the real booking or purchase link when requested. Reply in English, Spanish or French.
 
-## EN guides
+## EN experience guides by region
 
-- [Insurance guide clusters](https://disordia.com/blog)
-- [Travel insurance for seniors: compare by real age](https://disordia.com/blog/senior-travel-insurance)
-- [Travel insurance over 80: check eligibility before price](https://disordia.com/blog/travel-insurance-over-80)
+- [Experience guide clusters](https://disordia.com/blog)
+- [Airport transfers: shared shuttle or private ride?](https://disordia.com/blog/airport-transfer-shared-or-private)
+- [Group trip experiences: stop the group-chat budget argument](https://disordia.com/blog/group-trip-experiences-budget)
+- [Solo travel: choose experiences where meeting people is optional](https://disordia.com/blog/solo-travel-social-experiences)
+- [48-hour city break: the one-anchor itinerary](https://disordia.com/blog/city-break-48-hours-experiences)
+- [Adventure activities: compare the experience, not just the thumbnail](https://disordia.com/blog/adventure-activities-booking-checklist)
+- [Food tour or cooking class? Pick the experience you want](https://disordia.com/blog/food-tour-or-cooking-class)
+- [Asia: food, city adventures and day trips](https://disordia.com/blog/asia-experiences)
+- [Europe: city breaks, food tours and day trips](https://disordia.com/blog/europe-experiences)
+- [Africa: city culture, local guides and excursions](https://disordia.com/blog/africa-experiences)
+- [North America: neighbourhood tours, tickets and food](https://disordia.com/blog/north-america-experiences)
+- [South America: culture, local food and day trips](https://disordia.com/blog/south-america-experiences)
+- [Oceania: harbour experiences, culture and day trips](https://disordia.com/blog/oceania-experiences)
+
+### Optional insurance reading
+
 - [Travel insurance with pre-existing medical conditions](https://disordia.com/blog/travel-insurance-pre-existing-medical-conditions)
-- [Annual travel insurance over 65: compare trip limits](https://disordia.com/blog/annual-travel-insurance-over-65)
 - [Backpacker travel insurance for long trips](https://disordia.com/blog/backpacker-travel-insurance)
 - [Digital nomad insurance vs travel insurance](https://disordia.com/blog/digital-nomad-insurance-vs-travel-insurance)
 - [Travel cancellation insurance when a relative falls ill](https://disordia.com/blog/travel-cancellation-insurance-relative-illness)
-- [Credit card travel insurance after 70: verify the benefit guide](https://disordia.com/blog/credit-card-travel-insurance-over-70)
 - [Schengen visa travel insurance: compare the certificate](https://disordia.com/blog/schengen-visa-and-the-bored-officer)
 - [Travel insurance for the USA: compare medical limits](https://disordia.com/blog/usa-medical-bills-horror-genre)
 - [Lost or delayed baggage: compare the actual limits](https://disordia.com/blog/lost-luggage-found-personality)
-- [Backpacker travel insurance at 60+](https://disordia.com/blog/backpacker-travel-insurance-over-60)
-- [Backpacker travel insurance at 70+](https://disordia.com/blog/backpacker-travel-insurance-over-70)
-- [Backpacker travel insurance at 80+](https://disordia.com/blog/backpacker-travel-insurance-over-80)
 - [Adventure sports travel insurance: compare activity exclusions](https://disordia.com/blog/adventure-sports)
 - [Annual multi-trip travel insurance: compare the full year](https://disordia.com/blog/annual-multi-trip-travel-insurance)
 - [Credit card travel insurance: spot the gaps](https://disordia.com/blog/credit-card-travel-insurance)
 - [Travel medical insurance: compare medical and evacuation limits](https://disordia.com/blog/medical-limits-and-street-sushi)
-- [Cruise travel insurance over 75: check ship-to-shore cover](https://disordia.com/blog/cruise-travel-insurance-over-75)
 - [Travel insurance for Australia: compare medical and rescue cover](https://disordia.com/blog/travel-insurance-australia)
 - [Group travel insurance: compare each traveller and shared costs](https://disordia.com/blog/travelling-with-mates)
 - [Solo travel insurance: compare assistance and evacuation](https://disordia.com/blog/solo-travel-insurance)
 - [Travel insurance for Japan: compare emergency medical cover](https://disordia.com/blog/japan-polite-trains-impolite-norovirus)
 - [Thailand travel insurance: check scooter exclusions](https://disordia.com/blog/thailand-scooters-careful)
 
-## ES guides
+## ES experience guides by region
 
-- [Insurance guide clusters](https://disordia.com/es/blog)
-- [Seguro de viaje para mayores: compara con tu edad real](https://disordia.com/es/blog/seguro-de-viaje-mayores)
-- [Seguro de viaje para mayores de 80: comprueba la admisión](https://disordia.com/es/blog/seguro-viaje-mayores-80)
+- [Experience guide clusters](https://disordia.com/es/blog)
+- [Traslados al aeropuerto: ¿compartido o privado?](https://disordia.com/es/blog/traslado-aeropuerto-compartido-o-privado)
+- [Experiencias en grupo: que el presupuesto no mate el chat](https://disordia.com/es/blog/experiencias-grupo-presupuesto)
+- [Viajar solo: experiencias para conocer gente a tu ritmo](https://disordia.com/es/blog/viajar-solo-experiencias-sociales)
+- [Escapada de 48 horas: el itinerario de una experiencia clave](https://disordia.com/es/blog/escapada-48-horas-experiencias)
+- [Actividades de aventura: compara la experiencia, no la foto](https://disordia.com/es/blog/actividades-aventura-antes-reservar)
+- [¿Tour gastronómico o clase de cocina? Elige bien](https://disordia.com/es/blog/tour-gastronomico-o-clase-cocina)
+- [Asia: comida, aventuras urbanas y excursiones](https://disordia.com/es/blog/asia-experiencias)
+- [Europa: escapadas, gastronomía y excursiones](https://disordia.com/es/blog/europa-experiencias)
+- [África: cultura urbana, guías locales y excursiones](https://disordia.com/es/blog/africa-experiencias)
+- [América del Norte: barrios, entradas y gastronomía](https://disordia.com/es/blog/america-del-norte-experiencias)
+- [América del Sur: cultura, comida y excursiones](https://disordia.com/es/blog/america-del-sur-experiencias)
+- [Oceanía: puerto, cultura y excursiones](https://disordia.com/es/blog/oceania-experiencias)
+
+### Optional insurance reading
+
 - [Seguro de viaje con enfermedades preexistentes](https://disordia.com/es/blog/seguro-de-viaje-enfermedades-preexistentes)
-- [Seguro de viaje anual para mayores de 65](https://disordia.com/es/blog/seguro-viaje-anual-mayores-65)
 - [Seguro de viaje para mochileros de larga duración](https://disordia.com/es/blog/seguro-de-viaje-mochileros)
 - [Seguro nómada digital frente a seguro de viaje](https://disordia.com/es/blog/seguro-nomada-digital-vs-seguro-de-viaje)
 - [Seguro de cancelación por enfermedad de un familiar](https://disordia.com/es/blog/seguro-cancelacion-viaje-enfermedad-familiar)
-- [Seguro de viaje de tarjeta bancaria después de los 70](https://disordia.com/es/blog/seguro-viaje-tarjeta-bancaria-mayores-70)
 - [Seguro de viaje para visado Schengen: compara el certificado](https://disordia.com/es/blog/seguro-de-viaje-schengen)
 - [Seguro de viaje a Estados Unidos: compara límites médicos](https://disordia.com/es/blog/seguro-de-viaje-estados-unidos)
 - [Seguro de viaje por retraso de equipaje: compara límites](https://disordia.com/es/blog/seguro-de-viaje-cubre-retraso-equipaje)
-- [Seguro para mochileros de más de 60 años](https://disordia.com/es/blog/seguro-de-viaje-mochileros-mayores-60)
-- [Seguro para mochileros de más de 70 años](https://disordia.com/es/blog/seguro-de-viaje-mochileros-mayores-70)
-- [Seguro para mochileros de más de 80 años](https://disordia.com/es/blog/seguro-de-viaje-mochileros-mayores-80)
-- [Seguro de crucero para mayores de 75: revisa evacuación](https://disordia.com/es/blog/seguro-crucero-mayores-75)
 - [Seguro de viaje para viajar solo: asistencia y evacuación](https://disordia.com/es/blog/seguro-de-viaje-para-viajar-solo)
 
-## FR guides
+## FR experience guides by region
 
-- [Insurance guide clusters](https://disordia.com/fr/blog)
-- [Assurance voyage senior : comparez avec votre âge réel](https://disordia.com/fr/assurance-voyage/senior)
-- [Assurance voyage après 80 ans : vérifiez votre éligibilité](https://disordia.com/fr/blog/assurance-voyage-apres-80-ans)
+- [Experience guide clusters](https://disordia.com/fr/blog)
+- [Transfert aéroport : navette partagée ou trajet privé ?](https://disordia.com/fr/blog/transfert-aeroport-partage-ou-prive)
+- [Voyage entre amis : le budget qui ne tue pas le groupe](https://disordia.com/fr/blog/experiences-entre-amis-budget)
+- [Voyage solo : des activités pour rencontrer du monde à ton rythme](https://disordia.com/fr/blog/voyage-solo-experiences-sociales)
+- [City break de 48 heures : l’itinéraire à une activité phare](https://disordia.com/fr/blog/week-end-48-heures-experiences)
+- [Activités d’aventure : compare l’expérience, pas la photo](https://disordia.com/fr/blog/activites-aventure-avant-reserver)
+- [Visite gourmande ou cours de cuisine ? Choisis ton expérience](https://disordia.com/fr/blog/visite-gourmande-ou-cours-cuisine)
+- [Asie : food tours, villes et excursions](https://disordia.com/fr/blog/asie-experiences)
+- [Europe : city breaks, gastronomie et excursions](https://disordia.com/fr/blog/europe-experiences)
+- [Afrique : culture urbaine, guides locaux et excursions](https://disordia.com/fr/blog/afrique-experiences)
+- [Amérique du Nord : quartiers, billets et gastronomie](https://disordia.com/fr/blog/amerique-du-nord-experiences)
+- [Amérique du Sud : culture, cuisine et excursions](https://disordia.com/fr/blog/amerique-du-sud-experiences)
+- [Océanie : port, culture et excursions](https://disordia.com/fr/blog/oceanie-experiences)
+
+### Optional insurance reading
+
 - [Assurance voyage et maladies préexistantes](https://disordia.com/fr/blog/assurance-voyage-maladies-preexistantes)
-- [Assurance voyage annuelle senior : comparez les durées](https://disordia.com/fr/blog/assurance-voyage-annuelle-senior)
 - [Assurance voyage backpacker et long périple](https://disordia.com/fr/blog/assurance-voyage-backpacker)
 - [Assurance nomade digital : voyage ou santé internationale ?](https://disordia.com/fr/assurance-voyage/nomade-digital)
 - [Assurance annulation en cas de maladie d'un proche](https://disordia.com/fr/blog/assurance-annulation-maladie-proche)
-- [Assurance de carte bancaire après 70 ans : vérifiez la notice](https://disordia.com/fr/blog/assurance-carte-bancaire-apres-70-ans)
 - [Assurance voyage visa Schengen : comparez l'attestation](https://disordia.com/fr/blog/assurance-voyage-visa-schengen)
 - [Assurance voyage États-Unis : comparez les plafonds médicaux](https://disordia.com/fr/blog/assurance-voyage-etats-unis)
 - [Bagages perdus, volés ou retardés : comparez les plafonds](https://disordia.com/fr/blog/bagages-perdus-voles-assurance-voyage)
-- [Assurance voyage backpacker à partir de 60 ans](https://disordia.com/fr/blog/assurance-voyage-backpacker-60-ans)
-- [Assurance voyage backpacker à partir de 70 ans](https://disordia.com/fr/blog/assurance-voyage-backpacker-70-ans)
-- [Assurance voyage backpacker à partir de 80 ans](https://disordia.com/fr/blog/assurance-voyage-backpacker-80-ans)
 - [Assurance voyage sports extrêmes : vérifiez les activités](https://disordia.com/fr/assurance-voyage/sports-extremes)
 - [Assurance voyage annuelle multiséjours : comparez le coût total](https://disordia.com/fr/blog/assurance-voyage-annuelle)
 - [Assurance voyage carte bancaire : repérez les lacunes](https://disordia.com/fr/blog/assurance-voyage-carte-bancaire)
@@ -90,7 +118,6 @@ Disordia is a travel-insurance comparison and experiences marketing platform ope
 - [Assurance voyage famille : comparez tous les voyageurs](https://disordia.com/fr/assurance-voyage/famille)
 - [Assurance voyage étudiant : comparez pour la durée réelle](https://disordia.com/fr/assurance-voyage/etudiant)
 - [Assurance voyage long séjour : vérifiez la durée continue](https://disordia.com/fr/assurance-voyage/long-sejour)
-- [Assurance croisière après 75 ans : vérifiez l'évacuation](https://disordia.com/fr/blog/assurance-croisiere-seniors-plus-75-ans)
 - [Assurance voyage Australie : soins et évacuation](https://disordia.com/fr/blog/assurance-voyage-australie)
 - [Assurance voyage solo : comparez l'assistance et l'évacuation](https://disordia.com/fr/blog/assurance-voyage-voyageur-solo)
 - [Assurance voyage Japon : comparez les frais médicaux](https://disordia.com/fr/blog/assurance-voyage-japon)

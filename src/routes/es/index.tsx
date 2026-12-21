@@ -1,43 +1,38 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Ban, Luggage, Stethoscope } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
-import { EditorialHighlights } from "@/components/editorial-hub";
-import { HomePurchaseSteps, HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
+import { ExperienceHighlights } from "@/components/experience-editorial";
+import { HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
 import { isIntent, type Intent } from "@/lib/intents";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
 const faqs = [
   {
-    q: "¿Disordia es una aseguradora?",
-    a: "No. Somos un comparador con opiniones. Las pólizas las vende HELLO SAFE SAS, corredor de seguros registrado en Francia (ORIAS 21008038), y tu contrato es con la aseguradora que aparece en la oferta. Nosotros solo hacemos la lista menos aburrida.",
+    "q": "¿Cómo reservo una experiencia?",
+    "a": "Busca destino o actividad, compara precios y detalles, elige fechas y finaliza la reserva con Viator. Viator gestiona pagos, entradas, cambios y reembolsos. Podemos recibir una comisión."
   },
   {
-    q: "¿Pago más por venir a través de vosotros?",
-    a: "No. Pagas el precio de la aseguradora, el mismo que en HelloSafe. HelloSafe puede pagarnos una comisión cuando compras. No cambia tu precio ni compra a nadie un mejor puesto en la lista.",
+    "q": "¿Puedo reservar traslados al aeropuerto?",
+    "a": "Sí. Busca aeropuerto o ciudad en Traslados. Comprueba dirección, equipaje, plazas, coste total y espera antes de reservar."
   },
   {
-    q: "¿Puedo comparar si vivo en México, Argentina, Colombia o España?",
-    a: "Sí. El comparador empieza con el país en el que creemos que estás y puedes cambiarlo. HelloSafe cotiza para viajeros de muchos países; si el tuyo no está en la lista, el formulario te lo dice antes de que te encariñes.",
+    "q": "¿Es definitivo el precio mostrado?",
+    "a": "Son precios desde y pueden cambiar según fechas, grupo u opciones. Confirma el total y los incluidos en el pago."
   },
   {
-    q: "Necesito visado Schengen. ¿Me sirve?",
-    a: "Si la póliza cubre al menos 30.000 € de gastos médicos y repatriación, en todo el espacio Schengen y para todas las fechas del viaje, sí. Revisa el certificado antes de la cita del consulado. Tenemos una guía para eso.",
+    "q": "¿Puedo cancelar o cambiar la actividad?",
+    "a": "Depende del producto. Lee las condiciones y la confirmación; para gestiones de tu reserva contacta con Viator."
   },
   {
-    q: "¿A quién llamo cuando el viaje se tuerce?",
-    a: "Al número de asistencia de tu póliza. A nosotros no. Somos excelentes en sarcasmo e inútiles en urgencias.",
+    "q": "¿El seguro está incluido?",
+    "a": "No lo des por hecho. Puedes comparar un seguro por separado con HelloSafe. Revisa que cubra las actividades y fechas concretas."
   },
   {
-    q: "¿También vendéis tours y actividades?",
-    a: "Más o menos. En “Qué hacer” mostramos más de 300.000 tours, entradas, excursiones y traslados al aeropuerto de Viator, una empresa de Tripadvisor. Reservas y pagas en Viator, que gestiona las entradas, los cambios y los reembolsos. Podemos cobrar una comisión. Igual que con el seguro: tu precio no cambia.",
-  },
-  {
-    q: "¿Por qué tantos chistes?",
-    a: "Porque leer un condicionado sobrio es un grito de auxilio. Los chistes son nuestros. Los límites, franquicias y exclusiones son lo que diga la póliza, y la póliza siempre gana.",
-  },
+    "q": "¿Disordia es una aseguradora?",
+    "a": "No. Es una plataforma de marketing e información. HelloSafe SAS, corredor inscrito en Francia (ORIAS 21008038), comercializa las pólizas. El contrato es con la aseguradora indicada. Podemos percibir una comisión."
+  }
 ];
 
 export const Route = createFileRoute("/es/")({
@@ -70,107 +65,21 @@ export const Route = createFileRoute("/es/")({
   component: HomeEs,
 });
 
-const tribes = [
-  { slug: "seguro-de-viaje-mochileros-mayores-60", who: "Mochileros 60+", line: "Tu pasaporte no se ha jubilado. Comprueba las edades admitidas." },
-  { slug: "seguro-de-viaje-mochileros", who: "Mochileros", line: "Tu mochila es tu personalidad. Tu límite médico no debería ser una vibra." },
-  { slug: "seguro-de-viaje-para-viajar-solo", who: "Viajeros solos", line: "Nadie va a darte la mano. Ni a vigilarte la mochila." },
-  { slug: "seguro-nomada-digital-vs-seguro-de-viaje", who: "Nómadas digitales", line: "Tu oficina es una cafetería. Comprueba si tu póliza se rinde antes que tú." },
-  { slug: "seguro-de-viaje-schengen", who: "Rumbo a Europa", line: "30.000 € de cobertura y un funcionario que sí lee el certificado." },
-  { slug: "seguro-de-viaje-festivales", who: "Gente de festival", line: "La tienda de campaña no es un riesgo cubierto. El cubo tampoco." },
-  { slug: "eclipse-2027-seguro-de-viaje", who: "Eclipse 2027", line: "Seis minutos de oscuridad y una factura de hotel que dura todo el año." },
-];
-
-const promises = [
-  { title: "Más de 40 aseguradoras de HelloSafe, una cola que avanza", body: "Todas las pólizas del marketplace de HelloSafe para tu viaje, en una lista. Ordena por precio o por cobertura. Nadie reclina el asiento sobre tu cara." },
-  { title: "Sin recargo. Ni uno disimulado.", body: "Pagas el precio de la aseguradora, igual que comprando directamente en HelloSafe. HelloSafe puede pagarnos una comisión. Tu precio no se mueve." },
-  { title: "Las columnas aburridas, leídas en voz alta", body: "Límite médico, franquicia, cancelación y equipaje. Los cuatro números que deciden si tu viaje acaba en anécdota o en factura." },
-  { title: "Primero el precio. Disordia no te llama.", body: "Sin comerciales, sin 'solo quería saber qué tal' a la hora de cenar, sin pedirte el email antes de ver un precio." },
-];
-
-const disasters = [
-  { icon: Ban, kicker: "Cancelación", title: "El vuelo se convirtió en una sugerencia", body: "La cobertura se fija en el porqué, no en tus sentimientos. Que la suma cubra lo que ya pagaste por el apartamento con lámpara de araña." },
-  { icon: Luggage, kicker: "Equipaje", title: "Tu maleta se tomó un año sabático", body: "El retraso paga la ropa interior. La pérdida total paga un tope. Ninguno paga el reloj que facturaste porque el compartimento parecía lleno." },
-  { icon: Stethoscope, kicker: "Hospitales", title: "Azulejos bonitos, factura grosera", body: "El límite médico es el producto. La evacuación es la secuela. La franquicia es la entrada. Lee los tres antes de los fideos." },
-];
-
 function HomeEs() {
 
-  const h = homeSales("es");
+
   const { intent } = Route.useSearch();
 
   return (
-    <Shell lang="es" alternate="/" homeQuoteAnchor="comparar">
+    <Shell lang="es" alternate="/" primaryAction={{href:"/es/experiencias",label:"Buscar experiencias"}}>
       <HomeSalesHero lang="es" anchor="comparar"/>
+      <ExperiencesTeaser lang="es" />
+      <ExperienceHighlights lang="es"/>
       <HomeQuotePanel lang="es" anchor="comparar">
         <WidgetSlot lang="es" intent={intent ?? "forTourism"} campaign="es-home" />
         <div className="mt-3"><FromPrice lang="es"/></div>
       </HomeQuotePanel>
-      <HomePurchaseSteps lang="es" anchor="comparar"/>
-      <ExperiencesTeaser lang="es" />
 
-
-
-
-      <section className="mx-auto mt-12 max-w-6xl px-4"><div className="rounded-card border border-line bg-card p-6 md:p-8"><h2 className="font-display text-3xl">La mochila no tiene fecha de caducidad</h2><p className="mt-2 max-w-2xl text-muted">Explora guías, cruceros y seguros para viajeros de 60, 70, 80 años y más.</p><div className="mt-4 flex flex-wrap items-center gap-4"><a href="#comparar" className="rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">{h.senior}</a><a href="/es/viajar-sin-edad" className="font-semibold underline">{h.guide}</a></div></div></section>
-
-      <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="why">
-        <div className="rounded-card border border-ink bg-card p-6 md:p-10">
-          <p className="text-xs font-semibold uppercase tracking-wide text-coral">El discurso, sin voz de anuncio</p>
-          <h2 id="why" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
-            Leemos la letra pequeña en voz alta para que tú puedas leer la carta del restaurante.
-          </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
-            {promises.map((item, i) => (
-              <li key={item.title} className="flex gap-4 rounded-card bg-paper p-5">
-                <span className="font-display text-3xl leading-none text-coral" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl">{item.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="tribes">
-        <h2 id="tribes" className="font-display text-3xl">Elige tu sabor de caos</h2>
-        <p className="mt-2 max-w-2xl text-muted">Viajes distintos, formas distintas de acabar en una clínica extranjera. Empieza por la tuya.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tribes.map((t) => (
-            <Link
-              key={t.slug}
-              to="/es/blog/$slug"
-              params={{ slug: t.slug }}
-              className="group rounded-card border border-line bg-card p-5 transition hover:-rotate-1 hover:border-ink"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-coral">{t.who}</p>
-              <h3 className="mt-2 font-display text-2xl">{t.line}</h3>
-              <p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
-                Leer las notas de supervivencia <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <h2 className="font-display text-3xl">Tres maneras en que un viaje presenta una queja</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {disasters.map((item) => (
-            <article key={item.title} className="rounded-card border border-line bg-card p-5">
-              <item.icon className="size-6 text-coral" aria-hidden="true" />
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-coral">{item.kicker}</p>
-              <h3 className="mt-1 font-display text-2xl">{item.title}</h3>
-              <p className="mt-2 text-sm text-muted">{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <EditorialHighlights lang="es"/>
 
       
       <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">
@@ -189,23 +98,6 @@ function HomeEs() {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="rounded-card bg-ink px-6 py-10 text-paper md:px-10">
-          <h2 className="max-w-xl font-display text-4xl">{h.close}</h2>
-          <p className="mt-3 max-w-lg text-sm text-paper/90">
-            Gratis, sin compromiso y sin prometer que la aerolínea se porte bien. La póliza la emite la aseguradora y
-            HelloSafe gestiona el pago. Los tours, entradas y traslados se reservan en Viator.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#comparar" className="inline-flex rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">
-              {h.button}
-            </a>
-            <Link to="/experiences" className="inline-flex items-center px-2 py-3 text-sm font-semibold underline">
-              Buscar qué hacer
-            </Link>
-          </div>
-        </div>
-      </section>
     </Shell>
   );
 }

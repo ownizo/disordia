@@ -58,14 +58,14 @@ export const Route = createFileRoute("/experiences/")({
   },
   head: () => ({
     meta: [
-      { title: "Things to Do, Tours & Tickets Worldwide · Disordia" },
+      { title: "Tours, Activities & Airport Transfers · Disordia" },
       {
         name: "description",
         content:
           "Tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Book the plan, then insure the person carrying it out.",
       },
     ],
-    links: [canonical("/experiences"), ...alternates("/experiences", undefined, "/fr/activites")],
+    links: [canonical("/experiences"), ...alternates("/experiences", "/es/experiencias", "/fr/activites")],
     scripts: [pageGraph("CollectionPage", "/experiences", "Things to do", "Tours, tickets and activities worldwide, powered by Viator.")],
   }),
   component: ExperiencesPage,
@@ -90,7 +90,7 @@ function ExperiencesPage() {
   const freeSearch = (q: string) => void navigate({ search: { q } });
 
   return (
-    <Shell alternatives={{fr:"/fr/activites"}} primaryAction={{href:"#find-experiences",label:"Find experiences"}}>
+    <Shell alternatives={{fr:"/fr/activites",es:"/es/experiencias"}} primaryAction={{href:"#find-experiences",label:"Find experiences"}}>
       <section id="find-experiences" className="scroll-mt-24 border-b border-line bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10">
           <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Things to do</p>
@@ -98,8 +98,7 @@ function ExperiencesPage() {
             Find & book unforgettable travel experiences.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-paper/80">
-            Over 300,000 tours, tickets, day trips, food walks and airport transfers in pretty much every place with
-            a postcode. Booked on Viator, with free cancellation on most of them. We just did the scrolling.
+            Find tours, tickets, day trips, food walks and airport transfers. Check live supplier listings and cancellation terms, then book on Viator. We just did the scrolling.
           </p>
           <div className="mt-8 max-w-2xl">
             <DestinationSearch onPick={pickDestination} onFreeText={freeSearch} initial={search.dn ?? search.q ?? ""} />
@@ -436,7 +435,7 @@ function Results({
           </Grid>
         ) : state === "off" ? (
           <Notice title="The activities desk is not open yet.">
-            We are still plugging in the catalogue. Come back shortly, or go and insure the trip while you wait.
+            We are still connecting the catalogue. Come back shortly.
           </Notice>
         ) : state === "error" ? (
           <Notice title="Viator did not answer.">Probably on a tour. Try again in a minute, or change the filters.</Notice>
@@ -444,11 +443,7 @@ function Results({
           <Notice title="Nothing matches that.">Too many filters, or a place with nothing to do. Remove a filter and look again.</Notice>
         ) : data ? (
           <Grid>
-            {data.items.map((item, i) => (
-              <Fragment2 key={item.code} index={i}>
-                <Card item={item} />
-              </Fragment2>
-            ))}
+            {data.items.map(item => <Card key={item.code} item={item}/>)}
           </Grid>
         ) : null}
       </div>
@@ -482,34 +477,8 @@ function Results({
         and refunds. Disordia may earn a commission when you book through these links. Prices are “from” prices and
         can change on the date you pick.
       </p>
+      {state === "ok" && <p className="mt-5 text-sm text-muted">Need cover for the wider trip? <Link to="/compare" search={{from:"experiences"}} className="font-semibold underline">Compare optional travel insurance separately.</Link></p>}
     </section>
-  );
-}
-
-/** Drops an insurance nudge after the 8th card. Activity first, insurance second, as promised. */
-function Fragment2({ index, children }: { index: number; children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      {index === 7 ? <InsuranceNudge /> : null}
-    </>
-  );
-}
-
-function InsuranceNudge() {
-  return (
-    <div className="flex flex-col justify-between rounded-card bg-coral p-6 text-coral-ink sm:col-span-2 lg:col-span-2">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wide">Quick reality check</p>
-        <p className="mt-2 font-display text-3xl">Quad biking is fun. Quad biking without cover is a payment plan.</p>
-        <p className="mt-2 text-sm opacity-90">
-          Many policies quietly exclude the exact thing you are about to book. Check before the helmet goes on.
-        </p>
-      </div>
-      <Link to="/compare" search={{ from: "experiences" }} className="mt-5 self-start rounded-pill bg-paper px-5 py-2.5 text-sm font-semibold text-ink">
-        Compare travel insurance
-      </Link>
-    </div>
   );
 }
 
@@ -583,10 +552,10 @@ export function Card({ item }: { item: ExperienceCard }) {
 function Intro() {
   const ideas = [
     { t: "Airport transfers", b: "Arriving at 2am with 4% battery is a lifestyle. A driver holding your name is a better one.", q: "airport transfer" },
-    { t: "Food tours", b: "Eat like a local, with someone who knows which stall will not ruin the next 48 hours.", q: "food tour" },
+    { t: "Food tours", b: "Explore local food with someone who knows the neighbourhood.", q: "food tour" },
     { t: "Day trips", b: "See the famous thing two hours away without negotiating with a bus timetable written in poetry.", q: "day trip" },
     { t: "Skip-the-line tickets", b: "Queues are character building. You have enough character.", q: "skip the line tickets" },
-    { t: "Adventure stuff", b: "Diving, canyoning, volcano hikes. Fun. Also the reason the insurance exists.", q: "adventure" },
+    { t: "Adventure stuff", b: "Diving, canyoning, volcano hikes. Check the operator’s requirements and what is included.", q: "adventure" },
     { t: "Classes", b: "Cooking, surfing, salsa. Leave with a skill, or at least a story about failing at one.", q: "cooking class" },
   ];
   return (
@@ -603,11 +572,10 @@ function Intro() {
       <div className="mt-10 rounded-card border border-line bg-card p-6 md:flex md:items-center md:justify-between md:gap-6">
         <p className="max-w-2xl text-muted">
           <span className="font-semibold text-ink">How this works.</span> Pick a place, pick a thing, book it on Viator
-          (they take the payment and deal with refunds). Then come back and insure the human doing it, because most
-          activities are only fun until the clinic invoice.
+          (they take the payment and deal with refunds). If your trip needs travel insurance, compare it separately.
         </p>
         <Link to="/compare" search={{ from: "experiences" }} className="mt-4 inline-block shrink-0 rounded-pill bg-coral px-5 py-2.5 text-sm font-semibold text-coral-ink md:mt-0">
-          Compare the chaos
+          Compare optional travel insurance
         </Link>
       </div>
     </section>

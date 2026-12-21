@@ -1,5 +1,5 @@
 export const infoFr:Record<string,{title:string;description:string;body:string;en?:string}>={
- "a-propos":{title:"Les blagues sont à nous. Le contrat, non.",description:"Disordia : plateforme marketing et information, assurances HelloSafe et activités Viator.",en:"/about",body:`Disordia parle à ceux qui partent avec un sac à dos, un ordinateur ou cinquante ans d'expérience de voyage. Nous sommes une plateforme de marketing et d'information exploitée par Ownizo, Unipessoal Lda., pas une compagnie d'assurance ni un intermédiaire.
+ "a-propos":{title:"Les blagues sont à nous. Le contrat, non.",description:"Disordia : plateforme marketing et information, assurances HelloSafe et activités Viator.",en:"/about",body:`Disordia aide les amis, les voyageurs solos et les backpackers à trouver des activités, des excursions, des billets et des transferts aéroport via Viator. L’assurance voyage via HelloSafe est un complément facultatif. Nous sommes une plateforme de marketing et d'information exploitée par Ownizo, Unipessoal Lda., pas une compagnie d'assurance ni un intermédiaire.
 
 ## Le comparateur, côté coulisses
 HelloSafe SAS, courtier inscrit à l'ORIAS 21008038, commercialise les contrats, gère la démarche d'achat et le paiement. Votre contrat est conclu avec l'assureur indiqué dans l'offre. Nous ne délivrons pas de police, ne recueillons pas la prime et ne réglons pas les sinistres. En cas de problème, contactez le numéro d'assistance figurant au contrat.
@@ -77,15 +77,15 @@ Disordia est une plateforme de marketing et d’information et ne fournit pas de
 Les activités, billets, excursions et transferts sont proposés via Viator, qui traite réservations, paiements et assistance liée aux activités.
 
 [Conditions générales](/fr/conditions-generales) · [Politique de confidentialité](/fr/confidentialite).`},
- "assistants-ia":{title:"Disordia dans votre assistant IA",description:"Comparer des voyages et rechercher des activités avec le serveur MCP Disordia.",body:`Vous pouvez demander à un assistant compatible de consulter les offres d’assurance voyage et les activités de Disordia. Le serveur MCP public est disponible à l’adresse **https://disordia.com/mcp**.
+ "assistants-ia":{title:"Disordia dans votre assistant IA",description:"Trouver des activités, excursions et transferts via le serveur MCP Disordia ; assurance voyage facultative.",body:`Connectez le serveur MCP public **https://disordia.com/mcp** dans un assistant compatible avec les serveurs MCP distants.
 
 ## Exemple de demande
-« Compare les assurances voyage pour deux résidents français âgés de 70 et 74 ans, partant au Japon du 1er au 15 avril 2027. Indique les plafonds médicaux, franchises et prix disponibles. »
+« Trouve trois expériences gourmandes en petit groupe à Tokyo et un transfert depuis l'aéroport pour quatre amis. Compare les tarifs affichés, conditions d'annulation et liens de réservation. »
 
-Précisez le pays de résidence réel, les destinations, les dates et l'âge de chaque voyageur. Les outils peuvent chercher des offres et préparer un lien d’achat HelloSafe ; la souscription et le paiement se font sur le parcours du courtier, pas dans Disordia. Seules les offres réellement retournées et les documents de police font foi.
+Utilisez les outils search_experiences et get_experience. Viator fournit les offres ; réservation et paiement chez Viator. Les tarifs affichés peuvent évoluer et la disponibilité doit être vérifiée.
 
-## Une fois assuré, place aux vacances
-Demandez des excursions, billets ou transferts pour votre destination. Viator fournit les activités et gère la réservation. Notre IA peut vous trouver un plan ; elle ne peut pas porter votre sac.
+## L’assurance, si vous en avez besoin
+Demandez une comparaison séparée pour vos dates, âges et résidence réelle. HelloSafe commercialise les contrats. Disordia ne garantit pas les garanties.
 
-Vérifiez la compatibilité MCP dans votre assistant et configurez le serveur selon ses instructions. [Comparer sur le site](/fr) · [Activités](/fr/activites).`},
+Vérifiez la compatibilité MCP dans votre assistant et configurez le serveur selon ses instructions. [Activités](/fr/activites) · [Transferts](/fr/transferts) · [Guides](/fr/blog).`},
 };

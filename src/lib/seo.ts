@@ -23,7 +23,7 @@ export const ORGANIZATION = {
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.svg`,
   description:
-    "Travel insurance comparison plus tours, tickets and airport transfers for backpackers, solo travellers and digital nomads, with the jokes left in. Policies are sold by HELLO SAFE SAS, insurance broker, ORIAS 21008038. Experiences are sold by Viator.",
+    "Tours, tickets, day trips and airport transfers for independent travellers, friends, backpackers and Gen Z. Optional travel insurance comparison. Policies are sold by HELLO SAFE SAS, insurance broker, ORIAS 21008038. Experiences are sold by Viator.",
   parentOrganization: { "@type": "Organization", name: "Ownizo, Unipessoal Lda.", address: { "@type": "PostalAddress", addressCountry: "PT" } },
   email: "info@disordia.com",
 };

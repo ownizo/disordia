@@ -1,46 +1,37 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Luggage, Stethoscope, Ban, ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
-import { EditorialHighlights } from "@/components/editorial-hub";
-import { HomePurchaseSteps, HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
+import { ExperienceHighlights } from "@/components/experience-editorial";
+import { HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
 const faqs = [
   {
-    q: "Is Disordia an insurance company?",
-    a: "No. We are a comparison site with opinions. Policies are sold by HELLO SAFE SAS, an insurance broker registered in France (ORIAS 21008038), and your contract is with the insurer named on the offer. We just make the line-up less boring.",
+    "q": "How do I book an experience?",
+    "a": "Search your destination or activity, compare prices and details, then select dates and finish booking on Viator. Viator handles payment, tickets, changes and refunds. We may earn a commission."
   },
   {
-    q: "Do I pay more because I came through you?",
-    a: "No. You pay the insurer's price, the same as buying on HelloSafe. HelloSafe may pay us a commission when you buy. It does not change your price, and it does not buy anyone a better spot in the list.",
+    "q": "Can I book airport transfers?",
+    "a": "Yes. Search your airport or city under Transfers. Check pickup and drop-off, luggage and passenger limits, total price and waiting policy before booking."
   },
   {
-    q: "Who do I call when the trip goes sideways?",
-    a: "The assistance number on your policy documents. Not us. We are excellent at sarcasm and useless in an emergency room.",
+    "q": "Is a displayed price the final price?",
+    "a": "Prices are starting prices and may vary with dates, group size or options. Verify the total and what is included at checkout."
   },
   {
-    q: "Can I compare if I don't live in the US?",
-    a: "Yes. The comparison starts with the country we think you are in, and you can change it. HelloSafe quotes travellers from many countries; if yours is not on the list, the form says so before you get emotionally attached.",
+    "q": "Can I cancel or change my activity?",
+    "a": "Cancellation and change terms vary by product. Read the listing and booking confirmation; use Viator for booking support."
   },
   {
-    q: "Does travel insurance cover my phone and laptop?",
-    a: "Sometimes, up to a limit that is usually smaller than your laptop's ego. Read the single-item limit, the unattended-bag rule and whether work equipment is excluded. Keep the receipts: insurers love receipts more than you love your laptop.",
+    "q": "Does my activity booking include travel insurance?",
+    "a": "Do not assume it does. Travel insurance can be compared separately through HelloSafe. Check that the exact activities and travel dates are covered."
   },
   {
-    q: "I'm a digital nomad. Is normal travel insurance enough?",
-    a: "Often not. Many trip policies cap each trip at 30 to 90 days and assume you are going home. Nomad and long-stay policies exist for open-ended travel. Compare them on trip length, renewals from abroad and cover in your home country.",
-  },
-  {
-    q: "Do you sell tours and activities too?",
-    a: "Sort of. Things to do on Disordia shows over 300,000 tours, tickets, day trips and airport transfers from Viator, a Tripadvisor company. You book and pay on Viator, which handles tickets, changes and refunds. We may earn a commission. Same deal as the insurance: your price does not change.",
-  },
-  {
-    q: "Why all the jokes?",
-    a: "Because reading a policy wording sober is a cry for help. The jokes are ours. The limits, excesses and exclusions are whatever the policy says, and the policy always wins.",
-  },
+    "q": "Is Disordia an insurance company?",
+    "a": "No. Disordia is a marketing and information platform. Insurance policies are sold by HelloSafe SAS, a broker registered in France (ORIAS 21008038). The contract is with the insurer named in the offer. We may earn a commission."
+  }
 ];
 
 export const Route = createFileRoute("/")({
@@ -71,167 +62,20 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const tribes = [
-  { slug: "backpacker-travel-insurance-over-60", who: "Backpackers 60+", line: "Your passport has not retired. Read the age limits before departure." },
-  { slug: "backpacker-travel-insurance", who: "Backpackers", line: "Your backpack is your personality. Your medical limit should not be a vibe." },
-  { slug: "solo-travel-insurance", who: "Solo travellers", line: "Nobody is coming to hold your hand. Or watch your bag." },
-  { slug: "digital-nomad-insurance-vs-travel-insurance", who: "Digital nomads", line: "Your office is a café. Check whether your policy quits before your trip does." },
-  { slug: "gap-year-travel-insurance", who: "Gap years", line: "Twelve months, one backpack, zero adult supervision." },
-  { slug: "working-holiday-visa-insurance", who: "Working holidays", line: "The visa wants proof. The bar job wants you on Monday." },
-  { slug: "festival-travel-insurance", who: "Festival people", line: "The tent is not a covered peril. Neither is the bucket." },
-];
-
-const promises = [
-  {
-    title: "HelloSafe's 40+ insurers, one queue that actually moves",
-    body: "Every plan on the HelloSafe marketplace for your trip, in one list. Sort by price or by cover. Nobody reclines into your face.",
-  },
-  {
-    title: "No markup. Not even a sneaky one.",
-    body: "You pay the insurer's price, same as buying from HelloSafe direct. HelloSafe may pay us a commission. Your price does not move. Rare in travel. We know.",
-  },
-  {
-    title: "The boring columns, read out loud",
-    body: "Medical limit, excess, cancellation, bags. The four numbers that decide whether your holiday ends as a story or as an invoice.",
-  },
-  {
-    title: "Prices first. No awkward calls from Disordia.",
-    body: "No sales team, no 'just checking in' at dinner, no email before you see a price. Compare, leave, buy only if you want to.",
-  },
-];
-
-const themVsUs = [
-  { them: "A stock family laughing at a salad on a beach.", us: "A suitcase with abandonment issues." },
-  { them: "“Peace of mind for every journey!”", us: "“Here is the excess. It is not small.”" },
-  { them: "The cheapest plan, wearing a gold badge.", us: "The cheapest plan, with its medical limit right next to it." },
-  { them: "A pop-up wants your email before you see a price.", us: "Prices first. Your email stays yours." },
-  { them: "A call centre at 9pm on a Sunday.", us: "Silence. Blessed, commission-neutral silence." },
-];
-
-const disasters = [
-  {
-    icon: Ban,
-    kicker: "Cancellation",
-    title: "The flight became a suggestion",
-    body: "Cover cares about why, not about your feelings. Match the sum to the money you already spent on the chandelier apartment.",
-  },
-  {
-    icon: Luggage,
-    kicker: "Bags",
-    title: "Your suitcase took a gap year",
-    body: "Delay pays for pants. Total loss pays a cap. Neither pays for the watch you checked because the overhead bin looked full.",
-  },
-  {
-    icon: Stethoscope,
-    kicker: "Hospitals",
-    title: "Nice tiles, rude invoice",
-    body: "The medical limit is the product. Evacuation is the sequel. Excess is the cover charge. Read all three before the noodles.",
-  },
-];
-
 function Home() {
 
-  const h = homeSales("en");
+
 
   return (
-    <Shell alternate="/es" homeQuoteAnchor="compare">
+    <Shell alternate="/es" primaryAction={{href:"/experiences",label:"Find experiences"}}>
       <HomeSalesHero lang="en" anchor="compare"/>
+      <ExperiencesTeaser />
+      <ExperienceHighlights lang="en"/>
       <HomeQuotePanel lang="en" anchor="compare">
         <WidgetSlot campaign="home" />
         <div className="mt-3"><FromPrice /></div>
       </HomeQuotePanel>
-      <HomePurchaseSteps lang="en" anchor="compare"/>
-      <ExperiencesTeaser />
 
-      <section className="mx-auto max-w-6xl px-4 pb-14" aria-labelledby="why">
-        <div className="rounded-card border border-ink bg-card p-6 md:p-10">
-          <p className="text-xs font-semibold uppercase tracking-wide text-coral">The pitch, without the pitch voice</p>
-          <h2 id="why" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
-            We read the small print out loud so you can read the menu instead.
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted">
-            Backpacking, solo, remote-working or just running away for a while: Disordia puts travel insurance from
-            HelloSafe&rsquo;s 40+ insurers side by side, says the awkward parts out loud, and sends you to a regulated broker to buy.
-            Then it helps you plan the bit you actually travel for: tours, tickets and transfers from Viator.
-            Same prices. Fewer surprises. Considerably funnier.
-          </p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
-            {promises.map((item, i) => (
-              <li key={item.title} className="flex gap-4 rounded-card bg-paper p-5">
-                <span className="font-display text-3xl leading-none text-coral" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl">{item.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <a href="#compare" className="mt-8 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">{h.button}</a>
-        </div>
-      </section>
-
-
-
-
-      <section className="mx-auto mt-12 max-w-6xl px-4"><div className="rounded-card border border-line bg-card p-6 md:p-8"><h2 className="font-display text-3xl">The backpack has no expiry date</h2><p className="mt-2 max-w-2xl text-muted">Explore guides, cruise ideas and insurance for travellers in their 60s, 70s, 80s and beyond.</p><div className="mt-4 flex flex-wrap items-center gap-4"><a href="#compare" className="rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">{h.senior}</a><a href="/senior-travel" className="font-semibold underline">{h.guide}</a></div></div></section>
-
-      <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="them-us">
-        <h2 id="them-us" className="font-display text-3xl">Other comparison sites vs. this one</h2>
-        <p className="mt-2 max-w-2xl text-muted">Same insurers. Different personality disorder.</p>
-        <div className="mt-6 overflow-hidden rounded-card border border-line">
-          <div className="grid grid-cols-2 bg-ink text-sm font-semibold text-paper">
-            <p className="px-4 py-3">The usual site</p>
-            <p className="px-4 py-3 text-yolk">Disordia</p>
-          </div>
-          {themVsUs.map((row) => (
-            <div key={row.us} className="grid grid-cols-2 border-t border-line text-sm">
-              <p className="bg-card px-4 py-3 text-muted line-through decoration-coral/60">{row.them}</p>
-              <p className="bg-paper px-4 py-3 font-medium">{row.us}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="tribes">
-        <h2 id="tribes" className="font-display text-3xl">Pick your flavour of chaos</h2>
-        <p className="mt-2 max-w-2xl text-muted">Different trips, different ways to end up in a foreign clinic. Start with yours.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tribes.map((t) => (
-            <Link
-              key={t.slug}
-              to="/blog/$slug"
-              params={{ slug: t.slug }}
-              className="group rounded-card border border-line bg-card p-5 transition hover:-rotate-1 hover:border-ink"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-coral">{t.who}</p>
-              <h3 className="mt-2 font-display text-2xl">{t.line}</h3>
-              <p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
-                Read the survival notes <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <h2 className="font-display text-3xl">Three ways a holiday files a complaint</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {disasters.map((item) => (
-            <article key={item.title} className="rounded-card border border-line bg-card p-5">
-              <item.icon className="size-6 text-coral" aria-hidden="true" />
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-coral">{item.kicker}</p>
-              <h3 className="mt-1 font-display text-2xl">{item.title}</h3>
-              <p className="mt-2 text-sm text-muted">{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-
-
-      <EditorialHighlights lang="en"/>
 
       
       <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">
@@ -250,21 +94,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="rounded-card bg-ink px-6 py-10 text-paper md:px-10">
-          <h2 className="max-w-xl font-display text-4xl">{h.close}</h2>
-          <p className="mt-3 max-w-lg text-sm text-paper/90">
-            Free, no obligation, and still not a promise that the airline will behave. The policy is issued by
-            the insurer and HelloSafe handles the checkout. Tours, tickets and transfers are booked on Viator.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#compare" className="inline-flex rounded-pill bg-yolk px-5 py-3 text-sm font-semibold text-yolk-ink">{h.button}</a>
-            <Link to="/experiences" className="inline-flex items-center px-2 py-3 text-sm font-semibold underline">
-              Find things to do
-            </Link>
-          </div>
-        </div>
-      </section>
     </Shell>
   );
 }

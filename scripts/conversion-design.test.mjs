@@ -18,12 +18,15 @@ test("all three homes have both localized product routes and the original quote 
     const s=read(path);
     assert.ok(s.includes(`<HomeSalesHero lang="${lang}" anchor="${anchor}"/>`));
     assert.ok(s.includes(`<HomeQuotePanel lang="${lang}" anchor="${anchor}">`));
-    assert.ok(s.indexOf("<ExperiencesTeaser") < s.indexOf('aria-labelledby="faq"') || lang==="fr");
+    assert.ok(s.indexOf("<ExperiencesTeaser") < s.indexOf("<HomeQuotePanel"));
+    assert.ok(s.includes("primaryAction={{href:"));
     assert.equal((s.match(/<WidgetSlot\b/g)||[]).length,1);
   }
   assert.ok(hero.includes('name="q"'));
-  assert.ok(hero.includes('to: "/fr/activites"'));
-  assert.ok(hero.includes('to: "/experiences"'));
+  assert.ok(hero.includes('"to": "/fr/activites"'));
+  assert.ok(hero.includes('"to": "/experiences"'));
+  assert.ok(hero.includes('"to": "/es/experiencias"'));
+  assert.ok(hero.includes('mode==="transfer"?"airport transfer "+q:q'));
 });
 test("article and product funnels retain real destination URLs", () => {
   const n=read("src/components/compare-nudge.tsx");

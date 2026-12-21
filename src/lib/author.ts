@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 export const AUTHOR = {
   slug: "hugo-goncalves",
   name: "Hugo Gonçalves",
-  role: "Editor and chief worrier",
+  role: "Official editorial reviewer",
   short:
     "Twenty-plus years in tourism, now in insurance. Responsible for editorial review, and still reads the excess first.",
   /** Public profiles that prove the person exists. */
@@ -23,8 +23,8 @@ export const PERSON = {
   name: AUTHOR.name,
   url: `${SITE_URL}${AUTHOR_PATH}`,
   image: `${SITE_URL}${AUTHOR.photo}`,
-  jobTitle: "Editor, Disordia",
-  knowsAbout: ["Travel insurance", "Tourism and hospitality", "Insurance distribution"],
+  jobTitle: "Official editorial reviewer, Disordia",
+  knowsAbout: ["Travel experiences", "Tourism and hospitality", "Travel insurance", "Insurance distribution"],
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
     credentialCategory: "Professional qualifications",

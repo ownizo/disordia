@@ -1,3 +1,4 @@
 import {createFileRoute} from "@tanstack/react-router";
-import {EditorialHub,editorialHubHead} from "@/components/editorial-hub";
-export const Route=createFileRoute("/blog/")({head:()=>editorialHubHead("en","all"),component:()=> <EditorialHub lang="en" mode="all"/>});
+import {ExperienceGuideHub} from "@/components/experience-editorial";
+import {experienceHubHead} from "@/lib/experience-editorial";
+export const Route=createFileRoute("/blog/")({head:()=>experienceHubHead("en"),component:()=> <ExperienceGuideHub lang="en"/>});

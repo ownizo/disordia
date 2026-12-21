@@ -16,7 +16,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Disordia compares travel insurance with the jokes left in. A marketing platform, not an insurer. Buy with HelloSafe.",
+          "Find memorable tours, tickets, adventures and airport transfers through Viator. Optional travel insurance comparison via HelloSafe.",
       },
       { name: "theme-color", content: "#102F36" },
     ],

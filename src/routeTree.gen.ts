@@ -17,6 +17,7 @@ import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SeniorTravelRouteImport } from './routes/senior-travel'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TransfersRouteImport } from './routes/transfers'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
@@ -27,6 +28,8 @@ import { Route as AuthorsHugoGoncalvesRouteImport } from './routes/authors/hugo-
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
+import { Route as EsExperienciasRouteImport } from './routes/es/experiencias'
+import { Route as EsTrasladosRouteImport } from './routes/es/traslados'
 import { Route as EsViajarSinEdadRouteImport } from './routes/es/viajar-sin-edad'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
 import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
@@ -35,6 +38,7 @@ import { Route as FrPageRouteImport } from './routes/fr/$page'
 import { Route as FrActivitesRouteImport } from './routes/fr/activites'
 import { Route as FrComparerRouteImport } from './routes/fr/comparer'
 import { Route as FrSimulateurFraisMedicauxRouteImport } from './routes/fr/simulateur-frais-medicaux'
+import { Route as FrTransfertsRouteImport } from './routes/fr/transferts'
 import { Route as FrVoyagesRouteImport } from './routes/fr/voyages'
 import { Route as ApiExperiencesAvailabilityRouteImport } from './routes/api/experiences/availability'
 import { Route as ApiExperiencesDestinationsRouteImport } from './routes/api/experiences/destinations'
@@ -92,6 +96,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TransfersRoute = TransfersRouteImport.update({
+  id: '/transfers',
+  path: '/transfers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
   id: '/api/checkout',
   path: '/api/checkout',
@@ -142,6 +151,16 @@ const EsIndexRoute = EsIndexRouteImport.update({
   path: '/es/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsExperienciasRoute = EsExperienciasRouteImport.update({
+  id: '/es/experiencias',
+  path: '/es/experiencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsTrasladosRoute = EsTrasladosRouteImport.update({
+  id: '/es/traslados',
+  path: '/es/traslados',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsViajarSinEdadRoute = EsViajarSinEdadRouteImport.update({
   id: '/es/viajar-sin-edad',
   path: '/es/viajar-sin-edad',
@@ -183,6 +202,11 @@ const FrSimulateurFraisMedicauxRoute =
     path: '/fr/simulateur-frais-medicaux',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FrTransfertsRoute = FrTransfertsRouteImport.update({
+  id: '/fr/transferts',
+  path: '/fr/transferts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrVoyagesRoute = FrVoyagesRouteImport.update({
   id: '/fr/voyages',
   path: '/fr/voyages',
@@ -276,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
+  '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
@@ -284,12 +309,15 @@ export interface FileRoutesByFullPath {
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/es/experiencias': typeof EsExperienciasRoute
+  '/es/traslados': typeof EsTrasladosRoute
   '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
   '/fr/comparer': typeof FrComparerRoute
   '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
+  '/fr/transferts': typeof FrTransfertsRoute
   '/fr/voyages': typeof FrVoyagesRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
@@ -320,6 +348,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
+  '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
@@ -328,12 +357,15 @@ export interface FileRoutesByTo {
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/es/experiencias': typeof EsExperienciasRoute
+  '/es/traslados': typeof EsTrasladosRoute
   '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
   '/fr/comparer': typeof FrComparerRoute
   '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
+  '/fr/transferts': typeof FrTransfertsRoute
   '/fr/voyages': typeof FrVoyagesRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
@@ -365,6 +397,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
+  '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lead': typeof ApiLeadRoute
@@ -373,12 +406,15 @@ export interface FileRoutesById {
   '/api/viator-sandbox-tests': typeof ApiViatorSandboxTestsRoute
   '/authors/hugo-goncalves': typeof AuthorsHugoGoncalvesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/es/experiencias': typeof EsExperienciasRoute
+  '/es/traslados': typeof EsTrasladosRoute
   '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
   '/fr/comparer': typeof FrComparerRoute
   '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
+  '/fr/transferts': typeof FrTransfertsRoute
   '/fr/voyages': typeof FrVoyagesRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
@@ -411,6 +447,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/senior-travel'
     | '/terms'
+    | '/transfers'
     | '/api/checkout'
     | '/api/geo'
     | '/api/lead'
@@ -419,12 +456,15 @@ export interface FileRouteTypes {
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/es/experiencias'
+    | '/es/traslados'
     | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/fr/$page'
     | '/fr/activites'
     | '/fr/comparer'
     | '/fr/simulateur-frais-medicaux'
+    | '/fr/transferts'
     | '/fr/voyages'
     | '/blog/'
     | '/es/'
@@ -455,6 +495,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/senior-travel'
     | '/terms'
+    | '/transfers'
     | '/api/checkout'
     | '/api/geo'
     | '/api/lead'
@@ -463,12 +504,15 @@ export interface FileRouteTypes {
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/es/experiencias'
+    | '/es/traslados'
     | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/fr/$page'
     | '/fr/activites'
     | '/fr/comparer'
     | '/fr/simulateur-frais-medicaux'
+    | '/fr/transferts'
     | '/fr/voyages'
     | '/blog'
     | '/es'
@@ -499,6 +543,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/senior-travel'
     | '/terms'
+    | '/transfers'
     | '/api/checkout'
     | '/api/geo'
     | '/api/lead'
@@ -507,12 +552,15 @@ export interface FileRouteTypes {
     | '/api/viator-sandbox-tests'
     | '/authors/hugo-goncalves'
     | '/blog/$slug'
+    | '/es/experiencias'
+    | '/es/traslados'
     | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/fr/$page'
     | '/fr/activites'
     | '/fr/comparer'
     | '/fr/simulateur-frais-medicaux'
+    | '/fr/transferts'
     | '/fr/voyages'
     | '/blog/'
     | '/es/'
@@ -544,6 +592,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SeniorTravelRoute: typeof SeniorTravelRoute
   TermsRoute: typeof TermsRoute
+  TransfersRoute: typeof TransfersRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLeadRoute: typeof ApiLeadRoute
@@ -552,12 +601,15 @@ export interface RootRouteChildren {
   ApiViatorSandboxTestsRoute: typeof ApiViatorSandboxTestsRoute
   AuthorsHugoGoncalvesRoute: typeof AuthorsHugoGoncalvesRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  EsExperienciasRoute: typeof EsExperienciasRoute
+  EsTrasladosRoute: typeof EsTrasladosRoute
   EsViajarSinEdadRoute: typeof EsViajarSinEdadRoute
   ExperiencesCodeRoute: typeof ExperiencesCodeRoute
   FrPageRoute: typeof FrPageRoute
   FrActivitesRoute: typeof FrActivitesRoute
   FrComparerRoute: typeof FrComparerRoute
   FrSimulateurFraisMedicauxRoute: typeof FrSimulateurFraisMedicauxRoute
+  FrTransfertsRoute: typeof FrTransfertsRoute
   FrVoyagesRoute: typeof FrVoyagesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
@@ -638,6 +690,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/transfers': {
+      id: '/transfers'
+      path: '/transfers'
+      fullPath: '/transfers'
+      preLoaderRoute: typeof TransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/checkout': {
       id: '/api/checkout'
       path: '/api/checkout'
@@ -708,6 +767,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/experiencias': {
+      id: '/es/experiencias'
+      path: '/es/experiencias'
+      fullPath: '/es/experiencias'
+      preLoaderRoute: typeof EsExperienciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/traslados': {
+      id: '/es/traslados'
+      path: '/es/traslados'
+      fullPath: '/es/traslados'
+      preLoaderRoute: typeof EsTrasladosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/viajar-sin-edad': {
       id: '/es/viajar-sin-edad'
       path: '/es/viajar-sin-edad'
@@ -762,6 +835,13 @@ declare module '@tanstack/react-router' {
       path: '/fr/simulateur-frais-medicaux'
       fullPath: '/fr/simulateur-frais-medicaux'
       preLoaderRoute: typeof FrSimulateurFraisMedicauxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/transferts': {
+      id: '/fr/transferts'
+      path: '/fr/transferts'
+      fullPath: '/fr/transferts'
+      preLoaderRoute: typeof FrTransfertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fr/voyages': {
@@ -888,6 +968,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SeniorTravelRoute: SeniorTravelRoute,
   TermsRoute: TermsRoute,
+  TransfersRoute: TransfersRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiLeadRoute: ApiLeadRoute,
@@ -896,12 +977,15 @@ const rootRouteChildren: RootRouteChildren = {
   ApiViatorSandboxTestsRoute: ApiViatorSandboxTestsRoute,
   AuthorsHugoGoncalvesRoute: AuthorsHugoGoncalvesRoute,
   BlogSlugRoute: BlogSlugRoute,
+  EsExperienciasRoute: EsExperienciasRoute,
+  EsTrasladosRoute: EsTrasladosRoute,
   EsViajarSinEdadRoute: EsViajarSinEdadRoute,
   ExperiencesCodeRoute: ExperiencesCodeRoute,
   FrPageRoute: FrPageRoute,
   FrActivitesRoute: FrActivitesRoute,
   FrComparerRoute: FrComparerRoute,
   FrSimulateurFraisMedicauxRoute: FrSimulateurFraisMedicauxRoute,
+  FrTransfertsRoute: FrTransfertsRoute,
   FrVoyagesRoute: FrVoyagesRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,

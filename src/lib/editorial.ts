@@ -40,7 +40,7 @@ export function editorialHead(path:string,lang:Lang){
   const entry=entryFor(path);
   if(!entry) return {meta:[{title:archiveCopy[lang]},{name:"robots",content:"noindex, follow"}],links:[canonical(path)]};
   return {
-    meta:[{title:entry.title+" · Disordia"},{name:"description",content:entry.lead},{property:"og:type",content:"article"}],
+    meta:[{title:entry.title+" · Disordia"},{name:"description",content:entry.lead},{property:"og:type",content:"article"},...(entry.cluster==="age"?[{name:"robots",content:"noindex, follow"}]:[])],
     links:[canonical(path),...alternates(entry.alternatives.en,entry.alternatives.es,entry.alternatives.fr)],
     scripts:[jsonLd({"@context":"https://schema.org","@type":"WebPage",name:entry.title,description:entry.lead,url:SITE_URL+path,inLanguage:lang,dateModified:EDITORIAL_DATE,publisher:ORGANIZATION,citation:entry.sources.map(s=>s.url),...(entry.reviewedAt?{reviewedBy:PERSON,lastReviewed:entry.reviewedAt}:{})})],
   };

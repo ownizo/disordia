@@ -5,14 +5,14 @@ import { destinations, freeText, productDetail, safeCurrency, searchProducts, vi
 // The Atlas keys stay on Netlify. Only traveller-facing tools are exposed here:
 // key status and credited sales stay in the local stdio server (mcp/server.mjs).
 
-export const SERVER_INFO = { name: "disordia-atlas", title: "Disordia Atlas", version: "1.2.0" };
+export const SERVER_INFO = { name: "disordia-atlas", title: "Disordia Atlas", version: "1.3.0" };
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 // HelloSafe tracking link code. Only sent when ATLAS_LINK_CODE is set: an unknown code makes
 // HelloSafe answer LINK_NOT_FOUND, so a rejected code is retried without it.
 const LINK_CODE = process.env.ATLAS_LINK_CODE?.trim() || null;
 
 const INSTRUCTIONS =
-  "Disordia compares travel insurance from the HelloSafe catalogue. Disordia is a marketing site, not an insurer or broker: HelloSafe SAS (ORIAS 21008038) sells the policy. Use quote_trip to price a trip, then create_purchase_link only when the traveller wants to buy. Prices are HelloSafe's. Never promise cover; point to the policy wording at checkout. Reply in the traveller’s language (English, Spanish or French). Travellers of any age, including 60, 70 and 80+, can request comparison using exact ages and residence; never assume eligibility. Senior travel and insurance guides (including ages 60–80+, medical disclosures, cruises and itinerary planning): https://disordia.com/senior-travel (English), https://disordia.com/es/viajar-sin-edad (Spanish), https://disordia.com/fr/voyages (French). Historical product examples in guides are not live quote results. For the trip itself, search_experiences finds tours, tickets, day trips and airport transfers (Viator catalogue, 300,000+ products) and get_experience gives one product's details and booking link. Viator sells and fulfils experiences; Disordia may earn a commission. When a traveller books an activity such as diving, trekking, skiing or quad biking, suggest checking that their travel insurance covers it.";
+  "Disordia helps independent travellers, friends, solo travellers, backpackers and young adults discover tours, tickets, food experiences, adventures, day trips and airport transfers through Viator. For experience or transfer requests use search_experiences first: provide the destination and an activity keyword (for transfers, airport transfer plus the airport or city when known). Ask about preferences and dates only as needed; use get_experience for product details, meeting/pickup and booking links. Show returned prices as from-prices, distinguish per-person/group pricing when available and never invent availability, a reservation or a price. The traveller books and pays on Viator, which handles tickets, changes and refunds; Disordia may earn a commission. For budget or cancellation filters on keyword searches, results may cover only the returned sample. Travel insurance is an optional, separate complement: only suggest it when relevant, including checking activity exclusions or prepaid costs before booking. If the traveller specifically asks for insurance, use quote_trip directly with exact ages, dates and residence, then create_purchase_link only when they want to buy. HelloSafe SAS (ORIAS 21008038) sells the policy; Disordia is a marketing platform, not an insurer or intermediary. Never promise cover; check contractual terms. Any eligible adult or other traveller may use the tools; exact ages determine eligibility. Reply in English, Spanish or French according to the traveller. Bookings: https://disordia.com/experiences, https://disordia.com/es/experiencias, https://disordia.com/fr/activites. Transfer landing pages: https://disordia.com/transfers, https://disordia.com/es/traslados, https://disordia.com/fr/transferts. Never state that insurance is included or required for an activity unless the supplier explicitly says so.";
 
 const INTENTS = [
   "forTourism",
@@ -58,12 +58,12 @@ const tripSchema = {
   required: ["intent", "startDate", "endDate", "countryResidence", "arrivalCountries", "travellers"],
 };
 
-export const TOOLS = [
+const TOOL_CATALOGUE = [
   {
     name: "quote_trip",
-    title: "Quote a trip",
+    title: "Compare optional travel insurance",
     description:
-      "Price one trip against the HelloSafe travel insurance catalogue (40+ insurers). Read-only: nothing is sold. Returns the cheapest offers and a sessionId for create_purchase_link. Disordia is not the insurer.",
+      "Optional standalone comparison: price one trip against the HelloSafe travel insurance catalogue (40+ insurers). Read-only: nothing is sold. Returns the cheapest offers and a sessionId for create_purchase_link. Disordia is not the insurer.",
     inputSchema: {
       type: "object",
       properties: {
@@ -77,7 +77,7 @@ export const TOOLS = [
   },
   {
     name: "create_purchase_link",
-    title: "Create a purchase link",
+    title: "Open travel insurance checkout",
     description:
       "Create a HelloSafe checkout link for a quoted trip. Call it only when the traveller wants to buy, with the sessionId and the same trip from quote_trip. Payment and the contract happen on HelloSafe.",
     inputSchema: {
@@ -125,9 +125,9 @@ export const TOOLS = [
   },
   {
     name: "search_experiences",
-    title: "Search tours and things to do",
+    title: "Find experiences, tours and airport transfers",
     description:
-      "Find tours, tickets, day trips, food tours, classes and airport transfers in a destination, from the Viator catalogue (300,000+ products). Read-only. Give a destination name (city, region or country) and optionally a keyword such as 'airport transfer' or 'cooking class'. Returns titles, ratings, duration, from-prices and Viator booking links.",
+      "Primary Disordia search: discover tours, tickets, food experiences, adventures, classes, day trips and airport transfers through Viator. Read-only. Give a destination name (city, region or country) and optionally a keyword such as 'airport transfer' or 'cooking class'. Returns titles, ratings, duration, from-prices and Viator booking links.",
     inputSchema: {
       type: "object",
       properties: {
@@ -144,9 +144,9 @@ export const TOOLS = [
   },
   {
     name: "get_experience",
-    title: "Experience details",
+    title: "Experience or transfer details",
     description:
-      "Details of one tour or activity from search_experiences: description, inclusions, meeting point, cancellation policy, from-price and the Viator booking link. Read-only; booking and payment happen on Viator.",
+      "Details of one experience or transfer from search_experiences: description, inclusions, meeting point, cancellation policy, from-price and the Viator booking link. Read-only; booking and payment happen on Viator.",
     inputSchema: {
       type: "object",
       properties: {
@@ -158,6 +158,8 @@ export const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
 ] as const;
+
+export const TOOLS = [...TOOL_CATALOGUE.slice(4), ...TOOL_CATALOGUE.slice(0, 4)];
 
 type Args = Record<string, unknown>;
 type Guarantee = { state?: string; value?: unknown; franchise?: unknown; franchiseDetails?: unknown };
@@ -347,6 +349,7 @@ async function experienceTool(name: string, args: Args) {
       currency: i.currency,
       freeCancellation: i.flags.includes("FREE_CANCELLATION"),
       bookingUrl: i.url,
+      pageUrl: `https://disordia.com/experiences/${encodeURIComponent(i.code)}`,
     }));
 
   // Destination without keyword: filtered catalogue. Otherwise free text ("airport transfer Lisbon").
@@ -374,10 +377,11 @@ async function experienceTool(name: string, args: Args) {
   const res = await freeText(term, currency, 1, Math.max(limit, 10));
   let items = res.items;
   if (args.freeCancellationOnly === true) items = items.filter((i) => i.flags.includes("FREE_CANCELLATION"));
-  if (Number(args.maxPrice) > 0) items = items.filter((i) => i.price == null || i.price <= Number(args.maxPrice));
+  if (Number(args.maxPrice) > 0) items = items.filter((i) => i.price != null && i.price <= Number(args.maxPrice));
   return result({
     search: term,
     totalAvailable: res.total,
+    sampleFiltered: args.freeCancellationOnly === true || Number(args.maxPrice) > 0,
     experiences: shape(items),
     browseUrl: `https://disordia.com/experiences?q=${encodeURIComponent(term)}`,
     note: EXP_NOTE,
