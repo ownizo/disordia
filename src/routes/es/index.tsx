@@ -10,33 +10,29 @@ import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo
 
 const faqs = [
   {
-    q: "¿Disordia es una aseguradora?",
-    a: "No. Somos un comparador con opiniones. Las pólizas las vende HELLO SAFE SAS, corredor de seguros registrado en Francia (ORIAS 21008038), y tu contrato es con la aseguradora que aparece en la oferta. Nosotros solo hacemos la lista menos aburrida.",
+    "q": "¿Cómo reservo una experiencia?",
+    "a": "Busca destino o actividad, compara precios y detalles, elige fechas y finaliza la reserva con Viator. Viator gestiona pagos, entradas, cambios y reembolsos. Podemos recibir una comisión."
   },
   {
-    q: "¿Pago más por venir a través de vosotros?",
-    a: "No. Pagas el precio de la aseguradora, el mismo que en HelloSafe. HelloSafe puede pagarnos una comisión cuando compras. No cambia tu precio ni compra a nadie un mejor puesto en la lista.",
+    "q": "¿Puedo reservar traslados al aeropuerto?",
+    "a": "Sí. Busca aeropuerto o ciudad en Traslados. Comprueba dirección, equipaje, plazas, coste total y espera antes de reservar."
   },
   {
-    q: "¿Puedo comparar si vivo en México, Argentina, Colombia o España?",
-    a: "Sí. El comparador empieza con el país en el que creemos que estás y puedes cambiarlo. HelloSafe cotiza para viajeros de muchos países; si el tuyo no está en la lista, el formulario te lo dice antes de que te encariñes.",
+    "q": "¿Es definitivo el precio mostrado?",
+    "a": "Son precios desde y pueden cambiar según fechas, grupo u opciones. Confirma el total y los incluidos en el pago."
   },
   {
-    q: "Necesito visado Schengen. ¿Me sirve?",
-    a: "Si la póliza cubre al menos 30.000 € de gastos médicos y repatriación, en todo el espacio Schengen y para todas las fechas del viaje, sí. Revisa el certificado antes de la cita del consulado. Tenemos una guía para eso.",
+    "q": "¿Puedo cancelar o cambiar la actividad?",
+    "a": "Depende del producto. Lee las condiciones y la confirmación; para gestiones de tu reserva contacta con Viator."
   },
   {
-    q: "¿A quién llamo cuando el viaje se tuerce?",
-    a: "Al número de asistencia de tu póliza. A nosotros no. Somos excelentes en sarcasmo e inútiles en urgencias.",
+    "q": "¿El seguro está incluido?",
+    "a": "No lo des por hecho. Puedes comparar un seguro por separado con HelloSafe. Revisa que cubra las actividades y fechas concretas."
   },
   {
-    q: "¿También vendéis tours y actividades?",
-    a: "Sí. En “Qué hacer” mostramos más de 300.000 tours, entradas, excursiones y traslados al aeropuerto de Viator, una empresa de Tripadvisor. Reservas y pagas en Viator, que gestiona las entradas, los cambios y los reembolsos. Podemos cobrar una comisión. Igual que con el seguro: tu precio no cambia.",
-  },
-  {
-    q: "¿Por qué tantos chistes?",
-    a: "Porque leer un condicionado sobrio es un grito de auxilio. Los chistes son nuestros. Los límites, franquicias y exclusiones son lo que diga la póliza, y la póliza siempre gana.",
-  },
+    "q": "¿Disordia es una aseguradora?",
+    "a": "No. Es una plataforma de marketing e información. HelloSafe SAS, corredor inscrito en Francia (ORIAS 21008038), comercializa las pólizas. El contrato es con la aseguradora indicada. Podemos percibir una comisión."
+  }
 ];
 
 export const Route = createFileRoute("/es/")({

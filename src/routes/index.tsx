@@ -9,37 +9,29 @@ import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo
 
 const faqs = [
   {
-    q: "Is Disordia an insurance company?",
-    a: "No. We are a comparison site with opinions. Policies are sold by HELLO SAFE SAS, an insurance broker registered in France (ORIAS 21008038), and your contract is with the insurer named on the offer. We just make the line-up less boring.",
+    "q": "How do I book an experience?",
+    "a": "Search your destination or activity, compare prices and details, then select dates and finish booking on Viator. Viator handles payment, tickets, changes and refunds. We may earn a commission."
   },
   {
-    q: "Do I pay more because I came through you?",
-    a: "No. You pay the insurer's price, the same as buying on HelloSafe. HelloSafe may pay us a commission when you buy. It does not change your price, and it does not buy anyone a better spot in the list.",
+    "q": "Can I book airport transfers?",
+    "a": "Yes. Search your airport or city under Transfers. Check pickup and drop-off, luggage and passenger limits, total price and waiting policy before booking."
   },
   {
-    q: "Who do I call when the trip goes sideways?",
-    a: "The assistance number on your policy documents. Not us. We are excellent at sarcasm and useless in an emergency room.",
+    "q": "Is a displayed price the final price?",
+    "a": "Prices are starting prices and may vary with dates, group size or options. Verify the total and what is included at checkout."
   },
   {
-    q: "Can I compare if I don't live in the US?",
-    a: "Yes. The comparison starts with the country we think you are in, and you can change it. HelloSafe quotes travellers from many countries; if yours is not on the list, the form says so before you get emotionally attached.",
+    "q": "Can I cancel or change my activity?",
+    "a": "Cancellation and change terms vary by product. Read the listing and booking confirmation; use Viator for booking support."
   },
   {
-    q: "Does travel insurance cover my phone and laptop?",
-    a: "Sometimes, up to a limit that is usually smaller than your laptop's ego. Read the single-item limit, the unattended-bag rule and whether work equipment is excluded. Keep the receipts: insurers love receipts more than you love your laptop.",
+    "q": "Does my activity booking include travel insurance?",
+    "a": "Do not assume it does. Travel insurance can be compared separately through HelloSafe. Check that the exact activities and travel dates are covered."
   },
   {
-    q: "I'm a digital nomad. Is normal travel insurance enough?",
-    a: "Often not. Many trip policies cap each trip at 30 to 90 days and assume you are going home. Nomad and long-stay policies exist for open-ended travel. Compare them on trip length, renewals from abroad and cover in your home country.",
-  },
-  {
-    q: "Do you sell tours and activities too?",
-    a: "Yes. Things to do on Disordia shows over 300,000 tours, tickets, day trips and airport transfers from Viator, a Tripadvisor company. You book and pay on Viator, which handles tickets, changes and refunds. We may earn a commission. Same deal as the insurance: your price does not change.",
-  },
-  {
-    q: "Why all the jokes?",
-    a: "Because reading a policy wording sober is a cry for help. The jokes are ours. The limits, excesses and exclusions are whatever the policy says, and the policy always wins.",
-  },
+    "q": "Is Disordia an insurance company?",
+    "a": "No. Disordia is a marketing and information platform. Insurance policies are sold by HelloSafe SAS, a broker registered in France (ORIAS 21008038). The contract is with the insurer named in the offer. We may earn a commission."
+  }
 ];
 
 export const Route = createFileRoute("/")({

@@ -7,12 +7,31 @@ import {HomeSalesHero,HomeQuotePanel,homeSales} from "@/components/home-purchase
 import {ExperienceHighlights} from "@/components/experience-editorial";
 import {alternates,canonical,jsonLd,ORGANIZATION,SITE_URL} from "@/lib/seo";
 import {isIntent} from "@/lib/intents";
-const faqs=[
- {q:"Disordia vend-il des assurances ?",a:"Non. Nous sommes une plateforme de marketing et d’information. HelloSafe SAS, courtier inscrit à l'ORIAS sous le numéro 21008038, commercialise les contrats. Le contrat est conclu avec l'assureur indiqué dans l'offre. Nous fournissons le sarcasme."},
- {q:"Puis-je comparer une assurance pour mon voyage ?",a:"Bien sûr. Saisissez votre âge exact au départ et votre véritable résidence. Les âges limites, garanties et prix dépendent des contrats disponibles. Le comparateur ne garantit pas une acceptation."},
- {q:"Les offres sont-elles plus chères ici ?",a:"Le prix est celui de HelloSafe. Nous pouvons percevoir une commission ; elle ne change pas le classement ni le prix par rapport à HelloSafe."},
- {q:"Qui appeler quand les vacances déraillent ?",a:"Le numéro d'assistance indiqué dans votre police et, si nécessaire, les services d'urgence locaux. Nous sommes excellents en sarcasme, pas en médecine."},
- {q:"Et les visites, billets et transferts ?",a:"La recherche d'activités s'appuie sur Viator, une entreprise Tripadvisor. Viator gère réservation, paiement, modifications et remboursements. Nous pouvons recevoir une commission."},
+const faqs = [
+  {
+    "q": "Comment réserver une activité ?",
+    "a": "Recherche une destination ou activité, compare prix et détails, sélectionne les dates et réserve sur Viator. Viator gère paiement, billets, changements et remboursements. Nous pouvons percevoir une commission."
+  },
+  {
+    "q": "Puis-je réserver un transfert aéroport ?",
+    "a": "Oui. Recherche l’aéroport ou la ville dans Transferts. Vérifie trajet, bagages, places, coût total et règles d’attente avant de réserver."
+  },
+  {
+    "q": "Le prix affiché est-il définitif ?",
+    "a": "Les prix sont des tarifs de départ qui peuvent varier selon dates, groupe ou options. Vérifie le total et les inclusions avant paiement."
+  },
+  {
+    "q": "Puis-je modifier ou annuler une activité ?",
+    "a": "Les conditions varient selon le produit. Lis la fiche et la confirmation de réservation ; contacte Viator pour la gestion de ta réservation."
+  },
+  {
+    "q": "L’assurance est-elle incluse ?",
+    "a": "Ne le présume pas. Tu peux comparer une assurance séparément via HelloSafe. Vérifie que les activités et dates précises sont couvertes."
+  },
+  {
+    "q": "Disordia est-il un assureur ?",
+    "a": "Non. Disordia est une plateforme marketing et information. HelloSafe SAS, courtier inscrit en France (ORIAS 21008038), commercialise les contrats. Le contrat est conclu avec l’assureur de l’offre. Nous pouvons percevoir une commission."
+  }
 ];
 const title=homeSales("fr").title;
 const description=homeSales("fr").desc;
