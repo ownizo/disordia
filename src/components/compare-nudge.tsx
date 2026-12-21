@@ -29,7 +29,7 @@ const SALES = {
   fr: { title: "Comparez votre assurance avant le départ.", description: "Comparez les prix, les garanties médicales et les exclusions pour votre voyage, puis souscrivez en ligne via HelloSafe si une offre vous convient.", button: "Voir les prix et souscrire", reassurance: "Comparatif gratuit · Sans engagement" },
 };
 export const articleSalesLabel = (lang: Lang) => SALES[lang].button;
-const EXPERIENCE = {en:{label:"Find tours & tickets with Viator →",href:"/experiences"}, es:{label:"Encuentra tours y entradas con Viator →",href:"/experiences"}, fr:{label:"Trouver des visites et billets sur Viator →",href:"/fr/activites"}};
+const EXPERIENCE = {en:{label:"Find tours & tickets with Viator →",href:"/experiences"}, es:{label:"Encuentra tours y entradas con Viator →",href:"/es/experiencias"}, fr:{label:"Trouver des visites et billets sur Viator →",href:"/fr/activites"}};
 const quoteHref = (lang: Lang, anchor?: string) => anchor ? `#${anchor}` : lang === "fr" ? "/fr#comparer" : lang === "es" ? "/es#comparar" : "/compare";
 
 /** Native links keep the existing campaign and prefilled on-page widget intact. */

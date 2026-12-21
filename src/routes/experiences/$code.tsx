@@ -163,8 +163,8 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
           </div>
           <div className="mt-4 rounded-card bg-ink p-5 text-paper">
             <ShieldCheck className="size-6 text-yolk" aria-hidden />
-            <p className="mt-2 font-display text-xl">Booked the fun part? Insure the person doing it.</p>
-            <p className="mt-1 text-sm text-paper/75">Check the policy covers this activity before you pay for either.</p>
+            <p className="mt-2 font-display text-xl">Optional: protect the trip.</p>
+            <p className="mt-1 text-sm text-paper/75">Compare travel insurance separately. Check the policy covers this activity before booking; the Viator booking does not include travel insurance unless explicitly stated.</p>
             <Link to="/compare" search={{ from: "experience" }} className="mt-4 inline-block rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
               Compare travel insurance
             </Link>

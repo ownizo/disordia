@@ -10,7 +10,7 @@ export const Route = createFileRoute("/authors/hugo-goncalves")({
       {
         name: "description",
         content:
-          "Hugo Gonçalves is responsible for Disordia's travel insurance editorial review: 20+ years in tourism, now in insurance. Disordia is a marketing site, not a broker.",
+          "Hugo Gonçalves is the official editorial reviewer for Disordia’s experience, destination, transfer and optional insurance guides: 20+ years in tourism, now in insurance. Disordia is a marketing site, not a broker.",
       },
     ],
     links: [canonical(AUTHOR_PATH), ...alternates(AUTHOR_PATH, undefined, "/fr/auteurs/hugo-goncalves")],
@@ -69,8 +69,7 @@ function AuthorPage() {
             American emergency room costs.
           </p>
           <p>
-            At Disordia he is responsible for the editorial review of guides covering medical
-            limits, excesses, activity exclusions, the alcohol clause, the bit about unattended bags. The review status of each guide is displayed on that guide.
+            At Disordia he is responsible for editorial review of destination and experience guides, transfer and booking decisions, source checking and optional travel insurance content. The review status of each guide is displayed on that guide.
           </p>
         </div>
 

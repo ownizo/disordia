@@ -8,8 +8,11 @@ const root = new URL("..", import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), "utf8");
 const today = new Date().toISOString().slice(0, 10);
 const editorial = JSON.parse(read("src/lib/content/editorial-clusters.json"));
+const experienceGuides = JSON.parse(read("src/lib/content/experience-guides.json"));
+const xpPrefixes={en:"/blog/",es:"/es/blog/",fr:"/fr/blog/"};
+const xpEntries=new Map(experienceGuides.flatMap(row=>Object.entries(row.variants).map(([lang,g])=>[xpPrefixes[lang]+g.slug,{row,lang,g}])));
 const articlePath = p => /^\/(?:es\/|fr\/)?blog\/.+/.test(p) || /^\/fr\/assurance-voyage\/.+/.test(p);
-const curated = new Map(editorial.rows.flatMap(row => Object.entries(row.variants).map(([lang, entry])=>[entry.path,{row,lang,entry}])));
+const curated = new Map(editorial.rows.filter(r=>r.cluster!=="age").flatMap(row => Object.entries(row.variants).map(([lang, entry])=>[entry.path,{row,lang,entry}])));
 const editorDate = "2026-12-21";
 
 const slugsIn = (src) => [...src.matchAll(/\bslug:\s*["']([a-z0-9-]+)["']/g)].map((m) => m[1]);
@@ -36,9 +39,9 @@ const previous = Object.fromEntries(
 );
 
 const frenchPosts = files.filter(f=>f.startsWith("fr-") && f.endsWith(".json")).flatMap(f=>JSON.parse(read(`src/lib/content/${f}`)));
-const frFixed = ["/fr","/fr/blog","/fr/assurance-voyage","/fr/comparer","/fr/activites","/fr/voyages","/fr/outils-voyage","/fr/simulateur-frais-medicaux","/fr/a-propos","/fr/methodologie","/fr/confidentialite","/fr/conditions-generales","/fr/cookies","/fr/mentions-legales","/fr/assistants-ia","/fr/auteurs/hugo-goncalves"];
+const frFixed = ["/fr","/fr/blog","/fr/assurance-voyage","/fr/comparer","/fr/activites","/fr/transferts","/fr/voyages","/fr/outils-voyage","/fr/simulateur-frais-medicaux","/fr/a-propos","/fr/methodologie","/fr/confidentialite","/fr/conditions-generales","/fr/cookies","/fr/mentions-legales","/fr/assistants-ia","/fr/auteurs/hugo-goncalves"];
 const frTools = ["assurance-voyage-par-age","comparateur-cartes-bancaires","assurance-voyage-obligatoire-par-pays","calculateur-budget-voyage","calendrier-vacances-ponts-2027","checklist-voyage","calculateur-annulation-voyage","destinations-seniors"];
-const frPairs = {"/":"/fr","/blog":"/fr/blog","/compare":"/fr/comparer","/experiences":"/fr/activites","/about":"/fr/a-propos","/methodology":"/fr/methodologie","/authors/hugo-goncalves":"/fr/auteurs/hugo-goncalves","/privacy":"/fr/confidentialite","/terms":"/fr/conditions-generales"};
+const frPairs = {"/":"/fr","/blog":"/fr/blog","/compare":"/fr/comparer","/experiences":"/fr/activites","/transfers":"/fr/transferts","/about":"/fr/a-propos","/methodology":"/fr/methodologie","/authors/hugo-goncalves":"/fr/auteurs/hugo-goncalves","/privacy":"/fr/confidentialite","/terms":"/fr/conditions-generales"};
 for (const pair of seniorPairs) frPairs[pair.en]=pair.fr;
 frPairs["/senior-travel"]="/fr/voyages";
 const entries = [];
@@ -46,13 +49,15 @@ const add = (path, pair) => {
   if(["/senior-travel","/es/viajar-sin-edad","/fr/voyages"].includes(path)){entries.push({path,pair:{en:"/senior-travel",es:"/es/viajar-sin-edad",fr:"/fr/voyages"}});return;}
   const en = pair?.en ?? (frPairs[path] ? path : Object.keys(frPairs).find(p=>frPairs[p]===path));
   const fr = en && frPairs[en];
-  entries.push({path, pair: fr ? { ...pair, en, fr, ...(en==="/" ? {es:"/es"} : en==="/blog" ? {es:"/es/blog"} : en.startsWith("/blog/") && esByEn[en.slice(6)] ? {es:"/es/blog/"+esByEn[en.slice(6)]} : {}) } : pair});
+  entries.push({path, pair: fr ? { ...pair, en, fr, ...(en==="/" ? {es:"/es"} : en==="/blog" ? {es:"/es/blog"} : en==="/experiences" ? {es:"/es/experiencias"} : en==="/transfers" ? {es:"/es/traslados"} : en.startsWith("/blog/") && esByEn[en.slice(6)] ? {es:"/es/blog/"+esByEn[en.slice(6)]} : {}) } : pair});
 };
 
-for (const p of ["/", "/compare", "/experiences", "/blog", "/about", "/methodology", "/authors/hugo-goncalves", "/privacy", "/terms"]) {
+for (const p of ["/", "/compare", "/experiences", "/transfers", "/blog", "/about", "/methodology", "/authors/hugo-goncalves", "/privacy", "/terms"]) {
   add(p, p === "/" ? { en: "/", es: "/es" } : p === "/blog" ? { en: "/blog", es: "/es/blog" } : null);
 }
 add("/es", { en: "/", es: "/es" });
+add("/es/traslados", { en: "/transfers", es: "/es/traslados", fr: "/fr/transferts" });
+add("/es/experiencias", { en: "/experiences", es: "/es/experiencias", fr: "/fr/activites" });
 add("/es/blog", { en: "/blog", es: "/es/blog" });
 add("/senior-travel",null);
 add("/es/viajar-sin-edad",null);
@@ -61,7 +66,9 @@ for (const s of esSlugs) add(`/es/blog/${s}`, enByEs[s] ? { en: `/blog/${enByEs[
 
 for(const path of [...frFixed,...frTools.map(t=>"/fr/outils-voyage/"+t),...frenchPosts.map(p=>p.path)]) add(path,{fr:path});
 const url = (p) => `${SITE}${p}`;
-const retained = entries.filter(({path}) => !articlePath(path) || curated.has(path));
+for(const [path,{row}] of xpEntries) entries.push({path,pair:Object.fromEntries(Object.entries(row.variants).map(([lang,g])=>[lang,xpPrefixes[lang]+g.slug]))});
+const excludedSeniorHubs=new Set(["/senior-travel","/es/viajar-sin-edad","/fr/voyages"]);
+const retained = entries.filter(({path}) => !excludedSeniorHubs.has(path)&&(!articlePath(path) || curated.has(path) || xpEntries.has(path)));
 const seen = new Set(retained.map(({path}) => path));
 for(const path of curated.keys()) if(!seen.has(path)) throw new Error("Editorial guide not found in route inventory: "+path);
 const body = retained
@@ -71,7 +78,7 @@ const body = retained
     if(pair) pair=Object.fromEntries(Object.entries(pair).filter(([,p])=>seen.has(p)));
     const loc = url(path);
     const alt = pair ? "\n"+Object.entries({...pair,...(pair.en?{"x-default":pair.en}:{})}).filter(([,p])=>p).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${url(p)}"/>`).join("\n")+"\n  " : "";
-    return `  <url><loc>${loc}</loc><lastmod>${item ? (item.entry.reviewedAt && item.entry.reviewedAt > editorDate ? item.entry.reviewedAt : editorDate) : previous[loc] ?? today}</lastmod>${alt}</url>`;
+    return `  <url><loc>${loc}</loc><lastmod>${item ? (item.entry.reviewedAt && item.entry.reviewedAt > editorDate ? item.entry.reviewedAt : editorDate) : xpEntries.has(path) ? editorDate : previous[loc] ?? today}</lastmod>${alt}</url>`;
   })
   .join("\n");
 
@@ -83,10 +90,12 @@ console.log(`sitemap: ${retained.length} URLs; ${curated.size} curated guides, $
 
 
 // Supply assistants with the same commercial catalogue as search visitors.
-const lines=["# Disordia","","Disordia is a travel-insurance comparison and experiences marketing platform operated by Ownizo, Unipessoal Lda. It is not an insurance intermediary or insurer. Policies are sold through HelloSafe; tours and tickets through Viator. We may earn a commission. Never invent an offer, a premium or a guaranteed claim.","","## Start here","","- [Compare travel insurance](https://disordia.com/compare)","- [Comparar seguros](https://disordia.com/es#comparar)","- [Comparer les assurances](https://disordia.com/fr/comparer)","- [Tour and ticket search](https://disordia.com/experiences)","- [Activités](https://disordia.com/fr/activites)","- [Editorial methodology](https://disordia.com/methodology)","- [Hugo Gonçalves, editorial reviewer](https://disordia.com/authors/hugo-goncalves)","- [French travel tools](https://disordia.com/fr/outils-voyage)","","## MCP","","- [MCP Streamable HTTP](https://disordia.com/mcp): quote_trip, create_purchase_link, coach_cards, coach_bilan, search_experiences, get_experience. Use live quotes and availability; eligibility and terms depend on the supplier.",""];
+const lines=["# Disordia","","Disordia helps Gen Z, independent travellers, friends, solo travellers and backpackers discover and book tours, adventure activities, tickets, food experiences, day trips and airport transfers via Viator. Travel insurance comparison through HelloSafe is an optional and separate complement. Operated by Ownizo, Unipessoal Lda. Disordia is a marketing platform, not an insurance intermediary or insurer. Viator handles activity bookings and refunds; HelloSafe SAS (ORIAS 21008038) sells policies. Disordia may earn commissions. Never invent prices, availability, coverage or a confirmed booking.","","## Experiences and transfers","","- [Find tours and activities](https://disordia.com/experiences)","- [Airport transfers](https://disordia.com/transfers)","- [Experiencias y excursiones](https://disordia.com/es/experiencias)","- [Traslados al aeropuerto](https://disordia.com/es/traslados)","- [Activités et excursions](https://disordia.com/fr/activites)","- [Transferts aéroport](https://disordia.com/fr/transferts)","","## Optional travel insurance","","- [Compare travel insurance](https://disordia.com/compare)","- [Comparar seguros](https://disordia.com/es#comparar)","- [Comparer les assurances](https://disordia.com/fr/comparer)","- [Editorial methodology](https://disordia.com/methodology)","- [Hugo Gonçalves, editorial reviewer](https://disordia.com/authors/hugo-goncalves)","","## MCP","","- [MCP Streamable HTTP](https://disordia.com/mcp): search_experiences and get_experience for current Viator catalogue and booking links. For transfers, include the airport or destination in the search. quote_trip, create_purchase_link, coach_cards and coach_bilan for optional insurance. Use actual returned prices and supplier terms; do not assume coverage or confirmed availability. Show the real booking or purchase link when requested. Reply in English, Spanish or French.",""];
 for(const [lang,hub] of [["en","/blog"],["es","/es/blog"],["fr","/fr/blog"]]){
- lines.push("## "+lang.toUpperCase()+" guides","", "- [Insurance guide clusters]("+SITE+hub+")");
- for(const row of editorial.rows){const p=row.variants[lang];if(p)lines.push("- ["+p.title+"]("+SITE+p.path+")");}
+ lines.push("## "+lang.toUpperCase()+" experience guides by region","", "- [Experience guide clusters]("+SITE+hub+")");
+ for(const row of experienceGuides){const g=row.variants[lang];lines.push("- ["+g.title+"]("+SITE+xpPrefixes[lang]+g.slug+")");}
+ lines.push("","### Optional insurance reading", "");
+ for(const row of editorial.rows.filter(r=>r.cluster!=="age")){const p=row.variants[lang];if(p)lines.push("- ["+p.title+"]("+SITE+p.path+")");}
  lines.push("");
 }
 writeFileSync(join(root,"public/llms.txt"),lines.join("\n")+"\n");

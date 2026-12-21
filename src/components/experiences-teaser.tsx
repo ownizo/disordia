@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, Bus, Compass, Ticket, Utensils } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 
@@ -6,7 +5,7 @@ const T = {
   en: {
     kicker: "Travel experiences · Viator",
     title: "Your next adventure is waiting.",
-    body: "Over 300,000 tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Free cancellation on most of them, prices in your currency, booking and refunds handled by Viator.",
+    body: "Over 300,000 tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Check availability, price and cancellation terms before booking on Viator.",
     cta: "Find & book experiences",
     cats: [
       { icon: Bus, t: "Airport transfers", b: "A driver holding your name beats 4% battery at 2am.", q: "airport transfer" },
@@ -19,7 +18,7 @@ const T = {
   es: {
     kicker: "Experiencias de viaje · Viator",
     title: "Tu próxima aventura te espera.",
-    body: "Más de 300.000 tours, entradas, excursiones, rutas gastronómicas y traslados al aeropuerto en más de 2.500 destinos, con Viator. Cancelación gratuita en la mayoría, precios en tu moneda, y la reserva y los reembolsos los gestiona Viator.",
+    body: "Más de 300.000 tours, entradas, excursiones, rutas gastronómicas y traslados al aeropuerto en más de 2.500 destinos, con Viator. Comprueba disponibilidad, precio y condiciones de cancelación antes de reservar en Viator.",
     cta: "Buscar y reservar actividades",
     cats: [
       { icon: Bus, t: "Traslados al aeropuerto", b: "Un conductor con tu nombre gana a un 4% de batería a las 2 de la mañana.", q: "airport transfer" },
@@ -43,12 +42,13 @@ const T = {
   },
 } as const;
 
+const experiencePath = {en:"/experiences",es:"/es/experiencias",fr:"/fr/activites"} as const;
 const PLACES = ["Lisbon", "Barcelona", "Bangkok", "Bali", "Mexico City", "Cusco", "Tokyo", "Marrakech"];
 
 export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
   const t = T[lang];
   return (
-    <section className="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="experiences">
+    <section className="mx-auto mt-8 max-w-6xl px-4" aria-labelledby="experiences">
       <div className="rounded-card bg-ink p-6 text-paper md:p-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-yolk">{t.kicker}</p>
         <h2 id="experiences" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
@@ -57,29 +57,28 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
         <p className="mt-4 max-w-2xl text-lg text-paper/80">{t.body}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.cats.map((c) => (
-            <Link
+            <a
               key={c.q}
-              to={lang === "fr" ? "/fr/activites" : "/experiences"}
-              search={{ q: c.q }}
+              href={c.q==="airport transfer"?({en:"/transfers",es:"/es/traslados",fr:"/fr/transferts"}[lang]):experiencePath[lang]+"?q="+encodeURIComponent(c.q)}
               className="group rounded-card border border-paper/25 bg-paper/10 p-5 transition hover:border-yolk"
             >
               <c.icon className="size-6 text-yolk" aria-hidden="true" />
               <h3 className="mt-3 font-display text-2xl">{c.t}</h3>
               <p className="mt-2 text-sm text-paper/90">{c.b}</p><ArrowRight className="mt-4 size-5 text-yolk" aria-hidden="true"/>
-            </Link>
+            </a>
           ))}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
           <span className="text-paper/60">{t.places}</span>
           {PLACES.map((p) => (
-            <Link key={p} to={lang === "fr" ? "/fr/activites" : "/experiences"} search={{ q: p }} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
+            <a key={p} href={experiencePath[lang]+"?q="+encodeURIComponent(p)} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
               {p}
-            </Link>
+            </a>
           ))}
         </div>
-        <Link to={lang === "fr" ? "/fr/activites" : "/experiences"} className="dz-primary mt-8 w-full sm:w-auto" data-cta="experiences-teaser">
+        <a href={experiencePath[lang]} className="dz-primary mt-8 w-full sm:w-auto" data-cta="experiences-teaser">
           {t.cta} <ArrowRight className="size-4" />
-        </Link>
+        </a>
       </div>
     </section>
   );

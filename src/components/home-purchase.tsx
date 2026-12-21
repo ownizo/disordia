@@ -1,13 +1,13 @@
-import { ArrowRight, Check, Compass, ShieldCheck } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowRight, Bus, Compass, ShieldCheck } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
 import type { Intent } from "@/lib/intents";
 
 // Homepage-only copy: separate from contractual terms and the HelloSafe widget.
 const HOME = {
   "en": {
-    "title": "Compare & Buy Travel Insurance for Any Age | Disordia",
-    "desc": "Compare travel insurance quotes for US residents and travellers worldwide. Backpackers, seniors and nomads: check cover and buy online via HelloSafe.",
+    "title": "Tours, Activities & Airport Transfers | Disordia",
+    "desc": "Find tours, food experiences, adventure activities, tickets and airport transfers worldwide. Book via Viator and compare optional travel insurance with HelloSafe.",
     "eyebrow": "Travel insurance. Minus the drama.",
     "h1": "Compare travel insurance. Make the most of your trip.",
     "intro": "See real prices for your age, residence and dates. Compare cover and buy online via HelloSafe. Save the chaos for the trip.",
@@ -17,7 +17,7 @@ const HOME = {
       "See prices before sharing contact details",
       "Online purchase via HelloSafe"
     ],
-    "form": "Find the right cover for your trip",
+    "form": "Optional: compare travel insurance",
     "instructions": "Enter your actual residence, destinations, travel dates and ages. Compare available offers, check the policy documents and buy through HelloSafe when ready.",
     "stepsTitle": "Three steps to insured chaos",
     "steps": [
@@ -46,8 +46,8 @@ const HOME = {
     "close": "Ready to go? Get your quote before the trip turns into a claims form."
   },
   "es": {
-    "title": "Compara y contrata seguros de viaje | Disordia",
-    "desc": "Cotiza seguros de viaje para mochileros, viajeros mayores y nómadas. Compara precios y coberturas para tu residencia y contrata en línea con HelloSafe.",
+    "title": "Tours, actividades y traslados al aeropuerto | Disordia",
+    "desc": "Encuentra experiencias, excursiones, entradas y traslados al aeropuerto. Reserva con Viator y compara seguros de viaje opcionales con HelloSafe.",
     "eyebrow": "Seguro de viaje. El drama es opcional.",
     "h1": "Compara seguros de viaje. Disfruta cada aventura.",
     "intro": "Consulta precios reales según tu edad, residencia y fechas. Compara coberturas y contrata en línea con HelloSafe. Deja el caos para el viaje.",
@@ -57,7 +57,7 @@ const HOME = {
       "Precios antes de dejar tus datos de contacto",
       "Contratación en línea vía HelloSafe"
     ],
-    "form": "Encuentra la cobertura para tu viaje",
+    "form": "Opcional: compara seguros de viaje",
     "instructions": "Indica tu residencia real, los destinos, las fechas y las edades. Compara las ofertas disponibles, revisa las condiciones y contrata con HelloSafe cuando estés listo.",
     "stepsTitle": "Tres pasos para un caos asegurado",
     "steps": [
@@ -86,8 +86,8 @@ const HOME = {
     "close": "¿Listo para salir? Cotiza antes de que el grupo de WhatsApp se vuelva un parte de siniestro."
   },
   "fr": {
-    "title": "Comparez et souscrivez une assurance voyage | Disordia",
-    "desc": "Devis d’assurance voyage gratuit pour backpackers, seniors et nomades. Comparez les garanties selon votre âge et votre résidence, puis souscrivez via HelloSafe.",
+    "title": "Activités, excursions et transferts aéroport | Disordia",
+    "desc": "Trouvez des visites, des excursions, des billets et des transferts aéroport. Réservez via Viator et comparez en option l’assurance voyage avec HelloSafe.",
     "eyebrow": "Assurance voyage. Le chaos reste facultatif.",
     "h1": "Comparez votre assurance voyage. Profitez de l’aventure.",
     "intro": "Découvrez les prix selon votre âge, votre résidence et vos dates. Comparez les garanties et souscrivez en ligne via HelloSafe. Gardez le chaos pour le voyage.",
@@ -97,7 +97,7 @@ const HOME = {
       "Prix avant les coordonnées",
       "Souscription en ligne via HelloSafe"
     ],
-    "form": "Trouvez la couverture pour votre voyage",
+    "form": "Facultatif : compare ton assurance voyage",
     "instructions": "Indiquez votre résidence réelle, les destinations, les dates et les âges. Comparez les offres, lisez les documents contractuels et souscrivez via HelloSafe quand vous êtes prêt.",
     "stepsTitle": "Trois étapes avant le départ",
     "steps": [
@@ -144,31 +144,66 @@ export function HomePurchaseSteps({lang,anchor}:{lang:Lang;anchor:string}) {
 }
 
 const HERO_EXPERIENCES = {
-  en: { title: "Make the trip unforgettable.", text: "Tours, tickets, day trips & transfers. Find live offers and book with Viator.", button: "Find & book experiences", to: "/experiences", label: "Destination or activity", placeholder: "e.g. Tokyo, food tour", go: "Find experiences" },
-  es: { title: "Que el viaje sea inolvidable.", text: "Tours, entradas, excursiones y traslados. Consulta ofertas y reserva con Viator.", button: "Buscar y reservar actividades", to: "/experiences", label: "Destino o actividad", placeholder: "Ej. Tokio, tour gastronómico", go: "Buscar actividades" },
-  fr: { title: "Rendez le voyage inoubliable.", text: "Visites, billets, excursions et transferts. Découvrez les offres et réservez avec Viator.", button: "Trouver et réserver des activités", to: "/fr/activites", label: "Destination ou activité", placeholder: "Ex. Tokyo, visite gourmande", go: "Rechercher" },
+  "en": {
+    "h1": "Book experiences worth the trip.",
+    "intro": "Street food, bucket-list adventures, spontaneous day trips and a ride from the airport. Make the group chat happen.",
+    "to": "/experiences",
+    "label": "Destination",
+    "placeholder": "e.g. Bangkok, Lisbon, Tokyo",
+    "go": "Find experiences",
+    "transfer": "Find airport transfers",
+    "activity": "Experiences",
+    "transport": "Airport transfers",
+    "insurance": "Already booked? Compare travel insurance"
+  },
+  "es": {
+    "h1": "Reserva experiencias que merezcan el viaje.",
+    "intro": "Comida callejera, aventuras, excursiones improvisadas y un traslado desde el aeropuerto. Que el grupo de WhatsApp se haga realidad.",
+    "to": "/es/experiencias",
+    "label": "Destino",
+    "placeholder": "Ej. Bangkok, Lisboa, Tokio",
+    "go": "Buscar experiencias",
+    "transfer": "Buscar traslados",
+    "activity": "Experiencias",
+    "transport": "Traslados al aeropuerto",
+    "insurance": "¿Ya tienes plan? Compara seguros de viaje"
+  },
+  "fr": {
+    "h1": "Réserve des expériences qui valent le voyage.",
+    "intro": "Street food, aventures à cocher, excursions improvisées et trajet depuis l’aéroport. Transforme enfin le groupe de discussion en voyage.",
+    "to": "/fr/activites",
+    "label": "Destination",
+    "placeholder": "Ex. Bangkok, Lisbonne, Tokyo",
+    "go": "Trouver des activités",
+    "transfer": "Trouver des transferts",
+    "activity": "Activités",
+    "transport": "Transferts aéroport",
+    "insurance": "Déjà réservé ? Compare ton assurance voyage"
+  }
 } as const;
 
 export function HomeSalesHero({lang,anchor}:{lang:Lang;anchor:string}) {
-  const h=homeSales(lang), exp=HERO_EXPERIENCES[lang];
+  const exp=HERO_EXPERIENCES[lang];
+  const [mode,setMode]=useState<"experience"|"transfer">("experience");
+  const [destination,setDestination]=useState("");
   return <section className="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
-    <div className="dz-home-hero grid items-center gap-6 p-5 sm:p-8 lg:grid-cols-[1.65fr_1fr] lg:gap-10 lg:p-8">
+    <div className="dz-home-hero grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:p-10">
       <div>
-        <p className="flex items-center gap-2 text-sm font-bold text-yolk"><ShieldCheck className="size-5 shrink-0" aria-hidden="true"/>{h.eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl font-display">{h.h1}</h1>
-        <p className="mt-3 max-w-xl text-base text-white/90 sm:text-lg">{h.intro}</p>
-        <a href={`#${anchor}`} className="dz-primary mt-5 w-full sm:w-auto" data-cta="home-quote">{h.button}<ArrowRight className="size-5 shrink-0" aria-hidden="true"/></a>
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/90">{h.trust.map(item=><li key={item} className="flex items-start gap-1.5"><Check className="mt-0.5 size-4 shrink-0 text-yolk" aria-hidden="true"/>{item}</li>)}</ul>
+        <h1 className="max-w-3xl font-display">{exp.h1}</h1>
+        <p className="mt-3 max-w-xl text-base text-white/90 sm:text-lg">{exp.intro}</p>
+        <a href={`#${anchor}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4" data-cta="home-quote"><ShieldCheck className="size-4" aria-hidden="true"/>{exp.insurance}</a>
       </div>
-      <div className="rounded-2xl border border-white/25 bg-white/10 p-4 sm:p-6">
-        <div className="flex items-center gap-2"><Compass className="size-6 shrink-0 text-yolk" aria-hidden="true"/><h2 className="font-display text-xl sm:text-2xl">{exp.title}</h2></div>
-        <p className="mt-2 text-sm text-white/85">{exp.text}</p>
-        <form action={exp.to} method="get" className="mt-4 hidden gap-2 lg:grid" role="search">
+      <div className="rounded-2xl bg-card p-4 text-ink sm:p-6">
+        <div className="mb-4 grid grid-cols-2 gap-2" role="group" aria-label={exp.activity+" / "+exp.transport}>
+          <button type="button" aria-pressed={mode==="experience"} onClick={()=>setMode("experience")} className={`rounded-xl border px-3 py-3 text-sm font-semibold ${mode==="experience"?"border-ink bg-ink text-paper":"border-line bg-paper"}`}><Compass className="mx-auto mb-1 size-5" aria-hidden="true"/>{exp.activity}</button>
+          <button type="button" aria-pressed={mode==="transfer"} onClick={()=>setMode("transfer")} className={`rounded-xl border px-3 py-3 text-sm font-semibold ${mode==="transfer"?"border-ink bg-ink text-paper":"border-line bg-paper"}`}><Bus className="mx-auto mb-1 size-5" aria-hidden="true"/>{exp.transport}</button>
+        </div>
+        <form action={exp.to} method="get" className="grid gap-3" role="search" onSubmit={e=>{e.preventDefault();const q=destination.trim();if(q.length>=2)window.location.assign(exp.to+"?q="+encodeURIComponent(mode==="transfer"?"airport transfer "+q:q));}}>
           <label htmlFor="home-experience-search" className="text-sm font-semibold">{exp.label}</label>
-          <input id="home-experience-search" name="q" className="min-w-0 rounded-xl bg-white px-4 py-3 text-ink" placeholder={exp.placeholder} minLength={2} maxLength={80} required/>
-          <button type="submit" className="dz-secondary" data-cta="home-experience-search">{exp.go}<ArrowRight className="size-4" aria-hidden="true"/></button>
+          <input id="home-experience-search" name="q" value={destination} onChange={e=>setDestination(e.target.value)} className="min-w-0 rounded-xl border border-line bg-paper px-4 py-3 text-ink" placeholder={exp.placeholder} minLength={2} maxLength={60} required/>
+          <button type="submit" className="dz-primary w-full" data-cta={mode==="transfer"?"home-transfer-search":"home-experience-search"}>{mode==="transfer"?exp.transfer:exp.go}<ArrowRight className="size-5" aria-hidden="true"/></button>
         </form>
-        <a href={exp.to} className="dz-secondary mt-2 lg:mt-3" data-cta="home-experiences">{exp.button}<ArrowRight className="size-4 shrink-0" aria-hidden="true"/></a>
+        <a href={mode==="transfer"?({en:"/transfers",es:"/es/traslados",fr:"/fr/transferts"}[lang]):exp.to} className="mt-4 flex justify-center text-sm font-semibold text-ink underline" data-cta="home-experiences">{lang==="en"?"Browse all ":lang==="es"?"Ver todas las ":"Voir toutes les "}{mode==="transfer"?(lang==="en"?"transfers":lang==="es"?"opciones de traslado":"options de transfert"):exp.activity.toLowerCase()}</a>
       </div>
     </div>
   </section>;

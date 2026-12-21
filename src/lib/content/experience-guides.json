@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "airport-transfer",
+    "query": "airport transfer",
+    "variants": {
+      "en": {
+        "slug": "airport-transfer-shared-or-private",
+        "title": "Airport transfers: shared shuttle or private ride?",
+        "lead": "The cheapest seat is not always the cheapest ride. Choose the transfer that fits your arrival, group and actual bags.",
+        "sections": [
+          [
+            "Start with the arrival, not the headline price",
+            "Put the airport code, arrival date, terminal and accommodation address together. A city with multiple airports can turn an innocent search into a very expensive wrong direction. Search the airport name plus “airport transfer”; confirm that the listing covers your exact pickup and drop-off."
+          ],
+          [
+            "Compare like with like",
+            "Shared shuttles may involve stops, a meeting point and a fixed departure window. Private rides may quote per vehicle, with passenger and luggage limits. Read the actual product terms rather than assuming either type includes flight tracking, child seats, late-night service or door-to-door pickup."
+          ],
+          [
+            "Make a plan for the delayed flight",
+            "Check waiting time, what the operator requires if the flight changes, and whether a late arrival costs extra. Keep the meeting instructions available offline. If you have a separate connecting booking, leave a buffer instead of gambling on the scheduled arrival time."
+          ]
+        ],
+        "example": "Illustration, not a live quote: four friends see a €13-per-person shuttle (€52 total) and a €48 private vehicle. The private ride is €4 cheaper for the group only if it accommodates all four travellers and their bags. If luggage requires a larger vehicle, recalculate.",
+        "checklist": [
+          "Correct airport, destination and direction",
+          "Total cost for everyone, including baggage or late pickup charges",
+          "Meeting point, wait time and cancellation conditions"
+        ],
+        "cta": "Search airport transfers"
+      },
+      "es": {
+        "slug": "traslado-aeropuerto-compartido-o-privado",
+        "title": "Traslados al aeropuerto: ¿compartido o privado?",
+        "lead": "La plaza más barata no siempre es el traslado más barato. Elige según la llegada, el grupo y las maletas reales.",
+        "sections": [
+          [
+            "Empieza por la llegada, no por el precio",
+            "Junta código de aeropuerto, fecha, terminal y dirección del alojamiento. Si una ciudad tiene varios aeropuertos, una búsqueda inocente puede mandarte en la dirección equivocada. Busca el nombre del aeropuerto y el traslado; confirma que cubre la recogida y el destino exactos."
+          ],
+          [
+            "Compara lo mismo",
+            "Un traslado compartido puede tener paradas, un punto de encuentro y una hora fija. Uno privado puede cobrar por vehículo, con límites de pasajeros y maletas. Lee las condiciones reales: no des por hecho el seguimiento del vuelo, las sillas infantiles, los servicios nocturnos ni la recogida puerta a puerta."
+          ],
+          [
+            "Ten un plan para el retraso",
+            "Revisa cuánto espera el conductor, qué debes hacer si cambia el vuelo y si hay recargo. Guarda las instrucciones sin conexión. Si tienes otra reserva a continuación, deja margen en lugar de apostar por la hora prevista."
+          ]
+        ],
+        "example": "Ejemplo ilustrativo, no oferta real: cuatro amigos ven un traslado de 13 € por persona (52 € en total) y un vehículo privado de 48 €. El privado ahorra 4 € al grupo solo si caben los cuatro y sus maletas. Si necesitan un vehículo mayor, vuelve a calcular.",
+        "checklist": [
+          "Aeropuerto, destino y sentido correctos",
+          "Precio total con equipaje y posibles recargos",
+          "Punto de encuentro, espera y cancelación"
+        ],
+        "cta": "Buscar traslados"
+      },
+      "fr": {
+        "slug": "transfert-aeroport-partage-ou-prive",
+        "title": "Transfert aéroport : navette partagée ou trajet privé ?",
+        "lead": "La place la moins chère n’est pas toujours le trajet le moins cher. Compare selon ton arrivée, ton groupe et tes vrais bagages.",
+        "sections": [
+          [
+            "Commence par l’arrivée, pas le prix",
+            "Rassemble code aéroport, date, terminal et adresse du logement. Dans une ville avec plusieurs aéroports, une recherche imprécise peut te faire partir dans la mauvaise direction. Recherche le nom de l’aéroport avec le transfert ; vérifie les lieux exacts de prise en charge et de dépose."
+          ],
+          [
+            "Compare ce qui est comparable",
+            "Une navette partagée peut avoir des arrêts, un rendez-vous et un horaire fixe. Un trajet privé peut être facturé par véhicule, avec des limites de passagers et de bagages. Lis les conditions : suivi du vol, sièges enfants, service de nuit et porte-à-porte ne sont pas forcément inclus."
+          ],
+          [
+            "Prévois le retard",
+            "Vérifie le temps d’attente, la procédure si le vol change et les éventuels frais. Garde les instructions hors ligne. Si tu as une autre réservation ensuite, prévois une marge au lieu de parier sur l’heure d’arrivée prévue."
+          ]
+        ],
+        "example": "Exemple fictif, pas un tarif en direct : quatre amis voient une navette à 13 € par personne (52 € au total) et un véhicule privé à 48 €. Le privé économise 4 € seulement si les quatre et leurs bagages tiennent dedans. Si un véhicule plus grand est nécessaire, refais le calcul.",
+        "checklist": [
+          "Bon aéroport, destination et sens",
+          "Coût total avec bagages et éventuels suppléments",
+          "Rendez-vous, attente et annulation"
+        ],
+        "cta": "Chercher un transfert"
+      }
+    },
+    "cluster": "planning",
+    "sources": [
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ]
+  },
+  {
+    "id": "group-trip",
+    "query": "small group day trip",
+    "variants": {
+      "en": {
+        "slug": "group-trip-experiences-budget",
+        "title": "Group trip experiences: stop the group-chat budget argument",
+        "lead": "A method for picking activities your friends can actually agree on, without one person silently funding the whole trip.",
+        "sections": [
+          [
+            "Agree on the real budget",
+            "Before anyone drops a link in the chat, agree on a per-person ceiling for paid activities and transport. Ask everyone privately if necessary. Keep accommodation and food separate so a beautiful excursion does not quietly eat the entire weekend budget."
+          ],
+          [
+            "Give the group three real options",
+            "Search the destination and an activity type. Shortlist one low-cost option, one shared anchor experience and one splurge. Share the total, duration, cancellation rules and meeting point together. Do not rank only by stars: group size, guide language and schedules matter more than a tiny difference in ratings."
+          ],
+          [
+            "Separate commitments from suggestions",
+            "Set a deadline and ask for an actual yes before one friend pays. Screenshot the confirmed totals and cancellation deadlines; assign who books and who pays their share. Avoid buying non-refundable extras for people who have not agreed."
+          ]
+        ],
+        "example": "Example (illustrative): five friends compare a €35-per-person food walk (total €175) with a €160 private experience plus €30 transport (total €190, or €38 each). A €3 difference per person may be worth it if the private tour suits everyone; if one friend drops out, the total per person becomes €47.50.",
+        "checklist": [
+          "Agree ceiling and date before booking",
+          "Compare total for the actual group and transport",
+          "Confirm who pays, cancellation window and participation"
+        ],
+        "cta": "Search experiences for your group"
+      },
+      "es": {
+        "slug": "experiencias-grupo-presupuesto",
+        "title": "Experiencias en grupo: que el presupuesto no mate el chat",
+        "lead": "Un método para elegir actividades que todos puedan pagar, sin que alguien financie el viaje en silencio.",
+        "sections": [
+          [
+            "Acordad el presupuesto real",
+            "Antes de que alguien mande un enlace, fijad un máximo por persona para actividades y transporte. Pregunta en privado si hace falta. Separa alojamiento y comida para que una excursión preciosa no devore el presupuesto del fin de semana."
+          ],
+          [
+            "Tres opciones de verdad",
+            "Busca destino y actividad. Elige una barata, una experiencia principal compartida y un capricho. Comparte precio total, duración, cancelación y punto de encuentro. No ordenes solo por estrellas: tamaño del grupo, idioma y horario importan más que una décima en la nota."
+          ],
+          [
+            "Compromisos, no sugerencias",
+            "Fija una fecha límite y pide un sí antes de que alguien pague. Guarda precio confirmado y fechas de cancelación, y acordad quién reserva y quién transfiere su parte. No compres extras no reembolsables para quien aún no ha confirmado."
+          ]
+        ],
+        "example": "Ejemplo ficticio: cinco amigos comparan un tour de comida de 35 € por persona (175 €) con una experiencia privada de 160 € y 30 € de transporte (190 €, 38 € por persona). Tres euros más pueden merecer la pena si encaja con todos; si uno se retira, salen a 47,50 € por persona.",
+        "checklist": [
+          "Acordar máximo y fecha antes de reservar",
+          "Comparar coste total del grupo y transporte",
+          "Confirmar quién paga, cancelación y participantes"
+        ],
+        "cta": "Buscar experiencias para el grupo"
+      },
+      "fr": {
+        "slug": "experiences-entre-amis-budget",
+        "title": "Voyage entre amis : le budget qui ne tue pas le groupe",
+        "lead": "Une méthode pour choisir des activités que tout le monde peut payer, sans qu’un ami finance discrètement le voyage.",
+        "sections": [
+          [
+            "Fixez le vrai budget",
+            "Avant que quelqu’un n’envoie un lien, fixez un plafond par personne pour activités et transport. Demande en privé si nécessaire. Sépare logement et repas pour qu’une excursion magnifique ne dévore pas le week-end."
+          ],
+          [
+            "Trois vraies options",
+            "Recherche destination et activité. Retenez une option économique, une expérience phare et un petit luxe. Partage prix total, durée, annulation et rendez-vous. Ne classe pas seulement par étoiles : taille du groupe, langue et horaire comptent davantage qu’un dixième de note."
+          ],
+          [
+            "Engagements, pas suggestions",
+            "Fixe une date limite et demande un vrai oui avant qu’un ami paie. Garde les prix confirmés et dates d’annulation ; choisissez qui réserve et qui rembourse sa part. Évite les extras non remboursables pour ceux qui n’ont pas confirmé."
+          ]
+        ],
+        "example": "Exemple fictif : cinq amis comparent une balade gourmande à 35 € par personne (175 €) et une activité privée à 160 € plus 30 € de transport (190 €, soit 38 € chacun). Les 3 € de plus peuvent valoir le coup ; si une personne se retire, cela devient 47,50 € par personne.",
+        "checklist": [
+          "Plafond et date avant réservation",
+          "Coût total du groupe et transport",
+          "Qui paie, annulation et participants confirmés"
+        ],
+        "cta": "Chercher des expériences entre amis"
+      }
+    },
+    "cluster": "planning",
+    "sources": [
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ]
+  },
+  {
+    "id": "solo-social",
+    "query": "small group walking tour",
+    "variants": {
+      "en": {
+        "slug": "solo-travel-social-experiences",
+        "title": "Solo travel: choose experiences where meeting people is optional",
+        "lead": "Travelling alone does not mean booking alone. Find a format that matches your social battery, not somebody else’s highlight reel.",
+        "sections": [
+          [
+            "Choose a format, not a personality",
+            "A walking tour or cooking class can create natural conversation because there is a shared task. A private tour offers more control but may cost more. A timed ticket gives you autonomy. Search by format and read the maximum group size, language, meeting point and whether single travellers can book."
+          ],
+          [
+            "Look at what happens between the highlights",
+            "Check if the activity involves long bus segments, separate meals, equipment sharing or a minimum number of participants. Recent reviews can help identify the actual pace and group dynamic, but a review is one visitor’s experience, not a promise."
+          ],
+          [
+            "Keep the rest of the day yours",
+            "Book one activity with a clear finish time and leave your next block flexible. Keep the operator contact and pickup details accessible. Check the return route and cancellation cutoff before paying; do not rely on the assumption that the group will continue together afterwards."
+          ]
+        ],
+        "example": "Illustration: you land Friday and want company on Saturday. A morning food workshop followed by an unbooked afternoon is more flexible than prepaying a second tour that starts shortly after the first. Compare the included ingredients, duration, group limit and solo booking rules.",
+        "checklist": [
+          "Solo booking permitted and any minimum participant rule",
+          "Guide language, maximum group size and meeting/finish points",
+          "Transport back and flexible time afterwards"
+        ],
+        "cta": "Find small-group experiences"
+      },
+      "es": {
+        "slug": "viajar-solo-experiencias-sociales",
+        "title": "Viajar solo: experiencias para conocer gente a tu ritmo",
+        "lead": "Viajar solo no significa reservar en soledad. Elige un formato que encaje con tu energía social, no con el vídeo de otra persona.",
+        "sections": [
+          [
+            "Elige formato, no personalidad",
+            "Un paseo guiado o taller de cocina permite conversar con una tarea común. Una visita privada da más control, quizá a mayor precio. Una entrada con hora te deja libertad. Busca por formato y revisa tamaño máximo del grupo, idioma, punto de encuentro y si admiten una sola persona."
+          ],
+          [
+            "Mira lo que hay entre los momentos estrella",
+            "Comprueba si hay horas de autobús, comidas separadas, equipos compartidos o mínimo de asistentes. Las opiniones recientes ayudan a entender ritmo y ambiente, pero una reseña no es una promesa."
+          ],
+          [
+            "Conserva el resto del día",
+            "Reserva una actividad con hora de fin clara y deja espacio después. Ten a mano contacto e instrucciones del operador. Revisa vuelta y cancelación antes de pagar; no supongas que todo el grupo seguirá junto."
+          ]
+        ],
+        "example": "Ejemplo ficticio: llegas el viernes y quieres compañía el sábado. Un taller gastronómico por la mañana y una tarde libre dan más margen que pagar otra excursión que empieza justo al acabar. Compara ingredientes incluidos, duración, tamaño del grupo y reservas individuales.",
+        "checklist": [
+          "Reserva individual y mínimo de participantes",
+          "Idioma, tamaño del grupo y puntos de inicio y fin",
+          "Regreso y margen después"
+        ],
+        "cta": "Buscar actividades en grupos pequeños"
+      },
+      "fr": {
+        "slug": "voyage-solo-experiences-sociales",
+        "title": "Voyage solo : des activités pour rencontrer du monde à ton rythme",
+        "lead": "Voyager seul ne signifie pas réserver seul. Choisis un format adapté à ton énergie sociale, pas au montage vidéo des autres.",
+        "sections": [
+          [
+            "Choisis le format, pas une personnalité",
+            "Une visite à pied ou un atelier de cuisine crée une conversation autour d’une tâche commune. Une visite privée offre plus de contrôle, parfois à un prix supérieur. Un billet horaire te rend autonome. Vérifie taille maximale, langue, rendez-vous et possibilité de réserver pour une personne."
+          ],
+          [
+            "Regarde entre les temps forts",
+            "Vérifie les trajets en bus, repas séparés, matériel partagé et éventuel minimum de participants. Les avis récents éclairent le rythme et l’ambiance, mais un avis ne garantit rien."
+          ],
+          [
+            "Garde le reste de la journée pour toi",
+            "Réserve une activité avec heure de fin claire et préserve du temps libre. Garde contact et consignes de l’opérateur. Vérifie le retour et l’heure limite d’annulation avant de payer ; le groupe ne restera pas forcément ensemble."
+          ]
+        ],
+        "example": "Exemple fictif : arrivée vendredi, envie de compagnie samedi. Un atelier culinaire le matin puis un après-midi libre offrent plus de souplesse qu’une autre visite payée d’avance juste après. Compare ingrédients inclus, durée, taille du groupe et règles pour une personne.",
+        "checklist": [
+          "Réservation solo et minimum éventuel",
+          "Langue, taille du groupe, départ et arrivée",
+          "Retour et marge ensuite"
+        ],
+        "cta": "Trouver des activités en petit groupe"
+      }
+    },
+    "cluster": "planning",
+    "sources": [
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ]
+  },
+  {
+    "id": "city-break",
+    "query": "Lisbon guided tour",
+    "variants": {
+      "en": {
+        "slug": "city-break-48-hours-experiences",
+        "title": "48-hour city break: the one-anchor itinerary",
+        "lead": "Stop booking a city like it is a competitive sport. Build a short trip around the experience you would actually miss.",
+        "sections": [
+          [
+            "Choose the anchor",
+            "Pick the one thing that would make the weekend feel wasted if you missed it: a food tour, a museum ticket, a workshop or a local day trip. Check live options for your dates. The anchor should dictate your schedule, not the order of the search results."
+          ],
+          [
+            "Put movement on the itinerary",
+            "Write arrival, luggage drop, activity meeting point and return journey as time blocks. Add a buffer between different locations. Check whether a day trip returns to the same point, whether a ticket has a timed admission and whether it is valid for the date you enter."
+          ],
+          [
+            "Leave a second choice, not a second commitment",
+            "Keep one refundable or walk-up alternative in mind. Separate non-refundable reservations from ideas. If the weather, flight or mood changes, you should be able to switch plans without sacrificing every prepaid booking."
+          ]
+        ],
+        "example": "Illustrative Lisbon weekend: Friday arrival and a transfer; Saturday morning reserved food experience with the afternoon unbooked; Sunday one preselected timed attraction only if the return travel allows it. Search actual dates and meeting points, then measure the travel gaps rather than trusting a sample timetable.",
+        "checklist": [
+          "One priority activity for your dates",
+          "Arrival, meeting point, finish and return journey fit",
+          "One flexible alternative; no overlapping prepaid reservations"
+        ],
+        "cta": "Search city experiences"
+      },
+      "es": {
+        "slug": "escapada-48-horas-experiencias",
+        "title": "Escapada de 48 horas: el itinerario de una experiencia clave",
+        "lead": "Deja de reservar ciudades como si fuera un deporte competitivo. Organiza el fin de semana alrededor de lo que de verdad no te quieres perder.",
+        "sections": [
+          [
+            "Elige la experiencia clave",
+            "¿Qué haría que el viaje no mereciera la pena si te lo pierdes? Un tour gastronómico, museo, taller o excursión. Busca opciones para tus fechas. La experiencia principal define el horario, no el orden de los resultados."
+          ],
+          [
+            "Cuenta también los trayectos",
+            "Anota llegada, dejar equipaje, encuentro y regreso como bloques. Deja margen entre lugares. Revisa si una excursión vuelve al mismo punto, si hay entrada con hora y si es válida para tu fecha."
+          ],
+          [
+            "Una alternativa, no otro compromiso",
+            "Ten una opción flexible o sin reserva en mente. Separa reservas no reembolsables de ideas. Si cambia el clima, el vuelo o las ganas, podrás adaptar el plan sin perder todo lo pagado."
+          ]
+        ],
+        "example": "Ejemplo ficticio en Lisboa: viernes llegada y traslado; sábado por la mañana experiencia gastronómica reservada y tarde libre; domingo una entrada con hora solo si encaja con la vuelta. Busca fechas y puntos reales y calcula los trayectos, no te fíes del horario de ejemplo.",
+        "checklist": [
+          "Una actividad prioritaria para tus fechas",
+          "Llegada, encuentro, final y regreso compatibles",
+          "Alternativa flexible, sin reservas pagadas solapadas"
+        ],
+        "cta": "Buscar experiencias urbanas"
+      },
+      "fr": {
+        "slug": "week-end-48-heures-experiences",
+        "title": "City break de 48 heures : l’itinéraire à une activité phare",
+        "lead": "Arrête de réserver une ville comme un sport de compétition. Construis ton week-end autour de l’expérience que tu regretterais de manquer.",
+        "sections": [
+          [
+            "Choisis l’activité phare",
+            "Qu’est-ce qui rendrait le séjour incomplet si tu le manquais ? Balade gourmande, musée, atelier ou excursion. Cherche les offres pour tes dates. L’activité prioritaire dicte l’horaire, pas l’ordre des résultats."
+          ],
+          [
+            "Compte aussi les déplacements",
+            "Note arrivée, dépôt des bagages, rendez-vous et retour en créneaux. Garde une marge entre lieux. Vérifie si l’excursion revient au même endroit, si le billet est horodaté et valable le jour voulu."
+          ],
+          [
+            "Une alternative, pas un deuxième engagement",
+            "Garde une option flexible ou sans réservation en tête. Sépare réservations non remboursables et idées. Si météo, vol ou envie change, tu pourras adapter sans perdre tous les paiements."
+          ]
+        ],
+        "example": "Exemple fictif à Lisbonne : vendredi arrivée et transfert ; samedi atelier gourmand réservé le matin et après-midi libre ; dimanche un billet horaire uniquement si le retour le permet. Recherche les vraies dates et lieux de rendez-vous, puis calcule les déplacements.",
+        "checklist": [
+          "Une activité prioritaire aux bonnes dates",
+          "Arrivée, rendez-vous, fin et retour compatibles",
+          "Alternative flexible, sans chevauchement payé"
+        ],
+        "cta": "Chercher des activités en ville"
+      }
+    },
+    "cluster": "planning",
+    "sources": [
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ]
+  },
+  {
+    "id": "adventure",
+    "query": "adventure day trip",
+    "variants": {
+      "en": {
+        "slug": "adventure-activities-booking-checklist",
+        "title": "Adventure activities: compare the experience, not just the thumbnail",
+        "lead": "The best action shot does not tell you what equipment, instruction, transport or cancellation is included. Ask before you pay.",
+        "sections": [
+          [
+            "Read what the listing actually describes",
+            "Search the specific activity and destination, not just “adventure”. Compare duration of the activity itself versus total duration, whether equipment and guide/instructor are included, and the supplier’s published eligibility and participation requirements. Contact the operator if you cannot determine whether you meet them."
+          ],
+          [
+            "Compare the whole booking",
+            "One listing may include pickup while another starts at a distant meeting point. Check what is included and excluded, group maximum, language and what happens if weather prevents the activity. Do not infer safety from a rating or photograph; use the operator’s actual information and follow its instructions."
+          ],
+          [
+            "Check your cover separately",
+            "Travel insurance may exclude particular activities, equipment, locations or other circumstances. A tour booking and an insurance policy are separate contracts. Before committing, read the insurance policy and ask the provider if the exact activity is covered. Disordia can compare optional policies through HelloSafe; it cannot guarantee cover."
+          ]
+        ],
+        "example": "Illustration, not an offer: two similar adventure outings cost €70 and €90. The first requires independent transport and equipment rental estimated at €30; the second explicitly includes them. Compare €100 with €90 after verifying what the listings actually include, and choose only an activity whose stated requirements you meet.",
+        "checklist": [
+          "Exact activity, participation requirements and operator instructions",
+          "Inclusions, transport, equipment and cancellation",
+          "Separate insurance terms checked for the exact activity"
+        ],
+        "cta": "Find adventure experiences"
+      },
+      "es": {
+        "slug": "actividades-aventura-antes-reservar",
+        "title": "Actividades de aventura: compara la experiencia, no la foto",
+        "lead": "La mejor foto no explica qué material, instrucción, transporte o cancelación incluye. Pregunta antes de pagar.",
+        "sections": [
+          [
+            "Lee lo que ofrece de verdad",
+            "Busca actividad concreta y destino, no solo “aventura”. Compara duración de la actividad frente a duración total, material y guía incluidos, y requisitos de participación del proveedor. Contacta con el operador si no sabes si cumples esos requisitos."
+          ],
+          [
+            "Compara la reserva completa",
+            "Una oferta incluye recogida y otra empieza lejos. Revisa inclusiones, exclusiones, tamaño del grupo, idioma y qué pasa si el clima impide realizarla. No deduzcas seguridad de una nota o una foto: consulta la información real del operador y sigue sus instrucciones."
+          ],
+          [
+            "Revisa el seguro por separado",
+            "El seguro puede excluir actividades, equipos, lugares o circunstancias concretas. Reserva de actividad y póliza son contratos separados. Antes de comprometerte, lee la póliza y pregunta si cubre exactamente la actividad. Disordia compara seguros opcionales vía HelloSafe; no garantiza cobertura."
+          ]
+        ],
+        "example": "Ejemplo ficticio: dos salidas de aventura cuestan 70 € y 90 €. La primera requiere transporte y alquiler de equipo estimados en 30 €; la segunda los incluye expresamente. Compara 100 € con 90 € tras confirmar las inclusiones y elige una actividad cuyos requisitos publicados cumplas.",
+        "checklist": [
+          "Actividad exacta, requisitos e instrucciones del operador",
+          "Incluidos, transporte, material y cancelación",
+          "Condiciones del seguro separadas para esa actividad"
+        ],
+        "cta": "Buscar experiencias de aventura"
+      },
+      "fr": {
+        "slug": "activites-aventure-avant-reserver",
+        "title": "Activités d’aventure : compare l’expérience, pas la photo",
+        "lead": "La plus belle photo ne dit pas quel matériel, encadrement, transport ou annulation est compris. Informe-toi avant de payer.",
+        "sections": [
+          [
+            "Lis ce que l’offre décrit réellement",
+            "Recherche l’activité précise et la destination, pas seulement « aventure ». Compare durée de pratique et durée totale, matériel et accompagnement inclus, critères de participation publiés. Contacte l’opérateur si tu ne sais pas si tu remplis les conditions."
+          ],
+          [
+            "Compare la réservation complète",
+            "Une offre comprend le transfert, une autre commence loin. Vérifie inclusions, exclusions, taille du groupe, langue et conséquences d’une annulation météo. Ne déduis pas la sécurité d’une note ou d’une photo : consulte les informations de l’opérateur et suis ses instructions."
+          ],
+          [
+            "Vérifie l’assurance séparément",
+            "Une assurance peut exclure certaines activités, du matériel, des lieux ou circonstances. La réservation et la police sont deux contrats distincts. Lis la police et demande au fournisseur si l’activité exacte est couverte avant de t’engager. Disordia compare les offres via HelloSafe, sans garantir les garanties."
+          ]
+        ],
+        "example": "Exemple fictif : deux sorties coûtent 70 € et 90 €. La première exige transport et location de matériel estimés à 30 € ; la seconde les inclut explicitement. Compare 100 € à 90 € après vérification des inclusions et choisis uniquement une activité dont tu remplis les conditions publiées.",
+        "checklist": [
+          "Activité précise, critères et consignes de l’opérateur",
+          "Inclusions, transport, matériel et annulation",
+          "Conditions d’assurance séparées pour l’activité exacte"
+        ],
+        "cta": "Trouver des activités d’aventure"
+      }
+    },
+    "cluster": "planning",
+    "sources": [
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "query": "food tour cooking class",
+    "variants": {
+      "en": {
+        "slug": "food-tour-or-cooking-class",
+        "title": "Food tour or cooking class? Pick the experience you want",
+        "lead": "Do you want to explore a neighbourhood, eat a proper meal or learn how to make something? Those are three different bookings.",
+        "sections": [
+          [
+            "Match the format to your goal",
+            "A street-food walk can be about neighbourhoods and several tasting stops. A cooking class may include preparation and a sit-down meal. A market tour may focus on ingredients rather than quantity. Search the type separately; check what is included, the duration, group size and whether you participate or mainly watch."
+          ],
+          [
+            "Read the menu before the review score",
+            "Look for the number or type of tastings, drinks, ingredients, meal size and extra purchases. If you have dietary restrictions or allergies, contact the provider to confirm whether it can meet your specific needs; do not infer suitability from a photograph or a label alone."
+          ],
+          [
+            "Compare what the price replaces",
+            "A meal included in a workshop may replace a restaurant visit; a tasting walk may not. Add transport to the starting point and the cost of anything you still need afterwards. Check finish location and time before making a dinner reservation."
+          ]
+        ],
+        "example": "Example (invented prices): a €38 tasting tour with an estimated €18 dinner afterwards costs €56. A €52 cooking class explicitly including a full meal could be €4 less overall. If you want to discover a neighbourhood rather than cook, the walk may still be the better fit.",
+        "checklist": [
+          "Tastings versus full meal; included drinks and purchases",
+          "Dietary requirements confirmed with operator",
+          "Duration, meeting point, group size and finish"
+        ],
+        "cta": "Search food tours and cooking classes"
+      },
+      "es": {
+        "slug": "tour-gastronomico-o-clase-cocina",
+        "title": "¿Tour gastronómico o clase de cocina? Elige bien",
+        "lead": "¿Quieres explorar un barrio, comer de verdad o aprender a preparar algo? Son tres reservas diferentes.",
+        "sections": [
+          [
+            "El formato según tu objetivo",
+            "Un paseo de comida callejera puede centrarse en barrios y degustaciones. Una clase puede incluir preparación y comida sentada. Una visita al mercado quizá trate de ingredientes más que de cantidad. Busca cada formato; revisa incluidos, duración, grupo y si participas o solo observas."
+          ],
+          [
+            "Lee el menú antes que las estrellas",
+            "Busca número o tipo de degustaciones, bebidas, ingredientes, cantidad y compras adicionales. Si tienes restricciones o alergias, confirma con el proveedor que pueda atender tus necesidades específicas; una foto o etiqueta no basta."
+          ],
+          [
+            "Compara qué gasto sustituye",
+            "La comida incluida en una clase puede sustituir un restaurante; una degustación quizá no. Suma el transporte y lo que aún necesites después. Revisa lugar y hora de final antes de reservar cena."
+          ]
+        ],
+        "example": "Ejemplo ficticio: un tour de 38 € más cena estimada de 18 € cuesta 56 €. Una clase de 52 € que incluya explícitamente una comida completa podría ahorrar 4 €. Si prefieres conocer un barrio a cocinar, el paseo sigue siendo una mejor opción para ti.",
+        "checklist": [
+          "Degustaciones o comida completa; bebidas y extras",
+          "Necesidades dietéticas confirmadas con el operador",
+          "Duración, encuentro, grupo y punto final"
+        ],
+        "cta": "Buscar tours y clases de cocina"
+      },
+      "fr": {
+        "slug": "visite-gourmande-ou-cours-cuisine",
+        "title": "Visite gourmande ou cours de cuisine ? Choisis ton expérience",
+        "lead": "Tu veux explorer un quartier, manger un vrai repas ou apprendre à cuisiner ? Ce sont trois réservations différentes.",
+        "sections": [
+          [
+            "Le format selon ton objectif",
+            "Une balade street food peut mêler quartiers et dégustations. Un cours peut inclure préparation et repas assis. Un marché peut se concentrer sur les ingrédients plutôt que la quantité. Recherche chaque format et vérifie inclusions, durée, taille du groupe et participation réelle."
+          ],
+          [
+            "Lis le menu avant les étoiles",
+            "Repère nombre ou type de dégustations, boissons, ingrédients, quantité et extras. Si tu as des restrictions ou allergies, confirme auprès du prestataire qu’il peut répondre à tes besoins précis ; ne te fie pas à une photo ou un label seuls."
+          ],
+          [
+            "Compare la dépense remplacée",
+            "Un repas inclus dans un atelier peut remplacer le restaurant ; une dégustation, pas forcément. Ajoute le trajet et ce qu’il te faudra ensuite. Vérifie lieu et heure de fin avant de réserver le dîner."
+          ]
+        ],
+        "example": "Exemple fictif : une balade à 38 € avec un dîner estimé à 18 € coûte 56 €. Un cours à 52 € incluant explicitement un repas complet pourrait coûter 4 € de moins. Si tu préfères découvrir un quartier que cuisiner, la balade reste plus adaptée.",
+        "checklist": [
+          "Dégustations ou repas complet ; boissons et suppléments",
+          "Besoins alimentaires confirmés auprès de l’opérateur",
+          "Durée, rendez-vous, groupe et arrivée"
+        ],
+        "cta": "Chercher des visites gourmandes et ateliers"
+      }
+    },
+    "cluster": "planning",
+    "sources": [
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ]
+  },
+  {
+    "id": "asia",
+    "cluster": "asia",
+    "query": "Tokyo food tour",
+    "sources": [
+      {
+        "title": "GO TOKYO · Food & drink",
+        "url": "https://www.gotokyo.org/en/see-and-do/drinking-and-dining/index.html"
+      },
+      {
+        "title": "GO TOKYO · Official travel guide",
+        "url": "https://www.gotokyo.org/book/en/list/1116/"
+      },
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ],
+    "places": [
+      {
+        "name": "Tokyo",
+        "query": "Tokyo food tour"
+      },
+      {
+        "name": "Bangkok",
+        "query": "Bangkok cooking class"
+      },
+      {
+        "name": "Bali",
+        "query": "Bali day trip"
+      }
+    ],
+    "variants": {
+      "en": {
+        "slug": "asia-experiences",
+        "title": "Asia: food, city adventures and day trips",
+        "lead": "Asia is not one itinerary. Start with the place, then choose the experience that deserves your time.",
+        "sections": [
+          [
+            "Tokyo: decide what you want to eat or learn",
+            "GO TOKYO highlights the city’s food culture and offers a travel guide with maps and transport information. Rather than collecting a dozen restaurants, shortlist a food tour or cooking workshop. Check whether it includes tastings or a meal, the meeting district and the finish time."
+          ],
+          [
+            "Bangkok or Bali: search the exact experience",
+            "Use the destination links to look for cooking classes or day trips. Compare actual pickup area, included transport and time spent doing the activity. A listing that looks cheap may start far from your accommodation; include the ride in your budget."
+          ],
+          [
+            "Give the first day room",
+            "Treat the airport transfer as its own booking and avoid overlapping timed activities after a long flight. For a day trip, confirm where you return before arranging an evening plan."
+          ]
+        ],
+        "example": "A workable Tokyo plan: choose one food experience for the first full day, leave the rest flexible, and reserve another neighbourhood or workshop only once the transport and meeting points fit. This is a planning pattern, not a confirmed timetable.",
+        "checklist": [
+          "Actual dates, language and group size",
+          "Total including transport and tastings",
+          "Pickup, finish and cancellation conditions"
+        ],
+        "cta": "Explore experiences in Asia"
+      },
+      "es": {
+        "slug": "asia-experiencias",
+        "title": "Asia: comida, aventuras urbanas y excursiones",
+        "lead": "Asia no es un solo itinerario. Empieza por el lugar y elige qué experiencia merece tu tiempo.",
+        "sections": [
+          [
+            "Tokio: decide qué quieres comer o aprender",
+            "GO TOKYO destaca la cultura gastronómica y publica una guía con mapas y transporte. En vez de coleccionar restaurantes, elige un tour gastronómico o taller. Comprueba degustaciones o comida, barrio de encuentro y hora de fin."
+          ],
+          [
+            "Bangkok o Bali: busca la actividad exacta",
+            "Usa los enlaces para buscar clases o excursiones. Compara recogida, transporte incluido y tiempo real de actividad. Una oferta barata puede empezar lejos de tu alojamiento: añade el trayecto al presupuesto."
+          ],
+          [
+            "Deja espacio el primer día",
+            "Trata el traslado al aeropuerto como reserva propia y evita actividades con hora solapadas tras un vuelo largo. Antes de planear la noche, confirma dónde termina la excursión."
+          ]
+        ],
+        "example": "Plan posible en Tokio: una experiencia gastronómica el primer día completo, tarde flexible y otra visita solo si encajan los trayectos y encuentros. Es una propuesta de planificación, no un horario confirmado.",
+        "checklist": [
+          "Fechas, idioma y grupo",
+          "Total con trayectos y degustaciones",
+          "Recogida, fin y cancelación"
+        ],
+        "cta": "Explorar experiencias en Asia"
+      },
+      "fr": {
+        "slug": "asie-experiences",
+        "title": "Asie : food tours, villes et excursions",
+        "lead": "L’Asie n’est pas un seul itinéraire. Pars du lieu, puis choisis l’expérience qui mérite ton temps.",
+        "sections": [
+          [
+            "Tokyo : décide ce que tu veux goûter ou apprendre",
+            "GO TOKYO présente la culture gastronomique et un guide avec cartes et transports. Au lieu d’accumuler les restaurants, choisis balade gourmande ou atelier. Vérifie dégustations ou repas, quartier de rendez-vous et heure de fin."
+          ],
+          [
+            "Bangkok ou Bali : cherche l’activité précise",
+            "Utilise les liens pour ateliers ou excursions. Compare prise en charge, transport inclus et temps de pratique. Une offre peu chère peut débuter loin du logement : ajoute le trajet."
+          ],
+          [
+            "Garde de la marge le premier jour",
+            "Réserve le transfert séparément et évite les horaires qui se chevauchent après un long vol. Confirme le lieu de retour d’une excursion avant de programmer la soirée."
+          ]
+        ],
+        "example": "Plan possible à Tokyo : une expérience gourmande le premier jour complet, du temps libre et une autre visite seulement si trajets et rendez-vous s’accordent. C’est une méthode, pas un horaire confirmé.",
+        "checklist": [
+          "Dates, langue et groupe",
+          "Total avec déplacements et dégustations",
+          "Prise en charge, fin et annulation"
+        ],
+        "cta": "Explorer les expériences en Asie"
+      }
+    }
+  },
+  {
+    "id": "europe",
+    "cluster": "europe",
+    "query": "Lisbon Sintra day trip",
+    "sources": [
+      {
+        "title": "Visit Lisboa · Sintra",
+        "url": "https://www.visitlisboa.com/en/regions/sintra"
+      },
+      {
+        "title": "Visit Lisboa · Gastronomy route",
+        "url": "https://www.visitlisboa.com/en/lisbon-stories/23-gastronomy-route"
+      },
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ],
+    "places": [
+      {
+        "name": "Lisbon",
+        "query": "Lisbon food tour"
+      },
+      {
+        "name": "Sintra",
+        "query": "Sintra day trip"
+      },
+      {
+        "name": "Barcelona",
+        "query": "Barcelona guided tour"
+      },
+      {
+        "name": "Rome",
+        "query": "Rome timed entry tickets"
+      }
+    ],
+    "variants": {
+      "en": {
+        "slug": "europe-experiences",
+        "title": "Europe: city breaks, food tours and day trips",
+        "lead": "Choose one meaningful experience per day instead of trying to speedrun the continent.",
+        "sections": [
+          [
+            "Lisbon or Sintra: town versus day trip",
+            "Visit Lisboa describes Sintra’s palaces and cultural landscape and highlights the region’s gastronomy. Compare a Lisbon food tour with a Sintra excursion according to your available time: the excursion may take a larger block of the day. Check whether palace admission and pickup are included."
+          ],
+          [
+            "Rome and Barcelona: make a timed booking count",
+            "Search timed-entry tickets or a guided visit. Review the exact monument, entry time and language; a tour that includes the exterior is not necessarily a ticket to enter. Plan nearby flexible alternatives rather than tightly stacking paid bookings."
+          ],
+          [
+            "Pay attention to transfers between cities",
+            "A reservation in a different city is not a transport ticket. Count travel and luggage storage separately, especially when your weekend starts or ends on a flight day."
+          ]
+        ],
+        "example": "Two-night Lisbon illustration: reserve a food experience on the first full day; choose either a Sintra excursion or a slower city visit the next day, depending on actual departure time. Verify current admission and operator details before paying.",
+        "checklist": [
+          "Exact venue and admission included",
+          "Travel time, finish point and departure day",
+          "Flexible option if your plans change"
+        ],
+        "cta": "Explore experiences in Europe"
+      },
+      "es": {
+        "slug": "europa-experiencias",
+        "title": "Europa: escapadas, gastronomía y excursiones",
+        "lead": "Elige una experiencia importante al día en vez de intentar recorrer el continente a toda velocidad.",
+        "sections": [
+          [
+            "Lisboa o Sintra: ciudad frente a excursión",
+            "Visit Lisboa describe los palacios y el paisaje cultural de Sintra y destaca la gastronomía regional. Compara un tour gastronómico en Lisboa con una excursión a Sintra según el tiempo disponible; esta última puede ocupar más día. Revisa entradas a palacios y recogida."
+          ],
+          [
+            "Roma y Barcelona: aprovecha la reserva con hora",
+            "Busca entradas con hora o visitas guiadas. Revisa monumento exacto, hora e idioma: ver el exterior no implica entrada. Deja alternativas flexibles cerca, sin apilar reservas pagadas."
+          ],
+          [
+            "Cuenta traslados entre ciudades",
+            "Reservar en otra ciudad no incluye automáticamente transporte. Calcula trayectos y consigna de equipaje por separado, sobre todo los días de vuelo."
+          ]
+        ],
+        "example": "Ejemplo de dos noches en Lisboa: reserva gastronomía el primer día completo; el segundo, excursión a Sintra o visita tranquila por la ciudad según la hora real de salida. Comprueba entradas y operador.",
+        "checklist": [
+          "Lugar exacto y entrada incluida",
+          "Trayecto, final y día de salida",
+          "Alternativa flexible"
+        ],
+        "cta": "Explorar experiencias en Europa"
+      },
+      "fr": {
+        "slug": "europe-experiences",
+        "title": "Europe : city breaks, gastronomie et excursions",
+        "lead": "Choisis une expérience qui compte par jour plutôt que de traverser le continent en vitesse.",
+        "sections": [
+          [
+            "Lisbonne ou Sintra : ville ou excursion",
+            "Visit Lisboa décrit les palais et le paysage culturel de Sintra, ainsi que la gastronomie régionale. Compare une balade gourmande à Lisbonne et une excursion à Sintra selon ton temps disponible ; l’excursion peut occuper une plus grande partie de la journée. Vérifie entrées et prise en charge."
+          ],
+          [
+            "Rome ou Barcelone : profite du billet horaire",
+            "Recherche billets horodatés ou visite guidée. Vérifie monument, heure et langue : une visite extérieure n’implique pas l’entrée. Garde des alternatives flexibles proches."
+          ],
+          [
+            "Compte les déplacements entre villes",
+            "Une réservation ailleurs n’est pas un billet de transport. Compte trajets et consigne séparément, surtout les jours de vol."
+          ]
+        ],
+        "example": "Exemple sur deux nuits à Lisbonne : gastronomie le premier jour complet, puis excursion à Sintra ou visite tranquille selon le vrai départ. Vérifie entrées et opérateur avant paiement.",
+        "checklist": [
+          "Lieu exact et entrée incluse",
+          "Trajet, fin et jour de départ",
+          "Alternative souple"
+        ],
+        "cta": "Explorer les expériences en Europe"
+      }
+    }
+  },
+  {
+    "id": "africa",
+    "cluster": "africa",
+    "query": "Marrakech medina guided tour",
+    "sources": [
+      {
+        "title": "Moroccan National Tourist Office · Marrakech medina",
+        "url": "https://www.visitmorocco.com/en/travel/marrakech/medina"
+      },
+      {
+        "title": "Moroccan National Tourist Office · Marrakech",
+        "url": "https://www.visitmorocco.com/en/travel/marrakesh"
+      },
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ],
+    "places": [
+      {
+        "name": "Marrakech",
+        "query": "Marrakech medina food tour"
+      },
+      {
+        "name": "Agafay",
+        "query": "Agafay day trip"
+      },
+      {
+        "name": "Cape Town",
+        "query": "Cape Town guided tour"
+      },
+      {
+        "name": "Nairobi",
+        "query": "Nairobi guided tour"
+      }
+    ],
+    "variants": {
+      "en": {
+        "slug": "africa-experiences",
+        "title": "Africa: city culture, local guides and excursions",
+        "lead": "Plan around the actual destination, operator and pickup route, not a one-size-fits-all “Africa tour”.",
+        "sections": [
+          [
+            "Marrakech: city culture or a day outside",
+            "Visit Morocco describes Jemaa El-Fna and the medina’s cultural life, as well as excursions around Marrakech including Agafay. A guided medina walk and an out-of-town trip are different commitments. For the former check meeting point and language; for the latter check transfers, stops and time at the destination."
+          ],
+          [
+            "Cape Town or Nairobi: compare the specific operator",
+            "Search for the city and the activity you want rather than assuming a generic tour includes everything. Compare actual itinerary, number of stops and entrance fees; ask the provider what is included if the description is unclear."
+          ],
+          [
+            "Keep the airport and activity bookings separate",
+            "Confirm accommodation pickup or meeting place, and the vehicle and luggage rules for your airport transfer. Do not book a second tour based solely on a vague estimated return."
+          ]
+        ],
+        "example": "Marrakech illustration: a medina food walk on the first full day, an excursion on a separate day, and a return transfer planned independently. Choose among live listings by pickup, inclusion and duration, not this sample schedule.",
+        "checklist": [
+          "Local operator, route and language",
+          "Entrance tickets, transport and actual time at stops",
+          "Meeting location and cancellation"
+        ],
+        "cta": "Explore experiences in Africa"
+      },
+      "es": {
+        "slug": "africa-experiencias",
+        "title": "África: cultura urbana, guías locales y excursiones",
+        "lead": "Planifica según destino, operador y recogida reales, no según un supuesto tour universal por África.",
+        "sections": [
+          [
+            "Marrakech: ciudad o excursión",
+            "Visit Morocco describe la medina y vida cultural de Jemaa El-Fna, así como excursiones a los alrededores, entre ellas Agafay. Un paseo guiado y una salida de la ciudad son compromisos distintos. Revisa encuentro e idioma en el primero; traslados, paradas y tiempo de visita en la segunda."
+          ],
+          [
+            "Ciudad del Cabo o Nairobi: compara operador y recorrido",
+            "Busca ciudad y actividad exacta. Compara itinerario, paradas y entradas; pregunta al operador si no queda claro qué incluye."
+          ],
+          [
+            "Separa aeropuerto y actividades",
+            "Confirma recogida en alojamiento o lugar de encuentro, vehículo y maletas para tu traslado. No reserves otro tour basándote solo en una hora estimada de regreso."
+          ]
+        ],
+        "example": "Ejemplo en Marrakech: paseo gastronómico por la medina el primer día completo, excursión otro día y traslado de vuelta independiente. Decide por recogida, incluidos y duración reales.",
+        "checklist": [
+          "Operador, recorrido e idioma",
+          "Entradas, transporte y tiempo de visita",
+          "Encuentro y cancelación"
+        ],
+        "cta": "Explorar experiencias en África"
+      },
+      "fr": {
+        "slug": "afrique-experiences",
+        "title": "Afrique : culture urbaine, guides locaux et excursions",
+        "lead": "Prépare selon la destination, l’opérateur et la prise en charge, pas un « circuit Afrique » passe-partout.",
+        "sections": [
+          [
+            "Marrakech : culture en ville ou excursion",
+            "Visit Morocco décrit Jemaa El-Fna, la médina et les excursions des environs, dont Agafay. Une balade guidée et une sortie de la ville ne mobilisent pas le même temps. Vérifie rendez-vous et langue pour la première, transport, étapes et durée sur place pour la seconde."
+          ],
+          [
+            "Le Cap ou Nairobi : compare l’opérateur",
+            "Recherche la ville et l’activité précise. Compare itinéraire, arrêts et entrées ; demande au prestataire ce qui est compris si la description est ambiguë."
+          ],
+          [
+            "Sépare aéroport et activités",
+            "Confirme prise en charge au logement ou au rendez-vous, véhicule et bagages pour le transfert. Ne réserve pas une autre visite sur une heure de retour approximative."
+          ]
+        ],
+        "example": "Exemple à Marrakech : balade gourmande dans la médina le premier jour complet, excursion un autre jour et transfert retour indépendant. Choisis selon la prise en charge, les inclusions et la durée réelles.",
+        "checklist": [
+          "Opérateur, itinéraire et langue",
+          "Entrées, transport et temps sur place",
+          "Rendez-vous et annulation"
+        ],
+        "cta": "Explorer les expériences en Afrique"
+      }
+    }
+  },
+  {
+    "id": "north-america",
+    "cluster": "north-america",
+    "query": "New York walking tour",
+    "sources": [
+      {
+        "title": "New York City Tourism + Conventions · Manhattan",
+        "url": "https://www.business.nyctourism.com/press-media/press-releases/nyc-company-invites-visitors-to-see-manhattan-like-a-new-yorker"
+      },
+      {
+        "title": "New York City Tourism + Conventions · Bronx",
+        "url": "https://www.business.nyctourism.com/press-media/press-releases/nyc-company-invites-visitors-to-explore-the-bronx-like-a-new-yorker"
+      },
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ],
+    "places": [
+      {
+        "name": "New York",
+        "query": "New York walking tour"
+      },
+      {
+        "name": "Mexico City",
+        "query": "Mexico City food tour"
+      },
+      {
+        "name": "Vancouver",
+        "query": "Vancouver day trip"
+      }
+    ],
+    "variants": {
+      "en": {
+        "slug": "north-america-experiences",
+        "title": "North America: neighbourhood tours, tickets and food",
+        "lead": "Big cities reward a plan organised around neighbourhoods, not an endless list of paid stops.",
+        "sections": [
+          [
+            "New York: choose a neighbourhood anchor",
+            "NYC’s tourism organisation highlights Manhattan landmarks, theatre and neighbourhoods, as well as experiences in the Bronx. Compare a walking tour or ticket in one part of the city rather than booking back-to-back activities far apart. Read whether admission is included or the guide only shows the exterior."
+          ],
+          [
+            "Mexico City and Vancouver: total cost, not headline price",
+            "Start a food or day-trip search in your actual destination. Check pickup point, included meal and admissions, and whether the price is per person or group. Do not assume taxes, gratuities or additional transport are included; read the listing and checkout."
+          ],
+          [
+            "Make the first transfer concrete",
+            "Check your specific airport and drop-off address. For a timed activity on arrival day, allow for the actual journey and possible delays; otherwise choose a flexible option."
+          ]
+        ],
+        "example": "Example: a New York walking tour becomes the anchor; a separate indoor attraction is a fallback rather than a second rigid commitment. Check the actual route, start/end points and your next neighbourhood before reserving.",
+        "checklist": [
+          "Exact neighbourhood and tickets",
+          "Total including transport/extra fees disclosed by supplier",
+          "Start, finish, and transfer from airport"
+        ],
+        "cta": "Explore experiences in North America"
+      },
+      "es": {
+        "slug": "america-del-norte-experiencias",
+        "title": "América del Norte: barrios, entradas y gastronomía",
+        "lead": "Organiza las grandes ciudades por barrios, no por una lista infinita de reservas pagadas.",
+        "sections": [
+          [
+            "Nueva York: elige un barrio como base",
+            "El organismo turístico de Nueva York destaca monumentos, teatro y barrios de Manhattan, además de experiencias en el Bronx. Compara paseo guiado o entrada en una zona, sin reservas seguidas muy alejadas. Comprueba si incluye entrada o solo exterior."
+          ],
+          [
+            "Ciudad de México y Vancouver: precio total",
+            "Busca comida o excursiones para tu destino. Revisa recogida, comida y entradas incluidas, y precio por persona o grupo. No presupongas impuestos, propinas ni transporte adicional incluidos; mira la oferta y el pago."
+          ],
+          [
+            "Concreta el primer traslado",
+            "Comprueba aeropuerto y dirección exactos. Si reservas actividad al llegar, cuenta trayecto real y retrasos posibles; si no, elige algo flexible."
+          ]
+        ],
+        "example": "Ejemplo en Nueva York: un paseo guiado como actividad principal; una atracción interior es alternativa, no otro compromiso rígido. Comprueba recorrido, inicio, fin y siguiente barrio.",
+        "checklist": [
+          "Barrio y entradas exactos",
+          "Total con trayectos y extras indicados",
+          "Inicio, fin y traslado de aeropuerto"
+        ],
+        "cta": "Explorar experiencias en América del Norte"
+      },
+      "fr": {
+        "slug": "amerique-du-nord-experiences",
+        "title": "Amérique du Nord : quartiers, billets et gastronomie",
+        "lead": "Organise les grandes villes par quartier plutôt que par une interminable liste d’arrêts payants.",
+        "sections": [
+          [
+            "New York : choisis un quartier phare",
+            "L’office de tourisme new-yorkais met en avant monuments, théâtre et quartiers de Manhattan, ainsi que les expériences du Bronx. Compare balade guidée ou billet dans une zone, plutôt que des activités consécutives éloignées. Vérifie entrée incluse ou extérieur seulement."
+          ],
+          [
+            "Mexico et Vancouver : le coût total",
+            "Cherche food tour ou excursion pour ta destination exacte. Vérifie prise en charge, repas et entrées inclus, et prix par personne ou groupe. Ne présume pas taxes, pourboires ni transport supplémentaire inclus."
+          ],
+          [
+            "Précise ton premier transfert",
+            "Vérifie aéroport et adresse exacte. Pour une visite à l’arrivée, prévois trajet réel et retards possibles ; sinon reste flexible."
+          ]
+        ],
+        "example": "Exemple new-yorkais : une balade guidée comme activité phare ; une attraction intérieure comme solution de repli, pas un engagement rigide. Vérifie itinéraire, départ, arrivée et quartier suivant.",
+        "checklist": [
+          "Quartier et billets exacts",
+          "Total avec déplacements et extras annoncés",
+          "Départ, arrivée et transfert aéroport"
+        ],
+        "cta": "Explorer les expériences en Amérique du Nord"
+      }
+    }
+  },
+  {
+    "id": "south-america",
+    "cluster": "south-america",
+    "query": "Cusco Sacred Valley guided tour",
+    "sources": [
+      {
+        "title": "PROMPERÚ · Sacred Valley",
+        "url": "https://www.peru.travel/attractions/sacred-valley"
+      },
+      {
+        "title": "PROMPERÚ · Historic Cusco city tour",
+        "url": "https://www.peru.travel/experiences/city-tour-in-cusco-s-historic-center"
+      },
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ],
+    "places": [
+      {
+        "name": "Cusco",
+        "query": "Cusco city tour"
+      },
+      {
+        "name": "Sacred Valley",
+        "query": "Sacred Valley day trip"
+      },
+      {
+        "name": "Rio de Janeiro",
+        "query": "Rio de Janeiro guided tour"
+      },
+      {
+        "name": "Buenos Aires",
+        "query": "Buenos Aires food tour"
+      }
+    ],
+    "variants": {
+      "en": {
+        "slug": "south-america-experiences",
+        "title": "South America: culture, local food and day trips",
+        "lead": "Use the city as your base, and choose excursions by actual itinerary rather than the number of attractions in the title.",
+        "sections": [
+          [
+            "Cusco: city experience or Sacred Valley",
+            "PROMPERÚ presents the historic centre of Cusco and the Sacred Valley as distinct experiences, including archaeological and cultural stops. Read each operator itinerary and compare which places are visited, which admissions are included and the length of transport. If a listing mentions altitude or physical requirements, read the operator’s guidance and consult a qualified professional when needed."
+          ],
+          [
+            "Rio or Buenos Aires: pick the format",
+            "Search neighbourhood tours, food walks or guided experiences. A longer tour is not necessarily richer: compare time spent at each stop and whether the guide’s language and group size fit your trip."
+          ],
+          [
+            "Keep the next day flexible",
+            "The more time a day trip spends in transit, the less reliable a tightly scheduled second reservation becomes. Check pickup and return in the listing before adding a paid evening activity."
+          ]
+        ],
+        "example": "Example: choose one Cusco city tour, keep a separate day for Sacred Valley, and compare actual entrance and transfer inclusions. This is a booking decision example, not a fixed route or travel-health recommendation.",
+        "checklist": [
+          "Stops and admission fees actually included",
+          "Operator guidance and requirements",
+          "Transport, pickup, end time and cancellation"
+        ],
+        "cta": "Explore experiences in South America"
+      },
+      "es": {
+        "slug": "america-del-sur-experiencias",
+        "title": "América del Sur: cultura, comida y excursiones",
+        "lead": "Usa la ciudad como base y elige excursiones por su itinerario real, no por el número de lugares en el título.",
+        "sections": [
+          [
+            "Cusco: ciudad o Valle Sagrado",
+            "PROMPERÚ presenta el centro histórico de Cusco y el Valle Sagrado como experiencias distintas, con visitas arqueológicas y culturales. Lee el itinerario de cada operador, lugares, entradas y transporte. Si menciona altitud o requisitos físicos, consulta sus indicaciones y a un profesional cualificado cuando proceda."
+          ],
+          [
+            "Río o Buenos Aires: escoge formato",
+            "Busca paseos por barrios, comida o actividades guiadas. Más duración no siempre significa más riqueza; compara tiempo de visita, idioma y grupo."
+          ],
+          [
+            "Deja margen después",
+            "Cuanto más transporte exige una excursión, peor encaja una segunda reserva muy ajustada. Confirma recogida y regreso antes de añadir actividad nocturna pagada."
+          ]
+        ],
+        "example": "Ejemplo: una visita a Cusco, otro día para Valle Sagrado y comparación de entradas y transportes incluidos. Es un ejemplo de reserva, no itinerario fijo ni recomendación sanitaria.",
+        "checklist": [
+          "Paradas y entradas incluidas",
+          "Indicaciones y requisitos del operador",
+          "Transporte, recogida, fin y cancelación"
+        ],
+        "cta": "Explorar experiencias en América del Sur"
+      },
+      "fr": {
+        "slug": "amerique-du-sud-experiences",
+        "title": "Amérique du Sud : culture, cuisine et excursions",
+        "lead": "Prends la ville comme base et choisis les excursions pour leur vrai itinéraire, plutôt que le nombre de lieux dans le titre.",
+        "sections": [
+          [
+            "Cusco : ville ou Vallée sacrée",
+            "PROMPERÚ présente centre historique de Cusco et Vallée sacrée comme des expériences distinctes, avec étapes archéologiques et culturelles. Lis itinéraire, lieux visités, entrées et durée de transport. S’il est question d’altitude ou de conditions physiques, consulte les consignes de l’opérateur et un professionnel qualifié au besoin."
+          ],
+          [
+            "Rio ou Buenos Aires : choisis le format",
+            "Recherche balades de quartier, food tours ou visites guidées. Une visite plus longue n’est pas forcément plus riche : compare temps sur place, langue et groupe."
+          ],
+          [
+            "Garde de la marge ensuite",
+            "Plus une excursion exige de transport, moins une deuxième réservation serrée est fiable. Confirme prise en charge et retour avant une autre activité payante."
+          ]
+        ],
+        "example": "Exemple : une visite de Cusco, une autre journée pour la Vallée sacrée, puis comparaison des entrées et transports. C’est un exemple de choix, pas un parcours fixe ni un conseil de santé.",
+        "checklist": [
+          "Étapes et entrées réellement comprises",
+          "Consignes et critères de l’opérateur",
+          "Transport, rendez-vous, fin et annulation"
+        ],
+        "cta": "Explorer les expériences en Amérique du Sud"
+      }
+    }
+  },
+  {
+    "id": "oceania",
+    "cluster": "oceania",
+    "query": "Sydney harbour cruise",
+    "sources": [
+      {
+        "title": "Tourism Australia · Sydney",
+        "url": "https://www.australia.com/en/places/sydney-and-surrounds/guide-to-sydney.html"
+      },
+      {
+        "title": "Tourism Australia · Sydney Harbour",
+        "url": "https://www.australia.com/en/places/sydney-and-surrounds/guide-to-sydney-harbour.html"
+      },
+      {
+        "title": "Viator · Product quality standards",
+        "url": "https://agentcenter.viator.com/wp-content/uploads/2022/11/Viator-supply-quality-standards.pdf"
+      }
+    ],
+    "places": [
+      {
+        "name": "Sydney",
+        "query": "Sydney harbour cruise"
+      },
+      {
+        "name": "Blue Mountains",
+        "query": "Blue Mountains day trip"
+      },
+      {
+        "name": "Auckland",
+        "query": "Auckland guided tour"
+      },
+      {
+        "name": "Queenstown",
+        "query": "Queenstown adventure activities"
+      }
+    ],
+    "variants": {
+      "en": {
+        "slug": "oceania-experiences",
+        "title": "Oceania: harbour experiences, culture and day trips",
+        "lead": "A great trip does not need every activity on the same day. Compare experiences by how much time you actually spend doing them.",
+        "sections": [
+          [
+            "Sydney: harbour or day trip",
+            "Tourism Australia identifies Sydney’s harbour, beaches, First Nations cultural experiences and excursions to the Blue Mountains. Compare a harbour activity with a full-day excursion based on the time you have. Check departure point, duration, transport and what is included."
+          ],
+          [
+            "Auckland or Queenstown: decide what kind of day",
+            "Search city experiences or the specific outdoor activity that interests you. Look for published participation criteria, guide language, equipment and cancellation conditions. A good picture is not evidence that the activity fits your requirements."
+          ],
+          [
+            "Let the timetable breathe",
+            "Plan your airport transfer independently. For a long excursion or activity affected by conditions, keep the next booking flexible. Use the actual supplier return time and location rather than trying to fit the evening around an optimistic estimate."
+          ]
+        ],
+        "example": "Example: a Sydney harbour experience on the first full day, a separate Blue Mountains excursion only if the schedule allows, and an independent reserve of time before departure. Check supplier departure and exact inclusions for your dates.",
+        "checklist": [
+          "Departure point, return and actual duration",
+          "Transport, entrance and equipment included",
+          "Participation and cancellation conditions"
+        ],
+        "cta": "Explore experiences in Oceania"
+      },
+      "es": {
+        "slug": "oceania-experiencias",
+        "title": "Oceanía: puerto, cultura y excursiones",
+        "lead": "Un gran viaje no necesita todas las actividades el mismo día. Compara cuánto tiempo pasas realmente disfrutándolas.",
+        "sections": [
+          [
+            "Sídney: puerto o excursión",
+            "Tourism Australia destaca puerto, playas, experiencias de cultura de pueblos originarios y excursiones a Blue Mountains. Compara actividad en el puerto y excursión de día completo según tu tiempo. Revisa punto de salida, duración, transporte e incluidos."
+          ],
+          [
+            "Auckland o Queenstown: elige el tipo de día",
+            "Busca experiencias urbanas o actividad al aire libre concreta. Revisa requisitos publicados, idioma, material y cancelación; una buena foto no demuestra que encaje contigo."
+          ],
+          [
+            "Deja respirar el horario",
+            "Planifica traslado de aeropuerto por separado. Tras una excursión larga o actividad condicionada por el entorno, mantén flexible la reserva siguiente. Usa hora y lugar reales de regreso."
+          ]
+        ],
+        "example": "Ejemplo: actividad en el puerto de Sídney el primer día completo, excursión a Blue Mountains otro día si encaja y margen antes de salir. Comprueba salida e incluidos para tus fechas.",
+        "checklist": [
+          "Salida, retorno y duración real",
+          "Transporte, entradas y equipo incluidos",
+          "Requisitos y cancelación"
+        ],
+        "cta": "Explorar experiencias en Oceanía"
+      },
+      "fr": {
+        "slug": "oceanie-experiences",
+        "title": "Océanie : port, culture et excursions",
+        "lead": "Un grand voyage ne nécessite pas tout le même jour. Compare le temps réellement passé à vivre l’expérience.",
+        "sections": [
+          [
+            "Sydney : port ou excursion",
+            "Tourism Australia met en avant le port, les plages, les expériences culturelles des Premières Nations et les excursions vers les Blue Mountains. Compare activité portuaire et excursion d’une journée selon ton temps. Vérifie départ, durée, transport et inclusions."
+          ],
+          [
+            "Auckland ou Queenstown : choisis le type de journée",
+            "Recherche visites urbaines ou activité extérieure précise. Vérifie critères publiés, langue, matériel et annulation ; une belle photo ne prouve pas qu’elle te convient."
+          ],
+          [
+            "Laisse respirer l’horaire",
+            "Planifie le transfert séparément. Après une longue excursion ou une activité conditionnée par l’environnement, garde la prochaine réservation flexible. Utilise lieu et heure réels du retour."
+          ]
+        ],
+        "example": "Exemple : activité dans le port de Sydney le premier jour complet, excursion vers les Blue Mountains un autre jour si possible et marge avant départ. Vérifie départ et inclusions aux dates choisies.",
+        "checklist": [
+          "Départ, retour et durée réelle",
+          "Transport, entrées et matériel inclus",
+          "Critères de participation et annulation"
+        ],
+        "cta": "Explorer les expériences en Océanie"
+      }
+    }
+  }
+]

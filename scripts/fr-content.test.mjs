@@ -6,7 +6,7 @@ const dir=new URL("../src/lib/content",import.meta.url);
 const posts=readdirSync(dir).filter(p=>/^fr-.*\.json$/.test(p)).flatMap(p=>JSON.parse(read("src/lib/content/"+p)));
 const sitemap=read("public/sitemap.xml");
 const editorial=JSON.parse(read("src/lib/content/editorial-clusters.json"));
-const curated=new Set(editorial.rows.flatMap(r=>Object.values(r.variants).map(v=>v.path)));
+const curated=new Set(editorial.rows.filter(r=>r.cluster!=="age").flatMap(r=>Object.values(r.variants).map(v=>v.path)));
 const paths=new Set([...sitemap.matchAll(/<loc>https:\/\/disordia\.com([^<]*)<\/loc>/g)].map(m=>m[1]));
 test("French catalogue contains all imported guides, product profiles and original age guides",()=>{
  assert.ok(posts.filter(p=>p.kind==="guide").length>=133);
@@ -20,7 +20,7 @@ test("French catalogue contains all imported guides, product profiles and origin
  }
 });
 test("Archived French source links resolve to original routes or retained pages",()=>{
- const routes=new Set([...paths,...posts.map(p=>p.path)]);
+ const routes=new Set([...paths,"/fr/voyages",...posts.map(p=>p.path)]);
  for(const p of posts) {
   for(const path of p.related)assert.ok(routes.has(path),p.path+" → "+path);
   for(const m of p.body.matchAll(/\]\((\/[^)]+)\)/g))assert.ok(routes.has(m[1].split(/[?#]/)[0]),p.path+" → "+m[1]);

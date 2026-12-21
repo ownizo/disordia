@@ -3,7 +3,7 @@ import { alternates, canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About Disordia: Travel Insurance With Jokes" }, { name: "description", content: "Disordia is a travel insurance marketing and information platform run by Ownizo. HelloSafe SAS (ORIAS 21008038) sells the policies." }], links: [canonical("/about"), ...alternates("/about", undefined, "/fr/a-propos")], scripts: [pageGraph("AboutPage", "/about", "About Disordia", "Disordia is a travel insurance marketing and information platform run by Ownizo. HelloSafe SAS sells the policies.")] }),
+  head: () => ({ meta: [{ title: "About Disordia: Experiences, Transfers & Insurance" }, { name: "description", content: "Disordia is a travel experiences and optional insurance marketing platform run by Ownizo. HelloSafe SAS (ORIAS 21008038) sells the policies." }], links: [canonical("/about"), ...alternates("/about", undefined, "/fr/a-propos")], scripts: [pageGraph("AboutPage", "/about", "About Disordia", "Disordia is a travel experiences and optional insurance marketing platform run by Ownizo. HelloSafe SAS sells the policies.")] }),
   component: AboutPage,
 });
 
@@ -12,13 +12,10 @@ function AboutPage() {
     <Shell alternatives={{fr:"/fr/a-propos"}}>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The small print, said out loud</p>
-        <h1 className="mt-2 font-display text-5xl">We sell the joke. They sell the policy.</h1>
+        <h1 className="mt-2 font-display text-5xl">Experiences worth leaving the group chat for.</h1>
         <div className="mt-6 space-y-4 text-base text-ink/90">
           <p>
-            Disordia is a digital marketing and information platform for travel insurance, run by Ownizo,
-            Unipessoal Lda. We write for backpackers, solo travellers, digital nomads and anyone whose packing list
-            starts with a charger: guides that refuse to sound like a condolence card, and one place to compare
-            cover.
+            Disordia is a digital marketing and information platform for independent travel, run by Ownizo, Unipessoal Lda. We help friends, solo travellers, backpackers and young adults find tours, food experiences, day trips and airport transfers. Search the Viator catalogue and book directly on Viator, which handles payment, tickets, changes and refunds. We may earn a commission. Travel insurance comparison via HelloSafe is an optional additional service.
           </p>
           <p>
             We are not an insurance company. We are not an insurance intermediary. We do not bind policies, hold
@@ -53,8 +50,8 @@ function AboutPage() {
             Ownizo, Unipessoal Lda., NIPC 517169029, Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisboa, Portugal.
           </p>
         </div>
-        <Link to="/compare" className="mt-8 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
-          Fine. Show me the policies.
+        <Link to="/experiences" className="mt-8 inline-flex rounded-pill bg-coral px-5 py-3 text-sm font-semibold text-coral-ink">
+          Find things to do
         </Link>
       </article>
     </Shell>

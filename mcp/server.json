@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.disordia/atlas",
   "title": "Disordia Atlas",
-  "description": "Travel insurance quotes (HelloSafe), card cover gaps, and tours, tickets and transfers (Viator).",
-  "version": "1.2.0",
+  "description": "Gen Z tours, activities and airport transfers via Viator; optional travel insurance via HelloSafe.",
+  "version": "1.3.0",
   "websiteUrl": "https://disordia.com",
   "repository": {
     "url": "https://github.com/ownizo/disordia",

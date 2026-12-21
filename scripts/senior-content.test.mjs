@@ -7,16 +7,16 @@ const pairs=JSON.parse(read("src/lib/content/senior-pairs.json"));
 const fr=readdirSync(new URL("../src/lib/content",import.meta.url)).filter(p=>/^fr-.*\.json$/.test(p)).flatMap(p=>JSON.parse(read("src/lib/content/"+p)));
 const sitemap=read("public/sitemap.xml");
 const editorial=JSON.parse(read("src/lib/content/editorial-clusters.json"));
-const curated=new Set(editorial.rows.flatMap(r=>Object.values(r.variants).map(v=>v.path)));
+const curated=new Set(editorial.rows.filter(r=>r.cluster!=="age").flatMap(r=>Object.values(r.variants).map(v=>v.path)));
 const paths=new Set([...sitemap.matchAll(/<loc>https:\/\/disordia\.com([^<]*)<\/loc>/g)].map(m=>m[1]));
 test("every French senior or itinerary topic has all three localizations",()=>{
  const required=fr.filter(p=>p.senior||p.planning||p.key==="pre-existing").map(p=>p.key).sort();
  assert.deepEqual(pairs.map(p=>p.key).sort(),required);
  for(const l of ["en","es","fr"]){assert.equal(new Set(pairs.map(p=>p[l])).size,pairs.length);for(const p of pairs)assert.equal(paths.has(p[l]),curated.has(p[l]),p[l]);}
- for(const path of ["/senior-travel","/es/viajar-sin-edad","/fr/voyages"])assert.ok(paths.has(path),path);
+ for(const path of ["/senior-travel","/es/viajar-sin-edad","/fr/voyages"])assert.ok(!paths.has(path),path);
 });
 test("editorial texts have localized titles, substantive bodies, FAQ and working internal paths",()=>{
- const originalRoutes=new Set([...paths,...pairs.flatMap(p=>[p.en,p.es,p.fr])]);
+ const originalRoutes=new Set([...paths,"/senior-travel","/es/viajar-sin-edad","/fr/voyages",...pairs.flatMap(p=>[p.en,p.es,p.fr])]);
  for(const [lang,prefix] of [["en","/blog/"],["es","/es/blog/"]]){
   const files=readdirSync(new URL("../src/lib/content",import.meta.url)).filter(p=>p.startsWith(lang+"-")&&p.endsWith(".ts"));
   const all=files.map(p=>read("src/lib/content/"+p)).join("\n")+(lang==="en"?read("src/lib/posts.ts"):"");
