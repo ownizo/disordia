@@ -3,7 +3,6 @@ import { Shell } from "@/components/shell";
 import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
-const UPDATED = "15 Dec 2026";
 
 export const Route = createFileRoute("/methodology")({
   head: () => ({
@@ -22,7 +21,7 @@ export const Route = createFileRoute("/methodology")({
         "@type": "WebPage",
         name: "How we compare and how we write",
         url: `${SITE_URL}/methodology`,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-21",
         publisher: ORGANIZATION,
       }),
     ],
@@ -31,13 +30,13 @@ export const Route = createFileRoute("/methodology")({
 });
 
 const checks = [
-  ["Medical limit", "The number that pays the hospital. For the US, Canada, Japan or Australia, think in millions, not thousands."],
+  ["Medical limit", "Compare the emergency medical maximum, deductibles, territory and payment arrangements. A limit is not a promise that every expense qualifies."],
   ["Medical evacuation and repatriation", "The flight out of a place with no good hospital. On a remote island or a mountain, this is the line that matters."],
   ["Excess", "What you pay before the insurer pays anything. A cheap policy with a big excess is a discount on paper."],
   ["Activities", "Motorbikes, diving depth, trekking altitude, surfing, ski. If it is on your plan, it has to be on the policy."],
   ["Cancellation", "The cover for money you already paid. Match it to the real cost of flights, rooms and tours."],
   ["Bags and gadgets", "Single-item limits, the unattended-bag rule, and whether a laptop for work is covered at all."],
-  ["Trip length", "Many trip policies stop at 30 to 90 days. Long trips and nomad life need a policy built for them."],
+  ["Trip length", "Check the maximum permitted duration per journey and whether an extension is permitted."],
 ];
 
 function MethodologyPage() {
@@ -47,7 +46,7 @@ function MethodologyPage() {
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The boring page, on purpose</p>
         <h1 className="mt-2 font-display text-5xl">How we compare and how we write</h1>
         <p className="mt-4 text-sm text-muted">
-          Last reviewed {UPDATED} by{" "}
+          Editorial responsibility:
           <Link to={AUTHOR_PATH} className="font-semibold text-ink underline">
             {AUTHOR.name}
           </Link>
@@ -84,20 +83,14 @@ function MethodologyPage() {
 
           <h2 className="pt-2 font-display text-2xl">How the guides are written</h2>
           <p>
-            Every guide is written and checked by{" "}
-            <Link to={AUTHOR_PATH} className="font-semibold underline">
-              {AUTHOR.name}
-            </Link>
-            , who has spent more than twenty years in tourism and now works in insurance. Each guide shows the date
-            it was published and the date it was last reviewed. We review guides when rules change (visas,
-            entry requirements, typical exclusions) and when a reader points out a mistake. The tone is satire; the
-            facts are not.
+            The guides use a focused checklist, a clearly labelled hypothetical example and links to the official sources consulted. Editorial responsibility belongs to{" "}
+            <Link to={AUTHOR_PATH} className="font-semibold underline">{AUTHOR.name}</Link>.
+            A guide displays “Reviewed by” only after the editor has approved that specific language version. Source consultation dates are not human review dates. Archived guides stay reachable but are not promoted to search engines. Contract wording remains decisive.
           </p>
 
           <h2 className="pt-2 font-display text-2xl">Found a mistake?</h2>
           <p>
-            Write to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>. We
-            fix facts quickly and change the review date when we do. Questions about a policy you bought go to
+            Write to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>. We correct facts and record a new review date only after the revised guide is approved. Questions about a policy you bought go to
             HelloSafe or the insurer.
           </p>
 

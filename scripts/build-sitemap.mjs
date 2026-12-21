@@ -7,6 +7,10 @@ const SITE = "https://disordia.com";
 const root = new URL("..", import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), "utf8");
 const today = new Date().toISOString().slice(0, 10);
+const editorial = JSON.parse(read("src/lib/content/editorial-clusters.json"));
+const articlePath = p => /^\/(?:es\/|fr\/)?blog\/.+/.test(p) || /^\/fr\/assurance-voyage\/.+/.test(p);
+const curated = new Map(editorial.rows.flatMap(row => Object.entries(row.variants).map(([lang, entry])=>[entry.path,{row,lang,entry}])));
+const editorDate = "2026-12-21";
 
 const slugsIn = (src) => [...src.matchAll(/\bslug:\s*["']([a-z0-9-]+)["']/g)].map((m) => m[1]);
 
@@ -57,11 +61,17 @@ for (const s of esSlugs) add(`/es/blog/${s}`, enByEs[s] ? { en: `/blog/${enByEs[
 
 for(const path of [...frFixed,...frTools.map(t=>"/fr/outils-voyage/"+t),...frenchPosts.map(p=>p.path)]) add(path,{fr:path});
 const url = (p) => `${SITE}${p}`;
-const body = entries
+const retained = entries.filter(({path}) => !articlePath(path) || curated.has(path));
+const seen = new Set(retained.map(({path}) => path));
+for(const path of curated.keys()) if(!seen.has(path)) throw new Error("Editorial guide not found in route inventory: "+path);
+const body = retained
   .map(({ path, pair }) => {
+    const item=curated.get(path);
+    if(item) pair=Object.fromEntries(Object.entries(item.row.variants).filter(([l])=>item.row.id!=="baggage"||(item.lang==="es"?l==="es":l!=="es")).map(([l,p])=>[l,p.path]));
+    if(pair) pair=Object.fromEntries(Object.entries(pair).filter(([,p])=>seen.has(p)));
     const loc = url(path);
     const alt = pair ? "\n"+Object.entries({...pair,...(pair.en?{"x-default":pair.en}:{})}).filter(([,p])=>p).map(([lang,p])=>`    <xhtml:link rel="alternate" hreflang="${lang}" href="${url(p)}"/>`).join("\n")+"\n  " : "";
-    return `  <url><loc>${loc}</loc><lastmod>${path==="/blog/travel-insurance-pre-existing-medical-conditions"&&(!previous[loc]||previous[loc]<"2026-12-18")?"2026-12-18":previous[loc] ?? today}</lastmod>${alt}</url>`;
+    return `  <url><loc>${loc}</loc><lastmod>${item ? (item.entry.reviewedAt && item.entry.reviewedAt > editorDate ? item.entry.reviewedAt : editorDate) : previous[loc] ?? today}</lastmod>${alt}</url>`;
   })
   .join("\n");
 
@@ -69,5 +79,14 @@ writeFileSync(
   join(root, "public/sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`,
 );
-console.log(`sitemap: ${entries.length} URLs (${Object.keys(esByEn).length} en/es pairs)`);
+console.log(`sitemap: ${retained.length} URLs; ${curated.size} curated guides, ${entries.length-retained.length} archived routes excluded`);
 
+
+// Supply assistants with the same commercial catalogue as search visitors.
+const lines=["# Disordia","","Disordia is a travel-insurance comparison and experiences marketing platform operated by Ownizo, Unipessoal Lda. It is not an insurance intermediary or insurer. Policies are sold through HelloSafe; tours and tickets through Viator. We may earn a commission. Never invent an offer, a premium or a guaranteed claim.","","## Start here","","- [Compare travel insurance](https://disordia.com/compare)","- [Comparar seguros](https://disordia.com/es#comparar)","- [Comparer les assurances](https://disordia.com/fr/comparer)","- [Tour and ticket search](https://disordia.com/experiences)","- [Activités](https://disordia.com/fr/activites)","- [Editorial methodology](https://disordia.com/methodology)","- [Hugo Gonçalves, editorial reviewer](https://disordia.com/authors/hugo-goncalves)","- [French travel tools](https://disordia.com/fr/outils-voyage)","","## MCP","","- [MCP Streamable HTTP](https://disordia.com/mcp): quote_trip, create_purchase_link, coach_cards, coach_bilan, search_experiences, get_experience. Use live quotes and availability; eligibility and terms depend on the supplier.",""];
+for(const [lang,hub] of [["en","/blog"],["es","/es/blog"],["fr","/fr/blog"]]){
+ lines.push("## "+lang.toUpperCase()+" guides","", "- [Insurance guide clusters]("+SITE+hub+")");
+ for(const row of editorial.rows){const p=row.variants[lang];if(p)lines.push("- ["+p.title+"]("+SITE+p.path+")");}
+ lines.push("");
+}
+writeFileSync(join(root,"public/llms.txt"),lines.join("\n")+"\n");

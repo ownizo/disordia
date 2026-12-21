@@ -26,7 +26,7 @@ Le comparateur affiche les offres selon ses critères de tri, notamment prix et 
 - Âge et santé : conditions d'éligibilité et déclarations demandées.
 
 ## Rédaction des guides
-Nous adaptons des guides informatifs de voyage, dont les relevés historiques datés issus de Voyelis, avec l'identité éditoriale Disordia. Les règles et prix peuvent changer. Les sources et dates des informations reprises sont affichées. Les guides sont des textes généraux, pas un avis médical, juridique ni une recommandation individuelle d'assurance. Seuls les documents contractuels font foi.
+Nos guides commerciaux présentent trois points à vérifier, un scénario illustratif et les sources officielles consultées. Hugo Gonçalves est responsable de la révision éditoriale. La mention de révision humaine n'apparaît qu'après son approbation de cette version linguistique. Les dates de consultation des sources sont distinctes des dates de révision. Les guides archivés restent accessibles mais ne sont pas promus dans les moteurs de recherche. Les guides sont des textes généraux, pas un avis médical, juridique ni une recommandation individuelle d'assurance. Seuls les documents contractuels font foi.
 
 ## Ce qui nous paie
 Le comparateur est gratuit pour le lecteur ; Ownizo peut recevoir une commission de HelloSafe. Les réservations d'activités sont effectuées via Viator, qui gère paiement, billets, changements et remboursements ; Ownizo peut percevoir une commission.`},

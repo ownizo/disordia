@@ -4,7 +4,7 @@ import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
-import { posts } from "@/lib/posts";
+import { EditorialHighlights } from "@/components/editorial-hub";
 import { HomePurchaseSteps, HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
@@ -130,7 +130,7 @@ const disasters = [
 ];
 
 function Home() {
-  const latest = posts.slice(0, 6);
+
   const h = homeSales("en");
 
   return (
@@ -231,34 +231,7 @@ function Home() {
 
 
 
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-display text-3xl">Guides people actually search, written by someone who has suffered</h2>
-          <Link to="/blog" className="hidden items-center gap-1 text-sm font-semibold md:inline-flex">
-            All the guides <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {latest.map((post) => (
-            <Link
-              key={post.slug}
-              to="/blog/$slug"
-              params={{ slug: post.slug }}
-              className="flex flex-col rounded-card border border-line bg-card p-5 hover:border-ink"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-coral">
-                {post.region} · {post.topic}
-              </p>
-              <h3 className="mt-2 font-display text-2xl">{post.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted">{post.dek}</p>
-              <p className="mt-4 text-xs text-muted">{post.minutes} min of sarcasm</p>
-            </Link>
-          ))}
-        </div>
-        <Link to="/blog" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold md:hidden">
-          All the guides <ArrowRight className="size-4" />
-        </Link>
-      </section>
+      <EditorialHighlights lang="en"/>
 
       
       <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">

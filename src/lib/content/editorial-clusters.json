@@ -1,0 +1,1198 @@
+{
+  "sources": {
+    "uk": {
+      "title": "UK Foreign, Commonwealth & Development Office – Foreign travel insurance",
+      "url": "https://www.gov.uk/guidance/foreign-travel-insurance"
+    },
+    "ca": {
+      "title": "Government of Canada – Trip interruption and travel health insurance",
+      "url": "https://travel.gc.ca/travelling/documents/travel-insurance"
+    },
+    "us": {
+      "title": "U.S. Department of State – Travel insurance",
+      "url": "https://travel.state.gov/en/international-travel/planning/guidance/insurance.html"
+    },
+    "ushealth": {
+      "title": "U.S. Department of State – Medicine and health abroad",
+      "url": "https://travel.state.gov/en/international-travel/planning/guidance/medicine-health.html"
+    },
+    "ehic": {
+      "title": "European Commission – European Health Insurance Card",
+      "url": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en"
+    },
+    "visa": {
+      "title": "European Commission – Applying for a Schengen visa",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    },
+    "visaCode": {
+      "title": "EUR-Lex – Visa Code, Article 15",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02009R0810-20240611"
+    },
+    "air": {
+      "title": "Your Europe – Air passenger rights",
+      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm"
+    },
+    "medical": {
+      "title": "MoneyHelper – Travel insurance with a medical condition",
+      "url": "https://www.moneyhelper.org.uk/en/everyday-money/insurance/travel-insurance-if-you-have-a-medical-condition"
+    },
+    "refund": {
+      "title": "FCDO – Changing travel plans and insurance claims",
+      "url": "https://www.gov.uk/guidance/about-foreign-commonwealth-development-office-travel-advice"
+    }
+  },
+  "rows": [
+    {
+      "id": "senior",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca",
+        "medical"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/senior-travel-insurance",
+          "title": "Travel insurance for seniors: compare by real age",
+          "lead": "Retire the alarm clock, not the passport. Age eligibility, medical conditions and the actual duration of your trip matter more than a generic senior label.",
+          "checks": [
+            "Check the maximum age at departure and return.",
+            "Declare health conditions as required and obtain written confirmation of relevant cover.",
+            "Compare emergency medical care, evacuation and trip cancellation separately."
+          ],
+          "example": "A couple aged 68 and 72 are planning 24 days in Japan. A policy available to one traveller may not be available to the other. Compare both exact ages on the same itinerary and check each medical declaration.",
+          "cta": "Compare senior travel insurance",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-mayores",
+          "title": "Seguro de viaje para mayores: compara con tu edad real",
+          "lead": "Jubila el despertador, no el pasaporte. La edad de admisión, los antecedentes y la duración concreta del viaje pesan más que la etiqueta sénior.",
+          "checks": [
+            "Comprueba la edad máxima a la salida y al regreso.",
+            "Declara los antecedentes cuando corresponda y pide confirmación escrita de su cobertura.",
+            "Compara asistencia médica, evacuación y cancelación por separado."
+          ],
+          "example": "Una pareja de 68 y 72 años prepara 24 días en Japón. Un contrato disponible para uno puede no estarlo para el otro. Introduce ambas edades y revisa cada declaración médica.",
+          "cta": "Comparar seguros para mayores",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/assurance-voyage/senior",
+          "title": "Assurance voyage senior : comparez avec votre âge réel",
+          "lead": "La retraite du réveil, pas du passeport. Les critères d'âge, les antécédents et la durée du séjour comptent davantage que l'étiquette senior.",
+          "checks": [
+            "Vérifiez l'âge limite au départ et au retour.",
+            "Déclarez les antécédents requis et demandez une confirmation écrite de leur prise en charge.",
+            "Comparez soins d'urgence, évacuation et annulation séparément."
+          ],
+          "example": "Un couple de 68 et 72 ans prépare 24 jours au Japon. Un contrat accessible à l'un ne l'est pas forcément à l'autre. Saisissez les deux âges et vérifiez chaque déclaration médicale.",
+          "cta": "Comparer les assurances senior",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "over80",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/travel-insurance-over-80",
+          "title": "Travel insurance over 80: check eligibility before price",
+          "lead": "A passport has no upper age limit; a policy might. Compare offers using the exact age and trip dates, and never assume the catalogue guarantees acceptance.",
+          "checks": [
+            "Ask whether the entire trip remains eligible at your age.",
+            "Check emergency medical and evacuation provisions and any age-dependent excess.",
+            "Confirm treatment restrictions and planned activities in writing."
+          ],
+          "example": "An 82-year-old spends six weeks visiting family overseas. A policy with a 30-day trip limit would fail the duration test even if the age were accepted. Search for the six weeks, not a fictional weekend.",
+          "cta": "Check offers for your age",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-viaje-mayores-80",
+          "title": "Seguro de viaje para mayores de 80: comprueba la admisión",
+          "lead": "El pasaporte no tiene edad máxima; la póliza puede tenerla. Introduce las edades y fechas exactas: comparar no garantiza la aceptación.",
+          "checks": [
+            "Comprueba que toda la estancia sea admisible.",
+            "Revisa asistencia médica, evacuación y franquicias asociadas a la edad.",
+            "Confirma por escrito las restricciones médicas y actividades previstas."
+          ],
+          "example": "Una persona de 82 años visita a su familia durante seis semanas. Una póliza limitada a 30 días no sirve aunque acepte su edad. Cotiza los 42 días reales.",
+          "cta": "Consultar ofertas para tu edad",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-apres-80-ans",
+          "title": "Assurance voyage après 80 ans : vérifiez votre éligibilité",
+          "lead": "Le passeport ne fixe pas d'âge maximal ; un contrat peut le faire. Indiquez la durée et l'âge exacts : le comparatif ne garantit pas l'acceptation.",
+          "checks": [
+            "Vérifiez l'admissibilité de la totalité du séjour.",
+            "Contrôlez frais médicaux, évacuation et éventuelle franchise liée à l'âge.",
+            "Confirmez par écrit les restrictions médicales et activités prévues."
+          ],
+          "example": "À 82 ans, une personne part six semaines chez sa famille. Un contrat limité à 30 jours est inadapté, même si l'âge est admis. Demandez un devis pour les 42 jours réels.",
+          "cta": "Voir les offres à votre âge",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "preexisting",
+      "cluster": "medical",
+      "sources": [
+        "uk",
+        "ca",
+        "medical"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/travel-insurance-pre-existing-medical-conditions",
+          "title": "Travel insurance with pre-existing medical conditions",
+          "lead": "The important answer is in the wording, not the price. A quote alone does not establish that a previous diagnosis or pending investigation is covered.",
+          "checks": [
+            "Disclose conditions, treatment and pending tests when the insurer asks.",
+            "Ask for the definition of pre-existing condition and any stability period or exclusions.",
+            "Request written confirmation before relying on cover for a related emergency."
+          ],
+          "example": "A traveller takes medication for a stable condition and books a cruise. The plan may cover unrelated injuries while restricting complications linked to that condition. Ask specifically about those complications and ship-to-shore evacuation.",
+          "cta": "Compare offers and check medical exclusions",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-enfermedades-preexistentes",
+          "title": "Seguro de viaje con enfermedades preexistentes",
+          "lead": "La respuesta importante está en las condiciones, no en el precio. Una cotización no confirma la cobertura de un diagnóstico previo ni de pruebas pendientes.",
+          "checks": [
+            "Declara antecedentes, tratamientos y pruebas pendientes cuando se soliciten.",
+            "Pregunta por la definición contractual, los periodos de estabilidad y exclusiones.",
+            "Pide confirmación escrita antes de confiar en la cobertura de una urgencia relacionada."
+          ],
+          "example": "Un viajero con medicación estable reserva un crucero. La póliza puede cubrir una lesión no relacionada y excluir complicaciones de su enfermedad. Pregunta por esas complicaciones y por la evacuación desde el barco.",
+          "cta": "Comparar ofertas y revisar exclusiones",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-maladies-preexistantes",
+          "title": "Assurance voyage et maladies préexistantes",
+          "lead": "La réponse importante figure dans le contrat, pas dans le prix. Un devis ne confirme ni la couverture d'un diagnostic antérieur ni celle d'examens en cours.",
+          "checks": [
+            "Déclarez antécédents, traitements et examens en cours lorsqu'ils sont demandés.",
+            "Demandez la définition contractuelle, la période de stabilité et les exclusions.",
+            "Exigez une confirmation écrite avant de compter sur la couverture d'une urgence liée."
+          ],
+          "example": "Un voyageur sous traitement stable réserve une croisière. L'assurance peut couvrir une blessure indépendante tout en excluant les complications de sa maladie. Vérifiez ces complications et l'évacuation depuis le navire.",
+          "cta": "Comparer et vérifier les exclusions médicales",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "annual",
+      "cluster": "age",
+      "sources": [
+        "uk"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/annual-travel-insurance-over-65",
+          "title": "Annual travel insurance over 65: compare trip limits",
+          "lead": "Four trips, one policy? Only if each journey fits the age, territory and duration terms of the annual contract.",
+          "checks": [
+            "Compare maximum duration per trip, not just the annual period.",
+            "Check all destinations and whether cruises or winter sports need extra cover.",
+            "Check age limits and renewal terms before the first departure."
+          ],
+          "example": "Someone aged 67 takes three 10-day trips and a 45-day winter escape. If an annual policy allows only 31 days per trip, the winter trip needs different cover or an agreed extension.",
+          "cta": "Compare annual cover",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-viaje-anual-mayores-65",
+          "title": "Seguro de viaje anual para mayores de 65",
+          "lead": "¿Cuatro viajes y una póliza? Solo si cada viaje cumple las condiciones de edad, territorio y duración del contrato anual.",
+          "checks": [
+            "Compara la duración máxima de cada viaje, no solo el año de vigencia.",
+            "Verifica destinos y suplementos para cruceros o deportes de invierno.",
+            "Comprueba edad de admisión y renovación antes de salir."
+          ],
+          "example": "Una persona de 67 años hace tres viajes de 10 días y pasa 45 días fuera en invierno. Si su seguro anual limita cada viaje a 31 días, necesita otra solución o una ampliación confirmada.",
+          "cta": "Comparar seguros anuales",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-annuelle-senior",
+          "title": "Assurance voyage annuelle senior : comparez les durées",
+          "lead": "Quatre départs, un contrat ? Seulement si chaque séjour respecte l'âge, la zone et la durée prévus au contrat annuel.",
+          "checks": [
+            "Comparez la durée maximale par voyage, pas uniquement la validité annuelle.",
+            "Vérifiez les destinations et les options croisière ou sports d'hiver.",
+            "Contrôlez l'âge admissible et les conditions de renouvellement."
+          ],
+          "example": "À 67 ans, une personne fait trois séjours de 10 jours et part 45 jours en hiver. Si son contrat annuel limite chaque séjour à 31 jours, il faut une autre couverture ou une extension confirmée.",
+          "cta": "Comparer les contrats annuels",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "backpacker",
+      "cluster": "long",
+      "sources": [
+        "uk",
+        "us"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/backpacker-travel-insurance",
+          "title": "Backpacker travel insurance for long trips",
+          "lead": "A six-month itinerary is not a two-week holiday with better ambitions. Compare policies for the full route and the full duration.",
+          "checks": [
+            "Check continuous trip length, every destination and visits home.",
+            "Check scooter use, trekking altitude and paid or volunteer work in the policy wording.",
+            "Compare medical evacuation and the excess, not just the premium."
+          ],
+          "example": "A traveller spends four months across Thailand and Vietnam, then returns home for a week. Check whether the home visit ends the policy and whether riding or hiking requires an extra. Use actual dates and countries.",
+          "cta": "Compare backpacker insurance",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-mochileros",
+          "title": "Seguro de viaje para mochileros de larga duración",
+          "lead": "Seis meses de mochila no son dos semanas de vacaciones con más ambición. Compara el itinerario completo y su duración.",
+          "checks": [
+            "Verifica la duración continua, todos los destinos y las visitas a casa.",
+            "Consulta las cláusulas de motos, altitud y trabajo remunerado o voluntario.",
+            "Compara evacuación médica y franquicia, además del precio."
+          ],
+          "example": "Un viajero pasa cuatro meses entre Tailandia y Vietnam y vuelve una semana a casa. Comprueba si ese regreso termina la póliza y si la moto o el senderismo requieren un suplemento. Introduce fechas y países reales.",
+          "cta": "Comparar seguros para mochileros",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-backpacker",
+          "title": "Assurance voyage backpacker et long périple",
+          "lead": "Six mois de sac à dos ne sont pas deux semaines de vacances plus ambitieuses. Comparez pour l'intégralité du parcours.",
+          "checks": [
+            "Vérifiez durée continue, toutes les destinations et retours au domicile.",
+            "Lisez les clauses moto, altitude, travail rémunéré ou bénévolat.",
+            "Comparez évacuation médicale et franchise, pas uniquement le prix."
+          ],
+          "example": "Un voyageur passe quatre mois entre Thaïlande et Vietnam, puis rentre une semaine. Vérifiez si ce retour termine le contrat et si la moto ou la randonnée exige une option. Saisissez les dates et pays réels.",
+          "cta": "Comparer les assurances backpacker",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "nomad",
+      "cluster": "long",
+      "sources": [
+        "uk",
+        "us"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/digital-nomad-insurance-vs-travel-insurance",
+          "title": "Digital nomad insurance vs travel insurance",
+          "lead": "Your laptop may be working abroad, but that does not make travel insurance a permanent international health plan.",
+          "checks": [
+            "Check whether remote work is an insured activity and whether work equipment is excluded.",
+            "Compare maximum trip length, residency requirements and return-home rules.",
+            "Distinguish emergency medical cover from ongoing treatment and routine healthcare."
+          ],
+          "example": "A remote worker leaves home for nine months with a company laptop. A 90-day policy and a personal baggage limit are two separate gaps. Search for the full period and check business equipment with the employer.",
+          "cta": "Compare long-stay options",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-nomada-digital-vs-seguro-de-viaje",
+          "title": "Seguro nómada digital frente a seguro de viaje",
+          "lead": "Tu portátil trabaja en el extranjero, pero eso no convierte el seguro de viaje en un seguro médico internacional permanente.",
+          "checks": [
+            "Comprueba si el teletrabajo está admitido y si se excluye el material profesional.",
+            "Compara duración máxima, residencia y reglas de regreso al domicilio.",
+            "Distingue urgencias médicas de tratamientos continuos y atención rutinaria."
+          ],
+          "example": "Una persona trabaja nueve meses fuera con un portátil de empresa. Una póliza de 90 días y un límite de equipaje personal dejan dos lagunas distintas. Cotiza todo el periodo y consulta la cobertura del equipo.",
+          "cta": "Comparar opciones de larga estancia",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/assurance-voyage/nomade-digital",
+          "title": "Assurance nomade digital : voyage ou santé internationale ?",
+          "lead": "Votre ordinateur travaille à l'étranger, mais une assurance voyage n'est pas automatiquement une assurance santé internationale permanente.",
+          "checks": [
+            "Vérifiez le télétravail et les exclusions de matériel professionnel.",
+            "Comparez durée maximale, résidence et règles de retour au domicile.",
+            "Distinguez soins médicaux d'urgence et traitements suivis ou courants."
+          ],
+          "example": "Une personne télétravaille neuf mois avec un ordinateur d'entreprise. Un contrat de 90 jours et un plafond bagages personnels laissent deux lacunes distinctes. Comparez toute la période et vérifiez le matériel.",
+          "cta": "Comparer les options longue durée",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "cancellation",
+      "cluster": "trip",
+      "sources": [
+        "ca",
+        "refund",
+        "uk"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/travel-cancellation-insurance-relative-illness",
+          "title": "Travel cancellation insurance when a relative falls ill",
+          "lead": "A family emergency can change the itinerary before the suitcase closes. Cancellation cover responds only to insured causes and conditions.",
+          "checks": [
+            "Check which relatives are included in the definition.",
+            "Check when the policy must be purchased and whether known circumstances are excluded.",
+            "Add non-refundable costs and deduct supplier refunds when estimating exposure."
+          ],
+          "example": "Flights cost 650 and a prepaid hotel costs 900, but the hotel refunds 300. The remaining non-refundable exposure is 1,250 in the same currency, before any policy excess or cap. That is not a promised claim payment.",
+          "cta": "Compare cancellation cover",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-cancelacion-viaje-enfermedad-familiar",
+          "title": "Seguro de cancelación por enfermedad de un familiar",
+          "lead": "Una urgencia familiar puede cambiar el viaje antes de cerrar la maleta. La cobertura responde solo a las causas y condiciones aseguradas.",
+          "checks": [
+            "Comprueba qué familiares incluye la definición.",
+            "Consulta cuándo debe contratarse y si se excluyen circunstancias conocidas.",
+            "Suma gastos no reembolsables y resta devoluciones del proveedor."
+          ],
+          "example": "Los vuelos cuestan 650 y el hotel prepagado 900, pero el hotel devuelve 300. La exposición restante es 1.250 en la misma moneda, antes de franquicia o límite. No es una indemnización garantizada.",
+          "cta": "Comparar seguros con cancelación",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-annulation-maladie-proche",
+          "title": "Assurance annulation en cas de maladie d'un proche",
+          "lead": "Une urgence familiale peut changer les plans avant même de fermer la valise. L'annulation n'intervient que pour les motifs et conditions assurés.",
+          "checks": [
+            "Vérifiez quels proches entrent dans la définition.",
+            "Vérifiez le délai de souscription et l'exclusion des événements déjà connus.",
+            "Additionnez les frais non remboursables et déduisez les remboursements des prestataires."
+          ],
+          "example": "Vols à 650 et hôtel prépayé à 900, mais l'hôtel rembourse 300. L'exposition restante est de 1 250 dans la même devise, avant franchise ou plafond. Ce n'est pas une indemnité promise.",
+          "cta": "Comparer les garanties annulation",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "card70",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/credit-card-travel-insurance-over-70",
+          "title": "Credit card travel insurance after 70: verify the benefit guide",
+          "lead": "A premium card is not proof of travel cover. The card's current insurance certificate for your residence and age is what matters.",
+          "checks": [
+            "Check age limits for each benefit, including medical and cancellation.",
+            "Check payment requirements, eligible companions and trip duration.",
+            "Check repatriation and pre-existing condition terms against standalone offers."
+          ],
+          "example": "A 73-year-old pays for a trip with a card and assumes medical cover is included. The card may retain baggage cover while limiting medical benefits by age. Ask the issuer for the certificate and compare any missing cover.",
+          "cta": "Compare standalone insurance",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-viaje-tarjeta-bancaria-mayores-70",
+          "title": "Seguro de viaje de tarjeta bancaria después de los 70",
+          "lead": "Una tarjeta prémium no demuestra la cobertura. Importa el certificado actual del seguro de la tarjeta para tu residencia y edad.",
+          "checks": [
+            "Verifica límites de edad de asistencia médica y cancelación.",
+            "Comprueba requisitos de pago, acompañantes y duración.",
+            "Contrasta repatriación y preexistencias con ofertas independientes."
+          ],
+          "example": "Una persona de 73 años paga el viaje con tarjeta y supone que tiene asistencia médica. La tarjeta puede mantener el equipaje y limitar la asistencia por edad. Pide el certificado al emisor y compara las coberturas ausentes.",
+          "cta": "Comparar seguros independientes",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-carte-bancaire-apres-70-ans",
+          "title": "Assurance de carte bancaire après 70 ans : vérifiez la notice",
+          "lead": "Une carte haut de gamme n'est pas une preuve de couverture. C'est la notice actuelle, applicable à votre résidence et votre âge, qui compte.",
+          "checks": [
+            "Vérifiez les limites d'âge pour chaque garantie dont santé et annulation.",
+            "Vérifiez les conditions de paiement, accompagnants et durée du voyage.",
+            "Comparez rapatriement et antécédents avec les contrats indépendants."
+          ],
+          "example": "À 73 ans, une personne paie le voyage par carte et suppose disposer de frais médicaux. La carte peut maintenir les bagages tout en limitant la santé selon l'âge. Demandez la notice et comparez les garanties manquantes.",
+          "cta": "Comparer une assurance indépendante",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "visa",
+      "cluster": "entry",
+      "sources": [
+        "visa",
+        "visaCode"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/schengen-visa-and-the-bored-officer",
+          "title": "Schengen visa travel insurance: compare the certificate",
+          "lead": "If you need a short-stay Schengen visa, the insurance certificate is a document requirement, not merely a shopping receipt.",
+          "checks": [
+            "For applicants subject to the Visa Code requirement, verify at least EUR 30,000 in medical cover, including emergency care and repatriation.",
+            "Check the required travel territory and entire intended stay.",
+            "Confirm the documents and visa requirements with the responsible consulate before purchase."
+          ],
+          "example": "A visa applicant plans France for 12 days and Spain for 8. The certificate should cover the full intended 20 days and relevant Schengen territory. A certificate just for France does not match that itinerary.",
+          "cta": "Compare Schengen visa insurance",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-schengen",
+          "title": "Seguro de viaje para visado Schengen: compara el certificado",
+          "lead": "Si necesitas un visado Schengen de corta estancia, el certificado es un requisito documental, no un simple recibo de compra.",
+          "checks": [
+            "Para solicitantes sujetos al Código de Visados, verifica al menos 30.000 EUR de cobertura médica, urgencias y repatriación.",
+            "Comprueba el territorio exigido y todo el periodo previsto.",
+            "Confirma requisitos y documentación con el consulado competente antes de contratar."
+          ],
+          "example": "Una persona solicita un visado para 12 días en Francia y 8 en España. El certificado debe corresponder al total de 20 días y territorio Schengen pertinente. Uno solo para Francia no encaja.",
+          "cta": "Comparar seguros para visado Schengen",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-visa-schengen",
+          "title": "Assurance voyage visa Schengen : comparez l'attestation",
+          "lead": "Si un visa Schengen de court séjour est nécessaire, l'attestation d'assurance est une pièce justificative, pas un simple reçu.",
+          "checks": [
+            "Pour les demandeurs concernés par le Code des visas, vérifiez un minimum de 30 000 EUR de couverture médicale incluant urgences et rapatriement.",
+            "Vérifiez le territoire requis et toute la durée du séjour prévu.",
+            "Confirmez les documents et exigences auprès du consulat compétent avant de souscrire."
+          ],
+          "example": "Un demandeur prévoit 12 jours en France et 8 en Espagne. L'attestation doit correspondre aux 20 jours du séjour et au territoire Schengen pertinent. Un document couvrant seulement la France ne correspond pas au parcours.",
+          "cta": "Comparer les assurances visa Schengen",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "usa",
+      "cluster": "medical",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/usa-medical-bills-horror-genre",
+          "title": "Travel insurance for the USA: compare medical limits",
+          "lead": "Your holiday budget buys flights and breakfast. It should not be your only plan for an unexpected American hospital bill.",
+          "checks": [
+            "Check the destination includes the United States and read the emergency medical limit.",
+            "Check the excess, direct payment arrangements and the assistance number.",
+            "Compare evacuation and repatriation terms separately from hospital expenses."
+          ],
+          "example": "For a hypothetical eligible 40,000 bill, a 25,000 medical cap leaves at least 15,000 uncovered, before excess or other restrictions. These are illustrative numbers, not actual hospital prices or offers.",
+          "cta": "Compare travel insurance for the USA",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-estados-unidos",
+          "title": "Seguro de viaje a Estados Unidos: compara límites médicos",
+          "lead": "El presupuesto de vacaciones paga vuelos y desayunos. No debe ser tu único plan ante una factura hospitalaria inesperada.",
+          "checks": [
+            "Confirma que Estados Unidos figure en el territorio asegurado y revisa el límite médico.",
+            "Verifica franquicia, pago directo y teléfono de asistencia.",
+            "Compara evacuación y repatriación por separado de la hospitalización."
+          ],
+          "example": "Ante una factura hipotética elegible de 40.000, un límite médico de 25.000 dejaría al menos 15.000 sin cubrir, antes de franquicia u otras restricciones. Son cifras ilustrativas, no precios reales.",
+          "cta": "Comparar seguros para Estados Unidos",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-etats-unis",
+          "title": "Assurance voyage États-Unis : comparez les plafonds médicaux",
+          "lead": "Votre budget vacances paie vols et petits-déjeuners. Il ne doit pas être votre seul plan face à une facture hospitalière américaine imprévue.",
+          "checks": [
+            "Confirmez l'inclusion des États-Unis et vérifiez le plafond médical d'urgence.",
+            "Vérifiez franchise, modalités de paiement direct et numéro d'assistance.",
+            "Comparez évacuation et rapatriement séparément des soins hospitaliers."
+          ],
+          "example": "Pour une facture hypothétique admissible de 40 000, un plafond médical de 25 000 laisse au minimum 15 000 à charge, avant franchise ou restrictions. Ces chiffres sont illustratifs, pas des tarifs médicaux réels.",
+          "cta": "Comparer les assurances États-Unis",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "baggage",
+      "cluster": "trip",
+      "sources": [
+        "air",
+        "uk"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/lost-luggage-found-personality",
+          "title": "Lost or delayed baggage: compare the actual limits",
+          "lead": "The bag may travel more than you do. Airline liability and an insurance benefit are different mechanisms; look at both.",
+          "checks": [
+            "For checked baggage, report loss or delay to the airline and keep its written report and receipts.",
+            "Check the policy's total baggage limit, per-item limits and exclusions.",
+            "Check delay thresholds and the eligible essentials, and disclose any airline reimbursement."
+          ],
+          "example": "A 900 camera is stolen from a bag. A hypothetical 250 single-item limit can restrict that camera's reimbursement even when a policy advertises 2,000 total baggage cover. The policy and circumstances decide the outcome.",
+          "cta": "Compare cover for baggage and delays",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-cubre-retraso-equipaje",
+          "title": "Seguro de viaje por retraso de equipaje: compara límites",
+          "lead": "La maleta puede viajar más que tú. La responsabilidad de la aerolínea y las prestaciones del seguro son mecanismos distintos.",
+          "checks": [
+            "Comunica el retraso a la aerolínea y guarda su informe escrito y recibos.",
+            "Comprueba el tiempo mínimo de retraso y qué compras de primera necesidad se admiten.",
+            "Revisa el límite, franquicia y compensaciones de la aerolínea."
+          ],
+          "example": "Tu equipaje llega al tercer día y compras ropa básica por 150. Si la prestación hipotética tiene un máximo de 100, no equivale automáticamente al reembolso de los 150. Guarda justificantes y revisa las condiciones.",
+          "cta": "Comparar coberturas de equipaje",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/bagages-perdus-voles-assurance-voyage",
+          "title": "Bagages perdus, volés ou retardés : comparez les plafonds",
+          "lead": "Votre valise voyage parfois plus que vous. Responsabilité de la compagnie et garantie d'assurance sont deux mécanismes distincts.",
+          "checks": [
+            "Pour un bagage enregistré, signalez le problème à la compagnie et conservez constat et reçus.",
+            "Vérifiez plafond global, limite par objet et exclusions du contrat.",
+            "Vérifiez le délai déclencheur et les achats essentiels admissibles ; signalez les remboursements reçus."
+          ],
+          "example": "Un appareil photo de 900 est volé. Une limite hypothétique de 250 par objet peut limiter l'indemnisation même si le contrat affiche 2 000 de garantie bagages globale. Le contrat et les circonstances décident.",
+          "cta": "Comparer les garanties bagages",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "age60",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/backpacker-travel-insurance-over-60",
+          "title": "Backpacker travel insurance at 60+",
+          "lead": "The backpack still fits. Make sure a long itinerary fits your policy too.",
+          "checks": [
+            "Check the full trip duration and age eligibility.",
+            "Check whether guided treks and rented scooters are included.",
+            "Declare conditions and check evacuation from remote destinations."
+          ],
+          "example": "A 61-year-old takes a 75-day hiking and rail trip. An annual contract with a 30-day per-trip limit would not cover the whole itinerary. Compare a single long journey, not three imaginary trips.",
+          "cta": "Compare backpacker cover at 60+",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-mochileros-mayores-60",
+          "title": "Seguro para mochileros de más de 60 años",
+          "lead": "La mochila sigue encajando. Comprueba que el itinerario también encaje en la póliza.",
+          "checks": [
+            "Verifica la duración total y la edad admitida.",
+            "Comprueba senderismo guiado y motos de alquiler.",
+            "Declara antecedentes y revisa evacuación desde zonas remotas."
+          ],
+          "example": "Una persona de 61 años viaja 75 días en tren y a pie. Una póliza anual limitada a 30 días por viaje no cubre toda la ruta. Compara una sola estancia larga.",
+          "cta": "Comparar seguros a partir de 60",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-backpacker-60-ans",
+          "title": "Assurance voyage backpacker à partir de 60 ans",
+          "lead": "Le sac à dos vous va toujours. Votre itinéraire doit aussi convenir au contrat.",
+          "checks": [
+            "Vérifiez durée totale et âge admissible.",
+            "Vérifiez randonnées guidées et scooters loués.",
+            "Déclarez les antécédents et vérifiez l'évacuation depuis les zones isolées."
+          ],
+          "example": "À 61 ans, une personne part 75 jours en train et à pied. Un contrat annuel limité à 30 jours par séjour ne couvre pas toute la durée. Comparez un véritable séjour long.",
+          "cta": "Comparer à partir de 60 ans",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "age70",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/backpacker-travel-insurance-over-70",
+          "title": "Backpacker travel insurance at 70+",
+          "lead": "The hostel does not care how many birthdays you have had. The insurer may ask.",
+          "checks": [
+            "Check eligibility for your exact age and trip length.",
+            "Confirm any medical screening and the terms for existing conditions.",
+            "Check emergency transport when travelling far from a major city."
+          ],
+          "example": "A 74-year-old plans 34 days around New Zealand. Compare eligible policies for 34 days and check whether emergency transport from a remote hiking area is covered. Read any walking or altitude restrictions.",
+          "cta": "Compare backpacker cover at 70+",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-mochileros-mayores-70",
+          "title": "Seguro para mochileros de más de 70 años",
+          "lead": "Al albergue no le importa cuántos cumpleaños llevas. La aseguradora puede preguntarlo.",
+          "checks": [
+            "Comprueba admisión para tu edad exacta y duración.",
+            "Confirma cuestionario médico y condiciones de preexistencias.",
+            "Revisa transporte de emergencia lejos de grandes ciudades."
+          ],
+          "example": "Una persona de 74 años recorre Nueva Zelanda durante 34 días. Compara pólizas admisibles para 34 días y revisa transporte de emergencia desde zonas remotas y restricciones de senderismo.",
+          "cta": "Comparar seguros a partir de 70",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-backpacker-70-ans",
+          "title": "Assurance voyage backpacker à partir de 70 ans",
+          "lead": "L'auberge se moque de vos anniversaires. L'assureur peut les demander.",
+          "checks": [
+            "Vérifiez l'admissibilité de votre âge et de la durée réelle.",
+            "Confirmez questionnaire et clauses des antécédents.",
+            "Vérifiez le transport d'urgence loin des grandes villes."
+          ],
+          "example": "À 74 ans, une personne parcourt la Nouvelle-Zélande pendant 34 jours. Comparez les contrats pour 34 jours et vérifiez le transport d'urgence en zone isolée, ainsi que les restrictions de randonnée.",
+          "cta": "Comparer à partir de 70 ans",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "age80",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/backpacker-travel-insurance-over-80",
+          "title": "Backpacker travel insurance at 80+",
+          "lead": "Adventure has no birthday deadline, but eligibility depends on the contract. Begin with the offers actually available.",
+          "checks": [
+            "Check your exact age and destination, not a generic over-65 band.",
+            "Check continuous cover for every leg and any medical exclusions.",
+            "Confirm emergency evacuation and assistance arrangements."
+          ],
+          "example": "An 81-year-old plans a month of small-town travel across two countries. If an offer excludes one country or ends at day 21, the trip is not fully covered. Check all legs before purchase.",
+          "cta": "Find eligible backpacker offers at 80+",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-mochileros-mayores-80",
+          "title": "Seguro para mochileros de más de 80 años",
+          "lead": "La aventura no caduca por cumpleaños, pero la admisión depende del contrato. Empieza por las ofertas realmente disponibles.",
+          "checks": [
+            "Introduce edad y destino exactos, no una categoría genérica.",
+            "Comprueba cobertura continua en cada etapa y exclusiones médicas.",
+            "Confirma evacuación y asistencia de emergencia."
+          ],
+          "example": "Una persona de 81 años viaja un mes por pueblos de dos países. Si la oferta excluye uno o vence el día 21, la ruta no está completamente cubierta. Verifica cada etapa.",
+          "cta": "Consultar ofertas para mochileros de 80+",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-backpacker-80-ans",
+          "title": "Assurance voyage backpacker à partir de 80 ans",
+          "lead": "L'aventure n'a pas d'âge de péremption, mais l'admissibilité dépend du contrat. Commencez par les offres disponibles.",
+          "checks": [
+            "Saisissez votre âge exact et les destinations, pas une tranche générique.",
+            "Vérifiez la couverture continue de chaque étape et les exclusions santé.",
+            "Confirmez évacuation et assistance d'urgence."
+          ],
+          "example": "À 81 ans, une personne voyage un mois dans les petites villes de deux pays. Une offre excluant un pays ou expirant au 21e jour ne couvre pas tout le parcours. Vérifiez chaque étape.",
+          "cta": "Voir les offres backpacker 80+",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "adventure",
+      "cluster": "long",
+      "sources": [
+        "uk"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/adventure-sports",
+          "title": "Adventure sports travel insurance: compare activity exclusions",
+          "lead": "Bungee jumping and a leisurely stroll are not the same risk to an insurer. Match your exact activities to the wording.",
+          "checks": [
+            "Check whether each sport needs an optional extension or is excluded.",
+            "Check requirements for operators, licences, equipment, depth or altitude.",
+            "Verify rescue and evacuation as distinct benefits."
+          ],
+          "example": "A traveller plans a certified dive to 28 metres. A hypothetical contract limited to 18 metres does not match that dive even if it lists scuba diving as covered. Check the planned depth.",
+          "cta": "Compare adventure sports cover",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/assurance-voyage/sports-extremes",
+          "title": "Assurance voyage sports extrêmes : vérifiez les activités",
+          "lead": "Un saut à l'élastique et une promenade ne représentent pas le même risque. Comparez chaque activité avec les conditions contractuelles.",
+          "checks": [
+            "Vérifiez si chaque sport nécessite une option ou est exclu.",
+            "Contrôlez encadrement, permis, matériel, profondeur ou altitude.",
+            "Vérifiez secours et évacuation comme garanties distinctes."
+          ],
+          "example": "Un voyageur prévoit une plongée encadrée à 28 mètres. Un contrat hypothétique limité à 18 mètres ne convient pas, même s'il mentionne la plongée. Vérifiez la profondeur prévue.",
+          "cta": "Comparer les garanties sports",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "annual-general",
+      "cluster": "long",
+      "sources": [
+        "uk"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/annual-multi-trip-travel-insurance",
+          "title": "Annual multi-trip travel insurance: compare the full year",
+          "lead": "If your calendar looks like an airport departures board, compare annual cover with separate trip quotes rather than assuming annual is cheaper.",
+          "checks": [
+            "Compare permitted duration per journey and total days abroad.",
+            "Check territory, trip start and end rules and optional activities.",
+            "Compare actual annual price with separate quotes for your planned trips."
+          ],
+          "example": "Three individual hypothetical quotes cost 60, 85 and 95, or 240 total. An annual quote of 210 only makes sense if it covers all three actual journeys. These are sample amounts, not market prices.",
+          "cta": "Compare multi-trip insurance",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-annuelle",
+          "title": "Assurance voyage annuelle multiséjours : comparez le coût total",
+          "lead": "Si votre agenda ressemble au tableau des départs d'un aéroport, comparez le contrat annuel avec des devis par voyage.",
+          "checks": [
+            "Comparez durée maximale par séjour et nombre total de jours hors domicile.",
+            "Vérifiez territoire, conditions de début et fin et options d'activités.",
+            "Comparez le prix annuel réel aux devis séparés."
+          ],
+          "example": "Trois devis hypothétiques de 60, 85 et 95 totalisent 240. Un contrat annuel à 210 n'a de sens que s'il couvre effectivement ces trois séjours. Ce sont des montants illustratifs.",
+          "cta": "Comparer les assurances annuelles",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "card",
+      "cluster": "trip",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/credit-card-travel-insurance",
+          "title": "Credit card travel insurance: spot the gaps",
+          "lead": "A bank card can include useful travel benefits, but a shiny card is not a policy wording.",
+          "checks": [
+            "Check whether payment with the card is required and which travellers qualify.",
+            "Check the maximum trip duration and the medical and repatriation benefits.",
+            "Check limits, deductibles and excluded activities against standalone offers."
+          ],
+          "example": "A 45-day trip exceeds a hypothetical 30-day card benefit. A second policy would need to fit its own start-date, residency and coordination rules; do not assume insurance stacks automatically.",
+          "cta": "Compare standalone travel insurance",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-carte-bancaire",
+          "title": "Assurance voyage carte bancaire : repérez les lacunes",
+          "lead": "Une carte peut intégrer des garanties utiles. Une carte brillante n'est pas une notice d'assurance.",
+          "checks": [
+            "Vérifiez obligation de paiement par carte et voyageurs bénéficiaires.",
+            "Vérifiez durée maximale, frais médicaux et rapatriement.",
+            "Comparez plafonds, franchises et activités exclues avec des contrats indépendants."
+          ],
+          "example": "Un séjour de 45 jours dépasse une garantie carte hypothétique de 30 jours. Une autre assurance doit respecter ses propres règles de départ, de résidence et de coordination. Les garanties ne se cumulent pas automatiquement.",
+          "cta": "Comparer les assurances indépendantes",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "medical",
+      "cluster": "medical",
+      "sources": [
+        "uk",
+        "ushealth",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/medical-limits-and-street-sushi",
+          "title": "Travel medical insurance: compare medical and evacuation limits",
+          "lead": "There are two different expenses when an illness sends you to hospital abroad: treatment and getting you to appropriate care or home.",
+          "checks": [
+            "Compare the emergency medical limit and deductibles.",
+            "Check emergency transport, evacuation and repatriation terms and authorization.",
+            "Check existing conditions and the emergency assistance process."
+          ],
+          "example": "Imagine a covered hospital treatment of 18,000 and evacuation of 35,000 in the same currency. An adequate treatment cap alone proves nothing about whether the evacuation is covered; read the separate benefit and conditions.",
+          "cta": "Compare medical and evacuation cover",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/quel-plafond-frais-medicaux-assurance-voyage",
+          "title": "Quel plafond médical choisir pour un voyage ?",
+          "lead": "Une urgence à l'étranger peut générer deux dépenses différentes : les soins et le transport vers un établissement adapté ou le retour au domicile.",
+          "checks": [
+            "Comparez plafond médical d'urgence et franchises.",
+            "Vérifiez transport, évacuation, rapatriement et autorisation préalable.",
+            "Vérifiez antécédents et fonctionnement de l'assistance."
+          ],
+          "example": "Imaginez des soins admissibles de 18 000 et une évacuation de 35 000 dans la même devise. Un plafond médical suffisant ne prouve pas que le transfert est couvert : vérifiez la garantie distincte.",
+          "cta": "Comparer frais médicaux et évacuation",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "cancel-general",
+      "cluster": "trip",
+      "sources": [
+        "ca",
+        "refund",
+        "uk"
+      ],
+      "variants": {
+        "fr": {
+          "path": "/fr/blog/assurance-annulation-voyage",
+          "title": "Assurance annulation voyage : calculez le montant exposé",
+          "lead": "Le prix du séjour n'est pas forcément le montant perdu si vous annulez. Identifiez les dépenses non remboursables et les causes garanties.",
+          "checks": [
+            "Relevez les conditions de remboursement de chaque réservation.",
+            "Vérifiez motifs garantis, exclusions et délai de souscription.",
+            "Comparez plafond par personne ou par contrat et franchise."
+          ],
+          "example": "Pour une famille : vols non remboursables de 800, hôtel à 1 200 dont 500 remboursables, activités de 300 intégralement remboursables. Le risque financier avant franchise est de 1 500. Il ne préjuge pas d'une indemnisation.",
+          "cta": "Comparer les garanties annulation",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "family",
+      "cluster": "trip",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "fr": {
+          "path": "/fr/assurance-voyage/famille",
+          "title": "Assurance voyage famille : comparez tous les voyageurs",
+          "lead": "Les enfants comptent dans le devis ; ils ne sont pas automatiquement couverts par le contrat des parents.",
+          "checks": [
+            "Saisissez l'âge et la résidence de chaque voyageur.",
+            "Vérifiez les plafonds individuels et familiaux, et les franchises.",
+            "Vérifiez assistance aux enfants et l'annulation concernant un autre membre de la famille."
+          ],
+          "example": "Deux adultes et deux enfants réservent un séjour. Un plafond annulation de 2 000 par dossier est différent d'un plafond de 2 000 par personne. Comparez les définitions et les frais non remboursables réellement exposés.",
+          "cta": "Comparer les assurances famille",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "student",
+      "cluster": "long",
+      "sources": [
+        "uk",
+        "us"
+      ],
+      "variants": {
+        "fr": {
+          "path": "/fr/assurance-voyage/etudiant",
+          "title": "Assurance voyage étudiant : comparez pour la durée réelle",
+          "lead": "Un semestre universitaire n'est pas un week-end prolongé. Vérifiez aussi les exigences d'assurance de l'établissement d'accueil.",
+          "checks": [
+            "Comparez la totalité du semestre, y compris les dates avant et après les cours.",
+            "Vérifiez stage, travail et activités sportives.",
+            "Distinguez soins courants, urgences et exigences locales de santé."
+          ],
+          "example": "Une étudiante part cinq mois en échange et effectue un stage. Un contrat touristique de 30 jours ne correspond pas à la durée ; les activités du stage doivent aussi être admises.",
+          "cta": "Comparer les assurances étudiant",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "longstay",
+      "cluster": "long",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "fr": {
+          "path": "/fr/assurance-voyage/long-sejour",
+          "title": "Assurance voyage long séjour : vérifiez la durée continue",
+          "lead": "Les vacances de quatre mois nécessitent une couverture alignée sur toute la période et non une promesse annuelle vague.",
+          "checks": [
+            "Vérifiez la durée maximale continue et les conditions de retour au domicile.",
+            "Confirmez la résidence, tous les pays et les possibilités d'extension.",
+            "Comparez évacuation et soins d'urgence, notamment loin des grandes villes."
+          ],
+          "example": "Un séjour de 110 jours avec trois destinations dépasse un plafond hypothétique de 90 jours. Obtenez une couverture pour 110 jours plutôt que de présumer qu'un nouveau contrat pourra être acheté en chemin.",
+          "cta": "Comparer les assurances long séjour",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "cruise75",
+      "cluster": "age",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/cruise-travel-insurance-over-75",
+          "title": "Cruise travel insurance over 75: check ship-to-shore cover",
+          "lead": "A cruise is a multi-country trip with a medical facility floating between ports. Verify that your policy covers the itinerary and cruise activity.",
+          "checks": [
+            "Check age and cruise eligibility across all ports.",
+            "Check emergency care on board, medical evacuation and authorization.",
+            "Compare cancellation against the non-refundable cruise fare."
+          ],
+          "example": "A 77-year-old books a 16-day cruise with shore excursions. An offer that excludes cruises or one of the ports is not a match. Ask about ship-to-shore evacuation and cancellation limits.",
+          "cta": "Compare cruise insurance at your age",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-crucero-mayores-75",
+          "title": "Seguro de crucero para mayores de 75: revisa evacuación",
+          "lead": "Un crucero cruza varios países con un servicio médico flotante. Comprueba que el contrato admita el itinerario y el crucero.",
+          "checks": [
+            "Verifica edad, actividad de crucero y todos los puertos.",
+            "Comprueba asistencia a bordo y evacuación médica con sus autorizaciones.",
+            "Compara cancelación con el importe no reembolsable del crucero."
+          ],
+          "example": "Una persona de 77 años reserva 16 días de crucero. Una oferta que excluye cruceros o uno de los puertos no encaja. Pregunta por evacuación desde el barco y límites de cancelación.",
+          "cta": "Comparar seguros de crucero",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-croisiere-seniors-plus-75-ans",
+          "title": "Assurance croisière après 75 ans : vérifiez l'évacuation",
+          "lead": "Une croisière traverse plusieurs pays avec un service médical flottant. Vérifiez que le contrat admet le parcours et la croisière.",
+          "checks": [
+            "Vérifiez âge, croisière et tous les ports d'escale.",
+            "Contrôlez soins à bord, évacuation et autorisations.",
+            "Comparez annulation et montant non remboursable du forfait."
+          ],
+          "example": "À 77 ans, une personne réserve une croisière de 16 jours. Une offre excluant les croisières ou un port ne correspond pas au séjour. Vérifiez évacuation depuis le navire et plafond annulation.",
+          "cta": "Comparer les assurances croisière",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "australia",
+      "cluster": "medical",
+      "sources": [
+        "uk",
+        "ca"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/travel-insurance-australia",
+          "title": "Travel insurance for Australia: compare medical and rescue cover",
+          "lead": "The reef and the outback deserve a real policy check. A reciprocal health arrangement, where available, does not automatically provide comprehensive travel protection.",
+          "checks": [
+            "Verify medical care and emergency transport, including remote locations.",
+            "Check scuba, hiking and hired vehicle exclusions if on the itinerary.",
+            "Compare cancellation for prepaid long-haul flights and accommodation."
+          ],
+          "example": "An Australian itinerary includes an inland road trip and a guided reef dive. A policy may cover medical emergencies while excluding particular activities or rental-car damage. Check those lines separately.",
+          "cta": "Compare insurance for Australia",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-australie",
+          "title": "Assurance voyage Australie : soins et évacuation",
+          "lead": "Le récif et l'arrière-pays méritent de vraies vérifications. Un éventuel accord de santé réciproque ne constitue pas une protection complète.",
+          "checks": [
+            "Vérifiez soins médicaux et transport d'urgence en zone isolée.",
+            "Vérifiez exclusions plongée, randonnée et location de véhicule.",
+            "Comparez l'annulation des vols long-courriers et hébergements prépayés."
+          ],
+          "example": "Un parcours australien comprend un trajet dans l'intérieur et une plongée guidée. Un contrat peut couvrir une urgence médicale tout en excluant certaines activités ou dommages au véhicule. Vérifiez séparément chaque ligne.",
+          "cta": "Comparer les assurances Australie",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "group",
+      "cluster": "trip",
+      "sources": [
+        "uk",
+        "refund"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/travelling-with-mates",
+          "title": "Group travel insurance: compare each traveller and shared costs",
+          "lead": "The group chat booked the villa. The insurer still needs each traveller's details and each covered person's share of the trip.",
+          "checks": [
+            "Enter each traveller's age, residence and dates accurately.",
+            "Check whether cancellation of one person affects the others and which reasons are insured.",
+            "Check the cost allocation for shared accommodation and whether limits apply per person or per booking."
+          ],
+          "example": "Four friends split a non-refundable villa deposit of 1,200 equally. Each share is 300. If one leaves the trip, the whole 1,200 is not necessarily a covered loss. Read the contract and booking conditions.",
+          "cta": "Compare group travel insurance",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "solo",
+      "cluster": "long",
+      "sources": [
+        "uk",
+        "us"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/solo-travel-insurance",
+          "title": "Solo travel insurance: compare assistance and evacuation",
+          "lead": "Travel alone, not without a plan for emergencies. Choose a policy that fits your dates, route and intended activities.",
+          "checks": [
+            "Save the emergency assistance number and verify medical transport.",
+            "Check emergency medical expenses and existing conditions.",
+            "Check baggage and solo activities against the exclusions."
+          ],
+          "example": "A solo traveller plans a walking route between smaller towns. If an injury occurs, medical treatment and transfer to an appropriate facility may be separate expenses. Compare both benefits.",
+          "cta": "Compare solo travel insurance",
+          "reviewedAt": null
+        },
+        "es": {
+          "path": "/es/blog/seguro-de-viaje-para-viajar-solo",
+          "title": "Seguro de viaje para viajar solo: asistencia y evacuación",
+          "lead": "Viaja solo, pero con un plan ante urgencias. Elige un contrato que corresponda a tus fechas, ruta y actividades.",
+          "checks": [
+            "Guarda el teléfono de asistencia y verifica transporte de urgencia.",
+            "Comprueba gastos médicos y antecedentes.",
+            "Revisa equipaje y actividades en solitario frente a exclusiones."
+          ],
+          "example": "Una persona viaja sola a pie por pueblos pequeños. Si ocurre una lesión, la atención y el traslado a un centro adecuado pueden ser gastos distintos. Compara ambas garantías.",
+          "cta": "Comparar seguros para viajar solo",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-voyageur-solo",
+          "title": "Assurance voyage solo : comparez l'assistance et l'évacuation",
+          "lead": "Voyagez seul, mais avec un plan pour les urgences. Choisissez un contrat adapté aux dates, au parcours et aux activités.",
+          "checks": [
+            "Conservez le numéro d'assistance et vérifiez le transport d'urgence.",
+            "Contrôlez frais médicaux et antécédents.",
+            "Vérifiez bagages et activités pratiquées seul face aux exclusions."
+          ],
+          "example": "Un voyageur seul traverse de petites villes à pied. En cas de blessure, les soins et le transfert vers un centre adapté peuvent être deux dépenses distinctes. Comparez les deux garanties.",
+          "cta": "Comparer les assurances voyage solo",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "japan",
+      "cluster": "medical",
+      "sources": [
+        "uk",
+        "ushealth"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/japan-polite-trains-impolite-norovirus",
+          "title": "Travel insurance for Japan: compare emergency medical cover",
+          "lead": "The train schedule is precise. A medical emergency is not. Check whether your current health coverage travels with you and compare the actual trip.",
+          "checks": [
+            "Verify emergency hospital cover and assistance arrangements.",
+            "Check medical evacuation and repatriation as distinct benefits.",
+            "Match cancellation cover to prepaid flights and accommodation."
+          ],
+          "example": "A visitor has prepaid two hotels and a rail itinerary. If illness occurs before departure, cancellation is different from emergency medical cover during the trip. Check both if the reservations are non-refundable.",
+          "cta": "Compare insurance for Japan",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-japon",
+          "title": "Assurance voyage Japon : comparez les frais médicaux",
+          "lead": "Les trains sont précis, les urgences le sont moins. Vérifiez si votre couverture santé vous suit et comparez le séjour réel.",
+          "checks": [
+            "Vérifiez hospitalisation d'urgence et assistance.",
+            "Contrôlez évacuation et rapatriement comme garanties distinctes.",
+            "Adaptez l'annulation aux vols et hôtels prépayés."
+          ],
+          "example": "Un visiteur a prépayé deux hôtels et un itinéraire ferroviaire. Si une maladie survient avant le départ, l'annulation est distincte des soins médicaux d'urgence pendant le séjour. Vérifiez les deux si les réservations ne sont pas remboursables.",
+          "cta": "Comparer les assurances Japon",
+          "reviewedAt": null
+        }
+      }
+    },
+    {
+      "id": "thailand",
+      "cluster": "long",
+      "sources": [
+        "uk"
+      ],
+      "variants": {
+        "en": {
+          "path": "/blog/thailand-scooters-careful",
+          "title": "Thailand travel insurance: check scooter exclusions",
+          "lead": "A scooter rental is not automatic insurance cover. The contract, your actual plans and local requirements all matter.",
+          "checks": [
+            "Check whether the activity and vehicle type are insured.",
+            "Verify licensing and helmet requirements and the vehicle rental policy separately.",
+            "Compare emergency medical and evacuation if a serious injury requires transfer."
+          ],
+          "example": "A traveller plans to rent a scooter for one day during a 14-day trip. If the policy excludes rented motorbikes, the fact that the rest of the holiday is covered does not make that ride covered. Verify the wording before renting.",
+          "cta": "Compare travel cover for Thailand",
+          "reviewedAt": null
+        },
+        "fr": {
+          "path": "/fr/blog/assurance-voyage-thailande",
+          "title": "Assurance voyage Thaïlande : vérifiez la clause scooter",
+          "lead": "Louer un scooter ne signifie pas être assuré. Le contrat, votre activité réelle et les exigences locales comptent.",
+          "checks": [
+            "Vérifiez si l'activité et le type de véhicule sont assurés.",
+            "Vérifiez permis, casque et assurance de location séparément.",
+            "Comparez soins urgents et évacuation en cas de blessure grave."
+          ],
+          "example": "Un voyageur veut louer un scooter une journée pendant un séjour de 14 jours. Si le contrat exclut les motos louées, le reste des vacances assuré ne rend pas cette sortie couverte. Vérifiez avant la location.",
+          "cta": "Comparer les assurances Thaïlande",
+          "reviewedAt": null
+        }
+      }
+    }
+  ]
+}
