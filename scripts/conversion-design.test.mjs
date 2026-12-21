@@ -32,5 +32,8 @@ test("article and product funnels retain real destination URLs", () => {
   assert.ok(read("src/components/experience-booking.tsx").includes('href={p.url}'));
   assert.ok(read("src/routes/experiences/index.tsx").includes("Check availability"));
   assert.ok(product.indexOf('<aside id="booking"') < product.indexOf('What you are getting into'));
-  assert.ok(read("src/components/widget-slot.tsx").includes('https://atlas.hellosafe.com/widget.js'));
+  const widget=read("src/components/widget-slot.tsx");
+  assert.ok(widget.includes('fetch("/api/quote"'));
+  assert.ok(widget.includes('fetch("/api/checkout"'));
+  assert.ok(read("src/components/editorial-guide.tsx").includes("<WidgetSlot"));
 });

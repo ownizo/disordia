@@ -17,7 +17,7 @@ export function EditorialGuide({path,lang}:{path:string;lang:Lang}){
   const anchor="quote";
   const related=entriesFor(lang,post.cluster).filter(p=>p.path!==post.path).slice(0,4);
   return <Shell lang={lang} alternatives={post.alternatives} articleQuoteAnchor={anchor}>
-    <article className="mx-auto max-w-5xl px-4 pt-10">
+    <article className="mx-auto max-w-5xl px-4 pb-28 pt-10">
       <a href={guideHub[lang]+"#"+post.cluster} className="text-sm font-semibold text-coral">{c.back} / {clusters[post.cluster][lang]}</a>
       <h1 className="mt-3 max-w-3xl font-display text-4xl sm:text-5xl">{post.title}</h1>
       <p className="mt-4 max-w-3xl text-lg text-muted">{post.lead}</p>
@@ -25,7 +25,6 @@ export function EditorialGuide({path,lang}:{path:string;lang:Lang}){
         <img src="/images/hugo-goncalves-avatar.webp" alt={AUTHOR.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover"/>
         <div><p>{post.reviewedAt?c.reviewed:c.reviewer}: <a href={authorPath(lang)} className="font-semibold text-ink underline">{AUTHOR.name}</a> {post.reviewedAt&&<time dateTime={post.reviewedAt}> · {post.reviewedAt}</time>}</p><p>{!post.reviewedAt&&<>{c.pending} · </>}{c.checked}: <time dateTime={EDITORIAL_DATE}>{EDITORIAL_DATE}</time></p></div>
       </div>
-      <InlineCompare anchor={anchor} lang={lang} position="top"/>
       <section id={anchor} className="mt-6 scroll-mt-24 rounded-card bg-ink p-5 text-paper md:p-8">
         <h2 className="font-display text-3xl">{post.cta}</h2><p className="mt-2 max-w-3xl text-sm text-paper/90">{c.inputs}</p>
         <div className="mt-5 text-ink"><WidgetSlot key={post.path} lang={lang} intent={post.intent} campaign={(lang==="fr"?"fr-":lang==="es"?"es-blog-":"blog-")+post.path.split("/").at(-1)}/></div>
@@ -38,7 +37,6 @@ export function EditorialGuide({path,lang}:{path:string;lang:Lang}){
       <section id="sources" className="mt-8 scroll-mt-24"><h2 className="font-display text-xl">{c.sources}</h2><ul className="mt-3 space-y-2 text-sm">{post.sources.map((s,i)=><li key={s.url}>[{i+1}] <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{s.title}</a></li>)}</ul><p className="mt-5 text-sm text-muted">{c.disclosure}</p></section>
       <InlineCompare anchor={anchor} lang={lang} position="final"/>
       {related.length>0&&<section className="mt-8 pb-12"><h2 className="font-display text-2xl">{c.related}</h2><div className="mt-3 grid gap-3 sm:grid-cols-2">{related.map(p=><a href={p.path} key={p.path} className="rounded-card border border-line bg-card p-4 font-semibold hover:border-coral">{p.title} →</a>)}</div></section>}
-      <p className="pb-28 pt-4"><a className="font-semibold underline" href={lang==="fr"?"/fr/activites":"/experiences"}>{c.experiences}</a></p>
     </article>
     <CompareBar anchor={anchor} lang={lang}/>
   </Shell>;
