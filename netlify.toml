@@ -79,6 +79,19 @@
   status = 301
   force = true
 
+# Consolidate genuinely overlapping baggage-delay guides into the rebuilt pillar.
+[[redirects]]
+  from = "/blog/suitcase-has-a-better-social-life"
+  to = "/blog/lost-luggage-found-personality"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/does-travel-insurance-cover-delayed-baggage"
+  to = "/blog/lost-luggage-found-personality"
+  status = 301
+  force = true
+
 # IndexNow: notify participating search engines only after production deploys.
 [[plugins]]
   package = "./netlify/plugins/indexnow"

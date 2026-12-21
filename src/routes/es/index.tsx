@@ -4,11 +4,10 @@ import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
 import { FromPrice } from "@/components/compare-nudge";
-import { postsEs } from "@/lib/posts-es";
+import { EditorialHighlights } from "@/components/editorial-hub";
 import { HomePurchaseSteps, HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
 import { isIntent, type Intent } from "@/lib/intents";
 import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
-import { regionLabel, topicLabel } from "@/lib/i18n";
 
 const faqs = [
   {
@@ -95,7 +94,7 @@ const disasters = [
 ];
 
 function HomeEs() {
-  const latest = postsEs.slice(0, 6);
+
   const h = homeSales("es");
   const { intent } = Route.useSearch();
 
@@ -171,31 +170,7 @@ function HomeEs() {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-6xl px-4">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-display text-3xl">Guías que la gente busca de verdad, escritas por alguien que ha sufrido</h2>
-          <Link to="/es/blog" className="hidden items-center gap-1 text-sm font-semibold md:inline-flex">
-            Todas las guías <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {latest.map((post) => (
-            <Link
-              key={post.slug}
-              to="/es/blog/$slug"
-              params={{ slug: post.slug }}
-              className="flex flex-col rounded-card border border-line bg-card p-5 hover:border-ink"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-coral">
-                {regionLabel(post.region, "es")} · {topicLabel(post.topic, "es")}
-              </p>
-              <h3 className="mt-2 font-display text-2xl">{post.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted">{post.dek}</p>
-              <p className="mt-4 text-xs text-muted">{post.minutes} min de sarcasmo</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <EditorialHighlights lang="es"/>
 
       
       <section className="mx-auto mt-16 max-w-3xl px-4" aria-labelledby="faq">

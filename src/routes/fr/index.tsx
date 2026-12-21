@@ -4,8 +4,7 @@ import {WidgetSlot} from "@/components/widget-slot";
 import {ExperiencesTeaser} from "@/components/experiences-teaser";
 import {FromPrice} from "@/components/compare-nudge";
 import {HomePurchaseSteps,HomeSalesHero,HomeQuotePanel,homeSales} from "@/components/home-purchase";
-import {FrCards} from "@/components/fr-list";
-import {postsFr,productsFr,byKeyFr} from "@/lib/posts-fr";
+import {EditorialHighlights} from "@/components/editorial-hub";
 import {alternates,canonical,jsonLd,ORGANIZATION,SITE_URL} from "@/lib/seo";
 import {isIntent} from "@/lib/intents";
 const faqs=[
@@ -18,7 +17,7 @@ const faqs=[
 const title=homeSales("fr").title;
 const description=homeSales("fr").desc;
 export const Route=createFileRoute("/fr/")({validateSearch:(s:Record<string,unknown>):{intent?:import("@/lib/intents").Intent;purpose?:string}=>({intent:isIntent(s.intent)?s.intent:undefined,purpose: typeof s.purpose==="string"?s.purpose:undefined}),head:()=>({meta:[{title},{name:"description",content:description},{property:"og:locale",content:"fr_FR"}],links:[canonical("/fr"),...alternates("/","/es","/fr")],scripts:[jsonLd({"@context":"https://schema.org","@graph":[ORGANIZATION,{"@type":"WebPage",url:SITE_URL+"/fr",name:title,inLanguage:"fr"},{"@type":"FAQPage",inLanguage:"fr",mainEntity:faqs.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}]})]}),component:HomeFr});
-function HomeFr(){const h=homeSales("fr");const search=Route.useSearch();const purpose:Record<string,string>={annual:"annual",cancellation:"cancellation",cruise:"cruise",schengen:"schengenArea"};const intent=search.intent??purpose[search.purpose??""];const featured=["backpacker-60","backpacker-70","backpacker-80","over-80","pre-existing","annual-over-65"].map(byKeyFr).filter((p):p is NonNullable<typeof p>=>Boolean(p));return <Shell lang="fr" alternatives={{en:"/",es:"/es"}} homeQuoteAnchor="comparer">
+function HomeFr(){const h=homeSales("fr");const search=Route.useSearch();const purpose:Record<string,string>={annual:"annual",cancellation:"cancellation",cruise:"cruise",schengen:"schengenArea"};const intent=search.intent??purpose[search.purpose??""];return <Shell lang="fr" alternatives={{en:"/",es:"/es"}} homeQuoteAnchor="comparer">
   <HomeSalesHero lang="fr" anchor="comparer"/>
       <HomeQuotePanel lang="fr" anchor="comparer">
         <WidgetSlot lang="fr" intent={isIntent(intent)?intent:"forTourism"} campaign="fr-home"/>
@@ -26,10 +25,9 @@ function HomeFr(){const h=homeSales("fr");const search=Route.useSearch();const p
       </HomeQuotePanel>
       <HomePurchaseSteps lang="fr" anchor="comparer"/>
       <ExperiencesTeaser lang="fr"/>
-  <section className="mx-auto mt-16 max-w-6xl px-4"><h2 className="font-display text-3xl">Le sac à dos n'a pas de date de péremption</h2><p className="my-4 text-muted">Aventuriers seniors : l'âge peut changer les offres d'assurance, pas votre droit de rêver au prochain départ.</p><FrCards items={featured}/><div className="mt-5 flex flex-wrap items-center gap-4"><a href="#comparer" className="rounded-pill bg-coral px-5 py-3 font-semibold text-coral-ink">{h.senior}</a><a href="/fr/voyages" className="font-semibold underline">{h.guide}</a></div></section>
-  <section className="mx-auto mt-16 max-w-6xl px-4"><h2 className="font-display text-3xl">Choisissez votre type de chaos</h2><div className="mt-5"><FrCards items={productsFr}/></div></section>
+  <EditorialHighlights lang="fr"/>
   <section className="mx-auto mt-16 max-w-6xl px-4"><div className="rounded-card bg-yolk/45 p-6"><h2 className="font-display text-3xl">Les outils anti-galère</h2><p className="mt-3">Calculez le budget, vérifiez l'âge, comparez deux cartes bancaires et préparez les formalités. On laisse les surprises au voyage.</p><a className="mt-4 inline-block rounded-pill bg-ink px-5 py-3 font-semibold text-paper" href="/fr/outils-voyage">Ouvrir la boîte à outils</a></div></section>
-  <section className="mx-auto mt-16 max-w-6xl px-4"><h2 className="font-display text-3xl">Le guide qui lit les petites lignes</h2><p className="my-4 text-muted">{postsFr.length} articles et profils : destinations, santé, visas, cartes bancaires, annulation et sinistres.</p><FrCards items={postsFr.filter(p=>p.category==="Destinations").slice(0,6)}/><a href="/fr/blog" className="mt-5 inline-block font-semibold underline">Tous les articles →</a></section>
+  
   
   <section className="mx-auto mt-16 max-w-3xl px-4"><h2 className="font-display text-3xl">Les questions qui fâchent</h2><div className="mt-6 divide-y divide-line rounded-card border border-line bg-card">{faqs.map(f=><details key={f.q} className="p-5"><summary className="cursor-pointer font-display text-xl">{f.q}</summary><p className="mt-3 text-sm">{f.a}</p></details>)}</div></section>
   <section className="mx-auto mt-16 max-w-6xl px-4"><div className="rounded-card bg-ink p-8 text-paper"><h2 className="font-display text-4xl">{h.close}</h2><a href="#comparer" className="mt-5 inline-block rounded-pill bg-yolk px-5 py-3 font-semibold text-yolk-ink">{h.button}</a></div></section>

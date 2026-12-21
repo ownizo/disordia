@@ -41,10 +41,10 @@ function AboutPage() {
             and a clause disagree, the clause wins, which is frankly rude and also the law.
           </p>
           <p>
-            The guides are written and checked by{" "}
+            Editorial review is the responsibility of{" "}
             <Link to="/authors/hugo-goncalves" className="font-semibold underline">Hugo Gonçalves</Link>, who spent
             more than twenty years in tourism before moving into insurance. His role here is editorial. How offers
-            are sourced and sorted, and how guides are reviewed, is on our{" "}
+            are sourced and sorted, and how individual guide review is recorded, is on our{" "}
             <Link to="/methodology" className="font-semibold underline">methodology page</Link>.
           </p>
           <p>
