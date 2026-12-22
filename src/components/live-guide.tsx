@@ -44,7 +44,7 @@ export function LiveGuideView({ lang, slug }: { lang: Lang; slug: string }) {
               <h3 className="font-display text-2xl">{p.title}</h3>
               <p className="mt-2 max-w-3xl leading-relaxed text-ink/90">{p.body}</p>
               <p className="mt-3 max-w-3xl rounded-card border border-line bg-card p-4"><strong className="font-semibold">{c.skip}</strong> {p.skip}</p>
-              <LiveTours places={p.places} query={p.query} from={`guide-${g.key}--${p.id}`} label={p.cta} lang={lang} limit={2} />
+              <LiveTours places={p.places} match={p.match} query={p.query} from={`guide-${g.key}--${p.id}`} label={p.cta} lang={lang} limit={2} />
             </div>
           ))}
           <p className="mt-6 text-sm text-muted">{c.toursNote}</p>

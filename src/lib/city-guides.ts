@@ -5,7 +5,7 @@ import { PERSON } from "./author";
 
 // The Spanish pages are written for Spanish readers, not translated line by line. Bali and the two articles are English only for now.
 type Source = { title: string; url: string };
-export type Vibe = { id: string; heading: string; body: string; skip: string; query: string; cta: string };
+export type Vibe = { id: string; heading: string; body: string; skip: string; match?: string; query: string; cta: string };
 export type City = {
   id: string; name: string; path: string; places: string[]; title: string; seoTitle: string; description: string; verdict: string;
   vibes: Vibe[]; traps: { heading: string; items: string[] };

@@ -5,7 +5,7 @@ import { PERSON } from "./author";
 import { alternates, canonical, isoDate, jsonLd, ORGANIZATION, SITE_URL } from "./seo";
 
 /** Event and "does it cover" guides kept live because they rank: text, curated Viator picks and the insurance comparison. */
-export type Pick = { id: string; title: string; body: string; skip: string; query: string; places: string[]; cta: string };
+export type Pick = { id: string; title: string; body: string; skip: string; query: string; places: string[]; match?: string; cta: string };
 export type LiveGuide = {
   lang: Lang; slug: string; key: string; title: string; seoTitle: string; description: string; dek: string; topic: string; region: string; date: string;
   intent: Intent; cta: string; paragraphs: string[]; tours: { heading: string; picks: Pick[] } | null; links: { href: string; label: string }[]; sources: { title: string; url: string }[];

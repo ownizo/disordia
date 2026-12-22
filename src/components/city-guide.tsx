@@ -74,7 +74,7 @@ export function CityGuideView({ id, lang = "en" }: { id: string; lang?: Lang }) 
               <h2 className="font-display text-3xl">{v.heading}</h2>
               <p className="mt-3 max-w-3xl leading-relaxed text-ink/90">{v.body}</p>
               <p className="mt-4 max-w-3xl rounded-card border border-line bg-card p-4"><strong className="font-semibold">{t.skip}</strong> {v.skip}</p>
-              <LiveTours places={c.places} query={v.query} from={`${from}-${v.id}`} label={v.cta} lang={lang} />
+              <LiveTours places={c.places} match={v.match} query={v.query} from={`${from}-${v.id}`} label={v.cta} lang={lang} />
             </section>
           ))}
         </div>

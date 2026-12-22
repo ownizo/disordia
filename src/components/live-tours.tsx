@@ -6,8 +6,8 @@ import { experienceSearch } from "@/lib/experience-editorial";
 import { useCurrency, type ExperienceCard } from "@/lib/experiences";
 import type { Lang } from "@/lib/i18n";
 
-/** Live Viator listings for one search, limited to the places the text talks about. The text stands on its own if Viator is down. */
-export function LiveTours({ places, query, from, label, lang = "en", limit = 3 }: { places: string[]; query: string; from: string; label: string; lang?: Lang; limit?: 2 | 3 }) {
+/** Live Viator listings for one search, limited to the places and the kind of activity the text talks about. The text stands on its own if Viator is down. */
+export function LiveTours({ places, match, query, from, label, lang = "en", limit = 3 }: { places: string[]; match?: string; query: string; from: string; label: string; lang?: Lang; limit?: 2 | 3 }) {
   const [currency, , ready] = useCurrency();
   const [items, setItems] = useState<ExperienceCard[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -18,10 +18,10 @@ export function LiveTours({ places, query, from, label, lang = "en", limit = 3 }
     setFailed(false);
     fetch(`/api/experiences/search?${new URLSearchParams({ q: query, cur: currency, page: "1", v: "2" })}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { items?: ExperienceCard[] }) => setItems((d.items ?? []).filter((i) => inPlaces(only.split("|"), i)).slice(0, limit)))
+      .then((d: { items?: ExperienceCard[] }) => setItems((d.items ?? []).filter((i) => inPlaces(only.split("|"), i) && (!match || new RegExp(match, "i").test(i.title))).slice(0, limit)))
       .catch(() => { if (!ctrl.signal.aborted) setFailed(true); });
     return () => ctrl.abort();
-  }, [only, query, currency, ready, limit]);
+  }, [only, match, query, currency, ready, limit]);
   return (
     <div className="mt-5">
       {failed || items?.length === 0 ? null : (

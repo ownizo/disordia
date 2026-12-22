@@ -26,7 +26,8 @@
      "body": "Belém Tower reopened in May 2026 with half-hour entry slots, about 60 people at a time, and it shuts on Mondays. Book a slot before you cross town, because \"we'll just turn up\" is now a plan for looking at the outside. The outside, to be fair, is the famous bit. It is also free.",
      "skip": "Skip if tight spiral stairs make you negotiate with God, or if a photo from the riverbank is honestly all you wanted.",
      "query": "Lisbon Belem Tower Jeronimos ticket",
-     "cta": "Belém tickets and tours"
+     "cta": "Belém tickets and tours",
+     "match": "bel[eé]m|jer[oó]nimos"
     },
     {
      "id": "food",
@@ -34,7 +35,8 @@
      "body": "A food walk earns its price on day one: you get fed, you get your bearings, and someone else handles the menu. Read what is included before booking. \"Tastings\" can mean a full dinner spread over five stops, or one custard tart and a dream.",
      "skip": "Skip if you have a serious allergy and the listing does not say how it is handled, or if you plan to eat lunch first. That is on you.",
      "query": "Lisbon food tour",
-     "cta": "Lisbon food tours"
+     "cta": "Lisbon food tours",
+     "match": "food|tapas|wine|eat|culinary|gastro"
     },
     {
      "id": "daytrips",
@@ -42,7 +44,8 @@
      "body": "Sintra and the Arrábida coast are where a tour actually saves you something: hills, timed tickets, or beaches with awkward transport. Cascais is not. The train goes there from Cais do Sodré, along the sea, without a guide holding a flag.",
      "skip": "Skip the Cascais-only tour if you can operate a train door. Skip the three-towns-in-one-day tour if you would like to remember any of them.",
      "query": "Sintra day trip from Lisbon",
-     "cta": "Sintra day trips"
+     "cta": "Sintra day trips",
+     "match": "sintra|arr[aá]bida"
     },
     {
      "id": "bad-ideas",
@@ -50,7 +53,8 @@
      "body": "Tuk-tuks, sunset sails, surf lessons down the coast. A tuk-tuk is a silly vehicle that happens to solve a real problem, namely the hills. Agree the length, the route and whether the price is per person or per vehicle before you climb in.",
      "skip": "Skip the boat if a slightly choppy ferry has ever ended your day. Skip the tuk-tuk if you are travelling with dignity.",
      "query": "Lisbon sunset sailing tour",
-     "cta": "Boats and other bad ideas"
+     "cta": "Boats and other bad ideas",
+     "match": "sail|boat|sunset|cruise"
     }
    ],
    "traps": {
@@ -123,7 +127,8 @@
      "body": "The Tower of London sells tickets on the day, but at busy times it tells you to book online first. Believe it. Allow at least two hours inside, and head for the Crown Jewels early, because everyone else had the same idea slightly later. A river cruise is the opposite deal: little planning, a seat, and most of the postcard in one go.",
      "skip": "Skip the Tower if you are only there for a photo of the bridge, which is next door and free. Skip the cruise if you already plan to take the river bus.",
      "query": "Tower of London Crown Jewels tour",
-     "cta": "Tower of London tours"
+     "cta": "Tower of London tours",
+     "match": "tower"
     },
     {
      "id": "food",
@@ -131,7 +136,8 @@
      "body": "A market walk is the quickest way to find out that the food jokes about this country are out of date. Pick one that names the area and the number of stops. If the description leads with \"iconic\" and never mentions what you eat, keep scrolling.",
      "skip": "Skip if you are vegan or coeliac and the listing is silent about it. Ask first. \"There's always the chips\" is not a plan.",
      "query": "London food tour Borough Market",
-     "cta": "London food tours"
+     "cta": "London food tours",
+     "match": "food|market|tast|eat"
     },
     {
      "id": "daytrips",
@@ -139,7 +145,8 @@
      "body": "Stonehenge runs on timed tickets, and by yourself it is a train to Salisbury of about an hour and a half, then a bus. A coach tour makes sense here, mainly because it bundles the transport nobody enjoys. Tours that add Bath or Windsor are fine if you accept that you are sampling, not visiting.",
      "skip": "Skip if five hours on a coach to see some excellent rocks sounds like a punishment. Skip the four-stops-in-a-day version regardless.",
      "query": "Stonehenge day trip from London",
-     "cta": "Stonehenge and Bath day trips"
+     "cta": "Stonehenge and Bath day trips",
+     "match": "stonehenge|bath|windsor"
     },
     {
      "id": "bad-ideas",
@@ -147,7 +154,8 @@
      "body": "Pub crawls, ghost walks, a black cab tour of crime scenes. The pub crawl is really a price for company, so check the group's age range, what the ticket includes and whether the last stop is anywhere near your bed.",
      "skip": "Skip the crawl if you have a 7 AM flight. You will not make it, and you will know exactly why.",
      "query": "London pub crawl",
-     "cta": "Pubs, ghosts and poor decisions"
+     "cta": "Pubs, ghosts and poor decisions",
+     "match": "pub|ghost|ripper|bar"
     }
    ],
    "traps": {
@@ -214,7 +222,8 @@
      "body": "Sagrada Família tickets are sold online for a fixed time, and if you arrive late you do not get in. So the plain ticket already is the skip-the-line ticket. Pay more only for something real, such as a guide or tower access. The towers mean a lift up and roughly 400 steps down.",
      "skip": "Skip the towers if you have vertigo, dodgy knees or a child under six. The basilica has rules on all three. Skip the guide if you know you will wander off by minute four.",
      "query": "Sagrada Familia guided tour tickets Barcelona",
-     "cta": "Sagrada Família tickets and tours"
+     "cta": "Sagrada Família tickets and tours",
+     "match": "sagrada"
     },
     {
      "id": "guell",
@@ -222,7 +231,8 @@
      "body": "The part of Park Güell with the mosaics needs a ticket, bought online and in advance. It is up a hill, and it is outdoors, so the time slot matters more than the tour: early is cooler in both senses. Buy the entry alone unless you want the story behind it.",
      "skip": "Skip if it is the only thing on that side of town and you have one day. The lizard is smaller than your expectations.",
      "query": "Park Guell ticket guided tour Barcelona",
-     "cta": "Park Güell tickets"
+     "cta": "Park Güell tickets",
+     "match": "g[uü]ell"
     },
     {
      "id": "tapas",
@@ -230,7 +240,8 @@
      "body": "A tapas walk is a decent shortcut out of the picture-menu zone. Look for a small group, named neighbourhoods and a clear count of what you will eat and drink. If the listing says more about sangria than about food, you have found a bar crawl in a nice shirt.",
      "skip": "Skip if you eat dinner at 6 PM and mean it. The city will not adjust.",
      "query": "Barcelona tapas walking tour small group",
-     "cta": "Barcelona tapas tours"
+     "cta": "Barcelona tapas tours",
+     "match": "tapas|food|wine"
     },
     {
      "id": "montserrat",
@@ -238,7 +249,8 @@
      "body": "Montserrat works on your own by train, then rack railway or cable car. A tour is worth it when it adds something the train does not: a hike with a guide, a winery stop, or nobody in your group having to read a timetable.",
      "skip": "Skip the coach-only version if all it adds to the train is a headcount.",
      "query": "Montserrat day trip from Barcelona",
-     "cta": "Montserrat day trips"
+     "cta": "Montserrat day trips",
+     "match": "montserrat"
     },
     {
      "id": "bad-ideas",
@@ -246,7 +258,8 @@
      "body": "A sunset sail, an e-bike, a flamenco show you will describe as \"actually really good\". The boats leave from the port, look excellent, and tend to include a drink. Check how many people are on board: \"small group\" and \"party boat\" are different evenings.",
      "skip": "Skip the boat if you get seasick or if you have a dinner booking straight after. Skip the bike if your last ride had stabilisers.",
      "query": "Barcelona sunset sailing",
-     "cta": "Boats, bikes and questionable choices"
+     "cta": "Boats, bikes and questionable choices",
+     "match": "sail|boat|cruise|catamaran"
     }
    ],
    "traps": {
@@ -316,7 +329,8 @@
      "body": "There are two official ways up to Christ the Redeemer: the cog train from Cosme Velho and the official vans, which also leave from Copacabana and Largo do Machado. Both run on time slots. A tour adds hotel pick-up and usually Sugarloaf on the same day, which is worth it if you only have one clear day and no patience.",
      "skip": "Skip any ticket for a day when the statue is inside a cloud. Check a live webcam that morning. He will still be there tomorrow, arms out, waiting.",
      "query": "Christ the Redeemer Sugarloaf tour Rio de Janeiro",
-     "cta": "Christ the Redeemer and Sugarloaf"
+     "cta": "Christ the Redeemer and Sugarloaf",
+     "match": "christ|redeemer|sugarloaf|corcovado"
     },
     {
      "id": "food",
@@ -324,7 +338,8 @@
      "body": "Feijoada, pastéis, a caipirinha that was poured by someone with no interest in measures. A food walk in Rio also solves a second problem: somebody local decides which streets you are on after dark. Check the neighbourhood and how you get back.",
      "skip": "Skip if you do not eat pork and beans and the listing offers no alternative. Rio's national dish is not a side salad.",
      "query": "Rio de Janeiro food tour",
-     "cta": "Rio food tours"
+     "cta": "Rio food tours",
+     "match": "food|tast|eat|culinary|gastro|cooking"
     },
     {
      "id": "daytrips",
@@ -332,7 +347,8 @@
      "body": "Arraial do Cabo and the islands off Angra dos Reis have water in a colour that looks edited. They are also hours away by road, so the tour is mostly a lift with a boat attached. Check the departure time, the hours on the coach and whether lunch is included or merely nearby.",
      "skip": "Skip if you have fewer than four days in Rio. You flew all this way to sit in traffic leaving it?",
      "query": "Arraial do Cabo day trip from Rio de Janeiro",
-     "cta": "Beach and boat day trips"
+     "cta": "Beach and boat day trips",
+     "match": "arraial|angra|b[uú]zios|petr[oó]polis|ilha"
     },
     {
      "id": "bad-ideas",
@@ -340,7 +356,8 @@
      "body": "Tandem hang gliding off a mountain, samba lessons, a boat around Guanabara Bay with a speaker that is too big. The flight is the one to be fussy about: ask who the pilot is, what licence they hold, and what happens to your money when the wind says no.",
      "skip": "Skip the flight if you have a back or shoulder injury, or if you were hoping your travel policy would not notice. It might.",
      "query": "Rio de Janeiro hang gliding tandem",
-     "cta": "Flights, boats and samba"
+     "cta": "Flights, boats and samba",
+     "match": "hang.?glid|paraglid|flight|samba"
     }
    ],
    "traps": {
@@ -408,7 +425,8 @@
      "body": "The Grand Palace opens at 8:30 and stops selling tickets mid-afternoon. Go at opening: less heat, fewer coaches. The dress code is real, so cover shoulders and knees or be turned round at the gate. A guide helps, because the signs explain very little and the place explains a lot.",
      "skip": "Skip the guide if you just want gold roofs and photos. Skip the whole thing at 1 PM in April unless you enjoy being poached.",
      "query": "Grand Palace Bangkok guided tour",
-     "cta": "Grand Palace tours"
+     "cta": "Grand Palace tours",
+     "match": "grand palace|temple"
     },
     {
      "id": "food",
@@ -416,7 +434,8 @@
      "body": "This is the one to book. A night food tour gets you to stalls with no English menu, and someone else does the pointing. Count the stops, check the group size, and see how you move between them. By tuk-tuk is fun. By foot in the heat is a workout with noodles.",
      "skip": "Skip if you have a peanut or shellfish allergy that the guide cannot confirm in Thai, in writing. This is not the city to improvise with that.",
      "query": "Bangkok street food tour",
-     "cta": "Bangkok food tours"
+     "cta": "Bangkok food tours",
+     "match": "food|eat|culinary|tast"
     },
     {
      "id": "daytrips",
@@ -424,7 +443,8 @@
      "body": "Ayutthaya is an easy train ride of one to two hours, so take a tour for the guide or the boat back, not for the transport. Floating markets are the reverse: awkward to reach and very staged at the famous one. Amphawa runs Friday to Sunday and leans more local.",
      "skip": "Skip Damnoen Saduak if the phrase \"boat traffic jam with fridge magnets\" does not appeal. Skip any combo that starts at 5 AM and lists six stops.",
      "query": "Ayutthaya day trip from Bangkok",
-     "cta": "Ayutthaya and market day trips"
+     "cta": "Ayutthaya and market day trips",
+     "match": "ayutthaya|floating|railway"
     },
     {
      "id": "bad-ideas",
@@ -432,7 +452,8 @@
      "body": "A Muay Thai class, a dinner cruise with a light show, a midnight tuk-tuk loop. The class is the good bad idea: you pay to be tired by a professional. Check whether gloves are included and whether beginners really are welcome or just survivable.",
      "skip": "Skip the class if you are nursing an injury. Skip the cruise if a buffet on a boat already makes you nervous.",
      "query": "Bangkok Muay Thai class beginner",
-     "cta": "Muay Thai, boats and tuk-tuks"
+     "cta": "Muay Thai, boats and tuk-tuks",
+     "match": "muay|boxing"
     }
    ],
    "traps": {
@@ -509,7 +530,8 @@
      "body": "Book a lesson, not just a board. What you are paying for is someone who knows which beach suits a beginner today, and who shoves you at the right wave. Check the group size, whether the board and rash vest are included, and which beach you are actually meeting at.",
      "skip": "Skip if you are not a confident swimmer. The ocean does not run a beginners' lane.",
      "query": "Bali beginner surf lesson",
-     "cta": "Bali surf lessons"
+     "cta": "Bali surf lessons",
+     "match": "surf"
     },
     {
      "id": "ubud",
@@ -517,7 +539,8 @@
      "body": "Ubud's sights are spread out and the traffic between them has its own spiritual practice. A car with a driver for the day usually beats a big coach: you choose the order, and you can veto the third gift shop. Ask for the stop list and which entrance fees are included.",
      "skip": "Skip the ten-stops-in-a-day version if you wanted to see Bali rather than its car parks.",
      "query": "Ubud private day tour Bali driver",
-     "cta": "Ubud days with a driver"
+     "cta": "Ubud days with a driver",
+     "match": "ubud|private|driver"
     },
     {
      "id": "islands",
@@ -525,7 +548,8 @@
      "body": "The Nusa Penida day trip is a boat, a bumpy road, several viewpoints and a boat back. The boat is the part to be fussy about. Sea conditions change quickly and safety standards vary by operator, so look for life jackets, avoid anything overloaded, and do not book a crossing after dark.",
      "skip": "Skip if you get seasick, or if your flight home is that same evening. The sea has not seen your itinerary.",
      "query": "Nusa Penida day trip from Bali",
-     "cta": "Nusa Penida day trips"
+     "cta": "Nusa Penida day trips",
+     "match": "penida"
     },
     {
      "id": "sunrise",
@@ -533,7 +557,8 @@
      "body": "The Mount Batur sunrise hike starts in the middle of the night, in the dark, uphill. It is an active volcano, and exclusion zones can change at short notice. Check the local status before you go, and the refund rule if the hike is called off.",
      "skip": "Skip if you think 7 AM is a crime. This one starts several crimes earlier.",
      "query": "Mount Batur sunrise trek Bali",
-     "cta": "Mount Batur sunrise hikes"
+     "cta": "Mount Batur sunrise hikes",
+     "match": "batur"
     }
    ],
    "traps": {
@@ -745,7 +770,8 @@
      "body": "La Torre de Belém reabrió en mayo de 2026 con turnos de media hora y unas 60 personas por turno. Los lunes cierra. Reserva hora antes de cruzar media ciudad, porque «ya veremos al llegar» hoy significa verla por fuera. Que, siendo justos, es la parte famosa. Y es gratis.",
      "skip": "Sáltatela si las escaleras de caracol estrechas te hacen negociar con Dios, o si con una foto desde la orilla ya te vas feliz.",
      "query": "Lisbon Belem Tower Jeronimos ticket",
-     "cta": "Entradas y tours en Belém"
+     "cta": "Entradas y tours en Belém",
+     "match": "bel[eé]m|jer[oó]nimos"
     },
     {
      "id": "food",
@@ -753,7 +779,8 @@
      "body": "Un tour gastronómico se amortiza el primer día: comes, te orientas y otra persona se pelea con la carta. Mira qué incluye antes de pagar. «Degustación» puede ser una cena repartida en cinco paradas o un pastel de nata y mucha ilusión.",
      "skip": "Sáltatelo si tienes una alergia seria y la ficha no dice cómo la gestionan, o si piensas comer antes. Eso ya es cosa tuya.",
      "query": "Lisbon food tour",
-     "cta": "Tours gastronómicos en Lisboa"
+     "cta": "Tours gastronómicos en Lisboa",
+     "match": "food|tapas|wine|eat|culinary|gastro"
     },
     {
      "id": "daytrips",
@@ -761,7 +788,8 @@
      "body": "Sintra y la costa de Arrábida son los sitios donde un tour te ahorra algo de verdad: cuestas, entradas con hora o playas mal comunicadas. Cascais no. El tren sale de Cais do Sodré, va pegado al mar y no lleva a nadie con una banderita.",
      "skip": "Sáltate el tour que solo va a Cascais si sabes abrir la puerta de un tren. Y el de tres pueblos en un día, si te gustaría recordar alguno.",
      "query": "Sintra day trip from Lisbon",
-     "cta": "Excursiones a Sintra"
+     "cta": "Excursiones a Sintra",
+     "match": "sintra|arr[aá]bida"
     },
     {
      "id": "bad-ideas",
@@ -769,7 +797,8 @@
      "body": "Tuk-tuks, veleros al atardecer, clases de surf costa abajo. El tuk-tuk es un vehículo ridículo que resuelve un problema real: las cuestas. Acuerda la duración, la ruta y si el precio es por persona o por vehículo antes de subirte.",
      "skip": "Sáltate el barco si un ferry con olas ya te arruinó un día. Sáltate el tuk-tuk si viajas con dignidad.",
      "query": "Lisbon sunset sailing tour",
-     "cta": "Barcos y otras malas ideas"
+     "cta": "Barcos y otras malas ideas",
+     "match": "sail|boat|sunset|cruise"
     }
    ],
    "traps": {
@@ -840,7 +869,8 @@
      "body": "La Torre de Londres vende entradas el mismo día, pero ella misma recomienda reservar por internet en fechas de mucha gente. Hazle caso. Calcula un mínimo de dos horas y ve pronto a las Joyas de la Corona. El crucero por el Támesis es lo contrario: poca planificación, un asiento y casi toda la postal de una vez.",
      "skip": "Sáltate la Torre si solo quieres la foto del puente, que está al lado y no cobra. Sáltate el crucero si ya ibas a coger el barco del transporte público.",
      "query": "Tower of London Crown Jewels tour",
-     "cta": "Torre de Londres y Támesis"
+     "cta": "Torre de Londres y Támesis",
+     "match": "tower"
     },
     {
      "id": "food",
@@ -848,7 +878,8 @@
      "body": "Una ruta por un mercado es la forma más rápida de descubrir que los chistes sobre la comida inglesa han caducado. Elige una que diga el barrio y cuántas paradas hace. Si la ficha empieza por «icónico» y no menciona qué se come, sigue bajando.",
      "skip": "Sáltatela si eres celíaco o vegano y la ficha no dice nada. Pregunta antes. «Siempre quedan las patatas» no es un plan.",
      "query": "London food tour Borough Market",
-     "cta": "Tours gastronómicos en Londres"
+     "cta": "Tours gastronómicos en Londres",
+     "match": "food|market|tast|eat"
     },
     {
      "id": "daytrips",
@@ -856,7 +887,8 @@
      "body": "Stonehenge funciona con entrada por horas. Por libre es un tren de hora y media hasta Salisbury y luego un autobús. Aquí el tour en autocar tiene sentido porque junta el transporte que nadie disfruta. Los que añaden Bath o Windsor están bien si aceptas que vas a probar, no a visitar.",
      "skip": "Sáltatelo si pasar medio día en un autocar para ver unas piedras estupendas te suena a castigo. El de cuatro paradas, sáltatelo siempre.",
      "query": "Stonehenge day trip from London",
-     "cta": "Excursiones a Stonehenge y Bath"
+     "cta": "Excursiones a Stonehenge y Bath",
+     "match": "stonehenge|bath|windsor"
     },
     {
      "id": "bad-ideas",
@@ -864,7 +896,8 @@
      "body": "Rutas de pubs, paseos de fantasmas, crímenes victorianos en taxi negro. En la ruta de pubs pagas sobre todo por la compañía: mira la edad del grupo, qué incluye el precio y si la última parada queda cerca de tu cama.",
      "skip": "Sáltatela si tu vuelo sale a las siete de la mañana. No vas a llegar, y sabrás perfectamente por qué.",
      "query": "London pub crawl",
-     "cta": "Pubs, fantasmas y malas decisiones"
+     "cta": "Pubs, fantasmas y malas decisiones",
+     "match": "pub|ghost|ripper|bar"
     }
    ],
    "traps": {
@@ -933,7 +966,8 @@
      "body": "Las entradas de la Sagrada Família se venden por internet y con hora fija, y si llegas tarde no entras. O sea, la entrada normal ya es la entrada sin cola. Paga más solo por algo concreto: un guía o la subida a las torres, que son un ascensor hacia arriba y unos 400 escalones hacia abajo.",
      "skip": "Sáltate las torres si tienes vértigo, malas rodillas o un niño menor de seis años. La basílica tiene normas para los tres casos.",
      "query": "Sagrada Familia guided tour tickets Barcelona",
-     "cta": "Entradas y tours a la Sagrada Família"
+     "cta": "Entradas y tours a la Sagrada Família",
+     "match": "sagrada"
     },
     {
      "id": "food",
@@ -941,7 +975,8 @@
      "body": "Una ruta de tapas es el atajo para salir de la zona de paellas fotografiadas. Busca grupo pequeño, barrios con nombre y una lista clara de lo que vas a comer y beber. Si la ficha habla más de sangría que de comida, has encontrado una ruta de bares con camisa.",
      "skip": "Sáltatela si vienes de Madrid a decir que las tapas allí son mejores. Ya lo sabemos. Nos lo has dicho.",
      "query": "Barcelona tapas walking tour small group",
-     "cta": "Rutas de tapas en Barcelona"
+     "cta": "Rutas de tapas en Barcelona",
+     "match": "tapas|food|wine"
     },
     {
      "id": "daytrips",
@@ -949,7 +984,8 @@
      "body": "A Montserrat se llega por tu cuenta en tren y luego en cremallera o aéreo. El tour compensa cuando añade algo que el tren no tiene: una caminata con guía, una bodega o el lujo de que nadie del grupo tenga que leer un horario.",
      "skip": "Sáltate la versión en autocar si lo único que aporta frente al tren es que alguien os cuente al subir.",
      "query": "Montserrat day trip from Barcelona",
-     "cta": "Excursiones a Montserrat"
+     "cta": "Excursiones a Montserrat",
+     "match": "montserrat"
     },
     {
      "id": "bad-ideas",
@@ -957,7 +993,8 @@
      "body": "Velero al atardecer, bici eléctrica, un espectáculo de flamenco del que dirás «pues estuvo bien». Los barcos salen del puerto y suelen incluir una copa. Mira cuánta gente cabe a bordo: «grupo reducido» y «fiesta en barco» son noches distintas.",
      "skip": "Sáltate el barco si te mareas o si tienes mesa reservada justo después. Sáltate la bici si la última que montaste llevaba ruedines.",
      "query": "Barcelona sunset sailing",
-     "cta": "Barcos, bicis y decisiones dudosas"
+     "cta": "Barcos, bicis y decisiones dudosas",
+     "match": "sail|boat|cruise|catamaran"
     }
    ],
    "traps": {
@@ -1020,7 +1057,8 @@
      "body": "Al Cristo Redentor se sube por dos vías oficiales: el tren de cremallera desde Cosme Velho y las furgonetas oficiales, que también salen de Copacabana y Largo do Machado. Ambas van por turnos. Un tour añade recogida en el hotel y casi siempre el Pan de Azúcar, y eso compensa si solo tienes un día despejado y nada de paciencia.",
      "skip": "Sáltatelo el día que la estatua esté dentro de una nube. Mira una webcam esa mañana. Mañana seguirá ahí, con los brazos abiertos.",
      "query": "Christ the Redeemer Sugarloaf tour Rio de Janeiro",
-     "cta": "Cristo Redentor y Pan de Azúcar"
+     "cta": "Cristo Redentor y Pan de Azúcar",
+     "match": "christ|redeemer|sugarloaf|corcovado"
     },
     {
      "id": "food",
@@ -1028,7 +1066,8 @@
      "body": "Feijoada, pasteles fritos y una caipiriña servida por alguien que no cree en las medidas. Una ruta gastronómica en Río resuelve otro asunto: una persona de allí decide por qué calles andas cuando oscurece. Comprueba el barrio y cómo se vuelve.",
      "skip": "Sáltatela si no comes cerdo ni frijoles y la ficha no ofrece alternativa. El plato nacional no es una ensalada.",
      "query": "Rio de Janeiro food tour",
-     "cta": "Tours gastronómicos en Río"
+     "cta": "Tours gastronómicos en Río",
+     "match": "food|tast|eat|culinary|gastro|cooking"
     },
     {
      "id": "daytrips",
@@ -1036,7 +1075,8 @@
      "body": "Arraial do Cabo y las islas de Angra dos Reis tienen un agua que parece retocada. También están a horas de carretera, así que el tour es un transporte con un barco pegado. Mira la hora de salida, cuántas horas son de autocar y si la comida está incluida o solo está cerca.",
      "skip": "Sáltatela si vas a estar menos de cuatro días. ¿Cruzar medio mundo para sentarte en el atasco de salida?",
      "query": "Arraial do Cabo day trip from Rio de Janeiro",
-     "cta": "Excursiones de playa y barco"
+     "cta": "Excursiones de playa y barco",
+     "match": "arraial|angra|b[uú]zios|petr[oó]polis|ilha"
     },
     {
      "id": "bad-ideas",
@@ -1044,7 +1084,8 @@
      "body": "Ala delta en tándem desde una montaña, clases de samba, un barco por la bahía de Guanabara con un altavoz demasiado grande. Con el vuelo ponte exigente: quién es el piloto, qué licencia tiene y qué pasa con tu dinero si el viento dice que no.",
      "skip": "Sáltate el vuelo si tienes una lesión de espalda u hombro, o si confiabas en que tu póliza no se enterase. Se entera.",
      "query": "Rio de Janeiro hang gliding tandem",
-     "cta": "Vuelos, barcos y samba"
+     "cta": "Vuelos, barcos y samba",
+     "match": "hang.?glid|paraglid|flight|samba"
     }
    ],
    "traps": {
@@ -1114,7 +1155,8 @@
      "body": "El Gran Palacio abre a las 8:30 y deja de vender entradas a media tarde. Ve al abrir: menos calor y menos autocares. El código de vestimenta va en serio: hombros y rodillas cubiertos o media vuelta en la puerta. Un guía ayuda, porque los carteles explican poco y el sitio tiene mucho que explicar.",
      "skip": "Sáltate el guía si solo quieres tejados dorados y fotos. Sáltate la visita a la una de la tarde en abril, salvo que quieras cocerte.",
      "query": "Grand Palace Bangkok guided tour",
-     "cta": "Tours al Gran Palacio"
+     "cta": "Tours al Gran Palacio",
+     "match": "grand palace|temple"
     },
     {
      "id": "food",
@@ -1122,7 +1164,8 @@
      "body": "Este sí. Un tour nocturno de comida callejera te lleva a puestos sin carta traducida y otra persona se encarga de señalar. Cuenta las paradas, mira el tamaño del grupo y cómo os movéis. En tuk-tuk es divertido. A pie, con ese calor, es gimnasia con fideos.",
      "skip": "Sáltatelo si tienes alergia al cacahuete o al marisco y el guía no puede confirmarla por escrito y en tailandés. No es la ciudad para improvisar con eso.",
      "query": "Bangkok street food tour",
-     "cta": "Tours de comida en Bangkok"
+     "cta": "Tours de comida en Bangkok",
+     "match": "food|eat|culinary|tast"
     },
     {
      "id": "daytrips",
@@ -1130,7 +1173,8 @@
      "body": "A Ayutthaya se va en tren en una o dos horas, así que el tour se paga por el guía o por la vuelta en barco, no por el trayecto. Con los mercados flotantes pasa al revés: cuesta llegar y el más famoso es puro decorado. Amphawa abre de viernes a domingo y es más local.",
      "skip": "Sáltate Damnoen Saduak si «atasco de barcas con imanes de nevera» no te seduce. Y cualquier combinado que empiece a las cinco y prometa seis paradas.",
      "query": "Ayutthaya day trip from Bangkok",
-     "cta": "Excursiones a Ayutthaya y mercados"
+     "cta": "Excursiones a Ayutthaya y mercados",
+     "match": "ayutthaya|floating|railway"
     },
     {
      "id": "bad-ideas",
@@ -1138,7 +1182,8 @@
      "body": "Clase de muay thai, crucero con cena y luces, vuelta en tuk-tuk a medianoche. La clase es la mala idea buena: pagas para que te agote un profesional. Pregunta si incluye guantes y si aceptan principiantes o solo los toleran.",
      "skip": "Sáltate la clase si arrastras una lesión. Sáltate el crucero si un bufé en un barco ya te pone nervioso.",
      "query": "Bangkok Muay Thai class beginner",
-     "cta": "Muay thai, barcos y tuk-tuks"
+     "cta": "Muay thai, barcos y tuk-tuks",
+     "match": "muay|boxing"
     }
    ],
    "traps": {
