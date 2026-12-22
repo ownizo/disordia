@@ -8,28 +8,50 @@ Disordia helps Gen Z, independent travellers, friends, solo travellers and backp
 - [Airport transfers](https://disordia.com/transfers)
 - [Experiencias y excursiones](https://disordia.com/es/experiencias)
 - [Traslados al aeropuerto](https://disordia.com/es/traslados)
-- [Activités et excursions](https://disordia.com/fr/activites)
-- [Transferts aéroport](https://disordia.com/fr/transferts)
 
 ## City guides: what to book, what to skip
 
 - [Things to Do in Lisbon (Without Spending 2 Hours in a Tram Queue)](https://disordia.com/experiences/lisbon)
-- [Bali Day Trips & Surf Lessons: What's Worth Booking (and What Sends You to a Clinic)](https://disordia.com/experiences/bali)
+- [Things to Do in London (Without Queueing to Look at a Queue)](https://disordia.com/experiences/london)
 - [Barcelona Skip-the-Line Tickets: Which Queues Are Actually Worth Paying to Skip](https://disordia.com/experiences/barcelona)
+- [Things to Do in Rio de Janeiro (Besides Queueing for a Statue in a Cloud)](https://disordia.com/experiences/rio-de-janeiro)
+- [Things to Do in Bangkok (And the "Palace Is Closed Today" Trick)](https://disordia.com/experiences/bangkok)
+- [Bali Day Trips & Surf Lessons: What's Worth Booking (and What Sends You to a Clinic)](https://disordia.com/experiences/bali)
+- [Qué hacer en Lisboa (sin pasar dos horas en la cola del tranvía 28)](https://disordia.com/es/experiences/lisboa)
+- [Qué hacer en Londres (sin hacer cola para ver una cola)](https://disordia.com/es/experiences/londres)
+- [Entradas sin cola en Barcelona: qué colas merece la pena pagar por saltarse](https://disordia.com/es/experiences/barcelona)
+- [Qué hacer en Río de Janeiro (además de hacer cola por una estatua en una nube)](https://disordia.com/es/experiences/rio-de-janeiro)
+- [Qué hacer en Bangkok (y el truco de «el palacio está cerrado hoy»)](https://disordia.com/es/experiences/bangkok)
 - [Lisbon Tourist Traps vs. What's Actually Worth Your Money](https://disordia.com/blog/lisbon-tourist-traps-worth-skipping)
 - [How to Do a Sintra Day Trip Without Losing Your Mind (or Your Knees)](https://disordia.com/blog/sintra-day-trip-without-crying)
+
+## 2027 events and coverage questions
+
+- [Tomorrowland 2027: ya hay fechas, ahora solo falta sobrevivir a la cola de entradas](https://disordia.com/es/blog/tomorrowland-2027)
+- [Carnival 2027: Rio starts on 5 February, and the costume is not cover](https://disordia.com/blog/carnival-2027)
+- [London New Year 2027: the fireworks are ticketed, the rain is not](https://disordia.com/blog/london-new-year-2027)
+- [Glastonbury 2027: vuelve tras el año de descanso, y el barro también ha descansado](https://disordia.com/es/blog/glastonbury-2027)
+- [Boom Festival 2027: a week of psytrance in Idanha-a-Nova, and a hospital an hour away](https://disordia.com/blog/boom-festival-2027)
+- [Boom Festival 2027: una semana de psytrance en Idanha-a-Nova y un hospital a una hora](https://disordia.com/es/blog/boom-festival-2027)
+- [Expo 2027 Belgrado: tres meses de exposición universal y un verano balcánico de regalo](https://disordia.com/es/blog/expo-2027-belgrado)
+- [UNTOLD 2027: Cluj-Napoca, cuatro días de EDM y una resaca transilvana](https://disordia.com/es/blog/untold-2027)
+- [Does travel insurance cover jet skis and quad bikes? Check the list, then check it again](https://disordia.com/blog/does-travel-insurance-cover-jet-ski-and-quad-bikes)
+- [Surf trip insurance: reef cuts, board bags and the wave you should not have paddled for](https://disordia.com/blog/surf-trip-travel-insurance)
+- [Lisbon and Madeira for digital nomads: pastéis, coworkings and a visa that wants insurance](https://disordia.com/blog/lisbon-madeira-digital-nomads-insurance)
+- [What is excess in travel insurance? The part you pay first](https://disordia.com/blog/what-excess-means)
+- [Does travel insurance cover mental health? Sometimes. Here is how to check](https://disordia.com/blog/does-travel-insurance-cover-mental-health)
+- [¿El seguro de viaje cubre el robo del móvil? Hasta un límite escrito antes de que existiera tu móvil](https://disordia.com/es/blog/seguro-de-viaje-cubre-robo-movil)
 
 ## Optional travel insurance
 
 - [Compare travel insurance](https://disordia.com/compare)
 - [Comparar seguros](https://disordia.com/es#comparar)
-- [Comparer les assurances](https://disordia.com/fr/comparer)
 - [Editorial methodology](https://disordia.com/methodology)
 - [Hugo Gonçalves, editorial reviewer](https://disordia.com/authors/hugo-goncalves)
 
 ## MCP
 
-- [MCP Streamable HTTP](https://disordia.com/mcp): search_experiences and get_experience for current Viator catalogue and booking links. For transfers, include the airport or destination in the search. quote_trip, create_purchase_link, coach_cards and coach_bilan for optional insurance. Use actual returned prices and supplier terms; do not assume coverage or confirmed availability. Show the real booking or purchase link when requested. Reply in English, Spanish or French.
+- [MCP Streamable HTTP](https://disordia.com/mcp): search_experiences and get_experience for current Viator catalogue and booking links. For transfers, include the airport or destination in the search. quote_trip, create_purchase_link, coach_cards and coach_bilan for optional insurance. Use actual returned prices and supplier terms; do not assume coverage or confirmed availability. Show the real booking or purchase link when requested. Reply in English or Spanish.
 
 ## EN experience guides by region
 
@@ -92,42 +114,4 @@ Disordia helps Gen Z, independent travellers, friends, solo travellers and backp
 - [Seguro de viaje a Estados Unidos: compara límites médicos](https://disordia.com/es/blog/seguro-de-viaje-estados-unidos)
 - [Seguro de viaje por retraso de equipaje: compara límites](https://disordia.com/es/blog/seguro-de-viaje-cubre-retraso-equipaje)
 - [Seguro de viaje para viajar solo: asistencia y evacuación](https://disordia.com/es/blog/seguro-de-viaje-para-viajar-solo)
-
-## FR experience guides by region
-
-- [Experience guide clusters](https://disordia.com/fr/blog)
-- [Transfert aéroport : navette partagée ou trajet privé ?](https://disordia.com/fr/blog/transfert-aeroport-partage-ou-prive)
-- [Voyage entre amis : le budget qui ne tue pas le groupe](https://disordia.com/fr/blog/experiences-entre-amis-budget)
-- [Voyage solo : des activités pour rencontrer du monde à ton rythme](https://disordia.com/fr/blog/voyage-solo-experiences-sociales)
-- [City break de 48 heures : l’itinéraire à une activité phare](https://disordia.com/fr/blog/week-end-48-heures-experiences)
-- [Activités d’aventure : compare l’expérience, pas la photo](https://disordia.com/fr/blog/activites-aventure-avant-reserver)
-- [Visite gourmande ou cours de cuisine ? Choisis ton expérience](https://disordia.com/fr/blog/visite-gourmande-ou-cours-cuisine)
-- [Asie : food tours, villes et excursions](https://disordia.com/fr/blog/asie-experiences)
-- [Europe : city breaks, gastronomie et excursions](https://disordia.com/fr/blog/europe-experiences)
-- [Afrique : culture urbaine, guides locaux et excursions](https://disordia.com/fr/blog/afrique-experiences)
-- [Amérique du Nord : quartiers, billets et gastronomie](https://disordia.com/fr/blog/amerique-du-nord-experiences)
-- [Amérique du Sud : culture, cuisine et excursions](https://disordia.com/fr/blog/amerique-du-sud-experiences)
-- [Océanie : port, culture et excursions](https://disordia.com/fr/blog/oceanie-experiences)
-
-### Optional insurance reading
-
-- [Assurance voyage et maladies préexistantes](https://disordia.com/fr/blog/assurance-voyage-maladies-preexistantes)
-- [Assurance voyage backpacker et long périple](https://disordia.com/fr/blog/assurance-voyage-backpacker)
-- [Assurance nomade digital : voyage ou santé internationale ?](https://disordia.com/fr/assurance-voyage/nomade-digital)
-- [Assurance annulation en cas de maladie d'un proche](https://disordia.com/fr/blog/assurance-annulation-maladie-proche)
-- [Assurance voyage visa Schengen : comparez l'attestation](https://disordia.com/fr/blog/assurance-voyage-visa-schengen)
-- [Assurance voyage États-Unis : comparez les plafonds médicaux](https://disordia.com/fr/blog/assurance-voyage-etats-unis)
-- [Bagages perdus, volés ou retardés : comparez les plafonds](https://disordia.com/fr/blog/bagages-perdus-voles-assurance-voyage)
-- [Assurance voyage sports extrêmes : vérifiez les activités](https://disordia.com/fr/assurance-voyage/sports-extremes)
-- [Assurance voyage annuelle multiséjours : comparez le coût total](https://disordia.com/fr/blog/assurance-voyage-annuelle)
-- [Assurance voyage carte bancaire : repérez les lacunes](https://disordia.com/fr/blog/assurance-voyage-carte-bancaire)
-- [Quel plafond médical choisir pour un voyage ?](https://disordia.com/fr/blog/quel-plafond-frais-medicaux-assurance-voyage)
-- [Assurance annulation voyage : calculez le montant exposé](https://disordia.com/fr/blog/assurance-annulation-voyage)
-- [Assurance voyage famille : comparez tous les voyageurs](https://disordia.com/fr/assurance-voyage/famille)
-- [Assurance voyage étudiant : comparez pour la durée réelle](https://disordia.com/fr/assurance-voyage/etudiant)
-- [Assurance voyage long séjour : vérifiez la durée continue](https://disordia.com/fr/assurance-voyage/long-sejour)
-- [Assurance voyage Australie : soins et évacuation](https://disordia.com/fr/blog/assurance-voyage-australie)
-- [Assurance voyage solo : comparez l'assistance et l'évacuation](https://disordia.com/fr/blog/assurance-voyage-voyageur-solo)
-- [Assurance voyage Japon : comparez les frais médicaux](https://disordia.com/fr/blog/assurance-voyage-japon)
-- [Assurance voyage Thaïlande : vérifiez la clause scooter](https://disordia.com/fr/blog/assurance-voyage-thailande)
 
