@@ -330,7 +330,7 @@
      "skip": "Skip any ticket for a day when the statue is inside a cloud. Check a live webcam that morning. He will still be there tomorrow, arms out, waiting.",
      "query": "Christ the Redeemer Sugarloaf tour Rio de Janeiro",
      "cta": "Christ the Redeemer and Sugarloaf",
-     "match": "christ|redeemer|sugarloaf|corcovado"
+     "match": "^(?!.*helicopter).*(christ|redeemer|sugarloaf|corcovado)"
     },
     {
      "id": "food",
@@ -453,7 +453,7 @@
      "skip": "Skip the class if you are nursing an injury. Skip the cruise if a buffet on a boat already makes you nervous.",
      "query": "Bangkok Muay Thai class beginner",
      "cta": "Muay Thai, boats and tuk-tuks",
-     "match": "muay|boxing"
+     "match": "class|training|lesson"
     }
    ],
    "traps": {
@@ -1058,7 +1058,7 @@
      "skip": "Sáltatelo el día que la estatua esté dentro de una nube. Mira una webcam esa mañana. Mañana seguirá ahí, con los brazos abiertos.",
      "query": "Christ the Redeemer Sugarloaf tour Rio de Janeiro",
      "cta": "Cristo Redentor y Pan de Azúcar",
-     "match": "christ|redeemer|sugarloaf|corcovado"
+     "match": "^(?!.*helicopter).*(christ|redeemer|sugarloaf|corcovado)"
     },
     {
      "id": "food",
@@ -1183,7 +1183,7 @@
      "skip": "Sáltate la clase si arrastras una lesión. Sáltate el crucero si un bufé en un barco ya te pone nervioso.",
      "query": "Bangkok Muay Thai class beginner",
      "cta": "Muay thai, barcos y tuk-tuks",
-     "match": "muay|boxing"
+     "match": "class|training|lesson"
     }
    ],
    "traps": {

@@ -109,7 +109,7 @@
       "Sugarloaf"
      ],
      "cta": "Christ the Redeemer and Sugarloaf",
-     "match": "christ|redeemer|sugarloaf|corcovado"
+     "match": "^(?!.*helicopter).*(christ|redeemer|sugarloaf|corcovado)"
     },
     {
      "id": "boats",
@@ -118,11 +118,10 @@
      "skip": "Skip if you are hungover, prone to seasickness or, bravely, both.",
      "query": "Rio de Janeiro boat tour Guanabara Bay",
      "places": [
-      "Rio de Janeiro",
-      "Rio"
+      "Rio de Janeiro"
      ],
      "cta": "Boat trips in Rio",
-     "match": "boat|sail|cruise|catamaran|yacht|schooner"
+     "match": "sunset|guanabara|sail|yacht|boat party"
     }
    ]
   },
@@ -258,9 +257,9 @@
     {
      "id": "stonehenge-bath",
      "title": "Piedras antiguas y agua caliente",
-     "body": "Bath y Stonehenge quedan en la misma parte del país que el festival, y juntas hacen un buen día sin barro. Las visitas a Stonehenge van con entrada por horas, así que un tour desde Bath te quita el lío del transporte.",
+     "body": "Stonehenge y Bath quedan en la misma parte del país que el festival, y juntas hacen un buen día sin barro. Stonehenge va con entrada por horas y no tiene estación, así que un tour te quita el lío del transporte. Muchos salen de Londres: encajan mejor el día antes de ir al festival o en la vuelta.",
      "skip": "Sáltatelo el día después de desmontar la tienda. Vas a mirar cinco mil años de historia con cara de mochila.",
-     "query": "Stonehenge tour from Bath",
+     "query": "Stonehenge and Bath day trip",
      "places": [
       "Bath",
       "Stonehenge",
@@ -559,7 +558,7 @@
       "Cluj-Napoca"
      ],
      "cta": "Excursiones de un día desde Cluj",
-     "match": "castle|dracula|corvin|fortress"
+     "match": "dracula|corvin|bran"
     }
    ]
   },
