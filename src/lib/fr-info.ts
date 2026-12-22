@@ -16,6 +16,9 @@ Le catalogue HelloSafe est affiché sur Disordia. HelloSafe SAS est courtier ins
 ## Le classement
 Le comparateur affiche les offres selon ses critères de tri, notamment prix et couverture. Une commission versée à Ownizo ne permet pas de payer pour une meilleure place.
 
+## D'où viennent les activités ?
+Les activités, billets et transferts proviennent en direct du catalogue Viator. L'ordre par défaut est celui de Viator ; une fois la destination choisie, vous pouvez trier par note, prix ou durée. Nous ne reclassons pas la liste selon la commission et nous n'avons pas testé chaque activité affichée : lisez la fiche, les avis et les conditions d'annulation avant de réserver.
+
 ## Sept lignes qui comptent
 - Frais médicaux : le plafond, la franchise, le paiement direct et le territoire.
 - Rapatriement et évacuation : la façon dont un retour sanitaire est organisé.

@@ -67,6 +67,15 @@ function MethodologyPage() {
             list, and the commission we receive does not change the order.
           </p>
 
+          <h2 className="pt-2 font-display text-2xl">Where the tours and tickets come from</h2>
+          <p>
+            Activities, tickets and transfers come live from the Viator catalogue. The default order is Viator&rsquo;s own;
+            once you pick a destination you can sort by rating, price or duration. We do not reorder the list by
+            commission. On our city pages we choose the themes and write the advice, including who should skip each one,
+            and then show matching Viator listings from that destination. We have not tested every tour shown, so
+            read the listing, the reviews and the cancellation terms before you book.
+          </p>
+
           <h2 className="pt-2 font-display text-2xl">What we tell you to check before the price</h2>
           <ul className="space-y-3">
             {checks.map(([title, body]) => (
@@ -98,7 +107,8 @@ function MethodologyPage() {
           <p>
             Disordia is a marketing and information site run by Ownizo, Unipessoal Lda. (NIPC 517169029). It is not
             an insurer and does not act as an insurance intermediary. HelloSafe may pay us a commission when you buy
-            through the site. You pay the same price as buying from HelloSafe directly.
+            through the site. You pay the same price as buying from HelloSafe directly. Viator may also pay us a commission
+            when you book an activity through our links, at no extra cost to you.
           </p>
         </div>
       </article>

@@ -81,10 +81,16 @@ function AuthorPage() {
           <p className="mt-3 text-sm text-ink/90">
             Disordia is a digital marketing and information site. It promotes the travel insurance comparison run
             by HelloSafe SAS, an insurance broker registered in France (ORIAS 21008038), and is paid a commission
-            by HelloSafe when a policy is bought. It also promotes activities booked on Viator, which may pay a commission too. On Disordia, neither Hugo nor Ownizo acts as an insurance
+            by HelloSafe when a policy is bought. On Disordia, neither Hugo nor Ownizo acts as an insurance
             intermediary: we do not advise you on a specific policy, sell it, bind it, collect your premium or
             handle claims. Hugo&rsquo;s role on this site is editorial. Your contract is with the insurer named on
             the offer, bought through HelloSafe.
+          </p>
+          <p className="mt-3 text-sm text-ink/90">
+            The site also promotes tours, tickets and transfers from Viator, and may earn a commission when you book
+            through its links, at no extra cost to you. Hugo is responsible for the editorial side: which cities and
+            themes we cover, and the advice on what to book and who should skip it. He does not run the tours. Viator
+            handles booking, payment, changes and refunds.
           </p>
         </section>
 
