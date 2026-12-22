@@ -16,12 +16,12 @@ export function LiveTours({ places, match, query, from, label, lang = "en", limi
     if (!ready) return;
     const ctrl = new AbortController();
     setFailed(false);
-    fetch(`/api/experiences/search?${new URLSearchParams({ q: query, cur: currency, page: "1", v: "2" })}`, { signal: ctrl.signal })
+    fetch(`/api/experiences/search?${new URLSearchParams({ q: query, cur: currency, page: "1", v: "3", lang })}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: { items?: ExperienceCard[] }) => setItems((d.items ?? []).filter((i) => inPlaces(only.split("|"), i) && (!match || new RegExp(match, "i").test(i.title))).slice(0, limit)))
       .catch(() => { if (!ctrl.signal.aborted) setFailed(true); });
     return () => ctrl.abort();
-  }, [only, match, query, currency, ready, limit]);
+  }, [only, match, query, currency, ready, limit, lang]);
   return (
     <div className="mt-5">
       {failed || items?.length === 0 ? null : (

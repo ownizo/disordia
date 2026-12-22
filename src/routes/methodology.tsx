@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
-import { canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { canonical, pageGraph } from "@/lib/seo";
 
 
 export const Route = createFileRoute("/methodology")({
@@ -16,14 +16,7 @@ export const Route = createFileRoute("/methodology")({
     ],
     links: [canonical("/methodology")],
     scripts: [
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: "How we compare and how we write",
-        url: `${SITE_URL}/methodology`,
-        dateModified: "2026-12-21",
-        publisher: ORGANIZATION,
-      }),
+      pageGraph("WebPage", "/methodology", "How we compare and how we write", "How Disordia chooses experiences, checks insurance cover and is paid.", { dateModified: "2026-12-21" }),
     ],
   }),
   component: MethodologyPage,

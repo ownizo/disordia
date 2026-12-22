@@ -1,6 +1,5 @@
 import { ArrowRight, Bus, Compass, Ticket, Utensils } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
-import { AffiliateNotice } from "@/components/affiliate-notice";
 import { placePage } from "@/lib/city-guides";
 
 const T = {
@@ -39,7 +38,6 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
   const t = T[lang];
   return (
     <section className="mx-auto mt-8 max-w-6xl px-4" aria-labelledby="experiences">
-      <AffiliateNotice lang={lang} className="mb-5" />
       <div className="rounded-card bg-ink p-6 text-paper md:p-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-yolk">{t.kicker}</p>
         <h2 id="experiences" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">

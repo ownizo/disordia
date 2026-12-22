@@ -15,6 +15,7 @@ export const Route = createFileRoute("/api/experiences/search")({
       GET: async ({ request }) => {
         const p = new URL(request.url).searchParams;
         const currency = safeCurrency(p.get("cur"));
+        const lang = p.get("lang") === "es" ? "es" : "en";
         const page = num(p.get("page"), 1, 200) ?? 1;
         const perPage = 24;
         const headers = { "Cache-Control": "public, max-age=300, s-maxage=1800" };
@@ -38,12 +39,13 @@ export const Route = createFileRoute("/api/experiences/search")({
               page,
               perPage,
               currency,
+              lang,
             });
             return Response.json({ ...res, page, perPage }, { headers });
           }
           const q = (p.get("q") ?? "").trim().slice(0, 80);
           if (q.length >= 2) {
-            const res = await freeText(q, currency, page, perPage);
+            const res = await freeText(q, currency, page, perPage, lang);
             return Response.json({ ...res, page, perPage }, { headers });
           }
           return Response.json({ error: "missing_query" }, { status: 400 });

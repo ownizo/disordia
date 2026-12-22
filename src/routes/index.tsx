@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
-import { CityGuideLinks } from "@/components/city-guide";
+import { HomeCities } from "@/components/city-guide";
 import { FromPrice } from "@/components/compare-nudge";
 import { ExperienceHighlights } from "@/components/experience-editorial";
 import { HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
-import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { alternates, canonical, jsonLd, SITE_URL } from "@/lib/seo";
 
 const faqs = [
   {
@@ -50,8 +50,7 @@ export const Route = createFileRoute("/")({
       jsonLd({
         "@context": "https://schema.org",
         "@graph": [
-          ORGANIZATION,
-          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: "Disordia", publisher: { "@id": `${SITE_URL}/#org` }, inLanguage: "en" },
+          { "@type": "WebPage", "@id": `${SITE_URL}/#page`, url: `${SITE_URL}/`, name: homeSales("en").title, description: homeSales("en").desc, inLanguage: "en", isPartOf: { "@id": `${SITE_URL}/#site` }, about: { "@id": `${SITE_URL}/#org` } },
           {
             "@type": "FAQPage",
             mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -70,8 +69,8 @@ function Home() {
   return (
     <Shell alternate="/es" primaryAction={{href:"/experiences",label:"Find experiences"}}>
       <HomeSalesHero lang="en" anchor="compare"/>
+      <HomeCities lang="en" />
       <ExperiencesTeaser />
-      <CityGuideLinks className="mx-auto mt-10 max-w-6xl px-4" />
       <ExperienceHighlights lang="en"/>
       <HomeQuotePanel lang="en" anchor="compare">
         <WidgetSlot campaign="home" />

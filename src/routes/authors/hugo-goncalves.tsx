@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { AUTHOR, AUTHOR_PATH, PERSON } from "@/lib/author";
-import { canonical, jsonLd, SITE_URL } from "@/lib/seo";
+import { breadcrumbs, canonical, homeCrumb, jsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/authors/hugo-goncalves")({
   head: () => ({
@@ -17,9 +17,10 @@ export const Route = createFileRoute("/authors/hugo-goncalves")({
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        url: `${SITE_URL}${AUTHOR_PATH}`,
-        mainEntity: PERSON,
+        "@graph": [
+          { "@type": "ProfilePage", "@id": `${SITE_URL}${AUTHOR_PATH}#page`, url: `${SITE_URL}${AUTHOR_PATH}`, inLanguage: "en", isPartOf: { "@id": `${SITE_URL}/#site` }, mainEntity: PERSON },
+          breadcrumbs([homeCrumb("en"), [AUTHOR.name, AUTHOR_PATH]]),
+        ],
       }),
     ],
   }),

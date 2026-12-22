@@ -29,11 +29,11 @@ test("both homes have both localized product routes and the original quote widge
 });
 test("article and product funnels retain real destination URLs", () => {
   const n=read("src/components/compare-nudge.tsx");
-  const product=read("src/routes/experiences/$code.tsx");
+  const product=read("src/components/experience-detail.tsx");
   assert.ok(n.includes('data-cta="article-experiences"'));
   assert.ok(read("src/components/experience-booking.tsx").includes('href={p.url}'));
   assert.ok(read("src/components/experience-card.tsx").includes("Check availability"));
-  assert.ok(product.indexOf('<aside id="booking"') < product.indexOf('What you are getting into'));
+  assert.ok(product.indexOf('<aside id="booking"') < product.indexOf('{t.what}'));
   const widget=read("src/components/widget-slot.tsx");
   assert.ok(widget.includes('fetch("/api/quote"'));
   assert.ok(widget.includes('fetch("/api/checkout"'));

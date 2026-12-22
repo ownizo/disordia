@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Star } from "lucide-react";
 import { viatorData } from "@/lib/placement";
 import type { Lang } from "@/lib/i18n";
-import { money, rememberCard, type ExperienceCard } from "@/lib/experiences";
+import { durationLabel, money, rememberCard, type ExperienceCard } from "@/lib/experiences";
 
 const T = {
   en: { sellOut: "Likely to sell out", deal: "Deal", free: "Free cancellation", from: "from", see: "See prices", check: "Check availability" },
@@ -12,11 +12,11 @@ const T = {
 /** Viator listing card. `from` is the page that sent the visitor (city-category), kept for commission reports. */
 export function Card({ item, from, lang = "en" }: { item: ExperienceCard; from?: string; lang?: Lang }) {
   const t = T[lang];
-  const price = money(item.price, item.currency);
-  const before = item.priceBefore && item.price && item.priceBefore > item.price ? money(item.priceBefore, item.currency) : null;
+  const price = money(item.price, item.currency, lang);
+  const before = item.priceBefore && item.price && item.priceBefore > item.price ? money(item.priceBefore, item.currency, lang) : null;
   return (
     <Link
-      to="/experiences/$code"
+      to={lang === "es" ? "/es/experiences/$code" : "/experiences/$code"}
       params={{ code: item.code }}
       search={from ? { from } : {}}
       onClick={() => rememberCard(item)}
@@ -36,18 +36,18 @@ export function Card({ item, from, lang = "en" }: { item: ExperienceCard; from?:
         ) : null}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 font-sans text-base font-semibold leading-snug tracking-normal group-hover:text-coral">{item.title}</h3>
+        <h3 className="line-clamp-2 font-sans text-base font-semibold leading-snug tracking-normal group-hover:text-coral">{item.localTitle ?? item.title}</h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           {item.rating ? (
             <span className="flex items-center gap-1 text-ink">
               <Star className="size-3.5 fill-yolk text-yolk" aria-hidden />
-              {item.rating.toFixed(1)} <span className="text-muted">({item.reviews.toLocaleString(lang)})</span>
+              {item.rating.toLocaleString(lang, { minimumFractionDigits: 1 })} <span className="text-muted">({item.reviews.toLocaleString(lang)})</span>
             </span>
           ) : null}
           {item.duration ? (
             <span className="flex items-center gap-1">
               <Clock className="size-3.5" aria-hidden />
-              {item.duration}
+              {durationLabel(item.duration, lang)}
             </span>
           ) : null}
         </div>

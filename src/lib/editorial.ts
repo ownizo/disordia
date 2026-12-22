@@ -1,7 +1,7 @@
 import data from "./content/editorial-clusters.json";
 import type { Lang } from "./i18n";
 import type { Intent } from "./intents";
-import { alternates, canonical, jsonLd, SITE_URL, ORGANIZATION } from "./seo";
+import { alternates, article, breadcrumbs, canonical, homeCrumb, jsonLd, ORGANIZATION } from "./seo";
 import { PERSON } from "./author";
 
 export type Cluster = "medical" | "long" | "trip" | "entry";
@@ -40,6 +40,6 @@ export function editorialHead(path:string,lang:Lang){
   return {
     meta:[{title:entry.title+" · Disordia"},{name:"description",content:entry.lead},{property:"og:type",content:"article"}],
     links:[canonical(path),...alternates(entry.alternatives.en,entry.alternatives.es)],
-    scripts:[jsonLd({"@context":"https://schema.org","@type":"WebPage",name:entry.title,description:entry.lead,url:SITE_URL+path,inLanguage:lang,dateModified:EDITORIAL_DATE,publisher:ORGANIZATION,citation:entry.sources.map(s=>s.url),...(entry.reviewedAt?{reviewedBy:PERSON,lastReviewed:entry.reviewedAt}:{})})],
+    scripts:[jsonLd({"@context":"https://schema.org","@graph":[{...article({path,headline:entry.title,description:entry.lead,lang,published:EDITORIAL_DATE,modified:entry.reviewedAt??EDITORIAL_DATE,author:ORGANIZATION,editor:PERSON,citation:entry.sources.map(s=>s.url)}),...(entry.reviewedAt?{reviewedBy:PERSON,lastReviewed:entry.reviewedAt}:{})},breadcrumbs([homeCrumb(lang),[lang==="es"?"Guías":"Guides",guideHub[lang]],[entry.title,path]])]})],
   };
 }

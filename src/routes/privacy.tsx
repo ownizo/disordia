@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { canonical } from "@/lib/seo";
+import { canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: "Privacy Policy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language: what we collect, why, how long we keep it and your rights." }], links: [canonical("/privacy")] }),
+  head: () => ({ meta: [{ title: "Privacy Policy · Disordia" }, { name: "description", content: "How disordia.com handles personal data, cookies and analytics, in plain language: what we collect, why, how long we keep it and your rights." }], links: [canonical("/privacy")], scripts: [pageGraph("WebPage", "/privacy", "Privacy Policy", "How disordia.com handles personal data, cookies and analytics.")] }),
   component: PrivacyPage,
 });
 

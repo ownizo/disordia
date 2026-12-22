@@ -58,3 +58,24 @@ test('partner clicks carry the city, category and source',()=>{
  assert.deepEqual(f('guide-carnival--boats','https://www.viator.com/tours/Rio-de-Janeiro/x/d1-1'),{'data-from':'guide-carnival--boats','data-city':'rio-de-janeiro','data-category':'boats'});
  assert.equal(f(undefined)['data-category'],'catalogue');
 });
+test('booking pages with Viator content stay out of the index and the sitemap, in both languages',()=>{
+ const d=read('src/components/experience-detail.tsx');
+ assert.ok(d.includes('name: "robots", content: "noindex, follow"')&&!d.includes('alternates('));
+ for(const f of ['src/routes/experiences/$code.tsx','src/routes/es/experiences/$code.tsx'])assert.ok(read(f).includes('experienceDetailHead('),f);
+ const own=[...city.cities,...city.es].map(c=>c.path);
+ for(const p of paths.filter(p=>/^\/(es\/)?experiences\/./.test(p)))assert.ok(own.includes(p),p);
+});
+test('every Viator address keeps or receives our partner parameters, and nothing else is accepted',()=>{
+ const src=read('src/lib/viator.server.ts'), i=src.indexOf('export function partnerUrl'), body=src.slice(i,src.indexOf('const stripTags')).replace('export function partnerUrl(raw: string | undefined): string | null','return function(raw)');
+ const f=new Function(body)();
+ const u=new URL(f('https://www.viator.com/tours/Lisbon/x/d1-1?campaign=lisbon-food'));
+ assert.deepEqual([u.searchParams.get('pid'),u.searchParams.get('mcid'),u.searchParams.get('medium'),u.searchParams.get('campaign')],['P00338393','42383','api','lisbon-food']);
+ assert.equal(new URL(f('https://www.viator.com/tours/a/b/d1-1?pid=P1&mcid=2&medium=link')).searchParams.get('pid'),'P1');
+ for(const bad of [undefined,'','http://www.viator.com/x','https://viator.com.evil.com/x','javascript:alert(1)'])assert.equal(f(bad),null);
+});
+test('structured data never carries ratings or reviews, and cards open the page of the visitor language',()=>{
+ for(const f of ['src/lib/seo.ts','src/lib/author.ts','src/lib/city-guides.ts','src/lib/live-guides.ts','src/lib/editorial.ts','src/lib/experience-editorial.ts','src/components/experience-detail.tsx'])assert.ok(!/aggregateRating|"Review"|ratingValue/.test(read(f)),f);
+ assert.ok(read('src/routes/__root.tsx').includes('siteGraph()'));
+ assert.ok(read('src/components/experience-card.tsx').includes('"/es/experiences/$code"'));
+ for(const [f,l] of [['src/routes/index.tsx','en'],['src/routes/es/index.tsx','es']]){const s=read(f);assert.ok(s.indexOf(`<HomeCities lang="${l}"`)>s.indexOf('<HomeSalesHero')&&s.indexOf('<HomeCities')<s.indexOf('<ExperiencesTeaser'),f)}
+});

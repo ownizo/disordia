@@ -1,10 +1,13 @@
 // Client-side helpers for the Viator-powered "Things to do" section.
 import { useEffect, useState } from "react";
+import type { Lang } from "@/lib/i18n";
 import { visitorCountry } from "@/lib/geo-client";
 
 export type ExperienceCard = {
   code: string;
   title: string;
+  /** Title in the visitor's language. `title` stays in English, which the place and activity filters rely on. */
+  localTitle?: string;
   blurb: string;
   image: string | null;
   rating: number | null;
@@ -93,10 +96,13 @@ export function useCurrency(): [string, (c: string) => void, boolean] {
   return [cur, set, ready];
 }
 
-export function money(amount: number | null, currency: string): string | null {
+/** "2 days", "3h to 4h" as Viator durations are formatted on the server → Spanish. */
+export const durationLabel = (d: string | null, lang: Lang) => (d && lang === "es" ? d.replace(/\bdays\b/g, "días").replace(/\bday\b/g, "día").replace(/ to /g, " a ") : d);
+
+export function money(amount: number | null, currency: string, lang: Lang = "en"): string | null {
   if (amount == null) return null;
   try {
-    return new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: amount < 100 ? 2 : 0 }).format(amount);
+    return new Intl.NumberFormat(lang, { style: "currency", currency, maximumFractionDigits: amount < 100 ? 2 : 0 }).format(amount);
   } catch {
     return `${currency} ${amount.toFixed(0)}`;
   }

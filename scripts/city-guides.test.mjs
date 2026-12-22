@@ -26,7 +26,7 @@ test('partner links are marked sponsored and commercial pages disclose commissio
  assert.ok(read('src/components/experience-booking.tsx').includes('rel="sponsored noopener"'));
  const widget=read('src/components/widget-slot.tsx');
  assert.ok(/href=\{checkout\.url\}[^>]*rel="sponsored noopener"/.test(widget)&&/hellosafe\.com\/travel-insurance"[^>]*rel="sponsored noopener"/.test(widget));
- for(const f of ['components/city-guide','components/editorial-guide','components/experience-editorial','components/experiences-teaser','components/transfer-landing','routes/experiences/index','routes/experiences/$code','routes/es/experiencias','routes/compare','components/live-guide'])assert.ok(read(`src/${f}.tsx`).includes('<AffiliateNotice'),f);
+ for(const f of ['components/city-guide','components/editorial-guide','components/experience-editorial','components/transfer-landing','routes/experiences/index','components/experience-detail','routes/es/experiencias','routes/compare','components/live-guide'])assert.ok(read(`src/${f}.tsx`).includes('<AffiliateNotice'),f);
 });
 test('listings from other destinations are filtered out of a city page',()=>{
  const src=read('src/lib/city-guides.ts'), body=src.slice(src.indexOf('export const inPlaces'),src.indexOf('export const cityArticle =')).replace('export const inPlaces =','return').replace('places: string[], item: { title: string; url: string | null }','places, item');
