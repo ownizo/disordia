@@ -603,7 +603,7 @@ export function WidgetSlot({
                       {safeUrl(o.documents?.ipid) && safeUrl(o.documents?.terms) ? " · " : null}
                       {safeUrl(o.documents?.terms) ? <a href={safeUrl(o.documents?.terms)} target="_blank" rel="noopener nofollow" className="underline">{t.terms}</a> : null}
                     </p>
-                    <button type="button" className="dz-primary rounded-pill px-5 py-2.5 text-sm" disabled={opening === o.id} onClick={() => void choose(o)} data-cta="quote-offer">
+                    <button type="button" className="dz-primary rounded-pill px-5 py-2.5 text-sm" disabled={opening === o.id} onClick={() => void choose(o)} data-cta="quote-offer" data-event="click_hellosafe" data-from={campaign}>
                       {opening === o.id ? t.opening : t.choose}
                     </button>
                   </div>
@@ -618,7 +618,7 @@ export function WidgetSlot({
           </section>
         ) : null}
         <p className="mt-3 text-center text-xs text-muted">
-          {t.credit} <a href="https://hellosafe.com/travel-insurance" className="underline" rel="noopener">HelloSafe</a>
+          {t.credit} <a href="https://hellosafe.com/travel-insurance" className="underline" rel="sponsored noopener">HelloSafe</a>
         </p>
       </div>
       <LeadBox lang={lang} />
@@ -632,7 +632,7 @@ export function WidgetSlot({
                 <p className="hidden truncate text-xs text-muted sm:block">{t.checkoutNote}</p>
               </div>
               <div className="flex shrink-0 items-center gap-3">
-                <a href={checkout.url} target="_blank" rel="noopener" className="hidden text-xs font-semibold underline sm:inline">{t.newTab}</a>
+                <a href={checkout.url} target="_blank" rel="sponsored noopener" className="hidden text-xs font-semibold underline sm:inline">{t.newTab}</a>
                 <button type="button" autoFocus className="rounded-pill bg-ink px-4 py-2 text-sm font-semibold text-paper" onClick={closeCheckout}>
                   {t.close}
                 </button>

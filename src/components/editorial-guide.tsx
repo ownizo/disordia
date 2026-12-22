@@ -1,5 +1,6 @@
 import { Shell } from "@/components/shell";
 import { CompareBar, InlineCompare } from "@/components/compare-nudge";
+import { AffiliateNotice } from "@/components/affiliate-notice";
 import { WidgetSlot } from "@/components/widget-slot";
 import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
 import { clusters, comparePath, entriesFor, entryFor, guideHub, seniorHub, EDITORIAL_DATE } from "@/lib/editorial";
@@ -26,6 +27,7 @@ export function EditorialGuide({path,lang}:{path:string;lang:Lang}){
         <img src="/images/hugo-goncalves-avatar.webp" alt={AUTHOR.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover"/>
         <div><p>{post.reviewedAt?c.reviewed:c.reviewer}: <a href={authorPath(lang)} className="font-semibold text-ink underline">{AUTHOR.name}</a> {post.reviewedAt&&<time dateTime={post.reviewedAt}> · {post.reviewedAt}</time>}</p><p>{!post.reviewedAt&&<>{c.pending} · </>}{c.checked}: <time dateTime={EDITORIAL_DATE}>{EDITORIAL_DATE}</time></p></div>
       </div>
+      <AffiliateNotice lang={lang} className="mt-5"/>
       <section id={anchor} className="mt-6 scroll-mt-24 rounded-card bg-ink p-5 text-paper md:p-8">
         <h2 className="font-display text-3xl">{post.cta}</h2><p className="mt-2 max-w-3xl text-sm text-paper/90">{c.inputs}</p>
         <div className="mt-5 text-ink"><WidgetSlot key={post.path} lang={lang} intent={post.intent} campaign={(lang==="fr"?"fr-":lang==="es"?"es-blog-":"blog-")+post.path.split("/").at(-1)}/></div>

@@ -15,7 +15,7 @@ function AboutPage() {
         <h1 className="mt-2 font-display text-5xl">Experiences worth leaving the group chat for.</h1>
         <div className="mt-6 space-y-4 text-base text-ink/90">
           <p>
-            Disordia is a digital marketing and information platform for independent travel, run by Ownizo, Unipessoal Lda. We help friends, solo travellers, backpackers and young adults find tours, food experiences, day trips and airport transfers. Search the Viator catalogue and book directly on Viator, which handles payment, tickets, changes and refunds. We may earn a commission. Travel insurance comparison via HelloSafe is an optional additional service.
+            Disordia is a digital marketing and information platform for independent travel, run by Ownizo, Unipessoal Lda. We help friends, solo travellers, backpackers and young adults find tours, food experiences, day trips and airport transfers. Search the Viator catalogue and book directly on Viator, which handles payment, tickets, changes and refunds. Travel insurance comparison via HelloSafe is an optional additional service.
           </p>
           <p>
             We are not an insurance company. We are not an insurance intermediary. We do not bind policies, hold
@@ -28,9 +28,10 @@ function AboutPage() {
             contract is with the insurer named in the offer.
           </p>
           <p>
-            Ownizo may be paid a commission by HelloSafe when a policy is bought via Disordia. That payment does
-            not change the price you pay versus buying through HelloSafe, and it does not buy a sponsored slot
-            at the top of the list. Sort by price or by cover. The panel is theirs.
+            Ownizo takes part in the affiliate programmes of Viator (experiences and activities) and HelloSafe (travel
+            insurance). We may be paid a commission by Viator when you book an activity through our links, and by HelloSafe when a policy is bought via Disordia. That payment does
+            not change the price you pay versus booking with them directly, and it does not buy a sponsored slot
+            at the top of the list. Sort by price or by cover. The insurance panel is HelloSafe’s, the activity catalogue is Viator’s.
           </p>
           <p>
             The humour is a tone, not a disclaimer you can wave in a claims department. Benefits, exclusions,

@@ -3,7 +3,7 @@ import { alternates, canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms of Use · Disordia" }, { name: "description", content: "The terms of use of disordia.com, a travel insurance marketing and information site operated by Ownizo, Unipessoal Lda." }], links: [canonical("/terms"), ...alternates("/terms", undefined, "/fr/conditions-generales")] }),
+  head: () => ({ meta: [{ title: "Terms of Use · Disordia" }, { name: "description", content: "The terms of use of disordia.com, a travel experiences and travel insurance marketing site operated by Ownizo, Unipessoal Lda." }], links: [canonical("/terms"), ...alternates("/terms", undefined, "/fr/conditions-generales")] }),
   component: TermsPage,
 });
 
@@ -13,7 +13,7 @@ function TermsPage() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Terms</p>
         <h1 className="mt-2 font-display text-5xl">The rules, before the chaos.</h1>
-        <p className="mt-4 text-sm text-muted">Last updated 14 December 2026.</p>
+        <p className="mt-4 text-sm text-muted">Last updated 22 December 2026.</p>
         <div className="mt-8 space-y-4 text-sm leading-relaxed text-ink/90">
           <p>
             These terms govern your use of disordia.com, operated by Ownizo, Unipessoal Lda. (“Disordia”).
@@ -31,7 +31,16 @@ function TermsPage() {
             about a policy, and refunds of premium are for HelloSafe and that insurer. We cannot cancel a policy
             we never issued.
           </p>
+          <p>
+            Tours, tickets, activities and transfers shown on Disordia come from Viator, a Tripadvisor company, and are run
+            by the operator named in each listing. You book and pay on Viator, which handles payment, tickets, changes,
+            cancellations and refunds under its own terms. We are not the organiser, the seller or the guide with the flag.
+          </p>
           <h2 className="pt-4 font-display text-2xl">Money</h2>
+          <p>
+            Ownizo takes part in the affiliate programmes of Viator and HelloSafe. If you book an activity on Viator through
+            our links, Viator may pay us a commission. It does not increase the price you pay.
+          </p>
           <p>
             Comparing on Disordia is free. If you buy, you pay the insurer’s premium via HelloSafe’s checkout.
             Ownizo may receive a commission from HelloSafe for a purchase that starts here. Commission does not
@@ -56,14 +65,14 @@ function TermsPage() {
             The site is provided as available. We work to keep information useful and the widget in one piece.
             We do not guarantee uninterrupted access, a particular premium, or that a policy will respond to a
             claim. To the extent the law allows, Ownizo is not liable for indirect or consequential loss, or for
-            acts and omissions of HelloSafe, an insurer, an airline, a hospital, or your suitcase. Nothing here
+            acts and omissions of Viator, an activity operator, HelloSafe, an insurer, an airline, a hospital, or your suitcase. Nothing here
             excludes liability that cannot legally be excluded, including for death or personal injury caused by
             negligence, or for fraud.
           </p>
           <h2 className="pt-4 font-display text-2xl">Intellectual property</h2>
           <p>
             The Disordia name, the crooked suitcase mark, and the text on this site belong to Ownizo or its
-            licensors. Insurer names and the HelloSafe name belong to their owners. Mention is for comparison and
+            licensors. Insurer names and the Viator and HelloSafe names belong to their owners. Mention is for comparison and
             commentary, not a claim that they endorse our sense of humour.
           </p>
           <h2 className="pt-4 font-display text-2xl">Law</h2>
@@ -75,7 +84,7 @@ function TermsPage() {
           <h2 className="pt-4 font-display text-2xl">Contact</h2>
           <p>
             Ownizo, Unipessoal Lda. — for website matters only, write to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>. For a policy,
-            start with the documents HelloSafe or the insurer sent you.
+            start with the documents HelloSafe or the insurer sent you. For an activity, start with your Viator booking confirmation.
           </p>
         </div>
       </article>

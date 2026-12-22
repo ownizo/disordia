@@ -296,8 +296,9 @@ async function exchangeRate(from: string, to: string): Promise<number | null> {
   }
 }
 
-export async function productDetail(code: string, wanted: string): Promise<ExperienceDetail> {
-  const p = await viator<RawProduct>(`/products/${encodeURIComponent(code)}`);
+/** `campaign` comes back inside productUrl, so Viator's reports show which page sold the booking. */
+export async function productDetail(code: string, wanted: string, campaign?: string): Promise<ExperienceDetail> {
+  const p = await viator<RawProduct>(`/products/${encodeURIComponent(code)}${campaign ? `?campaign-value=${encodeURIComponent(campaign)}` : ""}`);
   // Schedules give the "from" price in the supplier's currency; convert it to the visitor's.
   let price: { fromPrice?: number; fromPriceBeforeDiscount?: number } | undefined;
   let currency = wanted;

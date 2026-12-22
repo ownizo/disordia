@@ -7,9 +7,12 @@ export const Route = createFileRoute("/api/experiences/product/$code")({
       GET: async ({ request, params }) => {
         const code = params.code;
         if (!/^[A-Za-z0-9_-]{2,40}$/.test(code)) return Response.json({ error: "bad_code" }, { status: 400 });
-        const currency = safeCurrency(new URL(request.url).searchParams.get("cur"));
+        const query = new URL(request.url).searchParams;
+        const currency = safeCurrency(query.get("cur"));
+        const camp = query.get("camp") ?? "";
+        const campaign = /^[a-z0-9-]{1,60}$/.test(camp) ? camp : "catalogue";
         try {
-          const product = await productDetail(code, currency);
+          const product = await productDetail(code, currency, campaign);
           return Response.json({ product }, { headers: { "Cache-Control": "public, max-age=300, s-maxage=900" } });
         } catch (e) {
           const status = e instanceof ViatorError ? e.status : 500;

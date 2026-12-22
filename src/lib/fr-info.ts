@@ -4,7 +4,7 @@ export const infoFr:Record<string,{title:string;description:string;body:string;e
 ## Le comparateur, côté coulisses
 HelloSafe SAS, courtier inscrit à l'ORIAS 21008038, commercialise les contrats, gère la démarche d'achat et le paiement. Votre contrat est conclu avec l'assureur indiqué dans l'offre. Nous ne délivrons pas de police, ne recueillons pas la prime et ne réglons pas les sinistres. En cas de problème, contactez le numéro d'assistance figurant au contrat.
 
-Ownizo peut percevoir une commission de HelloSafe. Elle ne modifie pas le prix par rapport à HelloSafe ni le classement. Les visites, billets, excursions et transferts sont proposés via Viator ; la réservation et le service client relèvent de Viator.
+Ownizo participe aux programmes d'affiliation de Viator (activités) et de HelloSafe (assurance voyage) et peut percevoir une commission de l'un ou de l'autre. Elle ne modifie pas le prix par rapport à une réservation directe, ni le classement. Les visites, billets, excursions et transferts sont proposés via Viator ; la réservation et le service client relèvent de Viator.
 
 ## L'humour est notre ton, pas votre couverture
 Les plafonds, franchises, exclusions et conditions d'âge sont ceux de la police au moment de la souscription. Si une blague contredit le contrat, le contrat gagne. C'est d'une impolitesse remarquable.
@@ -33,7 +33,9 @@ Le comparateur est gratuit pour le lecteur ; Ownizo peut recevoir une commission
  "confidentialite":{title:"Politique de confidentialité",description:"Données personnelles et confidentialité de Disordia.",en:"/privacy",body:`Cette notice concerne disordia.com, exploité par Ownizo, Unipessoal Lda. (« Disordia »). Les blagues ne réduisent pas vos droits.
 
 ## Responsable et données
-Nous collectons les informations techniques usuelles (navigateur, pages consultées, localisation approximative dérivée de l'adresse IP et référent). Elles servent à comprendre les usages et au fonctionnement du site. Vous n'avez pas besoin de compte. Les données saisies dans le comparateur HelloSafe et le paiement sont traités par HelloSafe selon sa propre politique. La réservation d'activités est traitée par Viator selon sa politique.
+Nous collectons les informations techniques usuelles (navigateur, pages consultées, localisation approximative dérivée de l'adresse IP et référent). Elles servent à comprendre les usages et au fonctionnement du site. Vous n'avez pas besoin de compte. Lorsque vous demandez des prix d'assurance, nous transmettons à HelloSafe les données du voyage (pays de résidence, destinations, dates, âges, type de voyage et, pour l'annulation, prix du voyage). Elles sont conservées sous un code aléatoire, sans nom ni e-mail, pendant environ 6 heures, puis supprimées. La souscription et le paiement sont traités par HelloSafe selon sa propre politique.
+
+Pour les activités, nous transmettons à Viator votre recherche, les dates et la taille du groupe, sans votre nom. Les liens vers Viator contiennent notre numéro de partenaire et la page d'origine, afin que la réservation nous soit attribuée. La réservation et le paiement sont traités par Viator selon sa politique.
 
 Après un devis, si vous le choisissez, nous collectons votre adresse e-mail et la page du comparateur afin d'envoyer le lien avec un code promotionnel HelloSafe et un rappel unique 24 heures plus tard, sauf achat détecté ou désinscription. Ces informations sont supprimées après 30 jours ou à la désinscription. Resend envoie les e-mails. Aucun abonnement à une lettre d'information n'est créé.
 
@@ -46,7 +48,7 @@ Les cookies et le stockage nécessaires assurent certaines fonctions. Les cookie
 Selon la loi applicable, vous pouvez demander l'accès, la rectification, l'effacement ou la limitation, et saisir l'autorité de contrôle compétente. Écrivez à info@disordia.com. Une vérification d'identité peut être nécessaire. Le site n'est pas destiné aux enfants et ne collecte pas sciemment leurs données.
 
 ## Modifications
-La politique peut être mise à jour ; la date de la version est indiquée. Version française du 18 décembre 2026.`},
+La politique peut être mise à jour ; la date de la version est indiquée. Version française du 22 décembre 2026.`},
  "conditions-generales":{title:"Conditions générales : les règles avant le chaos",description:"Conditions d'utilisation de Disordia, rôle des prestataires et limites de responsabilité.",en:"/terms",body:`Ces conditions régissent l'utilisation de disordia.com, exploité par Ownizo, Unipessoal Lda.
 
 ## Nature du service
@@ -55,7 +57,7 @@ Disordia est une plateforme marketing et informative, ni assureur, ni agent, ni 
 Les activités sont réservées et payées auprès de Viator. Le prix, les conditions, l'accessibilité et le remboursement sont à vérifier auprès de Viator ou du prestataire.
 
 ## Rémunération
-La comparaison est gratuite. Ownizo peut recevoir une commission de HelloSafe ou Viator, sans modifier le prix par rapport à leurs parcours de réservation. Nous ne fixons pas les tarifs ou la disponibilité.
+La comparaison est gratuite. Ownizo participe aux programmes d'affiliation de Viator et de HelloSafe et peut recevoir une commission de HelloSafe ou Viator, sans modifier le prix par rapport à leurs parcours de réservation. Nous ne fixons pas les tarifs ou la disponibilité.
 
 ## Informations et utilisation
 Les guides allient satire et informations générales. Les plafonds, franchises et exclusions ne sont définis que par les documents du contrat. Répondez précisément aux questions de souscription, y compris les informations sur l'âge et les antécédents. N'utilisez pas le site pour perturber le service, usurper son identité ou vous présenter comme un assureur.
@@ -66,7 +68,7 @@ Le site est fourni tel que disponible. Nous ne garantissons ni continuité, ni p
 ## Droit et contact
 Droit portugais, sans priver le consommateur des protections impératives de son lieu de résidence. Tribunaux de Lisbonne, sauf règles impératives de compétence. Pour le site : info@disordia.com. Pour un contrat : contactez HelloSafe ou l'assureur.
 
-Version du 18 décembre 2026.`},
+Version du 22 décembre 2026.`},
  "cookies":{title:"Cookies : les miettes numériques",description:"Stockage, cookies et outils de tiers de Disordia.",body:`Disordia utilise des fonctions de stockage local ou de session pour retenir certaines préférences, la langue proposée, la devise et l'état d’un envoi de lien après comparaison. Les outils de mesure et les prestataires intégrés peuvent utiliser des technologies similaires.
 
 Les cookies nécessaires permettent le fonctionnement du site. Les cookies facultatifs sont soumis au consentement lorsqu'il est requis. Les widgets HelloSafe et les parcours Viator relèvent aussi de leurs politiques respectives. Vous pouvez effacer ou bloquer le stockage via les paramètres de votre navigateur ; certaines fonctions peuvent ne plus fonctionner. Consultez notre [politique de confidentialité](/fr/confidentialite).`},
