@@ -81,6 +81,13 @@ function startVisit(path: string) {
   });
 }
 
+/** City (from the Viator product link: /tours/<City>/...), page of origin and product code of a click through to Viator. */
+export function viatorClickEvent(el: Pick<Element, "getAttribute">) {
+  if (el.getAttribute("data-event") !== "click_viator_link") return null;
+  const m = (el.getAttribute("href") ?? "").match(/viator\.com\/(?:[a-z-]+\/)?tours\/([^/]+)\/[^/]+\/d\d+-([A-Za-z0-9_]+)/);
+  return { destination: m ? decodeURIComponent(m[1]).replace(/-/g, " ") : "Not stated", origin: el.getAttribute("data-from") || "catalogue", product: m?.[2] ?? "" };
+}
+
 export function VisitTracker() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -114,6 +121,9 @@ export function VisitTracker() {
         const layer = window as Window & { dataLayer?: Record<string, unknown>[] };
         layer.dataLayer = layer.dataLayer || [];
         layer.dataLayer.push({ event: partner.getAttribute("data-event"), city, category: rest.join("-") || undefined, from, path: window.location.pathname });
+        const event = viatorClickEvent(partner);
+        // Backoffice, Site visits: Viator clicks by city.
+        if (event) sendTrack({ action: "widget-event", event: "experience_clicked", visitId: currentVisitId(), sessionId: currentSessionId(), path: window.location.pathname, url: window.location.href, data: event });
       }
       const element = origin?.closest("[data-cta]");
       const cta = element?.getAttribute("data-cta");
