@@ -44,3 +44,8 @@ test('a click through to Viator reports city, origin and product',()=>{
  assert.deepEqual(f(el({'data-event':'click_viator_link','data-from':'bali-islands',href})),{destination:'Nusa Penida',origin:'bali-islands',product:'182013P1'});
  assert.equal(f(el({'data-event':'click_hellosafe',href})),null);
 });
+test('legal and author pages name both partners and give a direct contact',()=>{
+ for(const f of ['about','terms','privacy','methodology','authors/hugo-goncalves']){const s=read(`src/routes/${f}.tsx`);assert.ok(s.includes('Viator')&&s.includes('HelloSafe'),f)}
+ for(const f of ['about','terms','privacy','methodology'])assert.ok(read(`src/routes/${f}.tsx`).includes('mailto:info@disordia.com'),f);
+ assert.ok(read('src/routes/privacy.tsx').includes('517169029'));
+});

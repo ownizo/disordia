@@ -73,8 +73,13 @@ function PrivacyPage() {
             Analytics are kept in aggregated or short-lived form. A quote-reminder address is kept for 30 days at most. Emails are kept while the conversation is
             alive and for a limited period after, unless we need them longer to defend a claim. Depending on
             where you live, you may have rights to access, correct, delete, or restrict your personal data, and
-            to complain to a supervisory authority. To exercise a right, contact us via the address in the terms.
+            to complain to a supervisory authority. To exercise a right, write to <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>.
             We may need to confirm you are you, which is ironic and also required.
+          </p>
+          <h2 className="pt-4 font-display text-2xl">Who is responsible for your data</h2>
+          <p>
+            Ownizo, Unipessoal Lda., NIPC 517169029, Av. do Atlântico 16, Esc. 5.07, 1990-019 Lisboa, Portugal.
+            Email: <a href="mailto:info@disordia.com" className="font-semibold underline">info@disordia.com</a>.
           </p>
           <h2 className="pt-4 font-display text-2xl">Children</h2>
           <p>
