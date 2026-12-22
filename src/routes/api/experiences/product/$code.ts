@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/experiences/product/$code")({
         const camp = query.get("camp") ?? "";
         const campaign = /^[a-z0-9-]{1,60}$/.test(camp) ? camp : "catalogue";
         try {
-          const product = await productDetail(code, currency, campaign);
+          const product = await productDetail(code, currency, campaign, query.get("lang") === "es" ? "es" : "en");
           return Response.json({ product }, { headers: { "Cache-Control": "public, max-age=300, s-maxage=900" } });
         } catch (e) {
           const status = e instanceof ViatorError ? e.status : 500;

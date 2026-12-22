@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CityGuideLinks } from "@/components/city-guide";
+import { HomeCities } from "@/components/city-guide";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
@@ -7,7 +7,7 @@ import { FromPrice } from "@/components/compare-nudge";
 import { ExperienceHighlights } from "@/components/experience-editorial";
 import { HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
 import { isIntent, type Intent } from "@/lib/intents";
-import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { alternates, canonical, jsonLd, SITE_URL } from "@/lib/seo";
 
 const faqs = [
   {
@@ -52,7 +52,6 @@ export const Route = createFileRoute("/es/")({
       jsonLd({
         "@context": "https://schema.org",
         "@graph": [
-          ORGANIZATION,
           { "@type": "WebPage", "@id": `${SITE_URL}/es#page`, url: `${SITE_URL}/es`, name: "Disordia en español", inLanguage: "es", isPartOf: { "@id": `${SITE_URL}/#site` } },
           {
             "@type": "FAQPage",
@@ -74,8 +73,8 @@ function HomeEs() {
   return (
     <Shell lang="es" alternate="/" primaryAction={{href:"/es/experiencias",label:"Buscar experiencias"}}>
       <HomeSalesHero lang="es" anchor="comparar"/>
+      <HomeCities lang="es" />
       <ExperiencesTeaser lang="es" />
-      <CityGuideLinks lang="es" className="mx-auto mt-10 max-w-6xl px-4" />
       <ExperienceHighlights lang="es"/>
       <HomeQuotePanel lang="es" anchor="comparar">
         <WidgetSlot lang="es" intent={intent ?? "forTourism"} campaign="es-home" />

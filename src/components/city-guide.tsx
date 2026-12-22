@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { LiveTours } from "@/components/live-tours";
@@ -132,6 +133,26 @@ export function CityArticleView({ slug }: { slug: string }) {
         <Sources list={a.sources} />
       </article>
     </Shell>
+  );
+}
+
+/** Homepage: the city pages first, then bookable tours for the city the visitor picks. */
+export function HomeCities({ lang }: { lang: Lang }) {
+  const list = citiesFor(lang);
+  const [id, setId] = useState(list[0].id);
+  const c = cityById(id, lang), v = c.vibes.find((x) => x.id === "food" || x.id === "tapas") ?? c.vibes[0];
+  return (
+    <section id="cities" className="mx-auto mt-8 max-w-6xl scroll-mt-24 px-4">
+      <AffiliateNotice lang={lang} className="mb-6" />
+      <CityGuideLinks lang={lang} />
+      <h2 className="mt-12 font-display text-3xl">{lang === "es" ? "Reservable ahora mismo" : "Bookable right now"}</h2>
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={lang === "es" ? "Ciudad" : "City"}>
+        {list.map((x) => (
+          <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)} className={`min-h-11 rounded-pill border px-4 text-sm font-semibold ${x.id === id ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-coral"}`}>{x.name}</button>
+        ))}
+      </div>
+      <LiveTours key={id} places={c.places} match={v.match} query={v.query} from={`${lang === "es" ? "es-" : ""}${id}-home`} label={v.cta} lang={lang} />
+    </section>
   );
 }
 

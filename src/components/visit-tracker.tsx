@@ -84,7 +84,7 @@ function startVisit(path: string) {
 /** City (from the Viator product link: /tours/<City>/...), page of origin and product code of a click through to Viator. */
 export function viatorClickEvent(el: Pick<Element, "getAttribute">) {
   if (el.getAttribute("data-event") !== "click_viator_link") return null;
-  const m = (el.getAttribute("href") ?? "").match(/viator\.com\/(?:[a-z-]+\/)?tours\/([^/]+)\/[^/]+\/d\d+-([A-Za-z0-9_]+)/);
+  const m = (el.getAttribute("href") ?? "").match(/viator\.com\/(?:[a-z-]+\/)?tours\/([^/]+)\/[^/]+\/d\d+-([A-Za-z0-9_]+)/i);
   return { destination: m ? decodeURIComponent(m[1]).replace(/-/g, " ") : "Not stated", origin: el.getAttribute("data-from") || "catalogue", product: m?.[2] ?? "" };
 }
 

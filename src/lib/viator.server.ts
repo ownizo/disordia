@@ -72,6 +72,7 @@ type RawSummary = {
 export type ExperienceCard = {
   code: string;
   title: string;
+  localTitle?: string;
   blurb: string;
   image: string | null;
   rating: number | null;
@@ -104,6 +105,19 @@ export function formatDuration(d: RawDuration | undefined): string | null {
   return d.unstructuredDuration ?? null;
 }
 
+/** Every Viator link we hand out must carry our partner id and medium. The API adds them; this is the safety net. */
+export function partnerUrl(raw: string | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:" || !/(^|\.)viator\.com$/.test(u.hostname)) return null;
+    for (const [k, v] of [["pid", "P00338393"], ["mcid", "42383"], ["medium", "api"]]) if (!u.searchParams.get(k)) u.searchParams.set(k, v);
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
 const stripTags = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 export function toCard(p: RawSummary, currency: string): ExperienceCard {
@@ -119,7 +133,7 @@ export function toCard(p: RawSummary, currency: string): ExperienceCard {
     price: p.pricing?.summary?.fromPrice ?? null,
     priceBefore: p.pricing?.summary?.fromPriceBeforeDiscount ?? null,
     currency: p.pricing?.currency ?? currency,
-    url: p.productUrl ?? null,
+    url: partnerUrl(p.productUrl),
     flags: p.flags ?? [],
   };
 }
@@ -211,7 +225,19 @@ export async function searchProducts(input: SearchInput): Promise<{ total: numbe
 
 /* ---------- Free text (products + destinations) ---------- */
 
-export async function freeText(term: string, currency: string, page: number, perPage: number) {
+/** Spanish titles for a page of results. Ours stay in English when Viator has no translation or does not answer. */
+async function withLocalTitles(items: ExperienceCard[], lang: string): Promise<ExperienceCard[]> {
+  if (lang === "en" || !items.length) return items;
+  try {
+    const list = await viator<RawSummary[]>("/products/bulk", { method: "POST", lang, body: { productCodes: items.map((i) => i.code) } });
+    const titles = new Map(list.map((p) => [p.productCode, p.title]));
+    return items.map((i) => ({ ...i, localTitle: titles.get(i.code) ?? i.title }));
+  } catch {
+    return items;
+  }
+}
+
+export async function freeText(term: string, currency: string, page: number, perPage: number, lang = "en") {
   const data = await viator<{
     products?: { totalCount?: number; results?: RawSummary[] };
     destinations?: { totalCount?: number; results?: { id: number | string; name: string; parentDestinationName?: string }[] };
@@ -228,7 +254,7 @@ export async function freeText(term: string, currency: string, page: number, per
   });
   return {
     total: data.products?.totalCount ?? 0,
-    items: (data.products?.results ?? []).map((p) => toCard(p, currency)),
+    items: await withLocalTitles((data.products?.results ?? []).map((p) => toCard(p, currency)), lang),
     destinations: (data.destinations?.results ?? []).map((d) => ({
       id: String(d.id),
       name: d.name,
@@ -297,8 +323,8 @@ async function exchangeRate(from: string, to: string): Promise<number | null> {
 }
 
 /** `campaign` comes back inside productUrl, so Viator's reports show which page sold the booking. */
-export async function productDetail(code: string, wanted: string, campaign?: string): Promise<ExperienceDetail> {
-  const p = await viator<RawProduct>(`/products/${encodeURIComponent(code)}${campaign ? `?campaign-value=${encodeURIComponent(campaign)}` : ""}`);
+export async function productDetail(code: string, wanted: string, campaign?: string, lang = "en"): Promise<ExperienceDetail> {
+  const p = await viator<RawProduct>(`/products/${encodeURIComponent(code)}${campaign ? `?campaign-value=${encodeURIComponent(campaign)}` : ""}`, { lang });
   // Schedules give the "from" price in the supplier's currency; convert it to the visitor's.
   let price: { fromPrice?: number; fromPriceBeforeDiscount?: number } | undefined;
   let currency = wanted;

@@ -1,6 +1,6 @@
 import data from "./content/city-guides.json";
 import type { Lang } from "./i18n";
-import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "./seo";
+import { alternates, article, breadcrumbs, canonical, jsonLd, ORGANIZATION, SITE_URL } from "./seo";
 import { PERSON } from "./author";
 
 // The Spanish pages are written for Spanish readers, not translated line by line. Bali and the two articles are English only for now.
@@ -38,7 +38,7 @@ export const placePage = (lang: Lang, name: string): string | undefined => {
 
 const pageTitle = (t: string) => (t.length <= 49 ? `${t} · Disordia` : t);
 
-function head(path: string, p: { title: string; seoTitle: string; description: string; sources: Source[] }, type: "Article" | "CollectionPage", crumbs: [string, string][], lang: Lang = "en", pair: (string | undefined)[] = []) {
+function head(path: string, p: { title: string; seoTitle: string; description: string; sources: Source[] }, crumbs: [string, string][], lang: Lang = "en", pair: (string | undefined)[] = []) {
   return {
     meta: [{ title: pageTitle(p.seoTitle) }, { name: "description", content: p.description }, { property: "og:type", content: "article" }],
     links: [canonical(path), ...alternates(pair[0], pair[1])],
@@ -46,11 +46,8 @@ function head(path: string, p: { title: string; seoTitle: string; description: s
       jsonLd({
         "@context": "https://schema.org",
         "@graph": [
-          {
-            "@type": type, "@id": `${SITE_URL}${path}#page`, url: `${SITE_URL}${path}`, name: p.title, headline: p.title, description: p.description,
-            inLanguage: lang, datePublished: CITY_DATE, dateModified: CITY_DATE, author: ORGANIZATION, editor: PERSON, publisher: ORGANIZATION, citation: p.sources.map((s) => s.url),
-          },
-          { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${item}` })) },
+          article({ path, headline: p.title, description: p.description, lang, published: CITY_DATE, author: ORGANIZATION, editor: PERSON, citation: p.sources.map((s) => s.url) }),
+          breadcrumbs(crumbs),
         ],
       }),
     ],
@@ -59,11 +56,11 @@ function head(path: string, p: { title: string; seoTitle: string; description: s
 export const cityHead = (id: string, lang: Lang = "en") => {
   const c = cityById(id, lang);
   const crumbs: [string, string][] = lang === "es" ? [["Inicio", "/es"], ["Experiencias", "/es/experiencias"], [c.name, c.path]] : [["Home", "/"], ["Experiences", "/experiences"], [c.name, c.path]];
-  return head(c.path, c, "CollectionPage", crumbs, lang, [cityById(id)?.path, cityById(id, "es")?.path]);
+  return head(c.path, c, crumbs, lang, [cityById(id)?.path, cityById(id, "es")?.path]);
 };
 export const cityArticleHead = (slug: string) => {
   const a = cityArticle(slug);
   if (!a) return undefined;
   const c = cityById(a.city);
-  return head(`/blog/${a.slug}`, a, "Article", [["Home", "/"], [c.name, c.path], [a.title, `/blog/${a.slug}`]]);
+  return head(`/blog/${a.slug}`, a, [["Home", "/"], ["Experiences", "/experiences"], [c.name, c.path], [a.title, `/blog/${a.slug}`]]);
 };

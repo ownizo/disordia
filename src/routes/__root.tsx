@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
+import { siteGraph } from "@/lib/seo";
 import { langFromPath } from "@/lib/i18n";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
@@ -20,6 +21,7 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#102F36" },
     ],
+    scripts: [siteGraph()],
     links: [
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

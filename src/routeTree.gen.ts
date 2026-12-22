@@ -44,6 +44,7 @@ import { Route as ApiExperiencesSearchRouteImport } from './routes/api/experienc
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
 import { Route as EsBlogIndexRouteImport } from './routes/es/blog/index'
 import { Route as EsBlogSlugRouteImport } from './routes/es/blog/$slug'
+import { Route as EsExperiencesCodeRouteImport } from './routes/es/experiences/$code'
 import { Route as EsExperiencesBangkokRouteImport } from './routes/es/experiences/bangkok'
 import { Route as EsExperiencesBarcelonaRouteImport } from './routes/es/experiences/barcelona'
 import { Route as EsExperiencesLisboaRouteImport } from './routes/es/experiences/lisboa'
@@ -228,6 +229,11 @@ const EsBlogSlugRoute = EsBlogSlugRouteImport.update({
   path: '/es/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsExperiencesCodeRoute = EsExperiencesCodeRouteImport.update({
+  id: '/es/experiences/$code',
+  path: '/es/experiences/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsExperiencesBangkokRoute = EsExperiencesBangkokRouteImport.update({
   id: '/es/experiences/bangkok',
   path: '/es/experiences/bangkok',
@@ -296,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/es/experiences/$code': typeof EsExperiencesCodeRoute
   '/es/experiences/bangkok': typeof EsExperiencesBangkokRoute
   '/es/experiences/barcelona': typeof EsExperiencesBarcelonaRoute
   '/es/experiences/lisboa': typeof EsExperiencesLisboaRoute
@@ -339,6 +346,7 @@ export interface FileRoutesByTo {
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/es/experiences/$code': typeof EsExperiencesCodeRoute
   '/es/experiences/bangkok': typeof EsExperiencesBangkokRoute
   '/es/experiences/barcelona': typeof EsExperiencesBarcelonaRoute
   '/es/experiences/lisboa': typeof EsExperiencesLisboaRoute
@@ -383,6 +391,7 @@ export interface FileRoutesById {
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
+  '/es/experiences/$code': typeof EsExperiencesCodeRoute
   '/es/experiences/bangkok': typeof EsExperiencesBangkokRoute
   '/es/experiences/barcelona': typeof EsExperiencesBarcelonaRoute
   '/es/experiences/lisboa': typeof EsExperiencesLisboaRoute
@@ -428,6 +437,7 @@ export interface FileRouteTypes {
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
+    | '/es/experiences/$code'
     | '/es/experiences/bangkok'
     | '/es/experiences/barcelona'
     | '/es/experiences/lisboa'
@@ -471,6 +481,7 @@ export interface FileRouteTypes {
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
+    | '/es/experiences/$code'
     | '/es/experiences/bangkok'
     | '/es/experiences/barcelona'
     | '/es/experiences/lisboa'
@@ -514,6 +525,7 @@ export interface FileRouteTypes {
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
+    | '/es/experiences/$code'
     | '/es/experiences/bangkok'
     | '/es/experiences/barcelona'
     | '/es/experiences/lisboa'
@@ -558,6 +570,7 @@ export interface RootRouteChildren {
   ApiExperiencesSearchRoute: typeof ApiExperiencesSearchRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
   EsBlogSlugRoute: typeof EsBlogSlugRoute
+  EsExperiencesCodeRoute: typeof EsExperiencesCodeRoute
   EsExperiencesBangkokRoute: typeof EsExperiencesBangkokRoute
   EsExperiencesBarcelonaRoute: typeof EsExperiencesBarcelonaRoute
   EsExperiencesLisboaRoute: typeof EsExperiencesLisboaRoute
@@ -814,6 +827,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/experiences/$code': {
+      id: '/es/experiences/$code'
+      path: '/es/experiences/$code'
+      fullPath: '/es/experiences/$code'
+      preLoaderRoute: typeof EsExperiencesCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/experiences/bangkok': {
       id: '/es/experiences/bangkok'
       path: '/es/experiences/bangkok'
@@ -894,6 +914,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiExperiencesSearchRoute: ApiExperiencesSearchRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
   EsBlogSlugRoute: EsBlogSlugRoute,
+  EsExperiencesCodeRoute: EsExperiencesCodeRoute,
   EsExperiencesBangkokRoute: EsExperiencesBangkokRoute,
   EsExperiencesBarcelonaRoute: EsExperiencesBarcelonaRoute,
   EsExperiencesLisboaRoute: EsExperiencesLisboaRoute,
