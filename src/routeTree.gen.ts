@@ -15,7 +15,6 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as QaPicksRouteImport } from './routes/qa-picks'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TransfersRouteImport } from './routes/transfers'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
@@ -80,11 +79,6 @@ const MethodologyRoute = MethodologyRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QaPicksRoute = QaPicksRouteImport.update({
-  id: '/qa-picks',
-  path: '/qa-picks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -274,7 +268,6 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/qa-picks': typeof QaPicksRoute
   '/terms': typeof TermsRoute
   '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
@@ -318,7 +311,6 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/qa-picks': typeof QaPicksRoute
   '/terms': typeof TermsRoute
   '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
@@ -363,7 +355,6 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/qa-picks': typeof QaPicksRoute
   '/terms': typeof TermsRoute
   '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
@@ -409,7 +400,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
-    | '/qa-picks'
     | '/terms'
     | '/transfers'
     | '/api/checkout'
@@ -453,7 +443,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
-    | '/qa-picks'
     | '/terms'
     | '/transfers'
     | '/api/checkout'
@@ -497,7 +486,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
-    | '/qa-picks'
     | '/terms'
     | '/transfers'
     | '/api/checkout'
@@ -542,7 +530,6 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
-  QaPicksRoute: typeof QaPicksRoute
   TermsRoute: typeof TermsRoute
   TransfersRoute: typeof TransfersRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
@@ -622,13 +609,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/qa-picks': {
-      id: '/qa-picks'
-      path: '/qa-picks'
-      fullPath: '/qa-picks'
-      preLoaderRoute: typeof QaPicksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -886,7 +866,6 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
-  QaPicksRoute: QaPicksRoute,
   TermsRoute: TermsRoute,
   TransfersRoute: TransfersRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,

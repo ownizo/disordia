@@ -453,7 +453,7 @@
      "skip": "Skip the class if you are nursing an injury. Skip the cruise if a buffet on a boat already makes you nervous.",
      "query": "Bangkok Muay Thai class beginner",
      "cta": "Muay Thai, boats and tuk-tuks",
-     "match": "class|training|lesson"
+     "match": "muay.*(class|training|lesson)"
     }
    ],
    "traps": {
@@ -1183,7 +1183,7 @@
      "skip": "Sáltate la clase si arrastras una lesión. Sáltate el crucero si un bufé en un barco ya te pone nervioso.",
      "query": "Bangkok Muay Thai class beginner",
      "cta": "Muay thai, barcos y tuk-tuks",
-     "match": "class|training|lesson"
+     "match": "muay.*(class|training|lesson)"
     }
    ],
    "traps": {

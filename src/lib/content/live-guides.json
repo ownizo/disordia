@@ -116,7 +116,7 @@
      "title": "A boat, for the part of you that is on fire",
      "body": "Guanabara Bay from the water is breeze, shade and a view of the city that is not the back of someone's feathers. Check how long the trip is, what is included and whether it is a sail or a floating block party.",
      "skip": "Skip if you are hungover, prone to seasickness or, bravely, both.",
-     "query": "Rio de Janeiro boat tour Guanabara Bay",
+     "query": "Rio de Janeiro sailing Guanabara Bay sunset",
      "places": [
       "Rio de Janeiro"
      ],
@@ -283,10 +283,10 @@
     },
     {
      "id": "traslados",
-     "title": "El último tramo",
-     "body": "Entre el aeropuerto y Worthy Farm hay campo, carreteras estrechas y muchísima gente con la misma carretilla. Si sois un grupo con tiendas, un traslado reservado puede salir a cuenta. Confirma antes que llega al punto de acceso que te toca.",
-     "skip": "Sáltatelo si tu entrada ya incluye autocar. Es la opción sensata, y duele admitirlo.",
-     "query": "Bristol airport private transfer",
+     "title": "Del avión a Bristol, sin épica",
+     "body": "Si aterrizas en Bristol con tienda, botas y medio supermercado, un traslado reservado hasta la ciudad te ahorra el primer drama. El tramo final hasta Worthy Farm es otro asunto: para eso están los autocares del festival, y conviene cerrarlos con la entrada.",
+     "skip": "Sáltatelo si vas ligero. El autobús del aeropuerto hace lo mismo con menos ceremonia.",
+     "query": "Bristol airport transfer",
      "places": [
       "Bristol",
       "Bath"
@@ -625,10 +625,10 @@
     },
     {
      "id": "algarve",
-     "title": "Jet skis in the Algarve",
-     "body": "Choose a guided safari with a briefing over a loose rental with a wave and a smile. Ask who pays if the jet ski comes back scratched, and get the answer in writing.",
+     "title": "Buggies and quads in the Algarve",
+     "body": "Inland dirt tracks, a helmet and a guide in front who knows where the drop is. Jet skis are rented along the same coast, but tours with a briefing are easier to find for the wheels. Either way, ask who pays if the machine comes back scratched, and get the answer in writing.",
      "skip": "Skip if you have been to the beach bar first. So will your cover.",
-     "query": "Algarve jet ski safari Albufeira",
+     "query": "Algarve quad buggy tour",
      "places": [
       "Algarve",
       "Albufeira",
@@ -637,8 +637,8 @@
       "Portimao",
       "Armacao"
      ],
-     "cta": "Jet ski tours in the Algarve",
-     "match": "jet.?ski"
+     "cta": "Buggy and quad tours in the Algarve",
+     "match": "quad|buggy|atv|jet.?ski"
     }
    ]
   },
@@ -683,8 +683,8 @@
    "picks": [
     {
      "id": "ericeira",
-     "title": "Ericeira and Lisbon's coast",
-     "body": "Under an hour from Lisbon, with beaches for people who can surf and beaches for people who own the T-shirt. A lesson sorts out which one you are, with pick-up from the city if you choose it.",
+     "title": "The coast around Lisbon",
+     "body": "Ericeira, Cascais, Caparica: beaches for people who can surf and beaches for people who own the T-shirt, all within a short drive of the city. A lesson sorts out which one you are, and many include the pick-up. Check which beach you are actually going to.",
      "skip": "Skip if you cannot swim comfortably out of your depth. The Atlantic is cold, and it is not joking.",
      "query": "Ericeira surf lesson Lisbon",
      "places": [
@@ -692,7 +692,8 @@
       "Lisbon",
       "Cascais",
       "Peniche",
-      "Caparica"
+      "Caparica",
+      "Costa da Caparica"
      ],
      "cta": "Surf lessons near Lisbon",
      "match": "surf"
