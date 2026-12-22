@@ -37,3 +37,10 @@ test('listings from other destinations are filtered out of a city page',()=>{
  assert.ok(inCity(bali,v('Nusa-Penida','Manta snorkeling')));
  assert.ok(inCity(cities[0],v('Sintra','Private Half Day Tour')));
 });
+test('a click through to Viator reports city, origin and product',()=>{
+ const src=read('src/components/visit-tracker.tsx'), i=src.indexOf('export function viatorClickEvent'), body=src.slice(i,src.indexOf('export function VisitTracker')).replace('export function','return function').replace(': Pick<Element, "getAttribute">','');
+ const f=new Function(body)(), el=a=>({getAttribute:k=>a[k]??null});
+ const href='https://www.viator.com/tours/Nusa-Penida/Manta/d123-182013P1?mcid=42383&campaign=bali-islands&pid=P1';
+ assert.deepEqual(f(el({'data-event':'click_viator_link','data-from':'bali-islands',href})),{destination:'Nusa Penida',origin:'bali-islands',product:'182013P1'});
+ assert.equal(f(el({'data-event':'click_hellosafe',href})),null);
+});
