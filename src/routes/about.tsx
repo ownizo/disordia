@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { alternates, canonical, pageGraph } from "@/lib/seo";
+import { canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About Disordia: Experiences, Transfers & Insurance" }, { name: "description", content: "Disordia is a travel experiences and optional insurance marketing platform run by Ownizo. HelloSafe SAS (ORIAS 21008038) sells the policies." }], links: [canonical("/about"), ...alternates("/about", undefined, "/fr/a-propos")], scripts: [pageGraph("AboutPage", "/about", "About Disordia", "Disordia is a travel experiences and optional insurance marketing platform run by Ownizo. HelloSafe SAS sells the policies.")] }),
+  head: () => ({ meta: [{ title: "About Disordia: Experiences, Transfers & Insurance" }, { name: "description", content: "Disordia is a travel experiences and optional insurance marketing platform run by Ownizo. HelloSafe SAS (ORIAS 21008038) sells the policies." }], links: [canonical("/about")], scripts: [pageGraph("AboutPage", "/about", "About Disordia", "Disordia is a travel experiences and optional insurance marketing platform run by Ownizo. HelloSafe SAS sells the policies.")] }),
   component: AboutPage,
 });
 
 function AboutPage() {
   return (
-    <Shell alternatives={{fr:"/fr/a-propos"}}>
+    <Shell>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The small print, said out loud</p>
         <h1 className="mt-2 font-display text-5xl">Experiences worth leaving the group chat for.</h1>

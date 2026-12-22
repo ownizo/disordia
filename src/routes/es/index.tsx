@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CityGuideLinks } from "@/components/city-guide";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/es/")({
           homeSales("es").desc,
       },
     ],
-    links: [canonical("/es"), ...alternates("/", "/es", "/fr")],
+    links: [canonical("/es"), ...alternates("/", "/es")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -74,6 +75,7 @@ function HomeEs() {
     <Shell lang="es" alternate="/" primaryAction={{href:"/es/experiencias",label:"Buscar experiencias"}}>
       <HomeSalesHero lang="es" anchor="comparar"/>
       <ExperiencesTeaser lang="es" />
+      <CityGuideLinks lang="es" className="mx-auto mt-10 max-w-6xl px-4" />
       <ExperienceHighlights lang="es"/>
       <HomeQuotePanel lang="es" anchor="comparar">
         <WidgetSlot lang="es" intent={intent ?? "forTourism"} campaign="es-home" />

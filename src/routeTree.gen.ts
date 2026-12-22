@@ -15,7 +15,6 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as SeniorTravelRouteImport } from './routes/senior-travel'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TransfersRouteImport } from './routes/transfers'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
@@ -30,19 +29,14 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as EsExperienciasRouteImport } from './routes/es/experiencias'
 import { Route as EsTrasladosRouteImport } from './routes/es/traslados'
-import { Route as EsViajarSinEdadRouteImport } from './routes/es/viajar-sin-edad'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
 import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
 import { Route as ExperiencesBaliRouteImport } from './routes/experiences/bali'
+import { Route as ExperiencesBangkokRouteImport } from './routes/experiences/bangkok'
 import { Route as ExperiencesBarcelonaRouteImport } from './routes/experiences/barcelona'
 import { Route as ExperiencesLisbonRouteImport } from './routes/experiences/lisbon'
-import { Route as FrIndexRouteImport } from './routes/fr/index'
-import { Route as FrPageRouteImport } from './routes/fr/$page'
-import { Route as FrActivitesRouteImport } from './routes/fr/activites'
-import { Route as FrComparerRouteImport } from './routes/fr/comparer'
-import { Route as FrSimulateurFraisMedicauxRouteImport } from './routes/fr/simulateur-frais-medicaux'
-import { Route as FrTransfertsRouteImport } from './routes/fr/transferts'
-import { Route as FrVoyagesRouteImport } from './routes/fr/voyages'
+import { Route as ExperiencesLondonRouteImport } from './routes/experiences/london'
+import { Route as ExperiencesRioDeJaneiroRouteImport } from './routes/experiences/rio-de-janeiro'
 import { Route as ApiExperiencesAvailabilityRouteImport } from './routes/api/experiences/availability'
 import { Route as ApiExperiencesDestinationsRouteImport } from './routes/api/experiences/destinations'
 import { Route as ApiExperiencesReviewsRouteImport } from './routes/api/experiences/reviews'
@@ -50,13 +44,11 @@ import { Route as ApiExperiencesSearchRouteImport } from './routes/api/experienc
 import { Route as ApiHellosafeWebhookRouteImport } from './routes/api/hellosafe/webhook'
 import { Route as EsBlogIndexRouteImport } from './routes/es/blog/index'
 import { Route as EsBlogSlugRouteImport } from './routes/es/blog/$slug'
-import { Route as FrAssuranceVoyageIndexRouteImport } from './routes/fr/assurance-voyage/index'
-import { Route as FrAssuranceVoyageSlugRouteImport } from './routes/fr/assurance-voyage/$slug'
-import { Route as FrAuteursHugoGoncalvesRouteImport } from './routes/fr/auteurs/hugo-goncalves'
-import { Route as FrBlogIndexRouteImport } from './routes/fr/blog/index'
-import { Route as FrBlogSlugRouteImport } from './routes/fr/blog/$slug'
-import { Route as FrOutilsVoyageIndexRouteImport } from './routes/fr/outils-voyage/index'
-import { Route as FrOutilsVoyageToolRouteImport } from './routes/fr/outils-voyage/$tool'
+import { Route as EsExperiencesBangkokRouteImport } from './routes/es/experiences/bangkok'
+import { Route as EsExperiencesBarcelonaRouteImport } from './routes/es/experiences/barcelona'
+import { Route as EsExperiencesLisboaRouteImport } from './routes/es/experiences/lisboa'
+import { Route as EsExperiencesLondresRouteImport } from './routes/es/experiences/londres'
+import { Route as EsExperiencesRioDeJaneiroRouteImport } from './routes/es/experiences/rio-de-janeiro'
 import { Route as ApiExperiencesProductCodeRouteImport } from './routes/api/experiences/product/$code'
 
 const IndexRoute = IndexRouteImport.update({
@@ -87,11 +79,6 @@ const MethodologyRoute = MethodologyRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeniorTravelRoute = SeniorTravelRouteImport.update({
-  id: '/senior-travel',
-  path: '/senior-travel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -164,11 +151,6 @@ const EsTrasladosRoute = EsTrasladosRouteImport.update({
   path: '/es/traslados',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EsViajarSinEdadRoute = EsViajarSinEdadRouteImport.update({
-  id: '/es/viajar-sin-edad',
-  path: '/es/viajar-sin-edad',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ExperiencesIndexRoute = ExperiencesIndexRouteImport.update({
   id: '/experiences/',
   path: '/experiences/',
@@ -184,6 +166,11 @@ const ExperiencesBaliRoute = ExperiencesBaliRouteImport.update({
   path: '/experiences/bali',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperiencesBangkokRoute = ExperiencesBangkokRouteImport.update({
+  id: '/experiences/bangkok',
+  path: '/experiences/bangkok',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExperiencesBarcelonaRoute = ExperiencesBarcelonaRouteImport.update({
   id: '/experiences/barcelona',
   path: '/experiences/barcelona',
@@ -194,40 +181,14 @@ const ExperiencesLisbonRoute = ExperiencesLisbonRouteImport.update({
   path: '/experiences/lisbon',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrIndexRoute = FrIndexRouteImport.update({
-  id: '/fr/',
-  path: '/fr/',
+const ExperiencesLondonRoute = ExperiencesLondonRouteImport.update({
+  id: '/experiences/london',
+  path: '/experiences/london',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrPageRoute = FrPageRouteImport.update({
-  id: '/fr/$page',
-  path: '/fr/$page',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrActivitesRoute = FrActivitesRouteImport.update({
-  id: '/fr/activites',
-  path: '/fr/activites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrComparerRoute = FrComparerRouteImport.update({
-  id: '/fr/comparer',
-  path: '/fr/comparer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrSimulateurFraisMedicauxRoute =
-  FrSimulateurFraisMedicauxRouteImport.update({
-    id: '/fr/simulateur-frais-medicaux',
-    path: '/fr/simulateur-frais-medicaux',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const FrTransfertsRoute = FrTransfertsRouteImport.update({
-  id: '/fr/transferts',
-  path: '/fr/transferts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrVoyagesRoute = FrVoyagesRouteImport.update({
-  id: '/fr/voyages',
-  path: '/fr/voyages',
+const ExperiencesRioDeJaneiroRoute = ExperiencesRioDeJaneiroRouteImport.update({
+  id: '/experiences/rio-de-janeiro',
+  path: '/experiences/rio-de-janeiro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiExperiencesAvailabilityRoute =
@@ -267,41 +228,32 @@ const EsBlogSlugRoute = EsBlogSlugRouteImport.update({
   path: '/es/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrAssuranceVoyageIndexRoute = FrAssuranceVoyageIndexRouteImport.update({
-  id: '/fr/assurance-voyage/',
-  path: '/fr/assurance-voyage/',
+const EsExperiencesBangkokRoute = EsExperiencesBangkokRouteImport.update({
+  id: '/es/experiences/bangkok',
+  path: '/es/experiences/bangkok',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrAssuranceVoyageSlugRoute = FrAssuranceVoyageSlugRouteImport.update({
-  id: '/fr/assurance-voyage/$slug',
-  path: '/fr/assurance-voyage/$slug',
+const EsExperiencesBarcelonaRoute = EsExperiencesBarcelonaRouteImport.update({
+  id: '/es/experiences/barcelona',
+  path: '/es/experiences/barcelona',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrAuteursHugoGoncalvesRoute = FrAuteursHugoGoncalvesRouteImport.update({
-  id: '/fr/auteurs/hugo-goncalves',
-  path: '/fr/auteurs/hugo-goncalves',
+const EsExperiencesLisboaRoute = EsExperiencesLisboaRouteImport.update({
+  id: '/es/experiences/lisboa',
+  path: '/es/experiences/lisboa',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrBlogIndexRoute = FrBlogIndexRouteImport.update({
-  id: '/fr/blog/',
-  path: '/fr/blog/',
+const EsExperiencesLondresRoute = EsExperiencesLondresRouteImport.update({
+  id: '/es/experiences/londres',
+  path: '/es/experiences/londres',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrBlogSlugRoute = FrBlogSlugRouteImport.update({
-  id: '/fr/blog/$slug',
-  path: '/fr/blog/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrOutilsVoyageIndexRoute = FrOutilsVoyageIndexRouteImport.update({
-  id: '/fr/outils-voyage/',
-  path: '/fr/outils-voyage/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrOutilsVoyageToolRoute = FrOutilsVoyageToolRouteImport.update({
-  id: '/fr/outils-voyage/$tool',
-  path: '/fr/outils-voyage/$tool',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const EsExperiencesRioDeJaneiroRoute =
+  EsExperiencesRioDeJaneiroRouteImport.update({
+    id: '/es/experiences/rio-de-janeiro',
+    path: '/es/experiences/rio-de-janeiro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiExperiencesProductCodeRoute =
   ApiExperiencesProductCodeRouteImport.update({
     id: '/api/experiences/product/$code',
@@ -316,7 +268,6 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
   '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
@@ -329,35 +280,28 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/es/experiencias': typeof EsExperienciasRoute
   '/es/traslados': typeof EsTrasladosRoute
-  '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/experiences/bali': typeof ExperiencesBaliRoute
+  '/experiences/bangkok': typeof ExperiencesBangkokRoute
   '/experiences/barcelona': typeof ExperiencesBarcelonaRoute
   '/experiences/lisbon': typeof ExperiencesLisbonRoute
-  '/fr/$page': typeof FrPageRoute
-  '/fr/activites': typeof FrActivitesRoute
-  '/fr/comparer': typeof FrComparerRoute
-  '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
-  '/fr/transferts': typeof FrTransfertsRoute
-  '/fr/voyages': typeof FrVoyagesRoute
+  '/experiences/london': typeof ExperiencesLondonRoute
+  '/experiences/rio-de-janeiro': typeof ExperiencesRioDeJaneiroRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
-  '/fr/': typeof FrIndexRoute
   '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
   '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
-  '/fr/assurance-voyage/$slug': typeof FrAssuranceVoyageSlugRoute
-  '/fr/auteurs/hugo-goncalves': typeof FrAuteursHugoGoncalvesRoute
-  '/fr/blog/$slug': typeof FrBlogSlugRoute
-  '/fr/outils-voyage/$tool': typeof FrOutilsVoyageToolRoute
+  '/es/experiences/bangkok': typeof EsExperiencesBangkokRoute
+  '/es/experiences/barcelona': typeof EsExperiencesBarcelonaRoute
+  '/es/experiences/lisboa': typeof EsExperiencesLisboaRoute
+  '/es/experiences/londres': typeof EsExperiencesLondresRoute
+  '/es/experiences/rio-de-janeiro': typeof EsExperiencesRioDeJaneiroRoute
   '/es/blog/': typeof EsBlogIndexRoute
-  '/fr/assurance-voyage/': typeof FrAssuranceVoyageIndexRoute
-  '/fr/blog/': typeof FrBlogIndexRoute
-  '/fr/outils-voyage/': typeof FrOutilsVoyageIndexRoute
   '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRoutesByTo {
@@ -367,7 +311,6 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
   '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
@@ -380,35 +323,28 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/es/experiencias': typeof EsExperienciasRoute
   '/es/traslados': typeof EsTrasladosRoute
-  '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/experiences/bali': typeof ExperiencesBaliRoute
+  '/experiences/bangkok': typeof ExperiencesBangkokRoute
   '/experiences/barcelona': typeof ExperiencesBarcelonaRoute
   '/experiences/lisbon': typeof ExperiencesLisbonRoute
-  '/fr/$page': typeof FrPageRoute
-  '/fr/activites': typeof FrActivitesRoute
-  '/fr/comparer': typeof FrComparerRoute
-  '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
-  '/fr/transferts': typeof FrTransfertsRoute
-  '/fr/voyages': typeof FrVoyagesRoute
+  '/experiences/london': typeof ExperiencesLondonRoute
+  '/experiences/rio-de-janeiro': typeof ExperiencesRioDeJaneiroRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
   '/experiences': typeof ExperiencesIndexRoute
-  '/fr': typeof FrIndexRoute
   '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
   '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
-  '/fr/assurance-voyage/$slug': typeof FrAssuranceVoyageSlugRoute
-  '/fr/auteurs/hugo-goncalves': typeof FrAuteursHugoGoncalvesRoute
-  '/fr/blog/$slug': typeof FrBlogSlugRoute
-  '/fr/outils-voyage/$tool': typeof FrOutilsVoyageToolRoute
+  '/es/experiences/bangkok': typeof EsExperiencesBangkokRoute
+  '/es/experiences/barcelona': typeof EsExperiencesBarcelonaRoute
+  '/es/experiences/lisboa': typeof EsExperiencesLisboaRoute
+  '/es/experiences/londres': typeof EsExperiencesLondresRoute
+  '/es/experiences/rio-de-janeiro': typeof EsExperiencesRioDeJaneiroRoute
   '/es/blog': typeof EsBlogIndexRoute
-  '/fr/assurance-voyage': typeof FrAssuranceVoyageIndexRoute
-  '/fr/blog': typeof FrBlogIndexRoute
-  '/fr/outils-voyage': typeof FrOutilsVoyageIndexRoute
   '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRoutesById {
@@ -419,7 +355,6 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
-  '/senior-travel': typeof SeniorTravelRoute
   '/terms': typeof TermsRoute
   '/transfers': typeof TransfersRoute
   '/api/checkout': typeof ApiCheckoutRoute
@@ -432,35 +367,28 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/es/experiencias': typeof EsExperienciasRoute
   '/es/traslados': typeof EsTrasladosRoute
-  '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
   '/experiences/bali': typeof ExperiencesBaliRoute
+  '/experiences/bangkok': typeof ExperiencesBangkokRoute
   '/experiences/barcelona': typeof ExperiencesBarcelonaRoute
   '/experiences/lisbon': typeof ExperiencesLisbonRoute
-  '/fr/$page': typeof FrPageRoute
-  '/fr/activites': typeof FrActivitesRoute
-  '/fr/comparer': typeof FrComparerRoute
-  '/fr/simulateur-frais-medicaux': typeof FrSimulateurFraisMedicauxRoute
-  '/fr/transferts': typeof FrTransfertsRoute
-  '/fr/voyages': typeof FrVoyagesRoute
+  '/experiences/london': typeof ExperiencesLondonRoute
+  '/experiences/rio-de-janeiro': typeof ExperiencesRioDeJaneiroRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
   '/experiences/': typeof ExperiencesIndexRoute
-  '/fr/': typeof FrIndexRoute
   '/api/experiences/availability': typeof ApiExperiencesAvailabilityRoute
   '/api/experiences/destinations': typeof ApiExperiencesDestinationsRoute
   '/api/experiences/reviews': typeof ApiExperiencesReviewsRoute
   '/api/experiences/search': typeof ApiExperiencesSearchRoute
   '/api/hellosafe/webhook': typeof ApiHellosafeWebhookRoute
   '/es/blog/$slug': typeof EsBlogSlugRoute
-  '/fr/assurance-voyage/$slug': typeof FrAssuranceVoyageSlugRoute
-  '/fr/auteurs/hugo-goncalves': typeof FrAuteursHugoGoncalvesRoute
-  '/fr/blog/$slug': typeof FrBlogSlugRoute
-  '/fr/outils-voyage/$tool': typeof FrOutilsVoyageToolRoute
+  '/es/experiences/bangkok': typeof EsExperiencesBangkokRoute
+  '/es/experiences/barcelona': typeof EsExperiencesBarcelonaRoute
+  '/es/experiences/lisboa': typeof EsExperiencesLisboaRoute
+  '/es/experiences/londres': typeof EsExperiencesLondresRoute
+  '/es/experiences/rio-de-janeiro': typeof EsExperiencesRioDeJaneiroRoute
   '/es/blog/': typeof EsBlogIndexRoute
-  '/fr/assurance-voyage/': typeof FrAssuranceVoyageIndexRoute
-  '/fr/blog/': typeof FrBlogIndexRoute
-  '/fr/outils-voyage/': typeof FrOutilsVoyageIndexRoute
   '/api/experiences/product/$code': typeof ApiExperiencesProductCodeRoute
 }
 export interface FileRouteTypes {
@@ -472,7 +400,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
-    | '/senior-travel'
     | '/terms'
     | '/transfers'
     | '/api/checkout'
@@ -485,35 +412,28 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/es/experiencias'
     | '/es/traslados'
-    | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/experiences/bali'
+    | '/experiences/bangkok'
     | '/experiences/barcelona'
     | '/experiences/lisbon'
-    | '/fr/$page'
-    | '/fr/activites'
-    | '/fr/comparer'
-    | '/fr/simulateur-frais-medicaux'
-    | '/fr/transferts'
-    | '/fr/voyages'
+    | '/experiences/london'
+    | '/experiences/rio-de-janeiro'
     | '/blog/'
     | '/es/'
     | '/experiences/'
-    | '/fr/'
     | '/api/experiences/availability'
     | '/api/experiences/destinations'
     | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
-    | '/fr/assurance-voyage/$slug'
-    | '/fr/auteurs/hugo-goncalves'
-    | '/fr/blog/$slug'
-    | '/fr/outils-voyage/$tool'
+    | '/es/experiences/bangkok'
+    | '/es/experiences/barcelona'
+    | '/es/experiences/lisboa'
+    | '/es/experiences/londres'
+    | '/es/experiences/rio-de-janeiro'
     | '/es/blog/'
-    | '/fr/assurance-voyage/'
-    | '/fr/blog/'
-    | '/fr/outils-voyage/'
     | '/api/experiences/product/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -523,7 +443,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
-    | '/senior-travel'
     | '/terms'
     | '/transfers'
     | '/api/checkout'
@@ -536,35 +455,28 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/es/experiencias'
     | '/es/traslados'
-    | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/experiences/bali'
+    | '/experiences/bangkok'
     | '/experiences/barcelona'
     | '/experiences/lisbon'
-    | '/fr/$page'
-    | '/fr/activites'
-    | '/fr/comparer'
-    | '/fr/simulateur-frais-medicaux'
-    | '/fr/transferts'
-    | '/fr/voyages'
+    | '/experiences/london'
+    | '/experiences/rio-de-janeiro'
     | '/blog'
     | '/es'
     | '/experiences'
-    | '/fr'
     | '/api/experiences/availability'
     | '/api/experiences/destinations'
     | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
-    | '/fr/assurance-voyage/$slug'
-    | '/fr/auteurs/hugo-goncalves'
-    | '/fr/blog/$slug'
-    | '/fr/outils-voyage/$tool'
+    | '/es/experiences/bangkok'
+    | '/es/experiences/barcelona'
+    | '/es/experiences/lisboa'
+    | '/es/experiences/londres'
+    | '/es/experiences/rio-de-janeiro'
     | '/es/blog'
-    | '/fr/assurance-voyage'
-    | '/fr/blog'
-    | '/fr/outils-voyage'
     | '/api/experiences/product/$code'
   id:
     | '__root__'
@@ -574,7 +486,6 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/methodology'
     | '/privacy'
-    | '/senior-travel'
     | '/terms'
     | '/transfers'
     | '/api/checkout'
@@ -587,35 +498,28 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/es/experiencias'
     | '/es/traslados'
-    | '/es/viajar-sin-edad'
     | '/experiences/$code'
     | '/experiences/bali'
+    | '/experiences/bangkok'
     | '/experiences/barcelona'
     | '/experiences/lisbon'
-    | '/fr/$page'
-    | '/fr/activites'
-    | '/fr/comparer'
-    | '/fr/simulateur-frais-medicaux'
-    | '/fr/transferts'
-    | '/fr/voyages'
+    | '/experiences/london'
+    | '/experiences/rio-de-janeiro'
     | '/blog/'
     | '/es/'
     | '/experiences/'
-    | '/fr/'
     | '/api/experiences/availability'
     | '/api/experiences/destinations'
     | '/api/experiences/reviews'
     | '/api/experiences/search'
     | '/api/hellosafe/webhook'
     | '/es/blog/$slug'
-    | '/fr/assurance-voyage/$slug'
-    | '/fr/auteurs/hugo-goncalves'
-    | '/fr/blog/$slug'
-    | '/fr/outils-voyage/$tool'
+    | '/es/experiences/bangkok'
+    | '/es/experiences/barcelona'
+    | '/es/experiences/lisboa'
+    | '/es/experiences/londres'
+    | '/es/experiences/rio-de-janeiro'
     | '/es/blog/'
-    | '/fr/assurance-voyage/'
-    | '/fr/blog/'
-    | '/fr/outils-voyage/'
     | '/api/experiences/product/$code'
   fileRoutesById: FileRoutesById
 }
@@ -626,7 +530,6 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
-  SeniorTravelRoute: typeof SeniorTravelRoute
   TermsRoute: typeof TermsRoute
   TransfersRoute: typeof TransfersRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
@@ -639,35 +542,28 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   EsExperienciasRoute: typeof EsExperienciasRoute
   EsTrasladosRoute: typeof EsTrasladosRoute
-  EsViajarSinEdadRoute: typeof EsViajarSinEdadRoute
   ExperiencesCodeRoute: typeof ExperiencesCodeRoute
   ExperiencesBaliRoute: typeof ExperiencesBaliRoute
+  ExperiencesBangkokRoute: typeof ExperiencesBangkokRoute
   ExperiencesBarcelonaRoute: typeof ExperiencesBarcelonaRoute
   ExperiencesLisbonRoute: typeof ExperiencesLisbonRoute
-  FrPageRoute: typeof FrPageRoute
-  FrActivitesRoute: typeof FrActivitesRoute
-  FrComparerRoute: typeof FrComparerRoute
-  FrSimulateurFraisMedicauxRoute: typeof FrSimulateurFraisMedicauxRoute
-  FrTransfertsRoute: typeof FrTransfertsRoute
-  FrVoyagesRoute: typeof FrVoyagesRoute
+  ExperiencesLondonRoute: typeof ExperiencesLondonRoute
+  ExperiencesRioDeJaneiroRoute: typeof ExperiencesRioDeJaneiroRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
   ExperiencesIndexRoute: typeof ExperiencesIndexRoute
-  FrIndexRoute: typeof FrIndexRoute
   ApiExperiencesAvailabilityRoute: typeof ApiExperiencesAvailabilityRoute
   ApiExperiencesDestinationsRoute: typeof ApiExperiencesDestinationsRoute
   ApiExperiencesReviewsRoute: typeof ApiExperiencesReviewsRoute
   ApiExperiencesSearchRoute: typeof ApiExperiencesSearchRoute
   ApiHellosafeWebhookRoute: typeof ApiHellosafeWebhookRoute
   EsBlogSlugRoute: typeof EsBlogSlugRoute
-  FrAssuranceVoyageSlugRoute: typeof FrAssuranceVoyageSlugRoute
-  FrAuteursHugoGoncalvesRoute: typeof FrAuteursHugoGoncalvesRoute
-  FrBlogSlugRoute: typeof FrBlogSlugRoute
-  FrOutilsVoyageToolRoute: typeof FrOutilsVoyageToolRoute
+  EsExperiencesBangkokRoute: typeof EsExperiencesBangkokRoute
+  EsExperiencesBarcelonaRoute: typeof EsExperiencesBarcelonaRoute
+  EsExperiencesLisboaRoute: typeof EsExperiencesLisboaRoute
+  EsExperiencesLondresRoute: typeof EsExperiencesLondresRoute
+  EsExperiencesRioDeJaneiroRoute: typeof EsExperiencesRioDeJaneiroRoute
   EsBlogIndexRoute: typeof EsBlogIndexRoute
-  FrAssuranceVoyageIndexRoute: typeof FrAssuranceVoyageIndexRoute
-  FrBlogIndexRoute: typeof FrBlogIndexRoute
-  FrOutilsVoyageIndexRoute: typeof FrOutilsVoyageIndexRoute
   ApiExperiencesProductCodeRoute: typeof ApiExperiencesProductCodeRoute
 }
 
@@ -713,13 +609,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/senior-travel': {
-      id: '/senior-travel'
-      path: '/senior-travel'
-      fullPath: '/senior-travel'
-      preLoaderRoute: typeof SeniorTravelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -820,13 +709,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsTrasladosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/es/viajar-sin-edad': {
-      id: '/es/viajar-sin-edad'
-      path: '/es/viajar-sin-edad'
-      fullPath: '/es/viajar-sin-edad'
-      preLoaderRoute: typeof EsViajarSinEdadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/experiences/': {
       id: '/experiences/'
       path: '/experiences'
@@ -848,6 +730,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperiencesBaliRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experiences/bangkok': {
+      id: '/experiences/bangkok'
+      path: '/experiences/bangkok'
+      fullPath: '/experiences/bangkok'
+      preLoaderRoute: typeof ExperiencesBangkokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/experiences/barcelona': {
       id: '/experiences/barcelona'
       path: '/experiences/barcelona'
@@ -862,53 +751,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperiencesLisbonRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/': {
-      id: '/fr/'
-      path: '/fr'
-      fullPath: '/fr/'
-      preLoaderRoute: typeof FrIndexRouteImport
+    '/experiences/london': {
+      id: '/experiences/london'
+      path: '/experiences/london'
+      fullPath: '/experiences/london'
+      preLoaderRoute: typeof ExperiencesLondonRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/$page': {
-      id: '/fr/$page'
-      path: '/fr/$page'
-      fullPath: '/fr/$page'
-      preLoaderRoute: typeof FrPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/activites': {
-      id: '/fr/activites'
-      path: '/fr/activites'
-      fullPath: '/fr/activites'
-      preLoaderRoute: typeof FrActivitesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/comparer': {
-      id: '/fr/comparer'
-      path: '/fr/comparer'
-      fullPath: '/fr/comparer'
-      preLoaderRoute: typeof FrComparerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/simulateur-frais-medicaux': {
-      id: '/fr/simulateur-frais-medicaux'
-      path: '/fr/simulateur-frais-medicaux'
-      fullPath: '/fr/simulateur-frais-medicaux'
-      preLoaderRoute: typeof FrSimulateurFraisMedicauxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/transferts': {
-      id: '/fr/transferts'
-      path: '/fr/transferts'
-      fullPath: '/fr/transferts'
-      preLoaderRoute: typeof FrTransfertsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/voyages': {
-      id: '/fr/voyages'
-      path: '/fr/voyages'
-      fullPath: '/fr/voyages'
-      preLoaderRoute: typeof FrVoyagesRouteImport
+    '/experiences/rio-de-janeiro': {
+      id: '/experiences/rio-de-janeiro'
+      path: '/experiences/rio-de-janeiro'
+      fullPath: '/experiences/rio-de-janeiro'
+      preLoaderRoute: typeof ExperiencesRioDeJaneiroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/experiences/availability': {
@@ -960,53 +814,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/assurance-voyage/': {
-      id: '/fr/assurance-voyage/'
-      path: '/fr/assurance-voyage'
-      fullPath: '/fr/assurance-voyage/'
-      preLoaderRoute: typeof FrAssuranceVoyageIndexRouteImport
+    '/es/experiences/bangkok': {
+      id: '/es/experiences/bangkok'
+      path: '/es/experiences/bangkok'
+      fullPath: '/es/experiences/bangkok'
+      preLoaderRoute: typeof EsExperiencesBangkokRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/assurance-voyage/$slug': {
-      id: '/fr/assurance-voyage/$slug'
-      path: '/fr/assurance-voyage/$slug'
-      fullPath: '/fr/assurance-voyage/$slug'
-      preLoaderRoute: typeof FrAssuranceVoyageSlugRouteImport
+    '/es/experiences/barcelona': {
+      id: '/es/experiences/barcelona'
+      path: '/es/experiences/barcelona'
+      fullPath: '/es/experiences/barcelona'
+      preLoaderRoute: typeof EsExperiencesBarcelonaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/auteurs/hugo-goncalves': {
-      id: '/fr/auteurs/hugo-goncalves'
-      path: '/fr/auteurs/hugo-goncalves'
-      fullPath: '/fr/auteurs/hugo-goncalves'
-      preLoaderRoute: typeof FrAuteursHugoGoncalvesRouteImport
+    '/es/experiences/lisboa': {
+      id: '/es/experiences/lisboa'
+      path: '/es/experiences/lisboa'
+      fullPath: '/es/experiences/lisboa'
+      preLoaderRoute: typeof EsExperiencesLisboaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/blog/': {
-      id: '/fr/blog/'
-      path: '/fr/blog'
-      fullPath: '/fr/blog/'
-      preLoaderRoute: typeof FrBlogIndexRouteImport
+    '/es/experiences/londres': {
+      id: '/es/experiences/londres'
+      path: '/es/experiences/londres'
+      fullPath: '/es/experiences/londres'
+      preLoaderRoute: typeof EsExperiencesLondresRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr/blog/$slug': {
-      id: '/fr/blog/$slug'
-      path: '/fr/blog/$slug'
-      fullPath: '/fr/blog/$slug'
-      preLoaderRoute: typeof FrBlogSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/outils-voyage/': {
-      id: '/fr/outils-voyage/'
-      path: '/fr/outils-voyage'
-      fullPath: '/fr/outils-voyage/'
-      preLoaderRoute: typeof FrOutilsVoyageIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/outils-voyage/$tool': {
-      id: '/fr/outils-voyage/$tool'
-      path: '/fr/outils-voyage/$tool'
-      fullPath: '/fr/outils-voyage/$tool'
-      preLoaderRoute: typeof FrOutilsVoyageToolRouteImport
+    '/es/experiences/rio-de-janeiro': {
+      id: '/es/experiences/rio-de-janeiro'
+      path: '/es/experiences/rio-de-janeiro'
+      fullPath: '/es/experiences/rio-de-janeiro'
+      preLoaderRoute: typeof EsExperiencesRioDeJaneiroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/experiences/product/$code': {
@@ -1026,7 +866,6 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
-  SeniorTravelRoute: SeniorTravelRoute,
   TermsRoute: TermsRoute,
   TransfersRoute: TransfersRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
@@ -1039,35 +878,28 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   EsExperienciasRoute: EsExperienciasRoute,
   EsTrasladosRoute: EsTrasladosRoute,
-  EsViajarSinEdadRoute: EsViajarSinEdadRoute,
   ExperiencesCodeRoute: ExperiencesCodeRoute,
   ExperiencesBaliRoute: ExperiencesBaliRoute,
+  ExperiencesBangkokRoute: ExperiencesBangkokRoute,
   ExperiencesBarcelonaRoute: ExperiencesBarcelonaRoute,
   ExperiencesLisbonRoute: ExperiencesLisbonRoute,
-  FrPageRoute: FrPageRoute,
-  FrActivitesRoute: FrActivitesRoute,
-  FrComparerRoute: FrComparerRoute,
-  FrSimulateurFraisMedicauxRoute: FrSimulateurFraisMedicauxRoute,
-  FrTransfertsRoute: FrTransfertsRoute,
-  FrVoyagesRoute: FrVoyagesRoute,
+  ExperiencesLondonRoute: ExperiencesLondonRoute,
+  ExperiencesRioDeJaneiroRoute: ExperiencesRioDeJaneiroRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,
   ExperiencesIndexRoute: ExperiencesIndexRoute,
-  FrIndexRoute: FrIndexRoute,
   ApiExperiencesAvailabilityRoute: ApiExperiencesAvailabilityRoute,
   ApiExperiencesDestinationsRoute: ApiExperiencesDestinationsRoute,
   ApiExperiencesReviewsRoute: ApiExperiencesReviewsRoute,
   ApiExperiencesSearchRoute: ApiExperiencesSearchRoute,
   ApiHellosafeWebhookRoute: ApiHellosafeWebhookRoute,
   EsBlogSlugRoute: EsBlogSlugRoute,
-  FrAssuranceVoyageSlugRoute: FrAssuranceVoyageSlugRoute,
-  FrAuteursHugoGoncalvesRoute: FrAuteursHugoGoncalvesRoute,
-  FrBlogSlugRoute: FrBlogSlugRoute,
-  FrOutilsVoyageToolRoute: FrOutilsVoyageToolRoute,
+  EsExperiencesBangkokRoute: EsExperiencesBangkokRoute,
+  EsExperiencesBarcelonaRoute: EsExperiencesBarcelonaRoute,
+  EsExperiencesLisboaRoute: EsExperiencesLisboaRoute,
+  EsExperiencesLondresRoute: EsExperiencesLondresRoute,
+  EsExperiencesRioDeJaneiroRoute: EsExperiencesRioDeJaneiroRoute,
   EsBlogIndexRoute: EsBlogIndexRoute,
-  FrAssuranceVoyageIndexRoute: FrAssuranceVoyageIndexRoute,
-  FrBlogIndexRoute: FrBlogIndexRoute,
-  FrOutilsVoyageIndexRoute: FrOutilsVoyageIndexRoute,
   ApiExperiencesProductCodeRoute: ApiExperiencesProductCodeRoute,
 }
 export const routeTree = rootRouteImport

@@ -48,19 +48,6 @@
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "no-cache"
 
-# Legacy guides: senior backpackers now have dedicated Disordia guides.
-[[redirects]]
-  from = "/blog/seniors"
-  to = "/blog/backpacker-travel-insurance-over-70"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/blog/senior-travel-knees-and-ceilings"
-  to = "/blog/backpacker-travel-insurance-over-70"
-  status = 301
-  force = true
-
 [[redirects]]
   from = "/blog/children-as-pre-existing-chaos"
   to = "/blog/travelling-with-mates"

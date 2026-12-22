@@ -131,64 +131,11 @@ const TEXT = {
     close: "Cerrar",
     newTab: "Abrir en una pestaña nueva",
     credit: "Precios y contratación por",
-  },
-  fr: {
-    residence: "Où vous vivez",
-    destinations: "Où vous allez",
-    addDestination: "Ajouter un pays",
-    remove: "Retirer",
-    departure: "Départ",
-    return: "Retour (en théorie)",
-    ages: "Âge des voyageurs",
-    age: "Âge",
-    addTraveller: "+ Ajouter un compagnon de route",
-    intent: "Type de voyage",
-    intents: {
-      forTourism: "Vacances", schengenArea: "Visa Schengen", annual: "Multi-voyages annuel", studyInternship: "Études ou stage",
-      whv: "Permis vacances-travail (PVT)", cruise: "Croisière", digitalNomad: "Nomade digital", expat: "Expatriation",
-      groupTravel: "Voyage de groupe", humanitarian: "Mission humanitaire", auPair: "Au pair", cancellation: "Annulation seule",
-    } as Record<Intent, string>,
-    cancellation: "Inclure l'annulation de voyage",
-    tripCost: "Prix total du voyage déjà payé",
-    extreme: "Sports d'aventure ou extrêmes (sans jugement)",
-    submit: "Montrez-moi les prix",
-    loading: "On demande poliment à plus de 40 assureurs…",
-    found: "{n} offres pour ce voyage",
-    none: "Aucune offre tarifée pour ce voyage. Essayez d'autres dates ou un autre type de voyage.",
-    edit: "Modifier le voyage",
-    sort: "Trier par",
-    sortRank: "Recommandées",
-    sortPrice: "Moins chères d'abord",
-    sortMedical: "Meilleure couverture médicale",
-    from: "dès",
-    total: "total, tous voyageurs",
-    cover: { hospitalFeesAbroad: "Frais médicaux", rapatriationAssistance: "Rapatriement", cancelTrip: "Annulation", suitcaseInsurance: "Bagages", privateRc: "Responsabilité civile" } as Record<string, string>,
-    included: "Inclus", actualCosts: "Frais réels", unlimited: "Illimité", excess: "franchise",
-    ipid: "IPID", terms: "Conditions générales",
-    choose: "Choisir celle-ci",
-    opening: "Ouverture…",
-    more: "Voir plus d'offres",
-    errors: {
-      residence: "Choisissez votre pays de résidence.",
-      destinations: "Ajoutez au moins une destination. Même ennuyeuse.",
-      start: "Choisissez une date de départ à partir d'aujourd'hui.",
-      end: "Le retour ne peut pas précéder le départ. Le voyage dans le temps n'est pas couvert.",
-      ages: "Indiquez l'âge de chaque voyageur (10 au maximum).",
-      tripCost: "Indiquez le prix total du voyage pour la garantie annulation.",
-      trip: "Vérifiez les informations du voyage et réessayez.",
-    } as Record<string, string>,
-    expired: "Ces prix ont expiré. Relancez la recherche pour des offres à jour.",
-    unavailable: "Le service de devis fait une pause. Réessayez dans un instant.",
-    checkoutTitle: "Souscription sécurisée avec HelloSafe",
-    checkoutNote: "Le paiement et votre contrat sont gérés par HelloSafe, courtier en assurance réglementé.",
-    close: "Fermer",
-    newTab: "Ouvrir dans un nouvel onglet",
-    credit: "Prix et souscription par",
-  },
+  }
 } as const;
 
 const TRACKED_EVENTS = new Set(["quote_viewed", "offer_clicked", "sale_confirmed"]);
-const INTL: Record<Lang, string> = { en: "en-GB", es: "es-ES", fr: "fr-FR" };
+const INTL: Record<Lang, string> = { en: "en-GB", es: "es-ES" };
 const field = "w-full rounded-card border border-line bg-paper px-3 py-3 text-base";
 const label = "mb-1.5 block text-xs font-bold uppercase tracking-wide text-muted";
 
@@ -603,7 +550,7 @@ export function WidgetSlot({
                       {safeUrl(o.documents?.ipid) && safeUrl(o.documents?.terms) ? " · " : null}
                       {safeUrl(o.documents?.terms) ? <a href={safeUrl(o.documents?.terms)} target="_blank" rel="noopener nofollow" className="underline">{t.terms}</a> : null}
                     </p>
-                    <button type="button" className="dz-primary rounded-pill px-5 py-2.5 text-sm" disabled={opening === o.id} onClick={() => void choose(o)} data-cta="quote-offer" data-event="click_hellosafe" data-from={campaign}>
+                    <button type="button" className="dz-primary rounded-pill px-5 py-2.5 text-sm" disabled={opening === o.id} onClick={() => void choose(o)} data-cta="quote-offer" data-event="click_hellosafe" data-from={campaign} data-source={campaign}>
                       {opening === o.id ? t.opening : t.choose}
                     </button>
                   </div>
@@ -687,16 +634,7 @@ const LEAD_TEXT = {
     error: "Escribe un email válido.",
     privacy: "Usamos tu dirección solo para enviarte esta comparación y un recordatorio, y la borramos a los 30 días.",
     privacyLink: "Política de privacidad",
-  },
-  fr: {
-    title: "Pas encore décidé ? Voici 5 % pour vos problèmes de confiance",
-    body: "Laissez votre adresse : on vous envoie le lien et un code de réduction de 5 % sur les frais de service HelloSafe. Un rappel demain, puis silence radio. Aucun appel ni newsletter.",
-    done: "Envoyé. Votre boîte mail contient le lien et le code.",
-    label: "Adresse e-mail", placeholder: "nom@email.com", button: "Envoyez-moi le code",
-    error: "Vérifiez votre adresse e-mail et réessayez.",
-    privacy: "Votre adresse sert à envoyer ce lien et un rappel. Elle est supprimée après 30 jours.",
-    privacyLink: "Politique de confidentialité",
-  },
+  }
 } as const;
 
 function LeadBox({ lang = "en" }: { lang?: Lang }) {
@@ -772,7 +710,7 @@ function LeadBox({ lang = "en" }: { lang?: Lang }) {
       {state === "error" ? <p className="mt-3 text-sm font-semibold">{t.error}</p> : null}
       <p className="mt-3 text-xs leading-relaxed opacity-60">
         {t.privacy}{" "}
-        <a href={lang === "fr" ? "/fr/confidentialite" : "/privacy"} className="underline">
+        <a href={"/privacy"} className="underline">
           {t.privacyLink}
         </a>
       </p>

@@ -8,3 +8,10 @@ This change adopts a reversible, commercial-first catalogue rather than rewritin
 - Verify staging mobile and desktop quote widget, checkout link, Viator handoff, archive HTTP/robots, two 301s, reciprocal hreflang, sitemap and tracking events.
 - Monitor GSC/Netlify and quote starts / completed sales weekly. Restoration is possible via the catalogue and Git; do not use manufactured review timestamps or blanket redirects.
 - Google Search Central: https://developers.google.com/search/docs/essentials/spam-policies and https://developers.google.com/search/docs/fundamentals/using-gen-ai-content and https://developers.google.com/search/docs/fundamentals/creating-helpful-content .
+
+## Update — 22 December 2026
+
+- Languages: English and Spanish only. Every `/fr` address answers 410 (`server/middleware/gone.ts`).
+- Senior theme removed in both languages. The list of removed addresses is `src/lib/content/gone.json`; the build fails if one of them returns to the sitemap.
+- Fourteen archived guides with search traction are live again from `src/lib/content/live-guides.json` (text, Viator picks, links, sources). To restore another archived guide, add it there.
+- City guides are in `src/lib/content/city-guides.json` (`cities` in English, `es` in Spanish).

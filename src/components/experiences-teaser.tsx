@@ -29,23 +29,11 @@ const T = {
       { icon: Ticket, t: "Entradas sin colas", b: "Las colas forjan el carácter. Ya tienes bastante.", q: "skip the line tickets" },
     ],
     places: "Lo más buscado:",
-  },
-  fr: {
-    kicker: "Activités de voyage · Viator",
-    title: "Votre prochaine aventure vous attend.",
-    body: "Plus de 300 000 visites, billets, excursions et transferts en partenariat avec Viator. Vérifiez les conditions d'annulation et d'accessibilité avant de réserver ; Viator gère la réservation et le paiement.",
-    cta: "Trouver et réserver des activités", places: "Envies du moment :",
-    cats: [
-      { icon: Bus, t: "Transferts aéroport", b: "Un chauffeur plutôt que 4 % de batterie à deux heures du matin.", q: "airport transfer" },
-      { icon: Utensils, t: "Visites gourmandes", b: "Mangez local, racontez international.", q: "food tour" },
-      { icon: Compass, t: "Excursions", b: "Le monument à deux heures, sans le roman des horaires de bus.", q: "day trip" },
-      { icon: Ticket, t: "Billets coupe-file", b: "Vous avez déjà assez fait la queue dans votre vie.", q: "skip the line tickets" },
-    ],
-  },
+  }
 } as const;
 
-const experiencePath = {en:"/experiences",es:"/es/experiencias",fr:"/fr/activites"} as const;
-const PLACES = ["Lisbon", "Barcelona", "Bangkok", "Bali", "Mexico City", "Cusco", "Tokyo", "Marrakech"];
+const experiencePath = {en:"/experiences",es:"/es/experiencias"} as const;
+const PLACES = ["Lisbon", "London", "Barcelona", "Rio de Janeiro", "Bangkok", "Bali", "Mexico City", "Cusco", "Tokyo", "Marrakech"];
 
 export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
   const t = T[lang];
@@ -62,7 +50,7 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
           {t.cats.map((c) => (
             <a
               key={c.q}
-              href={c.q==="airport transfer"?({en:"/transfers",es:"/es/traslados",fr:"/fr/transferts"}[lang]):experiencePath[lang]+"?q="+encodeURIComponent(c.q)}
+              href={c.q==="airport transfer"?({en:"/transfers",es:"/es/traslados"}[lang]):experiencePath[lang]+"?q="+encodeURIComponent(c.q)}
               className="group rounded-card border border-paper/25 bg-paper/10 p-5 transition hover:border-yolk"
             >
               <c.icon className="size-6 text-yolk" aria-hidden="true" />
@@ -74,7 +62,7 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
         <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
           <span className="text-paper/60">{t.places}</span>
           {PLACES.map((p) => (
-            <a key={p} href={(lang==="en"&&placePage[p])||experiencePath[lang]+"?q="+encodeURIComponent(p)} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
+            <a key={p} href={placePage(lang,p)||experiencePath[lang]+"?q="+encodeURIComponent(p)} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
               {p}
             </a>
           ))}

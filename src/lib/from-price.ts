@@ -8,8 +8,7 @@ import type { Lang } from "@/lib/i18n";
  */
 const FLOOR = {
   en: { US: "$10", default: "€9" },
-  es: { US: "10 US$", default: "9 €" },
-  fr: { US: "10 $US", default: "9 €" },
+  es: { US: "10 US$", default: "9 €" }
 } as const;
 
 export const fromPrice = {

@@ -3,15 +3,11 @@ export const SITE_URL = "https://disordia.com";
 
 export const canonical = (path: string) => ({ rel: "canonical", href: `${SITE_URL}${path === "/" ? "/" : path.replace(/\/$/, "")}` });
 
-/** hreflang links for a page that exists in English and/or Spanish (x-default = English). */
-export function alternates(enPath?: string, esPath?: string, frPath?: string) {
+/** hreflang links for a page that exists in both languages (x-default = English). An unpaired page gets none. */
+export function alternates(enPath?: string, esPath?: string) {
+  if (!enPath || !esPath) return [];
   const url = (p: string) => `${SITE_URL}${p === "/" ? "/" : p.replace(/\/$/, "")}`;
-  return [
-    ...(enPath ? [{ rel: "alternate", hrefLang: "en", href: url(enPath) }] : []),
-    ...(esPath ? [{ rel: "alternate", hrefLang: "es", href: url(esPath) }] : []),
-    ...(frPath ? [{ rel: "alternate", hrefLang: "fr", href: url(frPath) }] : []),
-    ...(enPath && (esPath || frPath) ? [{ rel: "alternate", hrefLang: "x-default", href: url(enPath) }] : []),
-  ];
+  return [["en", enPath], ["es", esPath], ["x-default", enPath]].map(([hrefLang, p]) => ({ rel: "alternate", hrefLang, href: url(p) }));
 }
 
 export const jsonLd = (data: unknown) => ({ type: "application/ld+json", children: JSON.stringify(data) });

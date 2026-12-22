@@ -12,9 +12,9 @@ function contrast(a, b) { const x = [luminance(a), luminance(b)].sort((a,b)=>a-b
 test("normal text contrast meets the 4.5:1 target in the new design tokens", () => {
   for (const [a,b] of [["dz-action","dz-action-ink"],["dz-action-hover","dz-action-ink"],["color-ink","color-paper"],["color-muted","color-card"],["color-coral","color-card"],["color-coral","color-coral-ink"]]) assert.ok(contrast(pick(a),pick(b))>=4.5, a+" / "+b);
 });
-test("all three homes have both localized product routes and the original quote widget", () => {
+test("both homes have both localized product routes and the original quote widget", () => {
   const hero=read("src/components/home-purchase.tsx");
-  for (const [path, lang, anchor] of [["src/routes/index.tsx","en","compare"],["src/routes/es/index.tsx","es","comparar"],["src/routes/fr/index.tsx","fr","comparer"]]) {
+  for (const [path, lang, anchor] of [["src/routes/index.tsx","en","compare"],["src/routes/es/index.tsx","es","comparar"]]) {
     const s=read(path);
     assert.ok(s.includes(`<HomeSalesHero lang="${lang}" anchor="${anchor}"/>`));
     assert.ok(s.includes(`<HomeQuotePanel lang="${lang}" anchor="${anchor}">`));
@@ -23,7 +23,6 @@ test("all three homes have both localized product routes and the original quote 
     assert.equal((s.match(/<WidgetSlot\b/g)||[]).length,1);
   }
   assert.ok(hero.includes('name="q"'));
-  assert.ok(hero.includes('"to": "/fr/activites"'));
   assert.ok(hero.includes('"to": "/experiences"'));
   assert.ok(hero.includes('"to": "/es/experiencias"'));
   assert.ok(hero.includes('mode==="transfer"?"airport transfer "+q:q'));

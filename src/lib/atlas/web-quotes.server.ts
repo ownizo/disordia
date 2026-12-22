@@ -25,7 +25,7 @@ const RESIDENCE_CURRENCY: Record<string, string> = {
   CZ: "CZK", HU: "HUF", RO: "RON", BG: "BGN", SG: "SGD", HK: "HKD", JP: "JPY", IN: "INR", BR: "BRL", MX: "MXN", ZA: "ZAR",
   AE: "AED", IL: "ILS", TR: "TRY",
 };
-const LANGS = ["en", "es", "fr"];
+const LANGS = ["en", "es"];
 
 type Json = Record<string, any>;
 type WebSession = {

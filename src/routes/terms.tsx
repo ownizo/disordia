@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { alternates, canonical } from "@/lib/seo";
+import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms of Use · Disordia" }, { name: "description", content: "The terms of use of disordia.com, a travel experiences and travel insurance marketing site operated by Ownizo, Unipessoal Lda." }], links: [canonical("/terms"), ...alternates("/terms", undefined, "/fr/conditions-generales")] }),
+  head: () => ({ meta: [{ title: "Terms of Use · Disordia" }, { name: "description", content: "The terms of use of disordia.com, a travel experiences and travel insurance marketing site operated by Ownizo, Unipessoal Lda." }], links: [canonical("/terms")] }),
   component: TermsPage,
 });
 
 function TermsPage() {
   return (
-    <Shell alternatives={{fr:"/fr/conditions-generales"}}>
+    <Shell>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Terms</p>
         <h1 className="mt-2 font-display text-5xl">The rules, before the chaos.</h1>
