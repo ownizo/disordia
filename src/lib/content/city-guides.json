@@ -4,6 +4,7 @@
       "id": "lisbon",
       "name": "Lisbon",
       "path": "/experiences/lisbon",
+      "places": ["Lisbon", "Lisboa", "Sintra", "Cascais", "Arrabida", "Arrábida", "Setubal", "Belém", "Belem"],
       "title": "Things to Do in Lisbon (Without Spending 2 Hours in a Tram Queue)",
       "seoTitle": "Things to Do in Lisbon Without the 2-Hour Tram Queue",
       "description": "Which Lisbon tours and tickets are worth paying for, which to skip, and who should not book each one. Food walks, Belém, Sintra and river trips.",
@@ -71,6 +72,7 @@
       "id": "bali",
       "name": "Bali",
       "path": "/experiences/bali",
+      "places": ["Bali", "Ubud", "Kuta", "Seminyak", "Canggu", "Nusa", "Sanur", "Uluwatu", "Denpasar", "Jimbaran", "Batur"],
       "title": "Bali Day Trips & Surf Lessons: What's Worth Booking (and What Sends You to a Clinic)",
       "seoTitle": "Bali Day Trips & Surf Lessons Worth Booking",
       "description": "Bali surf lessons, Ubud day trips, Nusa Penida boats and sunrise hikes: what to book, who should skip it, and the scooter licence problem.",
@@ -81,7 +83,7 @@
           "heading": "For people who want to stand up once and post it",
           "body": "Book a lesson, not just a board. What you are paying for is someone who knows which beach suits a beginner today, and who shoves you at the right wave. Check the group size, whether the board and rash vest are included, and which beach you are actually meeting at.",
           "skip": "Skip if you are not a confident swimmer. The ocean does not run a beginners' lane.",
-          "query": "Bali beginner surf lesson",
+          "query": "Kuta Canggu Bali surf lesson",
           "cta": "Bali surf lessons"
         },
         {
@@ -138,6 +140,7 @@
       "id": "barcelona",
       "name": "Barcelona",
       "path": "/experiences/barcelona",
+      "places": ["Barcelona", "Montserrat", "Girona", "Sitges", "Catalonia"],
       "title": "Barcelona Skip-the-Line Tickets: Which Queues Are Actually Worth Paying to Skip",
       "seoTitle": "Barcelona Skip-the-Line Tickets: Which Are Worth It",
       "description": "Sagrada Família, Park Güell, tapas tours and Montserrat: which Barcelona tickets to book ahead, which extras to refuse, and who should skip them.",

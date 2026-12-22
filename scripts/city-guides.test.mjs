@@ -28,3 +28,12 @@ test('partner links are marked sponsored and commercial pages disclose commissio
  assert.ok(/href=\{checkout\.url\}[^>]*rel="sponsored noopener"/.test(widget)&&/hellosafe\.com\/travel-insurance"[^>]*rel="sponsored noopener"/.test(widget));
  for(const f of ['components/city-guide','components/editorial-guide','components/experience-editorial','components/experiences-teaser','components/transfer-landing','routes/experiences/index','routes/experiences/$code','routes/es/experiencias','routes/fr/activites','routes/compare','routes/fr/comparer'])assert.ok(read(`src/${f}.tsx`).includes('<AffiliateNotice'),f);
 });
+test('listings from other destinations are filtered out of a city page',()=>{
+ const src=read('src/lib/city-guides.ts'), body=src.slice(src.indexOf('export const isInCity'),src.indexOf('export const cityArticle =')).replace('export const isInCity =','return').replace('c: City, item: { title: string; url: string | null }','c, item');
+ const inCity=new Function(body)(), bali=cities.find(c=>c.id==='bali'), v=(slug,title)=>({title,url:`https://www.viator.com/tours/${slug}/x/d1-1`});
+ assert.ok(!inCity(bali,v('Maui','Maui: Two Hour Beginner Group Surf Lesson in Kihei')));
+ assert.ok(!inCity(bali,v('Oahu','Surf Lessons in Waikiki')));
+ assert.ok(inCity(bali,v('Kuta','The best surf lessons')));
+ assert.ok(inCity(bali,v('Nusa-Penida','Manta snorkeling')));
+ assert.ok(inCity(cities[0],v('Sintra','Private Half Day Tour')));
+});

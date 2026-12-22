@@ -6,7 +6,7 @@ import { PERSON } from "./author";
 type Source = { title: string; url: string };
 export type Vibe = { id: string; heading: string; body: string; skip: string; query: string; cta: string };
 export type City = {
-  id: string; name: string; path: string; title: string; seoTitle: string; description: string; verdict: string;
+  id: string; name: string; path: string; places: string[]; title: string; seoTitle: string; description: string; verdict: string;
   vibes: Vibe[]; traps: { heading: string; items: string[] };
   insurance: { title: string; body: string; cta: string };
   links: { href: string; label: string }[]; sources: Source[];
@@ -19,6 +19,11 @@ export const CITY_DATE = "2026-12-22";
 export const cities = data.cities as City[];
 export const cityArticles = data.articles as CityArticle[];
 export const cityById = (id: string) => cities.find((c) => c.id === id)!;
+/** Viator's text search mixes destinations (a Maui surf lesson for "Bali surf"): keep listings that are really there. */
+export const isInCity = (c: City, item: { title: string; url: string | null }) => {
+  const text = `${item.url?.match(/\/tours\/([^/]+)\//)?.[1] ?? ""} ${item.title}`;
+  return c.places.some((p) => new RegExp(`(^|[^\\p{L}])${p}($|[^\\p{L}])`, "iu").test(text));
+};
 export const cityArticle = (slug: string) => cityArticles.find((a) => a.slug === slug);
 
 /** Place names used in the regional guides → our own page about them, when there is one. */

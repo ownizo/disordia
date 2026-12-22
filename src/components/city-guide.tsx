@@ -5,14 +5,14 @@ import { Card } from "@/components/experience-card";
 import { AffiliateNotice } from "@/components/affiliate-notice";
 import { RichText } from "@/components/rich-text";
 import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
-import { cities, cityArticle, cityArticles, cityById, CITY_DATE } from "@/lib/city-guides";
+import { cities, cityArticle, cityArticles, cityById, CITY_DATE, isInCity } from "@/lib/city-guides";
 import { experienceHubs, experienceSearch } from "@/lib/experience-editorial";
 import { useCurrency, type ExperienceCard } from "@/lib/experiences";
 
 const hubs = { es: experienceHubs.es, fr: experienceHubs.fr };
 
 /** Three live Viator listings for one search. The editorial text around it stands on its own if Viator is down. */
-function LiveTours({ query, from, label }: { query: string; from: string; label: string }) {
+function LiveTours({ cityId, query, from, label }: { cityId: string; query: string; from: string; label: string }) {
   const [currency, , ready] = useCurrency();
   const [items, setItems] = useState<ExperienceCard[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -22,10 +22,10 @@ function LiveTours({ query, from, label }: { query: string; from: string; label:
     setFailed(false);
     fetch(`/api/experiences/search?${new URLSearchParams({ q: query, cur: currency, page: "1", v: "2" })}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { items?: ExperienceCard[] }) => setItems((d.items ?? []).slice(0, 3)))
+      .then((d: { items?: ExperienceCard[] }) => setItems((d.items ?? []).filter((i) => isInCity(cityById(cityId), i)).slice(0, 3)))
       .catch(() => { if (!ctrl.signal.aborted) setFailed(true); });
     return () => ctrl.abort();
-  }, [query, currency, ready]);
+  }, [cityId, query, currency, ready]);
   return (
     <div className="mt-5">
       {failed || items?.length === 0 ? null : (
@@ -97,7 +97,7 @@ export function CityGuideView({ id }: { id: string }) {
               <h2 className="font-display text-3xl">{v.heading}</h2>
               <p className="mt-3 max-w-3xl leading-relaxed text-ink/90">{v.body}</p>
               <p className="mt-4 max-w-3xl rounded-card border border-line bg-card p-4"><strong className="font-semibold">Who should skip this.</strong> {v.skip}</p>
-              <LiveTours query={v.query} from={`${c.id}-${v.id}`} label={v.cta} />
+              <LiveTours cityId={c.id} query={v.query} from={`${c.id}-${v.id}`} label={v.cta} />
             </section>
           ))}
         </div>
@@ -142,7 +142,7 @@ export function CityArticleView({ slug }: { slug: string }) {
         </section>
         <section id="tours" className="mt-10 scroll-mt-24">
           <h2 className="font-display text-2xl">{a.toursHeading}</h2>
-          <LiveTours query={a.query} from={from} label="Tours and tickets" />
+          <LiveTours cityId={c.id} query={a.query} from={from} label="Tours and tickets" />
         </section>
         <PlotTwist cityId={c.id} from={from} />
         <section className="mt-12">
