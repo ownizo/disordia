@@ -105,7 +105,17 @@ export function VisitTracker() {
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      const element = event.target instanceof Element ? event.target.closest("[data-cta]") : null;
+      const origin = event.target instanceof Element ? event.target : null;
+      const partner = origin?.closest("[data-event]");
+      if (partner) {
+        // data-from is "<city>-<category>" on city pages (lisbon-food), or the page name elsewhere.
+        const from = partner.getAttribute("data-from") ?? "";
+        const [city, ...rest] = from.split("-");
+        const layer = window as Window & { dataLayer?: Record<string, unknown>[] };
+        layer.dataLayer = layer.dataLayer || [];
+        layer.dataLayer.push({ event: partner.getAttribute("data-event"), city, category: rest.join("-") || undefined, from, path: window.location.pathname });
+      }
+      const element = origin?.closest("[data-cta]");
       const cta = element?.getAttribute("data-cta");
       if (!cta) return;
       const target = window as Window & { dataLayer?: Record<string, unknown>[] };

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { WidgetSlot } from "@/components/widget-slot";
 import { ExperiencesTeaser } from "@/components/experiences-teaser";
+import { CityGuideLinks } from "@/components/city-guide";
 import { FromPrice } from "@/components/compare-nudge";
 import { ExperienceHighlights } from "@/components/experience-editorial";
 import { HomeSalesHero, HomeQuotePanel, homeSales } from "@/components/home-purchase";
@@ -70,6 +71,7 @@ function Home() {
     <Shell alternate="/es" primaryAction={{href:"/experiences",label:"Find experiences"}}>
       <HomeSalesHero lang="en" anchor="compare"/>
       <ExperiencesTeaser />
+      <CityGuideLinks className="mx-auto mt-10 max-w-6xl px-4" />
       <ExperienceHighlights lang="en"/>
       <HomeQuotePanel lang="en" anchor="compare">
         <WidgetSlot campaign="home" />

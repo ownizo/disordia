@@ -15,7 +15,7 @@ const BAND_LABEL: Record<string, string> = {
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const iso = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: string }) {
+export function BookingPanel({ p, currency, from }: { p: ExperienceDetail; currency: string; from?: string }) {
   const ORDER = ["ADULT", "TRAVELER", "SENIOR", "YOUTH", "CHILD", "INFANT"];
   const bands = (p.ageBands.length ? [...p.ageBands] : [{ band: "ADULT", startAge: null, endAge: null, min: 1, max: 15 }]).sort(
     (x, y) => ORDER.indexOf(x.band) - ORDER.indexOf(y.band),
@@ -205,7 +205,7 @@ export function BookingPanel({ p, currency }: { p: ExperienceDetail; currency: s
           href={p.url}
           target="_blank"
           rel="sponsored noopener"
-          className="dz-primary mt-5 w-full" data-cta="viator-book"
+          className="dz-primary mt-5 w-full" data-cta="viator-book" data-event="click_viator_link" data-from={from ?? "catalogue"}
         >
           {chosen ? `Book for ${money(chosen.total, result!.currency)} on Viator` : "Check dates & book on Viator"} <ExternalLink className="size-4" aria-hidden />
         </a>

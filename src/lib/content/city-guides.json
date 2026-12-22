@@ -1,0 +1,253 @@
+{
+  "cities": [
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "path": "/experiences/lisbon",
+      "title": "Things to Do in Lisbon (Without Spending 2 Hours in a Tram Queue)",
+      "seoTitle": "Things to Do in Lisbon Without the 2-Hour Tram Queue",
+      "description": "Which Lisbon tours and tickets are worth paying for, which to skip, and who should not book each one. Food walks, Belém, Sintra and river trips.",
+      "verdict": "Lisbon is gorgeous, hilly, and actively trying to break your ankles. Here is what is worth paying for, and what you can do for the price of a train ticket.",
+      "vibes": [
+        {
+          "id": "queues",
+          "heading": "For people who hate queues",
+          "body": "Belém Tower reopened in May 2026 with half-hour entry slots, about 60 people at a time, and it shuts on Mondays. Book a slot before you cross town, because \"we'll just turn up\" is now a plan for looking at the outside. The outside, to be fair, is the famous bit. It is also free.",
+          "skip": "Skip if tight spiral stairs make you negotiate with God, or if a photo from the riverbank is honestly all you wanted.",
+          "query": "Lisbon Belem Tower Jeronimos ticket",
+          "cta": "Belém tickets and tours"
+        },
+        {
+          "id": "food",
+          "heading": "For people who travel with their stomach",
+          "body": "A food walk earns its price on day one: you get fed, you get your bearings, and someone else handles the menu. Read what is included before booking. \"Tastings\" can mean a full dinner spread over five stops, or one custard tart and a dream.",
+          "skip": "Skip if you have a serious allergy and the listing does not say how it is handled, or if you plan to eat lunch first. That is on you.",
+          "query": "Lisbon food tour",
+          "cta": "Lisbon food tours"
+        },
+        {
+          "id": "daytrips",
+          "heading": "For people who want a day trip without doing bus maths",
+          "body": "Sintra and the Arrábida coast are where a tour actually saves you something: hills, timed tickets, or beaches with awkward transport. Cascais is not. The train goes there from Cais do Sodré, along the sea, without a guide holding a flag.",
+          "skip": "Skip the Cascais-only tour if you can operate a train door. Skip the three-towns-in-one-day tour if you would like to remember any of them.",
+          "query": "Sintra day trip from Lisbon",
+          "cta": "Sintra day trips"
+        },
+        {
+          "id": "bad-ideas",
+          "heading": "For people with bad ideas",
+          "body": "Tuk-tuks, sunset sails, surf lessons down the coast. A tuk-tuk is a silly vehicle that happens to solve a real problem, namely the hills. Agree the length, the route and whether the price is per person or per vehicle before you climb in.",
+          "skip": "Skip the boat if a slightly choppy ferry has ever ended your day. Skip the tuk-tuk if you are travelling with dignity.",
+          "query": "Lisbon sunset sailing tour",
+          "cta": "Boats and other bad ideas"
+        }
+      ],
+      "traps": {
+        "heading": "Keep your money",
+        "items": [
+          "Tram 28 is public transport with a fan club. Ride it early or late, or walk the same streets and overtake it.",
+          "The Santa Justa lift and the Glória, Bica and Lavra funiculars have been out of service since September 2025. If someone is selling you a ride, ask which decade.",
+          "Pickpockets like crowded trams and stops as much as you do. Phone out of the back pocket."
+        ]
+      },
+      "insurance": {
+        "title": "Pause the bit.",
+        "body": "The most Lisbon injury there is: smooth cobbles, light rain, a wrist. A Viator booking is a ticket, not medical cover. If you are visiting from outside the EU, or you have prepaid a trip you cannot afford to lose, check the medical limit and cancellation terms before the hill finds you.",
+        "cta": "Compare cover for Portugal"
+      },
+      "links": [
+        { "href": "/blog/sintra-day-trip-without-crying", "label": "How to do Sintra without losing your mind (or your knees)" },
+        { "href": "/blog/lisbon-tourist-traps-worth-skipping", "label": "Lisbon tourist traps vs. what is worth your money" },
+        { "href": "/blog/digital-nomad-insurance-vs-travel-insurance", "label": "Staying a few months? Nomad cover vs. travel insurance" }
+      ],
+      "sources": [
+        { "title": "Turismo de Lisboa: Torre de Belém opening days", "url": "https://www.visitlisboa.com/pt-pt/locais/torre-de-belem" },
+        { "title": "Plataforma: Torre de Belém reopens with timed entry (May 2026)", "url": "https://www.plataformamedia.com/en/2026/05/26/torre-de-belem-reopens-new-entry-system-to-curb-waiting-times/" },
+        { "title": "Lisbon Tourism guide: status of the funiculars and Santa Justa lift", "url": "https://www.lisbontourism.org/lisbon-funiculars-elevators/" },
+        { "title": "FCDO: Portugal safety and security", "url": "https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security" }
+      ]
+    },
+    {
+      "id": "bali",
+      "name": "Bali",
+      "path": "/experiences/bali",
+      "title": "Bali Day Trips & Surf Lessons: What's Worth Booking (and What Sends You to a Clinic)",
+      "seoTitle": "Bali Day Trips & Surf Lessons Worth Booking",
+      "description": "Bali surf lessons, Ubud day trips, Nusa Penida boats and sunrise hikes: what to book, who should skip it, and the scooter licence problem.",
+      "verdict": "Bali will offer you enlightenment, a scooter and a sunrise volcano before breakfast. Two of those need paperwork.",
+      "vibes": [
+        {
+          "id": "surf",
+          "heading": "For people who want to stand up once and post it",
+          "body": "Book a lesson, not just a board. What you are paying for is someone who knows which beach suits a beginner today, and who shoves you at the right wave. Check the group size, whether the board and rash vest are included, and which beach you are actually meeting at.",
+          "skip": "Skip if you are not a confident swimmer. The ocean does not run a beginners' lane.",
+          "query": "Bali beginner surf lesson",
+          "cta": "Bali surf lessons"
+        },
+        {
+          "id": "ubud",
+          "heading": "For people who came for the rice terraces",
+          "body": "Ubud's sights are spread out and the traffic between them has its own spiritual practice. A car with a driver for the day usually beats a big coach: you choose the order, and you can veto the third gift shop. Ask for the stop list and which entrance fees are included.",
+          "skip": "Skip the ten-stops-in-a-day version if you wanted to see Bali rather than its car parks.",
+          "query": "Ubud private day tour Bali driver",
+          "cta": "Ubud days with a driver"
+        },
+        {
+          "id": "islands",
+          "heading": "For people who saw one cliff on Instagram",
+          "body": "The Nusa Penida day trip is a boat, a bumpy road, several viewpoints and a boat back. The boat is the part to be fussy about. Sea conditions change quickly and safety standards vary by operator, so look for life jackets, avoid anything overloaded, and do not book a crossing after dark.",
+          "skip": "Skip if you get seasick, or if your flight home is that same evening. The sea has not seen your itinerary.",
+          "query": "Nusa Penida day trip from Bali",
+          "cta": "Nusa Penida day trips"
+        },
+        {
+          "id": "sunrise",
+          "heading": "For people who think sleep is a scam",
+          "body": "The Mount Batur sunrise hike starts in the middle of the night, in the dark, uphill. It is an active volcano, and exclusion zones can change at short notice. Check the local status before you go, and the refund rule if the hike is called off.",
+          "skip": "Skip if you think 7 AM is a crime. This one starts several crimes earlier.",
+          "query": "Mount Batur sunrise trek Bali",
+          "cta": "Mount Batur sunrise hikes"
+        }
+      ],
+      "traps": {
+        "heading": "Admin nobody puts in the reel",
+        "items": [
+          "Foreign visitors pay a tourist levy of IDR 150,000 per person. Pay it on the official Love Bali site, not on whichever lookalike bought the ad.",
+          "Bali closes for Nyepi, the Day of Silence, airport included. Check the date before you book anything around March.",
+          "\"The rental shop didn't ask for a licence\" is not a licence."
+        ]
+      },
+      "insurance": {
+        "title": "Pause the bit. This one is real.",
+        "body": "A car licence does not turn into a motorbike licence because you landed somewhere warm. Indonesia expects an International Driving Permit, and many policies only cover a scooter crash if you are licensed for that type of bike at home. Check three things before you twist the throttle: scooter cover, licence rules, and medical evacuation. If the answer is no, take the driver.",
+        "cta": "Check cover for Bali"
+      },
+      "links": [
+        { "href": "/blog/adventure-sports", "label": "Adventure sports: what a policy calls \"hazardous\"" },
+        { "href": "/blog/thailand-scooters-careful", "label": "The same scooter problem, but in Thailand" },
+        { "href": "/blog/asia-experiences", "label": "More of Asia: where to book what" }
+      ],
+      "sources": [
+        { "title": "FCDO: Indonesia safety and security (driving permits, boats, volcanoes)", "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security" },
+        { "title": "Love Bali: official tourist levy site", "url": "https://lovebali.baliprov.go.id/" },
+        { "title": "Australian Automobile Association: motorbike permits in Indonesia and Thailand", "url": "https://www.aaa.asn.au/2024/01/get-the-paperwork-before-you-get-the-motorbike" },
+        { "title": "NRMA: scooter accidents overseas and insurance", "url": "https://mynrma.com.au/open-road/advice-and-how-to/travel-advice/warning-about-overseas-scooter-accidents" }
+      ]
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "path": "/experiences/barcelona",
+      "title": "Barcelona Skip-the-Line Tickets: Which Queues Are Actually Worth Paying to Skip",
+      "seoTitle": "Barcelona Skip-the-Line Tickets: Which Are Worth It",
+      "description": "Sagrada Família, Park Güell, tapas tours and Montserrat: which Barcelona tickets to book ahead, which extras to refuse, and who should skip them.",
+      "verdict": "In Barcelona, \"skip the line\" mostly means \"bought a ticket in advance, like everyone else\". Sometimes that is exactly what you need. Sometimes you are paying extra for the adjective.",
+      "vibes": [
+        {
+          "id": "gaudi",
+          "heading": "For people here for the big melted church",
+          "body": "Sagrada Família tickets are sold online for a fixed time, and if you arrive late you do not get in. So the plain ticket already is the skip-the-line ticket. Pay more only for something real, such as a guide or tower access. The towers mean a lift up and roughly 400 steps down.",
+          "skip": "Skip the towers if you have vertigo, dodgy knees or a child under six. The basilica has rules on all three. Skip the guide if you know you will wander off by minute four.",
+          "query": "Sagrada Familia guided tour tickets Barcelona",
+          "cta": "Sagrada Família tickets and tours"
+        },
+        {
+          "id": "guell",
+          "heading": "For people who want the lizard photo",
+          "body": "The part of Park Güell with the mosaics needs a ticket, bought online and in advance. It is up a hill, and it is outdoors, so the time slot matters more than the tour: early is cooler in both senses. Buy the entry alone unless you want the story behind it.",
+          "skip": "Skip if it is the only thing on that side of town and you have one day. The lizard is smaller than your expectations.",
+          "query": "Park Guell ticket guided tour Barcelona",
+          "cta": "Park Güell tickets"
+        },
+        {
+          "id": "tapas",
+          "heading": "For people who refuse to eat paella next to a laminated photo of it",
+          "body": "A tapas walk is a decent shortcut out of the picture-menu zone. Look for a small group, named neighbourhoods and a clear count of what you will eat and drink. If the listing says more about sangria than about food, you have found a bar crawl in a nice shirt.",
+          "skip": "Skip if you eat dinner at 6 PM and mean it. The city will not adjust.",
+          "query": "Barcelona tapas walking tour small group",
+          "cta": "Barcelona tapas tours"
+        },
+        {
+          "id": "montserrat",
+          "heading": "For people who need a mountain after three churches",
+          "body": "Montserrat works on your own by train, then rack railway or cable car. A tour is worth it when it adds something the train does not: a hike with a guide, a winery stop, or nobody in your group having to read a timetable.",
+          "skip": "Skip the coach-only version if all it adds to the train is a headcount.",
+          "query": "Montserrat day trip from Barcelona",
+          "cta": "Montserrat day trips"
+        }
+      ],
+      "traps": {
+        "heading": "Queues not worth paying to skip",
+        "items": [
+          "Any \"priority\" ticket that does not say what you skip. Security checks apply to everyone, including you.",
+          "City passes, until you add up the three things you will really do. Then compare.",
+          "Tickets from a stranger outside the basilica. Sagrada Família tickets carry a name and they check ID."
+        ]
+      },
+      "insurance": {
+        "title": "Pause the bit.",
+        "body": "Street thieves in Spain often work in teams, and one of them is very interested in giving you directions. If your phone goes, a claim usually needs a police report, and cover for gadgets often has its own lower limit. Check that number, and what happens if you miss a prepaid timed ticket, before you need either.",
+        "cta": "Compare cover for Spain"
+      },
+      "links": [
+        { "href": "/blog/lost-luggage-found-personality", "label": "Bags, theft and the limits nobody reads" },
+        { "href": "/blog/city-break-48-hours-experiences", "label": "48 hours in a city without a spreadsheet" },
+        { "href": "/experiences/lisbon", "label": "Next stop, more hills: Lisbon" }
+      ],
+      "sources": [
+        { "title": "Sagrada Família: official FAQ (tickets, towers, ID)", "url": "https://sagradafamilia.org/en/web/guest/faqs" },
+        { "title": "Park Güell: official ticket page", "url": "https://parkguell.barcelona/en/buy-tickets" },
+        { "title": "FCDO: Spain safety and security", "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security" }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "lisbon-tourist-traps-worth-skipping",
+      "city": "lisbon",
+      "title": "Lisbon Tourist Traps vs. What's Actually Worth Your Money",
+      "seoTitle": "Lisbon Tourist Traps vs. What's Worth Your Money",
+      "description": "Tram 28, Santa Justa, Belém Tower, fado dinners and tuk-tuks: the Lisbon trap, the better version, and when the trap is fine.",
+      "lead": "Nothing on this list is evil. Some of it is just a queue with a gift shop at the end. Here is the trap, the better version, and when to do the trap anyway.",
+      "sections": [
+        { "heading": "Tram 28 at midday", "body": ["The trap: queueing for ages to stand in someone's armpit past the cathedral.", "The better version: go early or late, or walk the route through Alfama and Graça. It is a normal public tram, so treat it like one. Keep your bag in front of you, because crowded trams and stops are where pickpockets clock in.", "Do it anyway if you are up at breakfast time and the queue is short."] },
+        { "heading": "The Santa Justa lift", "body": ["The trap: planning your morning around it. The lift, and the Glória, Bica and Lavra funiculars, stopped running in September 2025 after the fatal Glória accident, and no reopening date had been announced when we last checked.", "The better version: walk up to Largo do Carmo. Your calves will complain, then boast."] },
+        { "heading": "Turning up at Belém Tower", "body": ["The trap: crossing the city on a Monday, when it is closed, or arriving without a slot. Since May 2026 entry runs in half-hour slots with a cap on numbers.", "The better version: book the slot, or enjoy the outside for free and spend the money inside Jerónimos up the road.", "Tickets are sold [with and without a guide](/experiences?q=Belem%20Tower%20Lisbon). Pay for the guide only if you want the history."] },
+        { "heading": "The fado dinner with a man at the door", "body": ["The trap: a set menu you did not read, a cover charge you did not notice, and two songs.", "The better version: check three things before sitting down. What does the full meal cost, how long is the music, and is there a minimum spend? A good place answers all three without blinking.", "Then be quiet during the singing. That part is not optional."] },
+        { "heading": "Tuk-tuk, no price discussed", "body": ["The trap: agreeing to \"a little tour\" and learning the price at the end.", "The better version: fix the duration, the route and the total, per vehicle or per person, before you get in. For three or four people who dislike hills, it can be money well spent.", "Booking ahead gives you [a written price to point at](/experiences?q=Lisbon%20tuk%20tuk%20tour)."] },
+        { "heading": "The guided tour to a place with a train station", "body": ["The trap: paying a day-trip price to be driven to Cascais, which has a direct train from Cais do Sodré.", "The better version: take the train to Cascais and save the tour money for Sintra or Arrábida, where getting around is the hard part. We wrote down [how to do Sintra without crying](/blog/sintra-day-trip-without-crying)."] }
+      ],
+      "checklist": ["Is the price per person or per group, and what does it include?", "What does it do that a train or a walk does not?", "What happens to your money if it rains or you oversleep?"],
+      "query": "Lisbon small group tour",
+      "toursHeading": "The ones that do the hard part for you",
+      "sources": [
+        { "title": "Lisbon Tourism guide: funiculars and Santa Justa lift", "url": "https://www.lisbontourism.org/lisbon-funiculars-elevators/" },
+        { "title": "Turismo de Lisboa: Torre de Belém opening days", "url": "https://www.visitlisboa.com/pt-pt/locais/torre-de-belem" },
+        { "title": "FCDO: Portugal safety and security", "url": "https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security" }
+      ]
+    },
+    {
+      "slug": "sintra-day-trip-without-crying",
+      "city": "lisbon",
+      "title": "How to Do a Sintra Day Trip Without Losing Your Mind (or Your Knees)",
+      "seoTitle": "Sintra Day Trip from Lisbon: No Tears, Fewer Stairs",
+      "description": "Sintra from Lisbon by train or tour: Pena Palace entry times, the 434 bus, Quinta da Regaleira slots and who should book a guide instead.",
+      "lead": "Sintra is a fairy tale with a ticketing system. Get the times right and it is magic. Get them wrong and you will watch a palace through a gate you paid for.",
+      "sections": [
+        { "heading": "The rule that makes people cry", "body": ["The time on a Pena Palace ticket is for the palace door, not the park gate. There is no tolerance for being late, and late tickets are not refunded.", "The operator says to allow about 30 minutes between the park entrance and the palace. So a 10:30 ticket means being at the park gate by 10:00, not getting off a bus at 10:25 with a pastry."] },
+        { "heading": "Getting there yourself", "body": ["Trains run to Sintra from Rossio, Oriente and Entrecampos. From Sintra station, bus 434 goes up to the Moorish Castle and Pena.", "Leave the hire car in Lisbon. Parking is scarce and Quinta da Regaleira has none of its own."] },
+        { "heading": "Two big sights. Not five.", "body": ["Book Pena first, because it is the strict one. Then add Quinta da Regaleira, which sells half-hour entry slots and gives you up to an hour's grace.", "At Regaleira the famous well only goes one way: down, then out through the tunnels. Your knees do the descent, so wear shoes with grip.", "Anything beyond that is a bonus. Lunch is also a sight."] },
+        { "heading": "When a tour is worth it", "body": ["Pay for one if you want Cabo da Roca or the coast on the same day, if someone in the group cannot manage the hills, or if the words \"bus 434\" have already made you tired.", "Read the listing for one thing: are the palace tickets included, or only the ride there? Also, outside guides may not lead tours inside Regaleira's palace or the well, so be suspicious of anyone selling you exactly that."] },
+        { "heading": "Who should skip it", "body": ["Skip Sintra if you have one full day in Lisbon. See Lisbon.", "Skip the palace interior, not the park, if every slot left is mid-afternoon and you hate crowds. The woods and the walk are half the fairy tale anyway."] }
+      ],
+      "checklist": ["Pena time booked, with 30 minutes to get up from the gate", "Regaleira slot after Pena, not before", "If it is a tour: are palace tickets included, and where does it drop you?"],
+      "query": "Sintra Pena Palace Regaleira tour from Lisbon",
+      "toursHeading": "Sintra tours, if you would rather be driven",
+      "sources": [
+        { "title": "Parques de Sintra: timed entry at Pena Palace", "url": "https://www.parquesdesintra.pt/en/plan-your-visit/new-tickets-pnp/" },
+        { "title": "Parques de Sintra: how to get there", "url": "https://www.parquesdesintra.pt/en/plan-your-visit/how-to-get-there/" },
+        { "title": "Quinta da Regaleira: visits, slots and rules", "url": "https://www.regaleira.pt/en/visitas" }
+      ]
+    }
+  ]
+}

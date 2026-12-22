@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { alternates, canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
+import { AffiliateNotice } from "@/components/affiliate-notice";
 import { WidgetSlot } from "@/components/widget-slot";
 import { isIntent, type Intent } from "@/lib/intents";
 
@@ -32,6 +33,7 @@ function ComparePage() {
         <p className="mt-4 max-w-2xl text-lg text-muted">
           Enter your trip details, compare available prices and cover, and choose a policy through HelloSafe. Free comparison, no obligation. Disordia does not bind cover or take payment.
         </p>
+        <AffiliateNotice className="mt-4" />
         <div className="dz-quote-panel mt-5 p-3 sm:p-5">
           <WidgetSlot intent={intent ?? "forTourism"} campaign={from ? `compare-${from}` : "compare"} />
         </div>

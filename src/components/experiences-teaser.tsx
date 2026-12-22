@@ -1,5 +1,7 @@
 import { ArrowRight, Bus, Compass, Ticket, Utensils } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
+import { AffiliateNotice } from "@/components/affiliate-notice";
+import { placePage } from "@/lib/city-guides";
 
 const T = {
   en: {
@@ -49,6 +51,7 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
   const t = T[lang];
   return (
     <section className="mx-auto mt-8 max-w-6xl px-4" aria-labelledby="experiences">
+      <AffiliateNotice lang={lang} className="mb-5" />
       <div className="rounded-card bg-ink p-6 text-paper md:p-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-yolk">{t.kicker}</p>
         <h2 id="experiences" className="mt-2 max-w-3xl font-display text-4xl md:text-5xl">
@@ -71,7 +74,7 @@ export function ExperiencesTeaser({ lang = "en" }: { lang?: Lang }) {
         <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
           <span className="text-paper/60">{t.places}</span>
           {PLACES.map((p) => (
-            <a key={p} href={experiencePath[lang]+"?q="+encodeURIComponent(p)} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
+            <a key={p} href={(lang==="en"&&placePage[p])||experiencePath[lang]+"?q="+encodeURIComponent(p)} className="rounded-pill border border-paper/25 px-3 py-1 text-paper/85 hover:border-yolk hover:text-yolk">
               {p}
             </a>
           ))}

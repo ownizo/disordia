@@ -13,7 +13,7 @@ function PrivacyPage() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Privacy</p>
         <h1 className="mt-2 font-display text-5xl">We want less of your life than the airline does.</h1>
-        <p className="mt-4 text-sm text-muted">Last updated 14 December 2026. Operated by Ownizo, Unipessoal Lda. (“Disordia”, “we”).</p>
+        <p className="mt-4 text-sm text-muted">Last updated 22 December 2026. Operated by Ownizo, Unipessoal Lda. (“Disordia”, “we”).</p>
         <div className="mt-8 space-y-4 text-sm leading-relaxed text-ink/90">
           <p>
             This notice covers disordia.com and the pages on it. It is written in plain language on purpose.
@@ -24,7 +24,8 @@ function PrivacyPage() {
             Disordia is a marketing and information site. We do not sell insurance. When you compare or buy a
             policy, that journey is provided by HelloSafe SAS. Their privacy notice applies to information you
             give them — trip details inside their widget, payment data, and the policy itself. We do not sit
-            in the middle of that checkout.
+            in the middle of that checkout. When you book a tour, ticket or transfer, you do it on Viator, which handles
+            your booking and payment details under its own privacy notice.
           </p>
           <h2 className="pt-4 font-display text-2xl">What we collect</h2>
           <p>
@@ -33,9 +34,14 @@ function PrivacyPage() {
             useful and to keep the site upright. We do not ask you to open an account.
           </p>
           <p>
-            The trip form above the comparison box stays in your browser. It does not create a quote and it
-            is not a file we keep on you. Once a HelloSafe widget is embedded, data entered in that widget
-            goes to HelloSafe under their terms, not into a Disordia database.
+            When you ask for insurance prices, we send your trip details (country of residence, destinations, dates,
+            ages, trip type and, for cancellation cover, trip cost) to HelloSafe to get live offers. We keep them under a random
+            code, without your name or email, for about 6 hours, then delete them. Everything you type at checkout
+            goes to HelloSafe, not into a Disordia database.
+          </p>
+          <p>
+            When you look for activities, we send your search, dates and group size to Viator, without your name. The
+            links to Viator carry our partner number and the page you came from, so that Viator can credit the booking to us.
           </p>
           <p>
             After you have seen a price, and only if you have not bought, you can leave your email address under
@@ -53,12 +59,13 @@ function PrivacyPage() {
           <p>
             Essential cookies remember things the site needs to function. If we add analytics or advertising
             cookies, we will ask where the law says we must, and you can refuse the optional ones without
-            losing the guides. HelloSafe’s widget may set its own cookies when it is present.
+            losing the guides. Your chosen currency and dismissed notices are kept in
+            your own browser. HelloSafe’s checkout and Viator’s website set their own cookies when you use them.
           </p>
           <h2 className="pt-4 font-display text-2xl">Sharing</h2>
           <p>
             We use infrastructure providers to host the site. We share data with HelloSafe when you choose to
-            use their comparison and checkout. We do not sell personal information. We disclose it if the law,
+            use their comparison and checkout, and with Viator when you search for activities. We do not sell personal information. We disclose it if the law,
             a court, or a regulator requires it.
           </p>
           <h2 className="pt-4 font-display text-2xl">How long, and your rights</h2>

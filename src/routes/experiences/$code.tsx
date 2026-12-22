@@ -3,10 +3,12 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Clock, Languages, MapPin, ShieldCheck, Star, X } from "lucide-react";
 import { canonical } from "@/lib/seo";
 import { Shell } from "@/components/shell";
+import { AffiliateNotice } from "@/components/affiliate-notice";
 import { BookingPanel, ReviewsSection } from "@/components/experience-booking";
 import { CURRENCIES, money, rememberedCard, useCurrency, type ExperienceDetail } from "@/lib/experiences";
 
 export const Route = createFileRoute("/experiences/$code")({
+  validateSearch: (s: Record<string, unknown>): { from?: string } => (typeof s.from === "string" && /^[a-z0-9-]{1,60}$/.test(s.from) ? { from: s.from } : {}),
   head: ({ params }) => ({
     meta: [
       { title: "Experience details · Disordia" },
@@ -20,6 +22,7 @@ export const Route = createFileRoute("/experiences/$code")({
 
 function ExperiencePage() {
   const { code } = Route.useParams();
+  const { from } = Route.useSearch();
   const [currency, setCurrency, ready] = useCurrency();
   const [p, setP] = useState<ExperienceDetail | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "missing" | "error">("loading");
@@ -29,7 +32,7 @@ function ExperiencePage() {
     if (!ready) return;
     const ctrl = new AbortController();
     setState("loading");
-    fetch(`/api/experiences/product/${encodeURIComponent(code)}?cur=${currency}&v=2`, { signal: ctrl.signal })
+    fetch(`/api/experiences/product/${encodeURIComponent(code)}?cur=${currency}&v=2${from ? `&camp=${from}` : ""}`, { signal: ctrl.signal })
       .then(async (r) => {
         if (r.status === 404) return setState("missing");
         if (!r.ok) return setState("error");
@@ -50,7 +53,7 @@ function ExperiencePage() {
         if ((e as Error).name !== "AbortError") setState("error");
       });
     return () => ctrl.abort();
-  }, [code, currency, ready]);
+  }, [code, currency, ready, from]);
 
   return (
     <Shell primaryAction={state==="ok"&&p?{href:"#booking",label:"Check dates & book"}:{href:"/experiences",label:"Find experiences"}}>
@@ -75,14 +78,14 @@ function ExperiencePage() {
             </Link>
           </div>
         ) : (
-          <Detail p={p} shot={shot} setShot={setShot} currency={currency} setCurrency={setCurrency} />
+          <Detail p={p} shot={shot} setShot={setShot} currency={currency} setCurrency={setCurrency} from={from} />
         )}
       </div>
     </Shell>
   );
 }
 
-function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDetail; shot: number; setShot: (n: number) => void; currency: string; setCurrency: (c: string) => void }) {
+function Detail({ p, shot, setShot, currency, setCurrency, from }: { from?: string; p: ExperienceDetail; shot: number; setShot: (n: number) => void; currency: string; setCurrency: (c: string) => void }) {
   const price = money(p.price, p.currency || currency);
   const before = p.priceBefore && p.price && p.priceBefore > p.price ? money(p.priceBefore, p.currency || currency) : null;
 
@@ -108,6 +111,7 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
         ) : null}
       </div>
 
+      <AffiliateNotice short className="mt-4" />
       <a href="#booking" className="dz-primary mt-5 w-full lg:hidden" data-cta="experience-mobile-booking">Check dates & book</a>
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
@@ -156,7 +160,7 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
             {p.cancellation ? <p className="mt-3 text-sm text-emerald-800">{p.cancellation}</p> : null}
           </div>
           <div className="mt-4" id="booking-dates">
-            <BookingPanel p={p} currency={p.currency || currency} />
+            <BookingPanel p={p} currency={p.currency || currency} from={from} />
             <p className="mt-3 px-1 text-xs text-muted">
               You book and pay on Viator, which handles tickets, changes and refunds. Disordia may earn a commission.
             </p>
@@ -165,7 +169,7 @@ function Detail({ p, shot, setShot, currency, setCurrency }: { p: ExperienceDeta
             <ShieldCheck className="size-6 text-yolk" aria-hidden />
             <p className="mt-2 font-display text-xl">Optional: protect the trip.</p>
             <p className="mt-1 text-sm text-paper/75">Compare travel insurance separately. Check the policy covers this activity before booking; the Viator booking does not include travel insurance unless explicitly stated.</p>
-            <Link to="/compare" search={{ from: "experience" }} className="mt-4 inline-block rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
+            <Link to="/compare" search={{ from: from ?? "experience" }} data-event="click_hellosafe" data-from={from} className="mt-4 inline-block rounded-pill bg-yolk px-4 py-2 text-sm font-semibold text-yolk-ink">
               Compare travel insurance
             </Link>
           </div>

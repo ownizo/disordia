@@ -21,8 +21,9 @@ test("a compact, unique, localized guide catalogue with citations and worked sce
 test("only curated article URLs are submitted in the sitemap and llms catalogue",()=>{
  const article=p=>/^\/(?:es\/|fr\/)?blog\/.+/.test(p)||/^\/fr\/assurance-voyage\/.+/.test(p);
  const xp=JSON.parse(read("src/lib/content/experience-guides.json"));
+ const city=JSON.parse(read("src/lib/content/city-guides.json")).articles.map(a=>"/blog/"+a.slug);
  const prefix={en:"/blog/",es:"/es/blog/",fr:"/fr/blog/"};
- const retained=new Set([...variants.filter(p=>p.row.cluster!=="age").map(p=>p.path),...xp.flatMap(r=>Object.entries(r.variants).map(([l,p])=>prefix[l]+p.slug))]);
+ const retained=new Set([...variants.filter(p=>p.row.cluster!=="age").map(p=>p.path),...xp.flatMap(r=>Object.entries(r.variants).map(([l,p])=>prefix[l]+p.slug)),...city]);
  assert.deepEqual(new Set([...paths].filter(article)),retained);
  const llms=read("public/llms.txt");
  for(const p of variants)assert.equal(llms.includes("https://disordia.com"+p.path+")"),p.row.cluster!=="age",p.path);

@@ -6,18 +6,18 @@ import { dateLabel, type Lang } from "@/lib/i18n";
 export function FromPrice({ tone = "ink", lang = "en" }: { tone?: "ink" | "paper"; lang?: Lang }) {
   const muted = tone === "paper" ? "text-paper/70" : "text-muted";
   const amount = useFromAmount(lang);
-  if (lang === "fr") return <p className={`text-sm ${muted}`}>Dès <span className="font-semibold">{amount}</span> pour un court séjour. C'est l'entrée, pas l'addition finale. Tarif public de départ HelloSafe, {dateLabel(fromPrice.asOf, "fr")}. Le comparateur chiffre votre vrai voyage.</p>;
+  if (lang === "fr") return <p className={`text-sm ${muted}`}>Dès <span className="font-semibold">{amount}</span> pour un court séjour. Tarif public de départ HelloSafe, {dateLabel(fromPrice.asOf, "fr")}. Le comparateur chiffre votre vrai voyage.</p>;
   if (lang === "es") {
     return (
       <p className={`text-sm ${muted}`}>
-        Desde <span className="font-semibold">{amount}</span> para una estancia corta. Eso es el vestíbulo, no tu planta.{" "}
+        Desde <span className="font-semibold">{amount}</span> para una estancia corta.{" "}
         Precio de partida público de HelloSafe, {dateLabel(fromPrice.asOf, "es")}. El comparador cotiza el viaje que escribas de verdad.
       </p>
     );
   }
   return (
     <p className={`text-sm ${muted}`}>
-      From <span className="font-semibold">{amount}</span> for {fromPrice.trip}. That is the lobby, not your floor.{" "}
+      From <span className="font-semibold">{amount}</span> for {fromPrice.trip}.{" "}
       {fromPrice.source}, {fromPrice.asOf}. The widget prices the trip you actually type.
     </p>
   );

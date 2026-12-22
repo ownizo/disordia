@@ -33,6 +33,9 @@ import { Route as EsTrasladosRouteImport } from './routes/es/traslados'
 import { Route as EsViajarSinEdadRouteImport } from './routes/es/viajar-sin-edad'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences/index'
 import { Route as ExperiencesCodeRouteImport } from './routes/experiences/$code'
+import { Route as ExperiencesBaliRouteImport } from './routes/experiences/bali'
+import { Route as ExperiencesBarcelonaRouteImport } from './routes/experiences/barcelona'
+import { Route as ExperiencesLisbonRouteImport } from './routes/experiences/lisbon'
 import { Route as FrIndexRouteImport } from './routes/fr/index'
 import { Route as FrPageRouteImport } from './routes/fr/$page'
 import { Route as FrActivitesRouteImport } from './routes/fr/activites'
@@ -176,6 +179,21 @@ const ExperiencesCodeRoute = ExperiencesCodeRouteImport.update({
   path: '/experiences/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperiencesBaliRoute = ExperiencesBaliRouteImport.update({
+  id: '/experiences/bali',
+  path: '/experiences/bali',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperiencesBarcelonaRoute = ExperiencesBarcelonaRouteImport.update({
+  id: '/experiences/barcelona',
+  path: '/experiences/barcelona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperiencesLisbonRoute = ExperiencesLisbonRouteImport.update({
+  id: '/experiences/lisbon',
+  path: '/experiences/lisbon',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrIndexRoute = FrIndexRouteImport.update({
   id: '/fr/',
   path: '/fr/',
@@ -313,6 +331,9 @@ export interface FileRoutesByFullPath {
   '/es/traslados': typeof EsTrasladosRoute
   '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
+  '/experiences/bali': typeof ExperiencesBaliRoute
+  '/experiences/barcelona': typeof ExperiencesBarcelonaRoute
+  '/experiences/lisbon': typeof ExperiencesLisbonRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
   '/fr/comparer': typeof FrComparerRoute
@@ -361,6 +382,9 @@ export interface FileRoutesByTo {
   '/es/traslados': typeof EsTrasladosRoute
   '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
+  '/experiences/bali': typeof ExperiencesBaliRoute
+  '/experiences/barcelona': typeof ExperiencesBarcelonaRoute
+  '/experiences/lisbon': typeof ExperiencesLisbonRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
   '/fr/comparer': typeof FrComparerRoute
@@ -410,6 +434,9 @@ export interface FileRoutesById {
   '/es/traslados': typeof EsTrasladosRoute
   '/es/viajar-sin-edad': typeof EsViajarSinEdadRoute
   '/experiences/$code': typeof ExperiencesCodeRoute
+  '/experiences/bali': typeof ExperiencesBaliRoute
+  '/experiences/barcelona': typeof ExperiencesBarcelonaRoute
+  '/experiences/lisbon': typeof ExperiencesLisbonRoute
   '/fr/$page': typeof FrPageRoute
   '/fr/activites': typeof FrActivitesRoute
   '/fr/comparer': typeof FrComparerRoute
@@ -460,6 +487,9 @@ export interface FileRouteTypes {
     | '/es/traslados'
     | '/es/viajar-sin-edad'
     | '/experiences/$code'
+    | '/experiences/bali'
+    | '/experiences/barcelona'
+    | '/experiences/lisbon'
     | '/fr/$page'
     | '/fr/activites'
     | '/fr/comparer'
@@ -508,6 +538,9 @@ export interface FileRouteTypes {
     | '/es/traslados'
     | '/es/viajar-sin-edad'
     | '/experiences/$code'
+    | '/experiences/bali'
+    | '/experiences/barcelona'
+    | '/experiences/lisbon'
     | '/fr/$page'
     | '/fr/activites'
     | '/fr/comparer'
@@ -556,6 +589,9 @@ export interface FileRouteTypes {
     | '/es/traslados'
     | '/es/viajar-sin-edad'
     | '/experiences/$code'
+    | '/experiences/bali'
+    | '/experiences/barcelona'
+    | '/experiences/lisbon'
     | '/fr/$page'
     | '/fr/activites'
     | '/fr/comparer'
@@ -605,6 +641,9 @@ export interface RootRouteChildren {
   EsTrasladosRoute: typeof EsTrasladosRoute
   EsViajarSinEdadRoute: typeof EsViajarSinEdadRoute
   ExperiencesCodeRoute: typeof ExperiencesCodeRoute
+  ExperiencesBaliRoute: typeof ExperiencesBaliRoute
+  ExperiencesBarcelonaRoute: typeof ExperiencesBarcelonaRoute
+  ExperiencesLisbonRoute: typeof ExperiencesLisbonRoute
   FrPageRoute: typeof FrPageRoute
   FrActivitesRoute: typeof FrActivitesRoute
   FrComparerRoute: typeof FrComparerRoute
@@ -802,6 +841,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperiencesCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experiences/bali': {
+      id: '/experiences/bali'
+      path: '/experiences/bali'
+      fullPath: '/experiences/bali'
+      preLoaderRoute: typeof ExperiencesBaliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiences/barcelona': {
+      id: '/experiences/barcelona'
+      path: '/experiences/barcelona'
+      fullPath: '/experiences/barcelona'
+      preLoaderRoute: typeof ExperiencesBarcelonaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiences/lisbon': {
+      id: '/experiences/lisbon'
+      path: '/experiences/lisbon'
+      fullPath: '/experiences/lisbon'
+      preLoaderRoute: typeof ExperiencesLisbonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fr/': {
       id: '/fr/'
       path: '/fr'
@@ -981,6 +1041,9 @@ const rootRouteChildren: RootRouteChildren = {
   EsTrasladosRoute: EsTrasladosRoute,
   EsViajarSinEdadRoute: EsViajarSinEdadRoute,
   ExperiencesCodeRoute: ExperiencesCodeRoute,
+  ExperiencesBaliRoute: ExperiencesBaliRoute,
+  ExperiencesBarcelonaRoute: ExperiencesBarcelonaRoute,
+  ExperiencesLisbonRoute: ExperiencesLisbonRoute,
   FrPageRoute: FrPageRoute,
   FrActivitesRoute: FrActivitesRoute,
   FrComparerRoute: FrComparerRoute,
