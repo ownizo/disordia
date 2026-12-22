@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
           homeSales("en").desc,
       },
     ],
-    links: [canonical("/"), ...alternates("/", "/es", "/fr")],
+    links: [canonical("/"), ...alternates("/", "/es")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",

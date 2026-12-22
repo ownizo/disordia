@@ -67,7 +67,7 @@ export const Route = createFileRoute("/experiences/")({
           "Tours, tickets, day trips, food walks and airport transfers in 2,500+ destinations, powered by Viator. Book the plan, then insure the person carrying it out.",
       },
     ],
-    links: [canonical("/experiences"), ...alternates("/experiences", "/es/experiencias", "/fr/activites")],
+    links: [canonical("/experiences"), ...alternates("/experiences", "/es/experiencias")],
     scripts: [pageGraph("CollectionPage", "/experiences", "Things to do", "Tours, tickets and activities worldwide, powered by Viator.")],
   }),
   component: ExperiencesPage,
@@ -92,7 +92,7 @@ function ExperiencesPage() {
   const freeSearch = (q: string) => void navigate({ search: { q } });
 
   return (
-    <Shell alternatives={{fr:"/fr/activites",es:"/es/experiencias"}} primaryAction={{href:"#find-experiences",label:"Find experiences"}}>
+    <Shell alternatives={{es:"/es/experiencias"}} primaryAction={{href:"#find-experiences",label:"Find experiences"}}>
       <section id="find-experiences" className="scroll-mt-24 border-b border-line bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10">
           <p className="text-xs font-semibold uppercase tracking-wide text-yolk">Things to do</p>

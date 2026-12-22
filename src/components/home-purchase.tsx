@@ -41,8 +41,6 @@ const HOME = {
       "Cruise",
       "Digital nomad"
     ],
-    "senior": "Get a quote for my age",
-    "guide": "Explore senior travel guides →",
     "close": "Ready to go? Get your quote before the trip turns into a claims form."
   },
   "es": {
@@ -81,49 +79,7 @@ const HOME = {
       "Crucero",
       "Nómadas digitales"
     ],
-    "senior": "Cotizar según mi edad",
-    "guide": "Guías para viajar sin edad →",
     "close": "¿Listo para salir? Cotiza antes de que el grupo de WhatsApp se vuelva un parte de siniestro."
-  },
-  "fr": {
-    "title": "Activités, excursions et transferts aéroport | Disordia",
-    "desc": "Trouvez des visites, des excursions, des billets et des transferts aéroport. Réservez via Viator et comparez en option l’assurance voyage avec HelloSafe.",
-    "eyebrow": "Assurance voyage. Le chaos reste facultatif.",
-    "h1": "Comparez votre assurance voyage. Profitez de l’aventure.",
-    "intro": "Découvrez les prix selon votre âge, votre résidence et vos dates. Comparez les garanties et souscrivez en ligne via HelloSafe. Gardez le chaos pour le voyage.",
-    "button": "Voir les prix et souscrire",
-    "trust": [
-      "Comparaison gratuite",
-      "Prix avant les coordonnées",
-      "Souscription en ligne via HelloSafe"
-    ],
-    "form": "Facultatif : compare ton assurance voyage",
-    "instructions": "Indiquez votre résidence réelle, les destinations, les dates et les âges. Comparez les offres, lisez les documents contractuels et souscrivez via HelloSafe quand vous êtes prêt.",
-    "stepsTitle": "Trois étapes avant le départ",
-    "steps": [
-      [
-        "Chiffrez votre voyage",
-        "Saisissez vos vraies informations. Le passeport connaît votre âge, même si votre profil de rencontre l’ignore."
-      ],
-      [
-        "Comparez les petites lignes",
-        "Vérifiez les frais médicaux, la franchise, l’annulation et les exclusions en plus du prix."
-      ],
-      [
-        "Choisissez et souscrivez en ligne",
-        "Consultez les documents puis finalisez l’achat via HelloSafe. L’assureur émet le contrat."
-      ]
-    ],
-    "quick": "Quel genre de chaos préparez-vous ?",
-    "types": [
-      "Voyage unique",
-      "Multi-voyages annuel",
-      "Croisière",
-      "Nomades numériques"
-    ],
-    "senior": "Obtenir un devis selon mon âge",
-    "guide": "Guides pour voyager sans âge →",
-    "close": "Prêt à partir ? Comparez avant que le groupe de discussion ne devienne un dossier de sinistre."
   }
 };
 export const homeSales = (lang: Lang) => HOME[lang];
@@ -133,7 +89,7 @@ export function HomePurchaseSteps({lang,anchor}:{lang:Lang;anchor:string}) {
   return <section className="mx-auto mt-10 max-w-6xl px-4 pb-8" aria-labelledby="purchase-steps">
     <h2 className="font-display text-3xl">{h.quick}</h2>
     <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">{types.map((intent,i)=>{
-      const route=lang==="en"?"/compare":lang==="fr"?"/fr/comparer":"/es";
+      const route=lang==="en"?"/compare":"/es";
       const href=route+`?intent=${intent}`+(lang==="es"?"#comparar":"");
       return <a key={intent} href={href} className="flex items-center justify-between gap-2 rounded-card border border-line bg-card px-4 py-4 font-semibold hover:border-coral">{h.types[i]} <span aria-hidden="true">→</span></a>;
     })}</div>
@@ -167,18 +123,6 @@ const HERO_EXPERIENCES = {
     "activity": "Experiencias",
     "transport": "Traslados al aeropuerto",
     "insurance": "¿Ya tienes plan? Compara seguros de viaje"
-  },
-  "fr": {
-    "h1": "Réserve des expériences qui valent le voyage.",
-    "intro": "Street food, aventures à cocher, excursions improvisées et trajet depuis l’aéroport. Transforme enfin le groupe de discussion en voyage.",
-    "to": "/fr/activites",
-    "label": "Destination",
-    "placeholder": "Ex. Bangkok, Lisbonne, Tokyo",
-    "go": "Trouver des activités",
-    "transfer": "Trouver des transferts",
-    "activity": "Activités",
-    "transport": "Transferts aéroport",
-    "insurance": "Déjà réservé ? Compare ton assurance voyage"
   }
 } as const;
 
@@ -203,7 +147,7 @@ export function HomeSalesHero({lang,anchor}:{lang:Lang;anchor:string}) {
           <input id="home-experience-search" name="q" value={destination} onChange={e=>setDestination(e.target.value)} className="min-w-0 rounded-xl border border-line bg-paper px-4 py-3 text-ink" placeholder={exp.placeholder} minLength={2} maxLength={60} required/>
           <button type="submit" className="dz-primary w-full" data-cta={mode==="transfer"?"home-transfer-search":"home-experience-search"}>{mode==="transfer"?exp.transfer:exp.go}<ArrowRight className="size-5" aria-hidden="true"/></button>
         </form>
-        <a href={mode==="transfer"?({en:"/transfers",es:"/es/traslados",fr:"/fr/transferts"}[lang]):exp.to} className="mt-4 flex justify-center text-sm font-semibold text-ink underline" data-cta="home-experiences">{lang==="en"?"Browse all ":lang==="es"?"Ver todas las ":"Voir toutes les "}{mode==="transfer"?(lang==="en"?"transfers":lang==="es"?"opciones de traslado":"options de transfert"):exp.activity.toLowerCase()}</a>
+        <a href={mode==="transfer"?({en:"/transfers",es:"/es/traslados"}[lang]):exp.to} className="mt-4 flex justify-center text-sm font-semibold text-ink underline" data-cta="home-experiences">{lang==="en"?"Browse all ":"Ver todas las "}{mode==="transfer"?(lang==="en"?"transfers":"opciones de traslado"):exp.activity.toLowerCase()}</a>
       </div>
     </div>
   </section>;

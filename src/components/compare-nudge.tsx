@@ -6,7 +6,6 @@ import { dateLabel, type Lang } from "@/lib/i18n";
 export function FromPrice({ tone = "ink", lang = "en" }: { tone?: "ink" | "paper"; lang?: Lang }) {
   const muted = tone === "paper" ? "text-paper/70" : "text-muted";
   const amount = useFromAmount(lang);
-  if (lang === "fr") return <p className={`text-sm ${muted}`}>Dès <span className="font-semibold">{amount}</span> pour un court séjour. Tarif public de départ HelloSafe, {dateLabel(fromPrice.asOf, "fr")}. Le comparateur chiffre votre vrai voyage.</p>;
   if (lang === "es") {
     return (
       <p className={`text-sm ${muted}`}>
@@ -25,12 +24,11 @@ export function FromPrice({ tone = "ink", lang = "en" }: { tone?: "ink" | "paper
 
 const SALES = {
   en: { title: "Compare travel insurance before you go.", description: "Compare the available prices, medical cover and exclusions for your own journey, then buy online through HelloSafe if a plan suits you.", button: "See prices & buy online", reassurance: "Free comparison · No obligation" },
-  es: { title: "Compara seguros antes de viajar.", description: "Compara precios, cobertura médica y exclusiones para tu viaje. Si un plan te conviene, contrata en línea a través de HelloSafe.", button: "Ver precios y contratar", reassurance: "Comparación gratis · Sin compromiso" },
-  fr: { title: "Comparez votre assurance avant le départ.", description: "Comparez les prix, les garanties médicales et les exclusions pour votre voyage, puis souscrivez en ligne via HelloSafe si une offre vous convient.", button: "Voir les prix et souscrire", reassurance: "Comparatif gratuit · Sans engagement" },
+  es: { title: "Compara seguros antes de viajar.", description: "Compara precios, cobertura médica y exclusiones para tu viaje. Si un plan te conviene, contrata en línea a través de HelloSafe.", button: "Ver precios y contratar", reassurance: "Comparación gratis · Sin compromiso" }
 };
 export const articleSalesLabel = (lang: Lang) => SALES[lang].button;
-const EXPERIENCE = {en:{label:"Find tours & tickets with Viator →",href:"/experiences"}, es:{label:"Encuentra tours y entradas con Viator →",href:"/es/experiencias"}, fr:{label:"Trouver des visites et billets sur Viator →",href:"/fr/activites"}};
-const quoteHref = (lang: Lang, anchor?: string) => anchor ? `#${anchor}` : lang === "fr" ? "/fr#comparer" : lang === "es" ? "/es#comparar" : "/compare";
+const EXPERIENCE = {en:{label:"Find tours & tickets with Viator →",href:"/experiences"}, es:{label:"Encuentra tours y entradas con Viator →",href:"/es/experiencias"}};
+const quoteHref = (lang: Lang, anchor?: string) => anchor ? `#${anchor}` : lang === "es" ? "/es#comparar" : "/compare";
 
 /** Native links keep the existing campaign and prefilled on-page widget intact. */
 export function InlineCompare({ anchor, lang = "en", position = "body" }: { anchor?: string; lang?: Lang; position?: "top"|"body"|"final"|"listing" }) {

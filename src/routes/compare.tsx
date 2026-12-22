@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { alternates, canonical, pageGraph } from "@/lib/seo";
+import { canonical, pageGraph } from "@/lib/seo";
 import { Shell } from "@/components/shell";
 import { AffiliateNotice } from "@/components/affiliate-notice";
 import { WidgetSlot } from "@/components/widget-slot";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/compare")({
     ...(isIntent(search.intent) && search.intent !== "forTourism" ? { intent: search.intent } : {}),
     ...(typeof search.from === "string" && /^[a-z0-9-]{1,60}$/.test(search.from) ? { from: search.from } : {}),
   }),
-  head: () => ({ meta: [{ title: "Compare Travel Insurance for Backpackers · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers. Medical limit, excess, gadgets: what to check first." }], links: [canonical("/compare"), ...alternates("/compare", undefined, "/fr/comparer")], scripts: [pageGraph("WebPage", "/compare", "Compare travel insurance", "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers.")] }),
+  head: () => ({ meta: [{ title: "Compare Travel Insurance for Backpackers · Disordia" }, { name: "description", content: "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers. Medical limit, excess, gadgets: what to check first." }], links: [canonical("/compare")], scripts: [pageGraph("WebPage", "/compare", "Compare travel insurance", "Compare travel insurance for backpacking, solo trips, gap years and nomad life across 40+ insurers.")] }),
   component: ComparePage,
 });
 
@@ -26,7 +26,7 @@ const checks = [
 function ComparePage() {
   const { intent, from } = Route.useSearch();
   return (
-    <Shell alternate="/es" alternatives={{fr:"/fr/comparer"}}>
+    <Shell alternate="/es">
       <section className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">Travel insurance · HelloSafe</p>
         <h1 className="mt-2 max-w-3xl font-display text-5xl">Compare travel insurance prices & buy online.</h1>

@@ -1,0 +1,282 @@
+[
+ {
+  "key": "card-over-90-days",
+  "topic": "Paperwork",
+  "region": "Global",
+  "intent": "forTourism",
+  "planning": false,
+  "en": {
+   "slug": "credit-card-travel-insurance-over-90-days",
+   "seoTitle": "Credit card travel insurance for trips over 90 days",
+   "title": "Day 91: the credit card has quietly checked out",
+   "dek": "Four months in the sun, three months in the contract. Math has ruined better holidays.",
+   "paragraphs": [
+    "A four-month winter away is not four consecutive weekends. Check when the bank's insurance and assistance clocks begin and whether they stop after a stated number of consecutive days away from home; they need not have identical limits.",
+    "Write down departure, return and stopovers. Ask whether a short visit home genuinely restarts cover, how ongoing treatment is handled and whether extensions are allowed. Do not artificially split a continuous trip to dodge a condition.",
+    "Keep the assistance contacts and both dated notices. Compare the long-stay options against medical exclusions, excesses, payment requirements and cancellation. If two contracts overlap, tell the claims handler. A calendar is cheaper than an argument with one.",
+    "Example: a winter rental from December to April has a different duration from a few separate weekends. Compare a policy designed for the entire stay, including how it treats a delayed return and medical assistance away from your habitual residence."
+   ],
+   "faqs": [
+    {
+     "q": "Is my age automatically accepted?",
+     "a": "No. Availability depends on your actual age, residence, trip dates and product."
+    },
+    {
+     "q": "Is the cheapest offer necessarily enough?",
+     "a": "No. Compare exclusions, excesses, limits and wording, and get written confirmation where needed."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visa France — assurances et assistance en voyage",
+     "url": "https://www.visa.fr/services-en-ligne/faq/en-voyage.html"
+    },
+    {
+     "title": "Visa France — carte Premier",
+     "url": "https://www.visa.fr/services-en-ligne/faq/carte-visa-premier.html"
+    }
+   ]
+  },
+  "es": {
+   "slug": "seguro-viaje-tarjeta-bancaria-mas-90-dias",
+   "seoTitle": "Seguro de viaje de tarjeta bancaria para más de 90 días",
+   "title": "Día 91: la tarjeta ha hecho el check-out sin avisarte",
+   "dek": "Cuatro meses al sol, tres en el contrato. Las matemáticas han arruinado vacaciones mejores.",
+   "paragraphs": [
+    "Cuatro meses fuera no son cuatro fines de semana seguidos. Revisa cuándo empiezan a contar los días del seguro y de la asistencia de tu banco, y si hay un máximo de días consecutivos fuera de casa; ambas garantías pueden diferir.",
+    "Anota salida, regreso y escalas. Pregunta si volver brevemente a casa reinicia de verdad el plazo, qué sucede con un tratamiento en curso y si se permite ampliar. No dividas artificialmente una estancia continua para saltarte condiciones.",
+    "Guarda las dos condiciones fechadas y los contactos de asistencia. Compara opciones de larga estancia, exclusiones médicas, franquicias, requisitos de pago y cancelación. Si coinciden dos seguros, comunícalo al gestor del siniestro. Un calendario sale más barato que una discusión.",
+    "Ejemplo: un alquiler de diciembre a abril tiene una duración distinta a varios fines de semana separados. Compara una póliza diseñada para toda la estancia y pregunta por retraso de regreso y asistencia médica fuera de tu residencia habitual."
+   ],
+   "faqs": [
+    {
+     "q": "¿Mi edad está aceptada automáticamente?",
+     "a": "No. La disponibilidad depende de tu edad real, residencia, fechas y producto."
+    },
+    {
+     "q": "¿Basta con elegir el más barato?",
+     "a": "No. Compara exclusiones, franquicias, límites y condicionado, y pide confirmación escrita cuando sea necesario."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visa France — assurances et assistance en voyage",
+     "url": "https://www.visa.fr/services-en-ligne/faq/en-voyage.html"
+    },
+    {
+     "title": "Visa France — carte Premier",
+     "url": "https://www.visa.fr/services-en-ligne/faq/carte-visa-premier.html"
+    }
+   ]
+  }
+ },
+ {
+  "key": "pre-existing",
+  "topic": "Medical",
+  "region": "Global",
+  "intent": "forTourism",
+  "planning": false,
+  "en": {
+   "slug": "travel-insurance-pre-existing-medical-conditions",
+   "seoTitle": "Travel insurance and pre-existing medical conditions",
+   "title": "Pre-existing conditions: the insurer is not auditioning you for fiction",
+   "dek": "Your passport can have a history. So can your medical file. The contract needs both to be honest.",
+   "paragraphs": [
+    "Read the definition of a pre-existing condition and its lookback period. Symptoms, prescriptions, chronic conditions, pending tests, planned surgery and recent hospitalisation may count. Some policies require stability for a specified period; a change in treatment can matter. No universal two-year, five-year or stability rule applies.",
+    "Three common approaches: exclusion of claims related to the condition, conditional cover after a stability period, or declared medical underwriting with possible acceptance, extra premium, specific exclusion or refusal. An unexpected deterioration and routine care are different things. Do not interpret 'covered' as unlimited treatment.",
+    "Answer exactly what the insurer asks, through its secure channel; an inaccurate answer can affect a claim or the contract. Keep written confirmation. Travel against medical advice, planned treatment and undeclared known conditions can be excluded. If there is a question about whether to travel, speak to your clinician rather than treating an insurance acceptance as clearance.",
+    "For your packing list, check the destination's medication import rules (Japan and Singapore are examples), bring the relevant prescription and discuss supplies for your whole trip with your clinician. Carry a medical summary and assistance details offline. Read our [senior insurance guide](/blog/senior-travel-insurance) before comparing.",
+    "Historical HelloSafe catalogue snapshot, December 2026: for eligible EEA/Swiss residents, Go Protect (Mutuaide, age 99, medical limit €300,000) and AIG SafeTrip Tourism (age 98, €500,000) displayed pre-existing conditions as covered subject to terms; cancellation up to €12,000 was displayed. UK residents had an annual Safe World option up to 79, with 90 days per trip. The snapshot showed no single-trip pre-existing cover for UK, US or Australian residents. These are historical examples, not current offers or guaranteed acceptance; verify the live result and wording."
+   ],
+   "faqs": [
+    {
+     "q": "Is a stable condition always covered?",
+     "a": "No. The policy defines stability and any disclosure or acceptance requirements."
+    },
+    {
+     "q": "What if my condition is not stable?",
+     "a": "An insurer may decline, exclude or offer conditional terms. Ask before buying; seek medical guidance about travel separately."
+    },
+    {
+     "q": "What if I omit a condition?",
+     "a": "Inaccurate disclosure can affect claims or validity, depending on the policy and law."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Service-Public.fr — Soins à l’étranger",
+     "url": "https://www.service-public.gouv.fr/particuliers/actualites/A16640"
+    }
+   ]
+  },
+  "es": {
+   "slug": "seguro-de-viaje-enfermedades-preexistentes",
+   "seoTitle": "Seguro de viaje con enfermedades preexistentes",
+   "title": "Enfermedades preexistentes: tu formulario no es un concurso de novela",
+   "dek": "Tu pasaporte tiene historia. Tu expediente médico también. El contrato necesita un relato sincero.",
+   "paragraphs": [
+    "Lee la definición de enfermedad preexistente y el periodo de referencia. Síntomas, recetas, enfermedades crónicas, pruebas pendientes, operaciones previstas e ingresos recientes pueden contar. Algunas pólizas exigen estabilidad durante un periodo concreto; un cambio de tratamiento puede importar. No hay un plazo universal de dos o cinco años ni de estabilidad.",
+    "Tres enfoques habituales: excluir los siniestros relacionados, cubrir si se cumple un periodo de estabilidad, o valorar lo declarado con posible aceptación, sobreprima, exclusión o rechazo. Una agravación imprevista y el seguimiento rutinario son cosas distintas. Que algo figure cubierto no equivale a tratamiento ilimitado.",
+    "Contesta exactamente lo que pregunta la aseguradora por su canal seguro; una respuesta inexacta puede afectar a un siniestro o al contrato. Guarda la confirmación escrita. Viajar contra consejo médico, buscar tratamiento previsto u omitir patologías conocidas puede quedar excluido. Para decidir si puedes viajar consulta al profesional sanitario, no a la pantalla de contratación.",
+    "Comprueba las normas de importación de medicamentos del destino (Japón y Singapur, por ejemplo), lleva la receta y habla con tu profesional sobre las necesidades del viaje completo. Guarda un resumen médico y el teléfono de asistencia sin conexión. Consulta nuestra [guía de seguros sénior](/es/blog/seguro-de-viaje-mayores).",
+    "Datos históricos del catálogo HelloSafe de diciembre de 2026: para residentes elegibles del EEE/Suiza, Go Protect (Mutuaide, 99 años, límite médico 300.000 €) y AIG SafeTrip Tourism (98 años, 500.000 €) indicaban cobertura de preexistencias bajo condiciones y cancelación de hasta 12.000 €. Safe World anual para Reino Unido llegaba a 79 años y 90 días por viaje. No aparecía cobertura de preexistencias de viaje único para residentes de Reino Unido, EE. UU. o Australia. Ejemplos históricos, no ofertas actuales ni garantía de admisión: revisa el resultado en vivo y el condicionado."
+   ],
+   "faqs": [
+    {
+     "q": "¿Una enfermedad estable está siempre cubierta?",
+     "a": "No. La póliza define estabilidad y requisitos de declaración o aceptación."
+    },
+    {
+     "q": "¿Y si mi enfermedad no está estable?",
+     "a": "La aseguradora puede rechazar, excluir u ofrecer condiciones específicas. Pregunta antes de pagar y consulta por separado la decisión médica de viajar."
+    },
+    {
+     "q": "¿Qué ocurre si omito una enfermedad?",
+     "a": "Una declaración inexacta puede afectar a los siniestros o a la validez según el contrato y la legislación."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Service-Public.fr — Soins à l’étranger",
+     "url": "https://www.service-public.gouv.fr/particuliers/actualites/A16640"
+    }
+   ]
+  }
+ },
+ {
+  "key": "relative-illness",
+  "topic": "Cancellation",
+  "region": "Global",
+  "intent": "cancellation",
+  "planning": false,
+  "en": {
+   "slug": "travel-cancellation-insurance-relative-illness",
+   "seoTitle": "Travel cancellation insurance when a relative falls ill",
+   "title": "Family illness before departure: the policy has its own family tree",
+   "dek": "The cancellation clause needs a definition, not an explanation of how close you are.",
+   "paragraphs": [
+    "If a partner, parent, child or grandchild becomes ill before departure, cancellation may reimburse eligible non-refundable costs only if the circumstances meet the contract. List which relatives count, whether hospitalisation or a minimum severity is required, and what medical proof and notice period apply.",
+    "An existing diagnosis or a situation known when you bought the policy may not qualify as unforeseen. Get the travel provider's cancellation schedule, refund confirmation and itemised invoices; the amount insured should reflect what you actually stand to lose. Check when the cancellation cover must be purchased.",
+    "Ask how the rule applies to your particular relative and keep the response securely. For illness arising while you are already abroad, see the separate [family emergency and trip interruption guide](/blog/does-travel-insurance-cover-family-emergency). The two benefits are not the same.",
+    "Ask whether the cancellation benefit applies only before departure, what the excess is and how the insurer treats multiple insured travellers. Get the supplier's refunds first where required. No contract pays a claim simply because the family relationship is emotionally important."
+   ],
+   "faqs": [
+    {
+     "q": "Is my age automatically accepted?",
+     "a": "No. Availability depends on your actual age, residence, trip dates and product."
+    },
+    {
+     "q": "Is the cheapest offer necessarily enough?",
+     "a": "No. Compare exclusions, excesses, limits and wording, and get written confirmation where needed."
+    }
+   ],
+   "sources": [
+    {
+     "title": "France Diplomatie — Conseils par destination",
+     "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/"
+    },
+    {
+     "title": "Service Public — Carte européenne d’assurance maladie",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34441"
+    }
+   ]
+  },
+  "es": {
+   "slug": "seguro-cancelacion-viaje-enfermedad-familiar",
+   "seoTitle": "Seguro de cancelación de viaje por enfermedad de un familiar",
+   "title": "Enfermedad familiar antes de salir: la póliza tiene su propio árbol genealógico",
+   "dek": "La cláusula pide una definición, no que le expliques cuánto os queréis.",
+   "paragraphs": [
+    "Si enferma pareja, padre, madre, hijo o nieto antes de salir, la cancelación puede reembolsar gastos elegibles no recuperables solo si se cumplen las condiciones. Comprueba qué familiares cuentan, si exigen hospitalización o gravedad mínima, las pruebas médicas y el plazo de aviso.",
+    "Un diagnóstico previo o situación conocida al contratar puede no ser imprevisto. Solicita el baremo de penalizaciones del proveedor, confirmación de devoluciones y facturas; el capital debería reflejar lo que realmente puedes perder. Comprueba cuándo contratar la cancelación.",
+    "Pregunta cómo se aplica a tu familiar concreto y guarda la respuesta de forma segura. Para una enfermedad que aparece cuando ya estás fuera, consulta [emergencia familiar e interrupción del viaje](/es/blog/seguro-de-viaje-cubre-volver-por-emergencia-familiar). Son garantías distintas.",
+    "Pregunta si la garantía solo opera antes de salir, franquicia y tratamiento de varios asegurados. Tramita devoluciones del proveedor cuando proceda. El contrato no paga un siniestro solo porque el parentesco sea emocionalmente importante."
+   ],
+   "faqs": [
+    {
+     "q": "¿Mi edad está aceptada automáticamente?",
+     "a": "No. La disponibilidad depende de tu edad real, residencia, fechas y producto."
+    },
+    {
+     "q": "¿Basta con elegir el más barato?",
+     "a": "No. Compara exclusiones, franquicias, límites y condicionado, y pide confirmación escrita cuando sea necesario."
+    }
+   ],
+   "sources": [
+    {
+     "title": "France Diplomatie — Conseils par destination",
+     "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/"
+    },
+    {
+     "title": "Service Public — Carte européenne d’assurance maladie",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34441"
+    }
+   ]
+  }
+ },
+ {
+  "key": "plan-january-sun",
+  "topic": "Destinations",
+  "region": "Global",
+  "intent": "forTourism",
+  "planning": true,
+  "en": {
+   "slug": "where-to-go-for-sun-in-january",
+   "seoTitle": "Where to find winter sun in January",
+   "title": "January sun: your radiator deserves a gap year",
+   "dek": "Marrakech, the Canaries or the Caribbean. The weather forecast does not sign contracts.",
+   "paragraphs": [
+    "Try Marrakech for a short cultural break, a week in one Canary Islands base, or a longer Caribbean getaway depending on where you start. Compare actual seasonal conditions, total journey time, humidity and dates. There is no guaranteed weather setting on a booking page.",
+    "Keep indoor options for bad weather and check off-season opening hours, entry rules and airport transfers. If flights include a connection, leave time for it rather than scheduling an Olympic sprint.",
+    "Calculate flights with baggage, room, heating or air conditioning, transport and excursions. Check cancellation deadlines and any non-refundable deposits. The [winter sun retirement guide](/blog/winter-sun-retirement-destinations) compares longer stays; one sunny week does not require the same insurance as three months.",
+    "Browse [tours, tickets and transfers in Marrakech](/experiences?q=Marrakech) via Viator. Check accessibility, meeting point, tour language and cancellation conditions before paying. Viator handles booking and service; Disordia may earn a commission.",
+    "This is a suggested itinerary, not a confirmed package. Check dates, entry rules and opening hours with the relevant authorities and providers. Log deposits, balances and non-refundable amounts, and compare insurance for your exact residence, age and entire trip. The best backup plan fits in an offline PDF."
+   ],
+   "faqs": [
+    {
+     "q": "Is this itinerary a confirmed departure?",
+     "a": "No. It is an idea; confirm dates, transfers, availability, access and prices with providers."
+    },
+    {
+     "q": "What should I check if I am over 65?",
+     "a": "Verify accessibility for your needs, age and trip length eligibility, medical and evacuation limits, and exclusions."
+    }
+   ],
+   "sources": [
+    {
+     "title": "France Diplomatie — Conseils par destination",
+     "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/"
+    }
+   ]
+  },
+  "es": {
+   "slug": "donde-ir-al-sol-enero",
+   "seoTitle": "Dónde ir al sol en enero",
+   "title": "Sol en enero: tu radiador merece un año sabático",
+   "dek": "Marrakech, Canarias o Caribe. La previsión del tiempo no firma contratos.",
+   "paragraphs": [
+    "Prueba Marrakech para una escapada cultural, una semana con una sola base en Canarias o una estancia caribeña más larga según el origen. Compara condiciones estacionales reales, duración del viaje, humedad y fechas. Ninguna web de reservas tiene botón de tiempo garantizado.",
+    "Deja opciones interiores por mal tiempo y comprueba horarios de temporada baja, entrada y traslados. Si hay conexión aérea, reserva margen en vez de programar una carrera olímpica.",
+    "Calcula vuelos con equipaje, alojamiento, calefacción o aire acondicionado, transportes y visitas. Comprueba plazos de cancelación y anticipos no recuperables. [Destinos de invierno para jubilados](/es/blog/destinos-invierno-sol-jubilados) compara estancias largas; una semana al sol no requiere lo mismo que tres meses.",
+    "Explora [excursiones, entradas y traslados en Marrakech](/experiences?q=Marrakech) en el catálogo de Viator (página en inglés). Confirma acceso, punto de encuentro, idioma y condiciones de cancelación antes de pagar. Viator gestiona la reserva y el servicio; Disordia puede cobrar una comisión.",
+    "Son ideas de itinerario, no un paquete confirmado. Verifica fechas, requisitos de entrada y horarios con autoridades y proveedores. Anota anticipos, saldos e importes no reembolsables y compara el seguro para tu residencia, edad y viaje completo. El mejor plan B cabe en un PDF sin conexión."
+   ],
+   "faqs": [
+    {
+     "q": "¿Es un viaje con salida confirmada?",
+     "a": "No. Es una idea: confirma fechas, traslados, disponibilidad, acceso y precios con los proveedores."
+    },
+    {
+     "q": "¿Qué compruebo si tengo más de 65 años?",
+     "a": "Revisa el acceso según tus necesidades, edad y duración admitidas, límites médicos y de evacuación y exclusiones."
+    }
+   ],
+   "sources": [
+    {
+     "title": "France Diplomatie — Conseils par destination",
+     "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/"
+    }
+   ]
+  }
+ }
+]

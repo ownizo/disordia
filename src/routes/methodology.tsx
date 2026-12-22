@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
-import { alternates, canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
+import { canonical, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo";
 
 
 export const Route = createFileRoute("/methodology")({
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/methodology")({
           "Where Disordia's travel insurance offers come from, how they are sorted, what we tell you to check, how the guides are written and how we are paid.",
       },
     ],
-    links: [canonical("/methodology"), ...alternates("/methodology", undefined, "/fr/methodologie")],
+    links: [canonical("/methodology")],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -41,7 +41,7 @@ const checks = [
 
 function MethodologyPage() {
   return (
-    <Shell alternatives={{fr:"/fr/methodologie"}}>
+    <Shell>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs font-semibold uppercase tracking-wide text-coral">The boring page, on purpose</p>
         <h1 className="mt-2 font-display text-5xl">How we compare and how we write</h1>

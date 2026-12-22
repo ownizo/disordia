@@ -115,12 +115,11 @@ export function VisitTracker() {
       const origin = event.target instanceof Element ? event.target : null;
       const partner = origin?.closest("[data-event]");
       if (partner) {
-        // data-from is "<city>-<category>" on city pages (lisbon-food), or the page name elsewhere.
-        const from = partner.getAttribute("data-from") ?? "";
-        const [city, ...rest] = from.split("-");
+        // click_viator_link and click_viator_widget carry data-city and data-category; click_hellosafe carries data-source.
+        const attr = (name: string) => partner.getAttribute(name) ?? undefined;
         const layer = window as Window & { dataLayer?: Record<string, unknown>[] };
         layer.dataLayer = layer.dataLayer || [];
-        layer.dataLayer.push({ event: partner.getAttribute("data-event"), city, category: rest.join("-") || undefined, from, path: window.location.pathname });
+        layer.dataLayer.push({ event: attr("data-event"), city: attr("data-city"), category: attr("data-category"), source: attr("data-source"), from: attr("data-from"), path: window.location.pathname });
         const event = viatorClickEvent(partner);
         // Backoffice, Site visits: Viator clicks by city.
         if (event) sendTrack({ action: "widget-event", event: "experience_clicked", visitId: currentVisitId(), sessionId: currentSessionId(), path: window.location.pathname, url: window.location.href, data: event });

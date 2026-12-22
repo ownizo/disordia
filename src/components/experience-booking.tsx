@@ -1,3 +1,4 @@
+import { viatorData } from "@/lib/placement";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Minus, Plus, Star } from "lucide-react";
 import { money, type ExperienceDetail, type OptionPrice, type Review } from "@/lib/experiences";
@@ -205,7 +206,7 @@ export function BookingPanel({ p, currency, from }: { p: ExperienceDetail; curre
           href={p.url}
           target="_blank"
           rel="sponsored noopener"
-          className="dz-primary mt-5 w-full" data-cta="viator-book" data-event="click_viator_link" data-from={from ?? "catalogue"}
+          className="dz-primary mt-5 w-full" data-cta="viator-book" data-event="click_viator_link" {...viatorData(from, p.url)}
         >
           {chosen ? `Book for ${money(chosen.total, result!.currency)} on Viator` : "Check dates & book on Viator"} <ExternalLink className="size-4" aria-hidden />
         </a>
